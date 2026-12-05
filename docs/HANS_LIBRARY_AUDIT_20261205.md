@@ -2,6 +2,30 @@
 
 更新：2026-12-05（台灣時間）。供 ChatGPT、Claude、Codex 及其他維護者接續。只記錄公開資料的查核方式與狀態，未更新正式圖鑑。
 
+## 2026-12-05 後續：不開圖書館也成功取得同版完整快取
+
+本輪在角色位於主城、圖書館未開啟的既有 Chrome HANS 分頁，使用 OpenChatX open-browser-use CDP Runtime.evaluate 讀取已合法載入的公開靜態檔。只用瀏覽器本地快取，不發送新的網路請求、不操作角色、不讀帳號資料、不執行上游程式碼。直接 HTTP 403 的問題不影響已載入的快取。
+
+可重現步驟：
+1. 用 user_tabs 找官方 HANS 分頁，必要時 claim_tab；確認 page_info 或唯讀 DOM 狀態。
+2. 使用 performance.getEntriesByType('resource') 找當前同源 main、soul_linker、assets/manifest.json URL。
+3. 對上述已載入的公開 URL 使用 `fetch(url,{cache:'only-if-cached',mode:'same-origin'})`。檢查 response.ok，再讀 arrayBuffer；用 crypto.subtle.digest('SHA-256',bytes) 核對監測指紋。若快取不存在、版本不符或讀取失敗，停止並標待查。不改瀏覽器設定，不要求使用者開圖書館。
+4. 本輪三檔皆 HTTP 200（快取），main 3,137,066 bytes、soul 3,671,234 bytes、manifest 1,004,256 bytes，SHA-256 均與本文件上列監測值完全一致。已證明取得完整來源，但本輪未將檔案輸出至本機 evidence；後續若需完整 AST 匯入，將快取檔保存至 gitignored evidence 並再次核對雜湊，不提交原始 JS、素材或私人資料。
+5. 本輪使用字串定位及括號範圍掃描做唯讀初步檢查；正式匯入仍須 AST 與完整驗證。main 的 xe 已列 c4_juperos、c4_kiel、c4_biolab、c4_biolab3；soul 關卡規則同名 key，普通怪物 waves[].pool、頭目 bosses[].id、雙頭目 duo.ids、闖入王 intruder.id；卡片註冊 Me(id,monsterId,slot,effects)，裝備掉落依怪物 ID 的 id/rate 陣列。新版圖書館卡片 renderer w_ 仍使用 Nh；裝備 renderer y_ 使用 ye 取註冊裝備、排除 secret/starter（完整資料流仍須 AST 核對）。
+
+### 已從同版關卡原始規則讀到的怪物 ID
+
+| Stage ID | 普通怪物 | 排定頭目 | 其他 |
+| --- | --- | --- | --- |
+| c4_juperos | venatu, plasma, dimik, remover, archdam | dame_of_sentinel, gemini_s58, monemus, apocalipse, vesper | 900 秒 |
+| c4_kiel | constant, aliza, photon_cannon, alicel, aliot | rsx_0806, alicel_prototype, aliot_guardian, aliza_head_maid, kiel_d01 | 930 秒；圖書館顯示 16 分鐘，保留精確秒數差異 |
+| c4_biolab | egnigem_cenia, wickebine_tres, armeyer_dinze, laurell_weinder, errende_ebecee, kavach_icarus | seyren_windsor, eremes_guile, whitesmith_howard, lord_knight_seyren, assassin_cross_eremes | 960 秒；後兩頭目同時出現，duo 名稱劍與影 |
+| c4_biolab3 | howard_alt_eisen, margaretha_sorin, cecil_damon, kathryne_keyron | mutated_egnigem, mutated_kavach, mutated_errende, high_priest_margaretha, high_wizard_kathryne | 990 秒；後兩頭目同時出現，duo 名稱信仰與奧術；闖入王 sniper_cecil |
+
+本輪初步字串查核共 41 個關卡怪物／頭目 ID，找到 17 個直接 Me 卡片註冊（包括 4369 Venatu、4374 Vesper、4403 Kiel D-01、4359 Assassin Cross Eremes、4365 High Wizard Kathryne），以及四關各 56 筆怪物裝備掉落 ID 關聯，共 224 筆、去重 210 個裝備 ID。這些是初掃結果，不代表完整新增卡片數、裝備數或實際掉落率；缺少直接註冊的怪物可能用其他映射，須沿 Nh 與其他註冊路徑、掉落資格、manifest、各周目 Tier、通關獎勵、卡片改造與 GS 規則完整核對。未改正式 catalog 或部署。
+
+**長期優先順序**：官方公開快照可直接取得時，採既有下載與 AST 流程（完全不需要遊戲開啟）；直接下載不可用時，已載入的合法瀏覽器快取是經驗證的備援；圖書館 DOM 僅作公開說明的交叉驗證。不應宣稱本輪已證明完全不需開啟遊戲或登入，因本輪使用既有遊戲分頁的快取。
+
 ## 2026-12-05 後續：已成功直接讀取遊戲內圖書館
 
 OpenChatX open-browser-use 接管已開啟的官方 HANS 分頁，透過 page_info 確認圖書館選單，再用 CDP Runtime.evaluate 讀取公開頁面 DOM。performance.getEntriesByType('resource') 確認已載入的 main、soul_linker、manifest URL 與上列 V0.20.0 相符（未重新計算內容雜湊）。無須重新下載、OCR、重新整理或操作角色。
