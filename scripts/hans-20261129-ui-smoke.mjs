@@ -56,13 +56,8 @@ try{
   await page.goto(origin+'?page=cards&detail=card:6004143',{waitUntil:'domcontentloaded'});
   const detail=page.getByRole('dialog');
   await detail.getByText('特殊能力 · 副本版',{exact:true}).waitFor();
-  await detail.getByText('比較各改造等級',{exact:true}).click();
-  const levels=detail.locator('.card-level-comparison details');
-  assert.equal(await levels.count(),7);
-  assert.equal(await levels.first().getAttribute('open'),null);
-  await levels.first().locator('summary').click();
-  assert.ok((await levels.first().locator('p').innerText()).length>0);
-  assert.equal(await levels.nth(1).getAttribute('open'),null);
+  assert.equal(await detail.getByText('比較各改造等級',{exact:true}).count(),0,'Per-level ability comparison is covered by the fusion table');
+  assert.equal(await detail.getByText(/遊戲原文/).count(),0,'Original-text disclosure removed from card details');
   assert.equal(await detail.getByLabel('俄塞里斯卡疊加規則').count(),0);
   await page.goto(origin+'?page=cards&lap=6&detail=card:4144',{waitUntil:'domcontentloaded'});
   const osiris=page.getByLabel('俄塞里斯卡疊加規則');
