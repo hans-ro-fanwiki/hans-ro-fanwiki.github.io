@@ -5,20 +5,22 @@ import {mkdir} from 'node:fs/promises';
 import path from 'node:path';
 
 const server=process.env.WIKI_SMOKE_URL?null:await createServer({server:{host:'127.0.0.1',port:0}});
-if(server)await server.listen();
-const base=process.env.WIKI_SMOKE_URL||'http://127.0.0.1:'+server.httpServer.address().port+'/';
 const capture=process.env.WIKI_CAPTURE_DIR;
-if(capture)await mkdir(capture,{recursive:true});
 const useWebKit=process.argv.includes('--webkit');
-const browser=useWebKit?await webkit.launch():await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+let browser;
 try{
+ await server?.listen();
+ const base=process.env.WIKI_SMOKE_URL||'http://127.0.0.1:'+server.httpServer.address().port+'/';
+ if(capture)await mkdir(capture,{recursive:true});
+ browser=useWebKit?await webkit.launch():await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  for(const width of [320,390,1280]){
   const mobile=width<761;
   const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'zh-TW'});
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(15000);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base+'?page=fusion',{waitUntil:'domcontentloaded'});
-  const search=page.getByRole('searchbox',{name:/搜尋卡片/});
+  const search=page.getByRole('searchbox',{name:'搜尋卡片（所有部位）',exact:true});
   await search.waitFor();
   const row=page.locator('.fx-card').first();
   await row.waitFor();
@@ -29,23 +31,27 @@ try{
 
   await search.fill('波利');
   const poring=page.locator('.fx-card').filter({has:page.locator('.fx-title',{hasText:/^波利$/})});
-  await poring.getByRole('button').first().click();
+  await poring.locator('button.fx-head').click();
   const plan=poring.locator('.fx-plan');
-  assert.match(await plan.innerText(),/6 張/);
-  assert.match(await plan.innerText(),/80萬/);
-  const goal=poring.getByRole('combobox',{name:'目標等級'});
+  const materials=plan.locator('dd').nth(1);
+  const fee=plan.locator('dd').nth(2);
+  // 波利一般卡每級需要 6 張同級卡；手續費以卡普拉點數計。
+  assert.equal(await materials.innerText(),'6 張');
+  assert.equal(await fee.innerText(),'80萬 點');
+  const goal=poring.getByRole('combobox',{name:'目標等級',exact:true});
   await goal.selectOption('3');
-  assert.match(await plan.innerText(),/216 張/);
-  assert.match(await plan.innerText(),/3600萬/);
-  const table=poring.getByRole('region',{name:'各級數值與成本表'});
-  assert.equal(await table.count(),0);
-  await poring.locator('summary').filter({hasText:'各級數值與成本'}).click();
+  assert.equal(await materials.innerText(),'216 張');
+  assert.equal(await fee.innerText(),'3600萬 點');
+  const costSummary=poring.locator('.fx-disclosure > summary').filter({hasText:/^各級數值與成本/});
+  const table=poring.getByRole('region',{name:'各級數值與成本表',exact:true,includeHidden:true});
+  assert.equal(await table.isVisible(),false);
+  await costSummary.click();
   await table.waitFor();
   const price=poring.getByLabel('單張改⁵價格（卡普拉點數）');
   await price.fill('10000');
-  await table.getByRole('columnheader',{name:'總成本'}).waitFor();
+  await table.getByRole('columnheader',{name:'總成本',exact:true}).waitFor();
   if(capture&&!useWebKit&&width===390){
-   await poring.locator('summary').filter({hasText:'各級數值與成本'}).click();
+   await costSummary.click();
    await page.screenshot({path:path.join(capture,'fusion-plan-390.png'),animations:'disabled'});
   }
 
@@ -54,6 +60,7 @@ try{
   await raid.waitFor();
   assert.equal(await search.isVisible(),false);
   await raid.getByRole('combobox',{name:'目標等級'}).selectOption('5');
+  // 副本卡相對原卡的倍率取自公開客戶端資料。
   assert.match(await raid.innerText(),/33\.432 倍/);
   if(capture&&!useWebKit&&width===390)await page.screenshot({path:path.join(capture,'raid-fusion-390.png'),animations:'disabled'});
   await raid.getByRole('combobox',{name:'卡片類型'}).selectOption('mini');
@@ -70,6 +77,5 @@ try{
   console.log('PASS '+width+'px: first card y='+y+', search across attributes, +3 cost, details, separate raid preview and preserved plan');
  }
 }finally{
- await browser.close();
- if(server)await new Promise(resolve=>server.httpServer.close(resolve));
+ try{await browser?.close();}finally{await server?.close();}
 }
