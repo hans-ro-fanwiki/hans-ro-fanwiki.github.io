@@ -10,7 +10,7 @@ import {OPENING_SKILL,PORING_ABILITY_TEXT,OPENING_SKILL_LIMIT_TEXT} from './v022
 const levelLabel=(level:number)=>level===1?'未改造':level===7?'副本版':level>=18?'副本 +'+(level-17):level>=13?RAID_DIFFICULTIES[level-12].name:level>=8?'改⁵＋'+(level-7):'改 '+(level-1);
 
 export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;baseId:number;plus?:number}){
- if(baseId===OPENING_SKILL.cardId)return <div className="card-gs-section"><h3>特殊能力 · {OPENING_SKILL.title}</h3><p><strong>觸發</strong> · 進場</p><p>{PORING_ABILITY_TEXT}</p><p>{OPENING_SKILL_LIMIT_TEXT}</p><p className="card-gs-note">固定特殊能力，未納入額外 GS 加分；不提供王卡尋寶率。<a href="?page=combat#abilities">查看開場技能選擇機制</a></p></div>;
+ if(baseId===OPENING_SKILL.cardId)return <div className="card-gs-section"><h3>特殊能力 · {OPENING_SKILL.title}</h3><p><strong>觸發</strong> · 進場</p><p>{PORING_ABILITY_TEXT}</p><p>{OPENING_SKILL_LIMIT_TEXT}</p><details className="combat-details"><summary>固定能力說明</summary><p className="card-gs-note">固定特殊能力，未納入額外 GS 加分；不提供王卡尋寶率。<a href="?page=combat#abilities">查看開場技能選擇機制</a></p></details></div>;
  const ability=cardAbilities[baseId];
  const details=cardAbilityDetails[baseId];
  if(!ability||!details)return null;
@@ -23,8 +23,8 @@ export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;
   <h3>特殊能力 · {levelLabel(level)}</h3>
   <p><strong>觸發</strong> · {abilityTriggers[details.trigger]}</p>
   <ul className="combat-key-points">{effects.map(effect=><li key={effect}>{effect}</li>)}</ul>
-  {baseId===4144&&<div className="combat-details" aria-label="俄塞里斯卡疊加規則">
-   <strong>多張卡片如何疊加？</strong>
+  {baseId===4144&&<details className="combat-details" aria-label="俄塞里斯卡疊加規則">
+   <summary>多張卡片如何疊加？</summary>
    <ul className="combat-key-points">
     <li><strong>滿 HP 復活次數：可累加。</strong> 未改造至改 5 分別提供 1–6 次。</li>
     <li><strong>重生之怒：</strong>每局首次復活僅觸發一次，插多張也不增加觸發次數。</li>
@@ -32,7 +32,7 @@ export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;
    </ul>
    <p>例：改 1（2 次）＋改 5（6 次）＝每局 8 次滿 HP 復活。</p>
    <small className="combat-note">依 11/25 客戶端稽核及 11/29 遊戲裝備面板回報；尚未逐次實戰驗證。</small>
-  </div>}
+  </details>}
   {officialEffect&&<details className="combat-details"><summary>查看 {baseId===4988?'HANS（版本待確認）':'HANS V'+officialMvpDescriptions.version} 遊戲原文</summary><p>{officialEffect}</p></details>}
   <p><strong>尋寶率 +{Math.round(ability.discovery*100)} 個百分點</strong> · <a href="?page=combat#discovery">王卡取最高值</a></p>
   <details className="combat-details"><summary>比較各改造等級</summary>

@@ -5,11 +5,11 @@ import {cardAbilityText} from './card-abilities';
 import {cardAbilityLevel} from './raid-difficulties';
 import type {Card,LapRules} from './types';
 import './fusion.css';
+import {useFusionPrices} from './fusion-prices';
 
 type TierFilter='all'|FusionTier;
 type SortBy='base'|'max';
 const VISIBLE_STATS=10;
-const PRICE_KEY='ro-fusion-prices';
 const SLOT_KEY='ro-fusion-slot';
 const SLOTS:[string,string][]=[['weapon','武器'],['armor','盔甲'],['headgear','頭飾'],['garment','披肩'],['shoes','鞋子'],['accessory','飾品'],['shield','盾牌']];
 const TIER_FILTERS:[TierFilter,string][]=[['all','全部'],['mvp','王卡'],['hidden','隱藏王'],['mini','小王'],['normal','一般']];
@@ -19,12 +19,6 @@ const updatedLabel=new Intl.DateTimeFormat('sv-SE',{
   timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',
 }).format(new Date(updatedAt)).replace(/-/g,'/');
 
-function loadPrices():Record<string,number>{
-  try{return JSON.parse(localStorage.getItem(PRICE_KEY)||'{}')||{};}catch{return {};}
-}
-function savePrices(prices:Record<string,number>){
-  try{localStorage.setItem(PRICE_KEY,JSON.stringify(prices));}catch{/* storage is optional */}
-}
 function money(value:number):string{
   return value>=1e4?formatFee(value):number.format(value);
 }
@@ -39,7 +33,7 @@ export function FusionPlanner({cards,rules,attr,onAttr}:{cards:Card[];rules:LapR
   const [pinned,setPinned]=useState<number[]>([]);
   const [query,setQuery]=useState('');
   const [openId,setOpenId]=useState<number|null>(null);
-  const [prices,setPrices]=useState(loadPrices);
+  const {prices,setPrice}=useFusionPrices();
 
   const allRows=useMemo(()=>fusionRows(cards,stat),[cards,stat]);
   const slotCounts=useMemo(()=>{const m:Record<string,number>={};for(const row of allRows){const k=row.card.equipSlot||'';m[k]=(m[k]||0)+1;};return m;},[allRows]);
@@ -82,14 +76,6 @@ export function FusionPlanner({cards,rules,attr,onAttr}:{cards:Card[];rules:LapR
   }):browseRows.map(row=>({row,rowStat:stat}));
   const updateQuery=(value:string)=>{setQuery(value);setOpenId(null);};
   const chips=showAllStats?stats:stats.filter((item,index)=>index<VISIBLE_STATS||item.stat===stat);
-  const setPrice=(id:number,raw:string)=>{
-    const value=Number(raw.replace(/[^\d]/g,''));
-    const next={...prices};
-    if(value>0)next[id]=value;else delete next[id];
-    setPrices(next);
-    savePrices(next);
-  };
-
   return <div className="fx">
     <h2 className="fx-step">1. 選擇卡片</h2>
     <div className="fx-search">

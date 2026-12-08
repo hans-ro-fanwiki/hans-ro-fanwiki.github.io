@@ -3,7 +3,7 @@ import './visual.css';
 
 type Point = {x: number; y: number};
 type Tick = {value: number; label: string};
-type Marker = Point & {tone: 'baseline' | 'current' | 'official'; guide?: boolean; hollow?: boolean};
+type Marker = Point & {tone: 'baseline' | 'current' | 'official'; guide?: boolean; hollow?: boolean; control?: {label: string; selected: boolean; onSelect: () => void}};
 type Series = {points: readonly Point[]; estimated?: boolean};
 
 export function Curve({label, summary, xTicks, yTicks, series, markers, children, className = ''}: {
@@ -25,6 +25,7 @@ export function Curve({label, summary, xTicks, yTicks, series, markers, children
 
   return <figure className={`visual-curve ${className}`}>
     <figcaption>{label}</figcaption>
+    <div className="visual-curve-plot">
     <svg viewBox="0 0 340 178" role="img" aria-label={summary}>
       <title>{label}</title>
       {yTicks.map(({value, label}) => <g key={value}>
@@ -40,6 +41,11 @@ export function Curve({label, summary, xTicks, yTicks, series, markers, children
         <circle cx={x(value)} cy={y(result)} r={hollow ? 7.5 : 4.5} className={hollow ? 'visual-curve-hollow' : 'visual-curve-dot'}/>
       </g>)}
     </svg>
+    {markers.map(({x: value, y: result, control}, index) => control && <button
+      type="button" key={index} className="visual-curve-target" aria-label={control.label}
+      aria-pressed={control.selected} onClick={control.onSelect}
+      style={{left: x(value) / 340 * 100 + '%', top: y(result) / 178 * 100 + '%'}}/>)}
+    </div>
     {children}
   </figure>;
 }
