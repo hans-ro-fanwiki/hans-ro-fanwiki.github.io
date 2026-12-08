@@ -36,6 +36,11 @@ try{
   assert.ok(await versions.getByRole('button').count()>=6);
   const all=await versions.getByRole('button').allTextContents();assert.ok(all.some(s=>s.includes('地獄Ⅳ')));
   await versions.getByRole('button',{name:'地獄Ⅳ團本',exact:true}).click();assert.match(await dialog.innerText(),/地獄Ⅳ/);
+  const other=versions.locator('button[aria-pressed="false"]').first();const otherName=(await other.textContent()).trim();
+  await other.click();
+  await versions.locator('button[aria-pressed="true"]',{hasText:otherName}).waitFor();
+  const focused=await page.evaluate(()=>({text:document.activeElement?.textContent?.trim(),pressed:document.activeElement?.getAttribute('aria-pressed'),group:document.activeElement?.closest('[data-focus-group]')?.getAttribute('data-focus-group')}));
+  assert.deepEqual(focused,{text:otherName,pressed:'true',group:'versions'},'Focus stays on the chosen version after switching');
   const close=dialog.getByRole('button',{name:'關閉',exact:true});
   await close.click();await close.waitFor({state:'hidden'});
   await openFilters();

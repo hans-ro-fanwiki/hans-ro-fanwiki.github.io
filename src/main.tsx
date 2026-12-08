@@ -360,7 +360,7 @@ function App(){
   if(!modalDetail||!catalog)return;
   const sheet=document.querySelector<HTMLElement>('.sheet');
   if(!sheet)return;
-  detailCloseRef.current?.focus({preventScroll:true});
+  if(!sheet.contains(document.activeElement))detailCloseRef.current?.focus({preventScroll:true});
   const onDialogKey=(event:KeyboardEvent)=>{
    if(event.key==='Escape'){
     event.preventDefault();

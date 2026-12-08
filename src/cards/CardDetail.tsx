@@ -1,4 +1,4 @@
-import {useMemo,useRef} from 'react';
+import {useLayoutEffect,useMemo,useRef} from 'react';
 import type {ReactNode} from 'react';
 import type {Card,LapRules} from '../types';
 import {cardEffects,cardId,cardMultiplier,cardName,cardPlusLimit,cardPlusMultiplier,gsRepresentativeJob,gsScalingForJob,GS_SCALING_LABELS,hpPenaltyOverflow,plusCardScore} from '../laps';
@@ -18,6 +18,8 @@ const scoreText=(score:number|null)=>score===null?'—':'+'+score+' GS';
 const scoreSpeech=(score:number|null)=>score===null?'尚未確認':'+'+score+' GS';
 const scoreFor=(card:Card,rules:LapRules,lap:number,plus:number,job:string)=>plus?plusCardScore(card,rules,plus,job):cardGsContribution(card,rules,lap,job);
 const plusLevels=(max:number)=>Array.from({length:max},(_,index)=>index+1);
+// The detail remounts per card id, so a version switch carries its focus target across the remount.
+let versionFocus:{group:string;id:number}|null=null;
 
 export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setPlus,setLap,setGsJob,setVersion,artwork,routes,onRelated}:{
  card:Card;allCards:Card[];rules:LapRules;lap:number;plus:number;gsJob:string;
@@ -52,6 +54,18 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const rankLabel=classes.find(row=>row.id===group)?.label;
  const stageLabel=raid?versionLabel(card)+(plus?'＋'+plus:''):plus?'改⁵＋'+plus:rules.labels[lap-1];
  const overflow=hpPenaltyOverflow(card,mult);
+ const root=useRef<HTMLElement>(null);
+ useLayoutEffect(()=>{
+  const target=versionFocus;
+  versionFocus=null;
+  if(target?.id!==card.id)return;
+  const active=(group:string)=>root.current?.querySelector<HTMLButtonElement>('[data-focus-group="'+group+'"] [aria-pressed="true"]');
+  (active(target.group)??active('versions'))?.focus({preventScroll:true});
+ },[card.id]);
+ const pickVersion=(group:string,version:Card)=>{
+  if(version.id!==card.id)versionFocus={group,id:version.id};
+  setVersion(version);
+ };
  const notes=useRef<HTMLDetailsElement>(null);
  const showNotes=()=>{
   if(!notes.current)return;
@@ -67,9 +81,9 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const costs=canFuse(card);
  const hasUpgradeTable=costs||maxPlus>0;
  const title=cardName(card,rules,lap)+(plus?'+'+plus:'');
- return <article className="card-inspector">
+ return <article className="card-inspector" ref={root}>
   <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {TIER_LABELS[tier]}</p></div></div>
-  {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>setVersion(version)}>{versionLabel(version)}</Chip>)}</div>}
+  {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
   {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':'選擇週目與合成等級'}>
    {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}
    {plusLevels(maxPlus).map(level=><Chip key={level} active={plus===level} onClick={()=>setPlus(level)}>＋{level}</Chip>)}
@@ -90,8 +104,8 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    {place>0&&<div className="card-slot-rank"><strong>同部位第 {place}／{peers.length}</strong> <small>（{stageLabel}{rankLabel?'・'+rankLabel:''}）</small>
     <span className="card-rank-track" aria-hidden="true"><i style={{left:(peers.length===1?0:(place-1)/(peers.length-1)*100)+'%'}}/></span>
    </div>}
-   {raid?<div className="card-raid-score" role="group" aria-label="副本難度 GS 對照">
-    {versions.filter(v=>v.raidVariant).map(version=><button key={version.id} type="button" className="chip" aria-pressed={version.id===card.id} onClick={()=>setVersion(version)}>
+   {raid?<div className="card-raid-score" role="group" aria-label="副本難度 GS 對照" data-focus-group="raid">
+    {versions.filter(v=>v.raidVariant).map(version=><button key={version.id} type="button" className="chip" aria-pressed={version.id===card.id} onClick={()=>pickVersion('raid',version)}>
      <span>{versionLabel(version)}</span><strong>{scoreText(scoreFor(version,rules,lap,plus,gsJob))}</strong>
     </button>)}
    </div>:null}
