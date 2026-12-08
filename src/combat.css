@@ -55,14 +55,22 @@
 .combat-tool-nav button {overflow-wrap:anywhere;hyphens:auto}
 .combat-guide > section > .combat-guide {max-width:none;gap:1rem}
 .combat-guide > section > .combat-guide > .combat-tool {width:100%;box-sizing:border-box}
-.discovery-faq{display:grid;gap:0;margin:.75rem 0}
-.discovery-faq>div{display:grid;gap:.3rem;padding:.7rem 0;border-bottom:1px solid var(--wiki-border)}
-.discovery-faq dt{font-weight:700;color:var(--wiki-accent)}
-.discovery-faq dd{margin:0;line-height:1.65}
-.discovery-quality-list{display:grid;gap:.7rem}
-.discovery-quality-label{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;font-size:.9rem;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
-.discovery-quality-label span{color:var(--wiki-muted)}
-.discovery-quality-label b{font-weight:700}
+.discovery-quality {display:grid;gap:.75rem;padding:.75rem;background:var(--wiki-field);border-radius:var(--wiki-radius-control)}
+.discovery-quality .visual-legend {border-bottom:1px solid var(--wiki-border);padding-bottom:.5rem;font-variant-numeric:tabular-nums}
+.discovery-curve figcaption {font-size:1rem}
+.discovery-curve svg {max-height:300px}
+.discovery-curve text {font-size:14px}
+.discovery-anchors {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.75rem 0}
+.discovery-anchors > div {min-width:0;padding:.4rem .25rem;text-align:center;background:var(--wiki-field);border-radius:var(--wiki-radius-control)}
+.discovery-anchors dt,.discovery-cap {font-size:.875rem;color:var(--wiki-muted)}
+.discovery-anchors dd {margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.discovery-cap {margin:0;line-height:1.5}
+.discovery-gear summary {margin-block:-.25rem}
+.discovery-gear[open] summary {margin-bottom:.5rem}
+.discovery-gear-caps {grid-template-columns:repeat(2,minmax(0,1fr))}
+#discovery .combat-tool-advanced summary {min-height:44px}
+#discovery :is(summary,a):focus-visible {outline:2px solid var(--wiki-focus);outline-offset:2px}
+#discovery .combat-note a {display:inline-flex;align-items:center;min-height:44px}
 .combat-tool-advanced summary,.combat-details summary{min-height:44px;align-content:center}
 .combat-tool-nav button {display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;text-align:center;border:1px solid var(--wiki-border);background:var(--wiki-surface);color:var(--wiki-accent);border-radius:var(--wiki-radius-control);padding:.5rem;font:inherit;font-weight:650;font-size:.87rem;cursor:pointer}
 .combat-tool-nav button[aria-pressed="true"] {background:var(--wiki-accent-soft);border-color:var(--wiki-accent);box-shadow:inset 0 0 0 1px var(--wiki-accent)}
@@ -88,11 +96,6 @@
 .combat-bar-track {height:10px;background:var(--wiki-border);border-radius:5px;overflow:hidden}
 .combat-bar-track span {display:block;height:100%;background:var(--wiki-muted);border-radius:5px}
 .combat-bar-track span.is-result {background:var(--wiki-accent)}
-.combat-curve {margin:0;padding:.7rem .75rem;border:1px solid var(--wiki-border);border-radius:8px}
-.combat-curve figcaption {font-size:.85rem;font-weight:650}
-.combat-curve svg {display:block;width:100%;max-height:235px;overflow:visible}
-.combat-curve text {fill:var(--wiki-muted);font-size:10px}
-.combat-curve-grid {stroke:var(--wiki-border);stroke-width:.7}
 .combat-curve-key {display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--wiki-muted)}
 .combat-curve-key span:last-child {color:var(--wiki-accent)}
 .combat-tool-advanced {border-top:1px solid var(--wiki-border);padding-top:.7rem;min-width:0}

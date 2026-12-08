@@ -32,6 +32,7 @@
 .wiki-update-entry a{display:inline-block;min-height:0;padding:3px 0;color:var(--wiki-accent,#256c56);text-underline-offset:3px}
 .wiki-updates-older{border-top:1px solid var(--wiki-border,#dce6df)}
 @media(max-width:480px){.site-top-links-inner{justify-content:space-between;column-gap:8px;padding:0 12px}.wiki-updates-body{left:8px;right:8px;width:auto}}
+@media(max-width:335px){.site-top-links-inner{flex-wrap:wrap;column-gap:6px}}
 .site-footer-note{color:#6d7973}
 .site-footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px}
 .site-footer-links a{display:inline-flex;align-items:center;gap:3px;min-height:36px;color:#256c56;text-decoration:none}
