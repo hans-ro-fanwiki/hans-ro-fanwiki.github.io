@@ -66,13 +66,21 @@ export function gsRepresentativeJob(rules:LapRules,scaling:string):string|null{
 }
 /** 依合成級別、對照參數和角色類型計算卡片貢獻。 */
 export function plusCardScore(card:Card,rules:LapRules,plus:number,jobId:string):number|null{
- if(card.raidVariant)return null;
+ if(card.raidVariant)return raidPlusScore(card,rules,plus,jobId);
  if(!Number.isInteger(plus)||plus<1||plus>PLUS_LEVELS||plus>plusLimit(card.id))return null;
  if(card.id===4144)return plus===1?OSIRIS_PLUS1_GS:null;
  if(isRaidOnlyCard(card)||rules.noScaleCardIds.includes(card.id))return null;
  const score=cardScore(card,rules,rules.max,jobId,plusMultiplier(card.id,plus),plus);
  if(score===null)return null;
  const previous=plus===1?cardScore(card,rules,rules.max,jobId):plusCardScore(card,rules,plus-1,jobId);
+ return Math.max(score,previous??0);
+}
+/** 普通副本卡＋N。惡夢以上能否合成＋N 未證實，不給分。 */
+function raidPlusScore(card:Card,rules:LapRules,plus:number,jobId:string):number|null{
+ if(card.raidDifficulty||!Number.isInteger(plus)||plus<1||plus>cardPlusLimit(card,rules))return null;
+ const score=cardScore(card,rules,rules.max,jobId,cardPlusMultiplier(card,rules,plus),plus);
+ if(score===null)return null;
+ const previous=plus===1?cardScore(card,rules,rules.max,jobId):raidPlusScore(card,rules,plus-1,jobId);
  return Math.max(score,previous??0);
 }
 /** HANS low-score lift (RO_CARDFLOOR, in the client since 2026-11-30): a card under 20 × its tier
@@ -105,7 +113,7 @@ function unliftedCardScore(card:Card,rules:LapRules,lap:number,jobId:string,mult
  // The special GS path uses base raw score, not the scaled revival effect.
  const multiplier=perLap?1:multiplierOverride??cardMultiplier(card,rules,lap);
  const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
- const upgrade=cardAbilityLevel(card.raidVariant?7:level,card.raidDifficulty,plus);
+ const upgrade=cardAbilityLevel(card.raidVariant?7:level,card.raidDifficulty,plus,!!card.raidVariant);
  const scaled=card.effects.map(effect=>{
   const value=appliedValue(effect.stat,effect.value,multiplier);
   // HANS measures damageMult against its initial value of 1 after applying the

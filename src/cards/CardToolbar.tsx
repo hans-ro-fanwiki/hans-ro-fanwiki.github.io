@@ -21,7 +21,7 @@ function CardKindFilter({filters,onChange}:{filters:CardQuickFilters;onChange:(p
 export function MissingDataPanel({reportHref}:{reportHref:string}){
  const gaps:ReadonlyArray<readonly [string,string]>=[
   ['俄塞里斯卡片 改⁵＋2～＋5 的 GS','只有改⁵＋1（240 GS）有遊戲實測。'],
-  ['副本卡＋1～＋5 的效果倍率與 GS','倍率取自公開客戶端預設值，高難度卡能否合成＋N 也未證實。'],
+  ['副本卡＋1～＋5 的遊戲實測','普通副本卡的 GS 為試算，只核對過一例；惡夢以上能否合成＋N 未證實。'],
   ['扣血卡高等級（如闇●騎士領主 賽依連卡片 改⁵＋5）','最大 HP 減幅放大後超過 100%，遊戲怎麼顯示、怎麼算 GS 還不清楚。'],
   ['卡片 GS 換算','屬試算，尚未和遊戲面板逐張比對。'],
  ];
@@ -130,13 +130,13 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
      })}</div>
     </div>
     {!(gs&&view.allLaps)&&<div className="plus-view"><CatalogSelect label="合成等級" value={String(view.plus)} options={[['0','依週目'],...[1,2,3,4,5].map(n=>[String(n),'改⁵＋'+n] as const)]} onChange={value=>{const plus=Number(value);onChange(plus?{plus,lap:rules.max}:{plus:0})}}/>
-     {view.plus>0&&<p className="card-gs-note">列表每張卡顯示改⁵＋{view.plus}的效果。一般卡、小王卡最高＋3，不能合成到這級的卡維持原樣；副本卡依副本合成倍率試算（首領最高＋5、精英最高＋3），GS 還未確認的卡不顯示分數，排序時放在最後。</p>}
+     {view.plus>0&&<p className="card-gs-note">列表每張卡顯示改⁵＋{view.plus}的效果。一般卡、小王卡最高＋3，不能合成到這級的卡維持原樣；副本卡依副本合成倍率試算（首領最高＋5、精英最高＋3；GS 僅普通難度），GS 還未確認的卡不顯示分數，排序時放在最後。</p>}
     </div>}
     {gs&&<div className="gs-filter-row">
      <label className="combat-field">最低 GS<input type="number" inputMode="numeric" min="0" value={view.minGs} placeholder="不限" onChange={e=>onChange({minGs:e.target.value},true)}/></label>
      <label className="gs-all-laps"><input type="checkbox" checked={view.allLaps} onChange={e=>onChange({allLaps:e.target.checked,includePlus:e.target.checked&&view.includePlus})}/> 同時列出所有週目（一般～改5）</label>
-     {view.allLaps&&<label className="gs-all-laps"><input type="checkbox" checked={view.includePlus} onChange={e=>onChange({includePlus:e.target.checked})}/> 加列 ・改⁵＋1～＋5（試算）</label>}
-     {view.allLaps&&view.includePlus&&<p className="card-gs-note">依 V0.19.2 客戶端試算。一般卡、小王卡最高 ＋3，MVP、隱藏王最高 ＋5。點卡片可看該級效果，遊戲面板分數仍待逐張驗證。</p>}
+     {view.allLaps&&<label className="gs-all-laps"><input type="checkbox" checked={view.includePlus} onChange={e=>onChange({includePlus:e.target.checked})}/> 加列合成＋1～＋5（試算）</label>}
+     {view.allLaps&&view.includePlus&&<p className="card-gs-note">依 V0.19.2 客戶端試算。一般卡、小王卡最高 ＋3，MVP、隱藏王最高 ＋5；普通副本卡首領最高 ＋5、精英最高 ＋3。點卡片可看該級效果，遊戲面板分數仍待逐張驗證。</p>}
     </div>}
    </>}
    {locations&&<>
