@@ -95,6 +95,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    </div>
    <div className="segment card-view-tabs" role="group" aria-label="瀏覽方式">{MODES.map(([mode,label])=>
     <button type="button" key={mode} aria-pressed={view.mode===mode} className={view.mode===mode?'on':''} onClick={()=>onChange({mode,...(mode==='stages'?{}:{source:'all'})})}>{label}</button>)}</div>
+   {!locations&&<CardKindFilter filters={view} onChange={onChange}/>}
    <button type="button" className="search-more card-fusion-entry" onClick={onFusion}>合成計算</button>
    <button type="button" className="search-more filter-trigger" aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(!expanded)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選</button>
   </div>
@@ -116,7 +117,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    <div className="filter-block"><div className="filter-label">卡片特殊效果</div><div className="chips">{Object.values(abilityTags).map(attr=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{attr}</Chip>)}</div></div>
    {!locations&&<>
     <CatalogSelect label="特殊能力" value={view.attr==='special'||view.attr.startsWith('trigger:')?view.attr:'all'} options={[['all','全部卡片'],['special','有特殊能力'],...Object.entries(abilityTriggers).map(([id,label]):[string,string]=>['trigger:'+id,label])]} onChange={attr=>onChange({attr})}/>
-    <CardKindFilter filters={view} onChange={onChange}/>
     <CardQuickPanel key={view.mode} filters={view} gs={gs} onChange={onChange}/>
     <div className="card-source-filters filter-block" role="group" aria-labelledby="card-source-label">
      <div className="card-source-heading"><span id="card-source-label" className="filter-label">取得方式</span>

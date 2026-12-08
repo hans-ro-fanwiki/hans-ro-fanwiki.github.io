@@ -11,7 +11,6 @@ import {RAID_GS_RULES} from '../card-gs-rules';
 import {RaidDifficultyFusion} from '../RaidDifficultyFusion';
 import {useFusionPrices} from '../fusion-prices';
 import {CardAbilityPanel} from '../CardAbilityPanel';
-import {Curve} from '../components/visual/Curve';
 import {cardSlot,Chip} from './controls';
 
 const versionLabel=(card:Card)=>card.raidVariant?(RAID_DIFFICULTIES.find(d=>d.id===card.raidDifficulty)?.name??'普通')+'團本':'一般卡片';
@@ -95,7 +94,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
     {versions.filter(v=>v.raidVariant).map(version=><button key={version.id} type="button" className="chip" aria-pressed={version.id===card.id} onClick={()=>setVersion(version)}>
      <span>{versionLabel(version)}</span><strong>{scoreText(scoreFor(version,rules,lap,plus,gsJob))}</strong>
     </button>)}
-   </div>:<CardGrowth card={card} rules={rules} lap={lap} plus={plus} maxPlus={maxPlus} gsJob={gsJob} setLap={setLap} setPlus={setPlus}/>}
+   </div>:null}
   </section>
   <CardAbilityPanel card={card} lap={lap} baseId={baseId} plus={plus}/>
   {sets.length>0&&<section className="card-gs-section">
@@ -126,31 +125,6 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    {maxPlus>0&&<p>哪一級的數字和遊戲對不上、或你有實測？歡迎回報，感謝。</p>}
   </details>
  </article>;
-}
-
-function CardGrowth({card,rules,lap,plus,maxPlus,gsJob,setLap,setPlus}:{
- card:Card;rules:LapRules;lap:number;plus:number;maxPlus:number;gsJob:string;setLap:(lap:number)=>void;setPlus:(plus:number)=>void;
-}){
- const points=[
-  ...rules.labels.map((label,index)=>({x:index+1,label,score:cardGsContribution(card,rules,index+1,gsJob),current:!plus&&lap===index+1,onSelect:()=>setLap(index+1)})),
-  ...plusLevels(maxPlus).map(level=>({x:rules.max+level,label:'＋'+level,score:plusCardScore(card,rules,level,gsJob),current:plus===level,onSelect:()=>setPlus(level)})),
- ];
- const min=Math.min(0,...points.map(point=>point.score??0));
- const max=Math.max(1,...points.map(point=>point.score??0));
- const step=Math.max(1,Math.ceil((max-min)/2));
- const series=points.slice(1).flatMap((point,index)=>{
-  const previous=points[index];
-  return point.score===null||previous.score===null?[]:[{points:[{x:previous.x,y:previous.score},{x:point.x,y:point.score}],estimated:point.x>rules.max}];
- });
- return <div className="card-growth" tabIndex={0} role="region" aria-label="週目成長曲線">
-  <Curve label="週目成長曲線" summary="卡片各週目和合成等級的 GS，空心點表示尚未確認"
-   xTicks={points.map(point=>({value:point.x,label:point.x>rules.max?point.label:point.x===rules.max?'改⁵':String(point.x)}))}
-   yTicks={[min,min+step,min+step*2].map(value=>({value,label:String(value)}))}
-   series={series} markers={points.map(point=>({x:point.x,y:point.score??min,tone:point.current?'current':'official',guide:point.current,hollow:point.score===null,
-    control:{label:point.label+' '+scoreSpeech(point.score),selected:point.current,onSelect:point.onSelect}}))}>
-   <div className="card-growth-values">{points.map(point=><span key={point.x}><span>{point.label}</span><strong>{scoreText(point.score)}</strong></span>)}</div>
-  </Curve>
- </div>;
 }
 
 function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{

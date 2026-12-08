@@ -8,6 +8,10 @@
 .card-toolbar .card-view-tabs {width:auto}
 .card-toolbar .card-view-tabs button {flex:auto}
 .card-toolbar .filter-trigger {flex:none}
+.card-toolbar-primary .card-kind-filter {display:flex;align-items:center;gap:.35rem;flex:none;width:auto;margin:0}
+.card-toolbar .card-kind-tabs {width:auto}
+.card-toolbar .card-kind-tabs button {white-space:nowrap;flex:auto}
+.card-toolbar-primary .card-kind-filter .catalog-select>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .card-toolbar-secondary {justify-content:space-between}
 .card-slot-strip {display:flex;min-width:0;gap:.3rem;overflow-x:auto;padding:3px;scrollbar-width:thin}
 .card-slot-strip .chip {flex:none}
@@ -104,6 +108,8 @@
  .card-toolbar-primary .card-view-tabs button {padding-inline:.45rem}
  .card-toolbar-primary .card-fusion-entry,.card-toolbar-primary .filter-trigger {padding-inline:.45rem}
  .card-toolbar-primary .filter-trigger svg {display:none}
+ .card-toolbar-primary .card-kind-filter {flex-basis:100%;order:1}
+ .card-toolbar-primary .card-kind-tabs {flex:1}
  .card-toolbar-secondary {display:grid;justify-content:stretch;gap:.25rem}
  .card-toolbar-score {justify-content:space-between;gap:.35rem}
  .card-toolbar-score :is(select,.gs-class-choice) {padding-inline:.4rem}
