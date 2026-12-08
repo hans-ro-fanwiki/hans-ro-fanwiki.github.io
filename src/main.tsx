@@ -36,12 +36,13 @@ import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
-import {FestivalNotes,GameNotes,gameSite} from './game-notes';
-import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT,V0221} from './v0220';
-import {addRaidSources,parseRaid,raidFeeNote,raids,raidUrl} from './raids';
+import {FestivalNotes,GameNotes} from './game-notes';
+import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
+import {addRaidSources,parseRaid,raids,raidUrl} from './raids';
 import {RaidEntryFee} from './RaidEntryFee';
 import {TraitChips,raidFeeText} from './RaidTraits';
 import {RaidDifficultyRules} from './RaidDifficultyRules';
+import {RaidRulesDrawer} from './RaidRulesDrawer';
 import {feedbackUrl} from './feedback';
 import gearSets from './data/hans-gear-sets.json';
 import {GearSetGuide} from './GearSetGuide';
@@ -95,7 +96,8 @@ function readLocation():View{
  const q=new URLSearchParams(location.search);
  const page=q.get('page')||(q.has('t')?'talents':'items');
  const source=q.get('source')||'all';
- const raidDifficulty=RAID_DIFFICULTIES.some(d=>String(d.id)===q.get('rd'))?q.get('rd')!:'all';
+ const rawRd=q.get('rd');
+ const raidDifficulty=rawRd==='all'&&parseRaid(q.get('raid'))?'every':RAID_DIFFICULTIES.some(d=>String(d.id)===rawRd)?rawRd!:'all';
  const quickMode:CardQuickMode=q.get('mode')==='gs'?'gs':'list';
  const quick=page==='cards'&&q.get('mode')!=='stages'?readCardQuick(q,quickMode,loadCardQuick(quickMode)):defaultCardQuick('list');
  const legacyEffect:Record<string,string>={cooldown:'cooldown',crit:'crit',damage:'damage',defense:'armor',hp:'hp'};
@@ -110,7 +112,7 @@ function pathFor(v:View){
  if(v.tier!=='all'&&(v.page==='items'||v.page==='stages'))q.set('tier',v.tier);
  if(v.source!=='all')q.set('source',v.source);
  if(v.page==='cards'){
-  const sources=writeCardSources(v.cardSources,v.mode==='stages'?v.raidDifficulty:'all');
+  const sources=writeCardSources(v.cardSources,v.mode==='stages'&&v.raidDifficulty!=='every'?v.raidDifficulty:'all');
   if(v.mode!=='stages')writeCardQuick(q,v);
   if(v.mode==='gs'){if(Number(v.minGs)>0)q.set('minGs',v.minGs);if(v.allLaps)q.set('allLaps','1');if(v.allLaps&&v.includePlus)q.set('includePlus','1');}
   if(sources)q.set('sources',sources);
@@ -128,7 +130,8 @@ function pathFor(v:View){
  if(v.detail){q.set('detail',v.detail);if(v.plus)q.set('plus',String(v.plus));if(v.detail.startsWith('item:')&&v.gearPreview)q.set('gv',v.gearPreview);}
  if(v.stage)q.set('stage',v.stage);
  if(v.raid&&(v.page==='stages'||v.mode==='stages'))q.set('raid',v.raid);
- if(v.raidDifficulty!=='all'&&(v.page==='items'||v.raid||v.page==='cards'&&v.mode==='stages'))q.set('rd',v.raidDifficulty);
+ if(v.raidDifficulty==='every'&&v.raid)q.set('rd','all');
+ else if(v.raidDifficulty!=='all'&&v.raidDifficulty!=='every'&&(v.page==='items'||v.raid||v.page==='cards'&&v.mode==='stages'))q.set('rd',v.raidDifficulty);
  if(v.page==='talents'){if(v.t)q.set('t',v.t);else{if(v.tj!=='swordsman')q.set('tj',v.tj);if(v.tb)q.set('tb',v.tb);}}
  if(v.page==='skills'){if(v.skillJob!=='all')q.set('sj',v.skillJob);if(v.skillRank!==0)q.set('sr',String(v.skillRank));if(v.skillId)q.set('sk',v.skillId);}
  return location.pathname+(q.size?'?'+q.toString():'');
@@ -515,7 +518,7 @@ function App(){
  };
  const renderStages=()=>catalog&&<StageBrowser key={state.page} data={catalog} initialKind={cardPage?'card':'item'} query={state.query} attr={state.attr} stageType={state.stageType} stageChapter={state.stageChapter} onChapterChange={stageChapter=>navigate({stageChapter,stage:null})} onStageTypeChange={stageType=>navigate({stageType,stage:null})} focusedStage={focusedStage} openDetail={openDetail} slot={state.slot} job={cardPage?'all':state.job} onGearChange={cardPage?undefined:(slot,job)=>navigate({slot,job})} tierFilter={cardPage?'all':state.tier} source={state.source} showUnknown={state.showUnknown} gsJob={state.gsJob} lap={state.lap} setLap={lap=>navigate({lap})}/>;
  const raidSwitch=<div className="segment raid-view-switch" role="group" aria-label="關卡瀏覽方式">
-      <button type="button" className={!showRaids?'on':''} aria-pressed={!showRaids} onClick={()=>navigate({raid:null,source:state.source==='raid'?'all':state.source,detail:null})}>一般／活動關卡</button>
+      <button type="button" className={!showRaids?'on':''} aria-pressed={!showRaids} onClick={()=>navigate({raid:null,raidDifficulty:state.raidDifficulty==='every'?'all':state.raidDifficulty,source:state.source==='raid'?'all':state.source,detail:null})}>一般／活動關卡</button>
       <button type="button" className={showRaids?'on':''} aria-pressed={showRaids} onClick={()=>navigate({raid:'all',stage:null,detail:null})}>團隊副本</button>
      </div>;
  const renderRaid=()=>catalog&&<RaidBrowser selected={state.raid} items={items} cards={cards} openDetail={openDetail}
@@ -678,109 +681,138 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
  onChange:(patch:Partial<View>,replace?:boolean)=>void;onSelect:(id:string)=>void;openDetail:(kind:Kind,id:number)=>void;
 }){
  const [kind,setKind]=useState<'all'|'item'|'card'>(page==='cards'?'card':page==='items'?'item':'all');
- const resultsRef=useRef<HTMLElement>(null);
+ const [showAllGear,setShowAllGear]=useState(false);
+ const rulesRef=useRef<HTMLDetailsElement>(null);
+ const embedded=page==='cards';
  const jobNames=new Map(data.lapRules.jobs.map(job=>[job.id,job.name]));
  const selectedSlot=kind==='item'?normalizeEquipmentSlot(view.slot,view.job,data.items):view.slot;
  const changeKind=(value:typeof kind)=>{setKind(value);onChange({slot:'all',job:'all'})};
  const terms=view.query.trim().toLocaleLowerCase();
+ const searchMentionsHard=/惡夢|地獄|Ⅱ|Ⅲ|Ⅳ/.test(view.query);
+ const effectiveDiff=view.raidDifficulty==='every'?'all':view.raidDifficulty!=='all'?view.raidDifficulty:searchMentionsHard?'all':'0';
+ const chooseDiff=(next:string)=>{
+  if(next==='all')onChange({raidDifficulty:'every'});
+  else onChange({raidDifficulty:next});
+ };
+ useEffect(()=>{setShowAllGear(false);},[selected]);
  const results=raids.map(raid=>{
   const matchesTitle=[raid.name,raid.boss,'T'+raid.tier].some(value=>value.toLocaleLowerCase().includes(terms));
   const gear=kind==='card'?[]:raid.gear.map(id=>items.get(id)!).filter(item=>
    equipmentMatchesSlot(item,selectedSlot)&&equipmentUsableBy(item,view.job)&&
    (view.tier==='all'||view.tier===String(raid.tier))&&entryMatches(item,matchesTitle?'':view.query,view.attr));
-  const lootCards=kind==='item'?[]:RAID_DIFFICULTIES.filter(d=>view.raidDifficulty==='all'||view.raidDifficulty===String(d.id))
+  const lootCards=kind==='item'?[]:RAID_DIFFICULTIES.filter(d=>effectiveDiff==='all'||effectiveDiff===String(d.id))
    .flatMap(({id:difficulty})=>raid.cards.map(id=>cards.get(raidCardId(id,data.lapRules,difficulty))))
    .filter((card):card is Card=>!!card&&(view.slot==='all'||card.equipSlot===view.slot)&&entryMatches(card,matchesTitle?'':view.query,view.attr));
   return {raid,gear,lootCards};
  }).filter(result=>result.gear.length||result.lootCards.length);
+ const selectedMissing=!!selected&&selected!=='all'&&!results.some(entry=>entry.raid.id===selected);
  const result=results.find(entry=>entry.raid.id===selected)||results[0];
  const {raid,gear,lootCards}=result??{raid:raids[0],gear:[],lootCards:[]};
- const gearOption:GearTierOption={tier:raid.tier,raid:true,...(Number(view.raidDifficulty)>0?{difficulty:Number(view.raidDifficulty)}:{})};
+ const activeDiffNum=effectiveDiff==='all'?0:Number(effectiveDiff);
+ const gearOption:GearTierOption={tier:raid.tier,raid:true,...(activeDiffNum>0?{difficulty:activeDiffNum}:{})};
  const filtered=view.raidDifficulty!=='all'||!!terms||view.slot!=='all'||view.job!=='all'||view.tier!=='all'||view.attr!=='all';
+ const initialGearLimit=12;
+ const visibleGear=filtered||showAllGear?gear:gear.slice(0,initialGearLimit);
  const filterOptions=kind==='all'?null:kind==='item'?<EquipmentSlotSelect label="副本裝備部位" items={data.items} job={view.job} value={selectedSlot} onChange={slot=>onChange({slot})}/>:<CatalogSelect label="副本卡片部位" value={view.slot} options={[['all','全部部位'],...Object.entries(CARD_SLOTS)]} onChange={slot=>onChange({slot})}/>;
- return <section className="raid-browser" aria-label="團隊遠征副本">
-  {page!=='stages'&&<button type="button" className="search-more raid-return" onClick={()=>onChange({mode:'list',raid:null,...(page==='cards'?{source:'all'}:{})})}>返回依{page==='cards'?'卡片':'裝備'}看</button>}
-  <div className="search-field"><Search size={20} aria-hidden="true"/><input aria-label="搜尋副本掉落" placeholder="搜尋副本、首領、掉落名稱或屬性" value={view.query} onChange={event=>onChange({query:event.target.value},true)}/>{view.query&&<button type="button" className="search-clear" aria-label="清除副本搜尋" onClick={()=>onChange({query:''},true)}><X size={18}/></button>}</div>
-  {page==='stages'&&<div className="chips" role="group" aria-label="掉落類型">
-   <Chip active={kind==='all'} onClick={()=>changeKind('all')}>全部掉落</Chip><Chip active={kind==='item'} onClick={()=>changeKind('item')}>裝備</Chip><Chip active={kind==='card'} onClick={()=>changeKind('card')}>卡片</Chip>
-  </div>}
-  <div className="stage-controls raid-controls">
-   {filterOptions}
-   <CatalogSelect label="副本難度" value={view.raidDifficulty} options={raidDifficultyOptions} onChange={raidDifficulty=>onChange({raidDifficulty})}/>
-   {kind==='item'&&<EquipmentJobSelect label="副本職業" data={data} value={view.job} onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
-   {kind!=='card'&&<label>裝備等級<select aria-label="副本裝備等級" value={view.tier} onChange={e=>onChange({tier:e.target.value})}>{TIER_FILTER_OPTIONS.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>}
-   <label>屬性<select value={view.attr} onChange={event=>onChange({attr:event.target.value})}>
-    <option value="all">全部屬性</option>{ATTRIBUTE_GROUPS.map(group=><optgroup key={group.label} label={group.label}>{group.options.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup>)}
-   </select></label>
-   {filtered&&<button type="button" className="search-more" onClick={()=>onChange({query:'',slot:'all',job:'all',tier:'all',attr:'all',raidDifficulty:'all'})}>清除篩選</button>}
+ const openRules=()=>{
+  if(!rulesRef.current)return;
+  rulesRef.current.open=true;
+  rulesRef.current.scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ const cardsSection=lootCards.length>0&&<section className="raid-loot-section" aria-label="副本卡片">
+  <div className="raid-section-head">
+   <h3>副本卡片（{lootCards.length} 張）</h3>
+   <GsClassPicker rules={data.lapRules} gsJob={view.gsJob} onChange={gsJob=>onChange({gsJob})}/>
   </div>
-  <div className="stage-lap-note">
-   <strong>團隊副本規則</strong>
-   <p>到廣場找「遠征副本管理員」。每團 6～30 人，須 Base Lv 50 且達到該關個人 GS。每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
-   <p>補師（服事、祭司、大主教）有 ×1.3 加成。</p>
-   <p>一般怪裝備拾取上限為 {V0221.gearPickupCap.raid} 件 × 隊伍人數，首領裝備與卡片另計。{V0221.raidDamageHint}</p>
-   <p><strong>入場費（V0.18.0）</strong>　{raidFeeNote.announcement}各副本費用見下方詳情。</p>
-   <p><strong>地獄與惡夢（V0.19.1）</strong>　已開放：通關普通後可挑戰惡夢，之後每通關一級解鎖下一級。每個副本、每個難度都有隊長戰力門檻（7,050 起，越難越高），以開團畫面為準。</p>
-   <details><summary>各難度裝備與卡片倍率</summary>
-    <p>普通、惡夢、地獄（Ⅰ～Ⅳ共用）的每日次數分開計算：惡夢、地獄各 1 次，以遊戲內副本 NPC 視窗為準。下表為客戶端預覽，難度裝備附加 1 條隨機難度詞綴。</p>
-    <table className="combat-table"><thead><tr><th>難度</th><th>卡片效果</th><th>整件裝備</th><th>額外詞綴</th></tr></thead><tbody>
-     {RAID_DIFFICULTIES.map(d=><tr key={d.id}><th>{d.name}</th><td>×{d.cardMultiplier}</td><td>{d.gearMultiplier?'×'+d.gearMultiplier:'原始'}</td><td>{d.affixMultiplier?'×'+d.affixMultiplier:'—'}</td></tr>)}
-    </tbody></table>
-   </details>
-   <details><summary>擲骰、勳章兌換與刻印規則</summary>
-    <ul>
-     <li>首領和精英的戰利品以「需要／蕭貪／放棄」擲骰分配。通關另得遠征勳章。</li>
-     <li>11/30 夜間版：卡片選「需要」多 40 點，與選「蕭貪」的人一起比，不再一定贏；裝備仍需要優先。</li>
-     <li>另有單人的「個人副本（試煉洞窟）」與裝備「打孔」，見遊戲機制「背包、上鎖與卡片合成」。</li>
-     <li>對王傷害達 5% 或攻擊時間足夠，其中一項達標才能選「需要」，否則只能選「蕭貪」（V0.17.2 起；舊版需兩項都達標）。攻擊時間的分鐘數官方未公開，補師的現行條件也未再公告。</li>
-     <li>遠征勳章可兌換材料、刻印、副本品級裝備箱及卡片。卡片須首通對應副本。裝備箱須首通任一副本，依最高首通副本決定 Tier，可自選部位。</li>
-     <li>通關可獲遠征刻印（第 1～3 關每次 1 顆，後面的副本較多），第 4 關起首通另有加發。傳說裝備可二選一追加職業適用詞條，之後可重洗，刻印後裝備綁定帳號（V0.18.9：刻印裝無法交易，解除刻印且沒有其他綁定原因才解除）。副本首通拿到的裝備永久綁定。</li>
-     <li>隊長分配已在 11/30 維修後移除，改回一般擲骰分配（公告、客戶端設定已關閉）。</li>
-     <li>解除刻印：花 12 顆遠征刻印可拿掉裝備上的刻印詞綴（公告）。</li>
-     <li>遊戲介面說明首通勳章為 3 倍，加發部分不計入每週上限。實際兌換價格、每週限額與伺服器調整以遊戲內為準。</li>
-    </ul>
-    <a href={gameSite}>漢斯服最新消息</a>
-   </details>
+  <div className="raid-pool raid-pool-cards">{lootCards.map(card=><LootResult key={card.id} entry={card} rules={data.lapRules} lap={view.lap}
+   source={raid.name} score={cardGsContribution(card,data.lapRules,view.lap,view.gsJob)} onOpen={openDetail}/>)}</div>
+  <p className="raid-detail-meta">難度決定掉落的卡片版本。惡夢以上精英／中王卡於通關後擲骰；通關對應難度後也可用遠征勳章兌換。</p>
+ </section>;
+ const gearSection=gear.length>0&&<section className="raid-loot-section" aria-label="擲骰裝備">
+  <div className="raid-section-head">
+   <h3>{gearVersionLabel(gearOption)} 擲骰裝備（{gear.length} 件）</h3>
   </div>
-  <div className="raid-chooser" role="group" aria-label="選擇副本">
-   {results.map(({raid:entry,gear,lootCards})=><button type="button" key={entry.id} className="raid-choice" aria-pressed={entry.id===result?.raid.id} onClick={()=>{
-    onSelect(entry.id);
-    requestAnimationFrame(()=>resultsRef.current?.scrollIntoView({block:'start'}));
-   }}>
-    <StageArtwork name={entry.name} path={'maps/'+entry.map+'/minimap.png'}/>
-    <span className="raid-choice-copy"><strong>{entry.name}</strong><small>T{entry.tier} · GS {entry.gs.toLocaleString('zh-TW')} · 入場費 {raidFeeText(entry.entryFee.announced)} · {entry.minutes} 分鐘</small><TraitChips traits={entry.traits}/><span className="raid-choice-loot"><span className="raid-tag raid-tag-boss">首領 {entry.boss}</span>{entry.cards.map(id=>cards.get(raidCardId(id,data.lapRules,RAID_DIFFICULTIES[0].id))).filter((card):card is Card=>!!card).map(card=><span key={card.id} className="raid-tag raid-tag-card">{card.name}</span>)}</span>{filtered&&<small>{[gear.length?gear.length+' 件裝備':'',lootCards.length?lootCards.length+' 張卡片':''].filter(Boolean).join(' · ')}</small>}</span>
+  <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看其他五種裝備版本。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
+  <div className="raid-pool">{visibleGear.map(item=><LootResult key={item.id} entry={item} rules={data.lapRules} lap={view.lap} tier={gearVersionLabel(gearOption)} nameSuffix={gearVersionSuffix(gearOption)} gearPreview={gearVersionKey(gearOption)} effect={[...equipmentBaseStats(item,gearOption),...fixedEquipmentEffects(item,gearOption)].slice(0,3).join(' · ')||undefined}
+   source={item.jobs.length?item.jobs.map(id=>jobNames.get(id)||id).join('／'):'全職業'} onOpen={openDetail}/>)}</div>
+  {gear.length>visibleGear.length&&<button type="button" className="load-more raid-gear-more" onClick={()=>setShowAllGear(true)}>顯示全部 {gear.length} 件裝備（還有 {gear.length-visibleGear.length} 件）</button>}
+  {showAllGear&&!filtered&&gear.length>initialGearLimit&&<button type="button" className="search-more raid-gear-collapse" onClick={()=>setShowAllGear(false)}>收合裝備清單</button>}
+ </section>;
+ return <section className={'raid-browser'+(embedded?' raid-browser-embedded':'')} aria-label="團隊遠征副本">
+  {page!=='stages'&&<button type="button" className="search-more raid-return" onClick={()=>onChange({mode:'list',raid:null,raidDifficulty:view.raidDifficulty==='every'?'all':view.raidDifficulty,...(page==='cards'?{source:'all'}:{})})}>返回依{page==='cards'?'卡片':'裝備'}看</button>}
+  <div className="raid-toolbar">
+   <div className="raid-toolbar-primary">
+    <div className="search-field"><Search size={20} aria-hidden="true"/><input aria-label="搜尋副本掉落" placeholder="搜尋副本、首領、掉落名稱或屬性" value={view.query} onChange={event=>onChange({query:event.target.value},true)}/>{view.query&&<button type="button" className="search-clear" aria-label="清除副本搜尋" onClick={()=>onChange({query:''},true)}><X size={18}/></button>}</div>
+    {page==='stages'&&<div className="segment raid-kind-tabs" role="group" aria-label="掉落類型">
+     <button type="button" className={kind==='all'?'on':''} aria-pressed={kind==='all'} onClick={()=>changeKind('all')}>全部掉落</button>
+     <button type="button" className={kind==='item'?'on':''} aria-pressed={kind==='item'} onClick={()=>changeKind('item')}>裝備</button>
+     <button type="button" className={kind==='card'?'on':''} aria-pressed={kind==='card'} onClick={()=>changeKind('card')}>卡片</button>
+    </div>}
+    <button type="button" className="search-more raid-rules-jump" onClick={openRules}>規則與王血</button>
+   </div>
+   <div className="stage-controls raid-controls">
+    {filterOptions}
+    {kind==='item'&&<EquipmentJobSelect label="副本職業" data={data} value={view.job} onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
+    {kind!=='card'&&<label>裝備等級<select aria-label="副本裝備等級" value={view.tier} onChange={e=>onChange({tier:e.target.value})}>{TIER_FILTER_OPTIONS.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>}
+    <label>屬性<select value={view.attr} onChange={event=>onChange({attr:event.target.value})}>
+     <option value="all">全部屬性</option>{ATTRIBUTE_GROUPS.map(group=><optgroup key={group.label} label={group.label}>{group.options.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup>)}
+    </select></label>
+    {filtered&&<button type="button" className="search-more" onClick={()=>onChange({query:'',slot:'all',job:'all',tier:'all',attr:'all',raidDifficulty:'all'})}>清除篩選</button>}
+   </div>
+   <div className="raid-diff-bar" role="group" aria-label="副本難度">
+    <span className="raid-diff-label">難度</span>
+    <div className="raid-diff-chips">
+     {RAID_DIFFICULTIES.map(d=><button type="button" key={d.id} className={'chip'+(effectiveDiff===String(d.id)?' selected':'')} aria-pressed={effectiveDiff===String(d.id)} onClick={()=>chooseDiff(String(d.id))}>{d.name}</button>)}
+     <button type="button" className={'chip'+(effectiveDiff==='all'?' selected':'')} aria-pressed={effectiveDiff==='all'} onClick={()=>chooseDiff('all')}>全部</button>
+    </div>
+   </div>
+  </div>
+  {results.length>0&&<div className="raid-mobile-strip" role="group" aria-label="快速切換副本">
+   {results.map(({raid:entry})=><button type="button" key={entry.id} className={'chip raid-strip-chip'+(entry.id===result?.raid.id?' selected':'')} aria-pressed={entry.id===result?.raid.id} onClick={()=>onSelect(entry.id)}>
+    <span>{entry.name}</span><small>T{entry.tier}</small>
    </button>)}
-  </div>
-  {!result&&<EmptyState>沒有符合條件的副本掉落</EmptyState>}
-  {result&&<article ref={resultsRef} className="raid-details" key={raid.id}>
-   <h2>{raid.name}</h2>
-   <p className="raid-detail-meta">首領 {raid.boss} · T{raid.tier} · 個人 GS {raid.gs.toLocaleString('zh-TW')} · {raid.minutes} 分鐘</p>
-   <RaidEntryFee fee={raid.entryFee}/>
-   <RaidDifficultyRules hard={raid.hard}/>
-   {raid.recommendedRoles.length>0&&<p><strong>建議隊伍組成</strong>　{raid.recommendedRoles.map(({label,percent,min})=>label+(percent?' ≥'+percent+'%':'')+(min?' ≥'+min+' 位':'')).join('、')}</p>}
-   <TraitChips traits={raid.traits} className="raid-traits-detail"/>
-   <details className="stage-lap-note"><summary>關卡流程</summary>
-    <ol>{raid.zones.map(zone=><li key={zone}>{zone}</li>)}</ol>
-   </details>
-   {lootCards.length>0&&<>
-    <GsClassPicker rules={data.lapRules} gsJob={view.gsJob} onChange={gsJob=>onChange({gsJob})}/>
-    <h3>副本卡片（{lootCards.length} 張）</h3>
-    <p className="raid-detail-meta">難度決定掉落的卡片版本。惡夢以上精英／中王卡在通關後才擲骰；通關對應副本及難度後，也可用遠征勳章兌換。</p>
-    <div className="raid-pool">{lootCards.map(card=><LootResult key={card.id} entry={card} rules={data.lapRules} lap={view.lap}
-     source={raid.name} score={cardGsContribution(card,data.lapRules,view.lap,view.gsJob)} onOpen={openDetail}/>)}</div>
-   </>}
-   {gear.length>0&&<details className="stage-lap-note" open={filtered||kind==='item'?true:undefined}><summary>{gearVersionLabel(gearOption)} 擲骰裝備（{gear.length} 件）</summary>
-    <p>王約每 10 人掉 {raid.gearPer10} 件裝備（無條件進位），精英另計。單品掉落機率未公開。{view.raidDifficulty==='all'?'目前列普通版，選擇上方難度可查看其他五種裝備版本。':'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。'}</p>
-    <div className="raid-pool">{gear.map(item=><LootResult key={item.id} entry={item} rules={data.lapRules} lap={view.lap} tier={gearVersionLabel(gearOption)} nameSuffix={gearVersionSuffix(gearOption)} gearPreview={gearVersionKey(gearOption)} effect={[...equipmentBaseStats(item,gearOption),...fixedEquipmentEffects(item,gearOption)].slice(0,3).join(' · ')||undefined}
-     source={item.jobs.length?item.jobs.map(id=>jobNames.get(id)||id).join('／'):'全職業'} onOpen={openDetail}/>)}</div>
-   </details>}
-   <h3>通關與首通獎勵</h3>
-   <p>通關另有遠征勳章{raids.indexOf(raid)>=3?'及遠征刻印':''}。材料預覽如下：</p>
-   <ul>{raid.materials.map(material=><li key={material}>{material}</li>)}</ul>
-   <p className="raid-detail-meta">小數沿用遊戲預覽的顯示方式。單場實際數量以結算為準。</p>
-   <p><strong>首通</strong>　{raid.firstClear}</p>
-   <FeedbackLink href={feedbackUrl(location.origin+location.pathname+raidUrl(raid.id))}>回報此副本資料</FeedbackLink>
-  </article>}
+  </div>}
+  {!result?<EmptyState>沒有符合條件的副本掉落</EmptyState>:<div className="raid-workbench">
+   {!embedded&&<div className="raid-chooser" role="group" aria-label="選擇副本">
+    {results.map(({raid:entry,gear:entryGear,lootCards:entryCards})=><button type="button" key={entry.id} className="raid-choice" aria-pressed={entry.id===result.raid.id} onClick={()=>onSelect(entry.id)}>
+     <StageArtwork name={entry.name} path={'maps/'+entry.map+'/minimap.png'}/>
+     <span className="raid-choice-copy">
+      <span className="raid-choice-title"><strong>{entry.name}</strong><span className="raid-tier-pill">T{entry.tier}</span></span>
+      <small>GS {entry.gs.toLocaleString('zh-TW')} · {raidFeeText(entry.entryFee.announced)} · {entry.minutes} 分 · 首領 {entry.boss}</small>
+      <TraitChips traits={entry.traits}/>
+      <span className="raid-choice-loot">{entry.cards.map(id=>cards.get(raidCardId(id,data.lapRules,RAID_DIFFICULTIES[0].id))).filter((card):card is Card=>!!card).map(card=><span key={card.id} className="raid-tag raid-tag-card">{card.name}</span>)}</span>
+      {filtered&&<small className="raid-choice-match">{[entryGear.length?entryGear.length+' 件裝備':'',entryCards.length?entryCards.length+' 張卡片':''].filter(Boolean).join(' · ')}</small>}
+     </span>
+    </button>)}
+   </div>}
+   <article className="raid-details" key={raid.id}>
+    {selectedMissing&&<p className="raid-detail-meta">目前篩選未包含原選副本，已切換至「{raid.name}」。</p>}
+    <header className="raid-detail-head">
+     <h2>{raid.name}</h2>
+     <FeedbackLink href={feedbackUrl(location.origin+location.pathname+raidUrl(raid.id))}>回報資料</FeedbackLink>
+    </header>
+    {raid.recommendedRoles.length>0&&<p className="raid-roles-hint">建議組成：{raid.recommendedRoles.map(({label,percent,min})=>label+(percent?' ≥'+percent+'%':'')+(min?' ≥'+min+' 位':'')).join('、')}</p>}
+    <div className="raid-detail-mobile-summary">
+     <p className="raid-detail-meta">首領 {raid.boss} · T{raid.tier} · GS {raid.gs.toLocaleString('zh-TW')} · 入場費 {raidFeeText(raid.entryFee.announced)} · <span className="raid-nowrap">{raid.minutes} 分</span></p>
+     <TraitChips traits={raid.traits}/>
+    </div>
+    {!raid.entryFee.verified&&<RaidEntryFee fee={raid.entryFee}/>}
+    {kind==='item'?<>{gearSection}{cardsSection}</>:<>{cardsSection}{gearSection}</>}
+    <div className="raid-secondary-group">
+     <RaidDifficultyRules hard={raid.hard}/>
+     <details className="stage-lap-note"><summary>關卡流程（{raid.zones.length} 區）</summary>
+      <ol>{raid.zones.map(zone=><li key={zone}>{zone}</li>)}</ol>
+     </details>
+     <details className="stage-lap-note"><summary>通關材料與首通獎勵</summary>
+      <p>通關另有遠征勳章{raids.indexOf(raid)>=3?'及遠征刻印':''}。材料預覽：</p>
+      <ul>{raid.materials.map(material=><li key={material}>{material}</li>)}</ul>
+      <p className="raid-detail-meta">小數沿用遊戲預覽的顯示方式，單場實際數量以結算為準。</p>
+      <p><strong>首通</strong>　{raid.firstClear}</p>
+     </details>
+    </div>
+   </article>
+  </div>}
+  <RaidRulesDrawer detailsRef={rulesRef}/>
  </section>;
 }
 function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,onChapterChange,focusedStage,openDetail,gsJob,lap,setLap,slot='all',job='all',tierFilter='all',source='all',showUnknown=false,initialKind='all',onGearChange}:{

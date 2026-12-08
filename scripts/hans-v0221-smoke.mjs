@@ -58,7 +58,10 @@ try {
       await visit('?page=stages&raid=all');
       const raid=page.getByText('團隊副本規則');
       await raid.waitFor();
-      assert.match(await raid.locator('..').innerText(),/100 件 × 隊伍人數[\s\S]*負百分比/);
+      const raidRules=raid.locator('xpath=ancestor::details[1]');
+      assert.equal(await raidRules.evaluate(element=>element.open),false);
+      await raid.click();
+      assert.match(await raidRules.innerText(),/100 件 × 隊伍人數[\s\S]*負百分比/);
       await fits();
       await visit('?page=notes');
       const announcement=page.locator('.gear-set-list details').first();

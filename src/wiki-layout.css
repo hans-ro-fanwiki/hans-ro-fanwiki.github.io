@@ -134,8 +134,7 @@
 @media(min-width:560px) {
  .difficulty-affix-ranges {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.raid-details {scroll-margin-top:82px;padding:clamp(.75rem,2vw,1.25rem)}
-.raid-chooser {gap:.55rem}
+.raid-details {scroll-margin-top:82px}
 .xp-advanced {padding:.15rem .8rem;background:var(--wiki-field)}
 .xp-advanced[open] {padding-bottom:.85rem}
 .balance-notes {background:var(--wiki-field)}
@@ -149,7 +148,6 @@
   .card-quick-options .card-source-heading {grid-column:1/-1}
   .content-section .cards-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .cards-list>:is(.search-empty-recovery,.load-more) {grid-column:1/-1}
-  .raid-chooser {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:761px) {
   .sheet-backdrop {align-items:center;padding:22px}
