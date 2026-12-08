@@ -89,5 +89,3 @@
  .xp-formula > summary small {font-size:.71rem}
  .xp-lap-details li {font-size:.8125rem;gap:.3rem}
 }
-.xp-note {margin:0;padding:.65rem .8rem;border-left:3px solid var(--wiki-accent,#a5eccd);background:#1a302e;border-radius:.25rem .6rem .6rem .25rem;color:var(--wiki-text,#e7f0ec);font-size:.88rem;line-height:1.6}
-.xp-note strong {color:var(--wiki-accent,#a5eccd)}
