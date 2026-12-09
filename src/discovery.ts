@@ -34,7 +34,6 @@ export const BOSS_DROP_PRESETS:readonly {readonly label:string;readonly values:r
  {label:'全 500%',values:[5,5,5,5,5,5]},
  {label:'全 1000%',values:[10,10,10,10,10,10]},
  {label:'全 2000%',values:[20,20,20,20,20,20]},
- {label:'6%（HP 300%·Lv 11）',values:[20,20,3,20,20,11]},
 ];
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
 const BASE_SLIDERS=DIFFICULTY_SLIDERS.slice(0,5);

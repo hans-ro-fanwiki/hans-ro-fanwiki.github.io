@@ -24,7 +24,11 @@ try{
     assert.match(await section.innerText(),/300%[\s\S]*303%[\s\S]*305%/);
     assert.match(await section.innerText(),/5\.01%/);
     assert.equal(await section.locator('details[open]').count(),0);
-    await section.getByRole('button',{name:'6%（HP 300%·Lv 11）',exact:true}).click();
+    await section.getByRole('button',{name:'全 2000%',exact:true}).click();
+    assert.match(await section.locator('.discovery-boss-results').innerText(),/7\.50%/);
+    await section.getByLabel('敵人 HP（%）').fill('300');
+    await section.getByLabel('刷關等級（Lv）').fill('11');
+    await section.getByLabel('刷關等級（Lv）').blur();
     assert.match(await section.locator('.discovery-boss-results').innerText(),/6\.00%/);
     await section.getByLabel('敵人 HP（%）').fill('990');
     await section.getByLabel('敵方速度（%）').fill('670');
