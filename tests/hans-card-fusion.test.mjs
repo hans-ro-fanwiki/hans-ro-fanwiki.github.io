@@ -75,6 +75,13 @@ test('scaled values multiply the base effect and respect percent units',()=>{
   assert.equal(fusionRow(poring,'haste'),null);
   const flat=catalog.cards.find(item=>canFuse(item)&&item.effects.some((effect,index)=>effect.stat==='maxHp'&&!item.bonuses[index].trim().endsWith('%')));
   if(flat)assert.equal(fusionRow(flat,'maxHp').percent,false);
+  const snake=fusionRow(card(4330),'castHaste');
+  assert.equal(snake.percent,false);
+  assert.equal(snake.levels[0],42);
+  assert.equal(formatValue(snake.levels[0],snake.percent),'+42');
+  const elder=fusionRow(card(4010),'haste');
+  assert.equal(elder.percent,false);
+  assert.equal(elder.levels[0],17.5);
 });
 
 test('attribute list and ranking helpers work on the real catalog',()=>{

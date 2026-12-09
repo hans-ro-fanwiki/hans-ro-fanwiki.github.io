@@ -143,7 +143,7 @@ export function SkillCompatibility({skillId, skillName}: {skillId: string; skill
 const combatSections = [
   ['formula', '傷害公式'],
   ['timing', '急速與冷卻'],
-  ['cast', '施法急速'],
+  ['cast', '詠唱速度'],
   ['geometry', '範圍與距離'],
   ['defense', '承傷與減傷'],
   ['terms', '詞條說明'],
@@ -204,7 +204,7 @@ export function CombatGuide() {
       </details>
     </nav>
     <section id="timing" hidden={active !== 'timing'} aria-label="急速與冷卻"><CooldownTool renderCompatibility={skill=><SkillCompatibility skillId={skill.id} skillName={skill.name}/>}/></section>
-    <section id="cast" hidden={active !== 'cast'} aria-label="施法急速"><CastTool/></section>
+    <section id="cast" hidden={active !== 'cast'} aria-label="詠唱速度"><CastTool/></section>
     <section id="merge" hidden={active !== 'merge'} aria-label="怪物合體">
       <h2>怪物合體</h2><p className="combat-lead">單人遠征效能改善，經驗與掉落不因合體少算。</p>
       <dl className="combat-defenses combat-facts">

@@ -72,12 +72,14 @@ function statIndex(card:Card,stat:string):number{
   return card.effects.findIndex(effect=>group?effect.stat in group.members:effect.stat===stat);
 }
 
+const pointStats=new Set(['haste','castHaste']);
 export function fusionRow(card:Card,stat:string):FusionRow|null{
   const index=statIndex(card,stat);
   if(index===-1||!canFuse(card))return null;
   const tier=fusionTier(card);
-  const percent=card.bonuses[index]?.trim().endsWith('%')??true;
-  const base=card.effects[index].value*(percent?100:1);
+  const isPoint=pointStats.has(card.effects[index].stat);
+  const percent=isPoint?false:(card.bonuses[index]?.trim().endsWith('%')??true);
+  const base=card.effects[index].value*(percent||isPoint?100:1);
   const levels=FUSION_LEVELS.map((_,level)=>{
     const scaled=base*levelMultiplier(tier,level,card.id);
     return round(roundedStats.has(stat)?Math.round(scaled):scaled);

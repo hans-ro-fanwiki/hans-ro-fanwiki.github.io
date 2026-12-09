@@ -22,12 +22,12 @@ function HasteCurve({current,next}:{current:number;next:number}){
  const end=Math.max(300,Math.ceil(Math.max(current,next)/100)*100);
  const point=(value:number)=>({x:Math.max(0,value),y:1-1/(1+Math.max(0,value)/100)});
  return <Curve className="combat-curve" label="急速與實際冷卻縮減曲線"
-  summary={'急速越高，實際冷卻縮減逐漸接近100%。目前 '+pct(Math.max(0,current))+'，增加急速後 '+pct(Math.max(0,next))}
-  xTicks={[0,end/2,end].map(value=>({value,label:pct(value)}))}
+  summary={'急速越高，實際冷卻縮減逐漸接近100%。目前 '+fmt(Math.max(0,current))+' 點，增加急速後 '+fmt(Math.max(0,next))+' 點'}
+  xTicks={[0,end/2,end].map(value=>({value,label:fmt(value)+' 點'}))}
   yTicks={[0,.25,.5,.75,1].map(value=>({value,label:pct(value*100)}))}
   series={[{points:Array.from({length:81},(_,i)=>point(end*i/80))}]}
   markers={[{...point(current),tone:'baseline',guide:true},{...point(next),tone:'current',guide:true}]}>
-  <div className="combat-curve-key"><span>目前 {pct(Math.max(0,current))}</span><span>增加急速後 {pct(Math.max(0,next))}</span></div>
+  <div className="combat-curve-key"><span>目前 {fmt(Math.max(0,current))} 點</span><span>增加急速後 {fmt(Math.max(0,next))} 點</span></div>
  </Curve>;
 }
 type Skill={id:string;name:string;originalName:string;cooldown:number|null};
@@ -53,19 +53,19 @@ export function CooldownTool({renderCompatibility}:{renderCompatibility:(skill:S
    <label className="combat-field"><span>搜尋技能（選填）</span><input type="search" placeholder="中文／英文技能名" value={query} onChange={e=>setQuery(e.target.value)}/></label>
    <label className="combat-field"><span>帶入技能</span><select value={selected} onChange={e=>{const id=e.target.value;setSelected(id);const s=skills.find(s=>s.id===id);if(s?.cooldown!=null)setBase(s.cooldown)}}><option value="">手動輸入</option>{skill&&!matches.includes(skill)&&<option value={skill.id}>{skill.name}</option>}{matches.map(s=><option key={s.id} value={s.id}>{s.name}{s.cooldown!==null?' · '+s.cooldown+' 秒':''}</option>)}</select></label>
    <Field label="基礎冷卻（秒）" value={base} onChange={setBase} step={0.1}/>
-   <Field label="目前急速（%）" value={haste} onChange={setHaste} min={-100}/>
-   <Field label="額外增加急速（%）" value={added} onChange={setAdded} min={-100}/>
+   <Field label="目前急速（點）" value={haste} onChange={setHaste} min={-100}/>
+   <Field label="額外增加急速（點）" value={added} onChange={setAdded} min={-100}/>
   </div>
   <p className="combat-note">10 秒是範例，可修改或選技能。已有的急速只填一次。</p>
   {loadFailed&&<p className="combat-note" role="status">技能資料載入失敗，仍可手動試算。</p>}
   {skill?.cooldown===null&&<p className="combat-note">這招的基礎冷卻尚未核對，請自行輸入。</p>}
-  <label className="combat-slider"><span>拖曳調整目前急速 <strong>{pct(haste)}</strong></span><input type="range" min={Math.min(0,haste)} max={Math.max(300,haste)} step={1} value={haste} onChange={e=>setHaste(Number(e.target.value))}/><span className="combat-slider-ticks"><span>{Math.min(0,haste)}%</span><span>{Math.max(300,haste)}%</span></span></label>
-  <details className="combat-tool-advanced"><summary>進階：技能自身急速與目前 Buff</summary><div className="combat-tool-fields"><Field label="技能自身急速（%）" value={local} onChange={setLocal} min={-100}/><Field label="目前急速 Buff（%）" value={buff} onChange={setBuff} max={200}/></div><p className="combat-note">若數值已包含在全域急速，勿重複輸入。一般分段急速 Buff 上限 200；特殊技能另有條件。</p></details>
+  <label className="combat-slider"><span>拖曳調整目前急速 <strong>{fmt(haste)} 點</strong></span><input type="range" min={Math.min(0,haste)} max={Math.max(300,haste)} step={1} value={haste} onChange={e=>setHaste(Number(e.target.value))}/><span className="combat-slider-ticks"><span>{Math.min(0,haste)} 點</span><span>{Math.max(300,haste)} 點</span></span></label>
+  <details className="combat-tool-advanced"><summary>進階：技能自身急速與目前 Buff</summary><div className="combat-tool-fields"><Field label="技能自身急速（點）" value={local} onChange={setLocal} min={-100}/><Field label="目前急速 Buff（點）" value={buff} onChange={setBuff} max={200}/></div><p className="combat-note">若數值已包含在全域急速，勿重複輸入。一般分段急速 Buff 上限 200 點；特殊技能另有條件。</p></details>
   <div className="combat-tool-results" aria-live="polite"><Result label="目前冷卻時間" value={fmt(now)+' 秒'} detail={'實際冷卻縮減 '+pct(reduction)}/><Result label="增加急速後的冷卻時間" value={fmt(next)+' 秒'} detail={'實際冷卻縮減 '+pct(nextReduction)}/><Result label={next>now?'每次增加時間':'每次節省時間'} value={fmt(Math.abs(now-next))+' 秒'} detail={now>0&&next>0?'理論施放頻率 '+(next<now?'+':'')+pct((now/next-1)*100):'基礎冷卻為零'}/></div>
   <CombatBars values={[{label:'原始冷卻',value:base},{label:'目前急速',value:now},{label:'增加急速後',value:next}]}/>
   <HasteCurve current={haste+local+buff} next={haste+added+local+buff}/>
   <div className="combat-jump"><a href="?page=items&attr=cooldown">查詢急速裝備</a><a href="?page=cards&attr=cooldown">查詢急速卡片</a></div>
-  <details className="combat-tool-advanced"><summary>公式、算例及限制</summary><p>目前急速 50%，再加 25 個百分點，合計 75%。</p><p className="combat-formula">實際冷卻 = 基礎冷卻 ÷ (1 + max(0, 全域急速 + 技能急速 + 目前 Buff) / 100)</p><p>急速 +100% 相當於實際冷卻縮減 50%。上面的比較不計塔倍率、特殊冷卻改寫、施法或動畫時間，也不代表實際 DPS。全域急速的合法配裝最大值尚未確認；滑桿上限只是操作範圍。</p></details>
+  <details className="combat-tool-advanced"><summary>公式、算例及限制</summary><p>目前急速 50 點，再加 25 點，合計 75 點。</p><p className="combat-formula">實際冷卻 = 基礎冷卻 ÷ (1 + max(0, 全域急速 + 技能急速 + 目前 Buff) / 100)</p><p>急速 +100 點相當於實際冷卻縮減 50%。上面的比較不計塔倍率、特殊冷卻改寫、施法或動畫時間，也不代表實際 DPS。全域急速的合法配裝最大值尚未確認；滑桿上限只是操作範圍。</p></details>
   {skill&&<details className="combat-tool-advanced"><summary>查閱 {skill.name} 適用的詞條與神格</summary>{renderCompatibility(skill)}<a href={'?page=skills&sk='+encodeURIComponent(skill.id)}>開啟完整技能圖鑑</a></details>}
  </div>;
 }
@@ -96,11 +96,11 @@ export function CastTool(){
  const [base,setBase]=useState(3),[dex,setDex]=useState(0),[haste,setHaste]=useState(0),[area,setArea]=useState(false);
  const next=castSeconds(base,dex,haste,area);
  return <div className="combat-tool">
-  <div className="combat-tool-heading"><h2>施法急速與 DEX</h2><p>試算技能讀條時間。單體與範圍技能分開算。</p></div>
-  <div className="combat-tool-fields"><Field label="基礎施法時間（秒）" value={base} onChange={setBase} step={0.1}/><Field label="目前 DEX" value={dex} onChange={setDex}/><Field label="目前施法急速（%）" value={haste} onChange={setHaste} min={-100}/><label className="combat-field"><span>技能類型</span><select value={area?'area':'single'} onChange={e=>setArea(e.target.value==='area')}><option value="single">單體（DEX 係數 100）</option><option value="area">範圍（DEX 係數 150）</option></select></label></div>
-  <p className="combat-note">3 秒是範例。施法急速填技能與 Buff 的合計，每個來源只算一次。</p>
+  <div className="combat-tool-heading"><h2>詠唱速度與 DEX</h2><p>試算技能讀條時間。單體與範圍技能分開算。</p></div>
+  <div className="combat-tool-fields"><Field label="基礎施法時間（秒）" value={base} onChange={setBase} step={0.1}/><Field label="目前 DEX" value={dex} onChange={setDex}/><Field label="目前詠唱速度（點）" value={haste} onChange={setHaste} min={-100}/><label className="combat-field"><span>技能類型</span><select value={area?'area':'single'} onChange={e=>setArea(e.target.value==='area')}><option value="single">單體（DEX 係數 100）</option><option value="area">範圍（DEX 係數 150）</option></select></label></div>
+  <p className="combat-note">3 秒是範例。詠唱速度填技能與 Buff 的合計，每個來源只算一次；100 點讓剩餘詠唱時間減半。</p>
   <div className="combat-tool-results" aria-live="polite"><Result label="目前施法時間" value={fmt(next)+' 秒'}/><Result label="讀條縮短比例" value={pct(base>0?(1-next/base)*100:0)}/></div>
-  <CombatBars values={[{label:'原始施法時間',value:base},{label:'套用 DEX 與施法急速',value:next}]}/>
-  <details className="combat-tool-advanced"><summary>查看公式與限制</summary><p className="combat-formula">施法時間 = 基礎時間 × max(0, 1 − DEX / K) ÷ (1 + max(0, 施法急速) / 100)</p><p>K 為單體 100、範圍 150。按等級變化的基礎施法時間、技能專屬條件與特殊計時需另行核對。</p></details>
+  <CombatBars values={[{label:'原始施法時間',value:base},{label:'套用 DEX 與詠唱速度',value:next}]}/>
+  <details className="combat-tool-advanced"><summary>查看公式與限制</summary><p className="combat-formula">施法時間 = 基礎時間 × max(0, 1 − DEX / K) ÷ (1 + max(0, 詠唱速度) / 100)</p><p>K 為單體 100、範圍 150。按等級變化的基礎施法時間、技能專屬條件與特殊計時需另行核對。</p></details>
  </div>;
 }
