@@ -35,6 +35,10 @@ const catalog = require('../public/data/catalog.json');
 const monsterName = new Map(catalog.monsters.map(m => [m.id, m.name]));
 const nameOf = id => { const name = monsterName.get(id); assert.ok(name, 'unknown monster: ' + id); return name; };
 const zh = s => { assert.ok(typeof s === 'string'); return s.split(' [')[0]; };
+// The client banner says the attacks are dodged; the code applies a damage multiplier instead.
+const skillText = key => key === 'nineTailDodge'
+  ? `【九尾閃避】${P.nineTailDodge.dur} 秒內只受到 ${P.nineTailDodge.mult * 100}% 傷害。`
+  : zh(mech.text[key]);
 
 const P = mech.P;
 const mechanicKeys = ['energyLine', 'assembly', 'eliteRevive', 'squad'];
@@ -54,12 +58,14 @@ const stages = hero.bases.map(id => {
   return {
     id,
     name: hero.baseName[id].zh,
-    mechanic: zh(mech.text[stage.mech]),
+    mechanic: stage.mech === 'eliteRevive'
+      ? `${zh(mech.text[stage.mech])}每場最多復活 ${P.eliteRevive.cap} 次。`
+      : zh(mech.text[stage.mech]),
     heroExtra: heroExtra(mech.hero.excl[id]),
     twinHealPct: stage.duo ? Math.round(stage.duo.heal * 1000) / 10 : null,
     bosses: Object.entries(mech.bosses)
       .filter(([boss]) => hero.bossIds['c4h1_' + id.slice(3)].includes(boss))
-      .map(([boss, skills]) => ({ id: boss, name: nameOf(boss), skills: skills.map(key => zh(mech.text[key])) })),
+      .map(([boss, skills]) => ({ id: boss, name: nameOf(boss), skills: skills.map(skillText) })),
   };
 });
 

@@ -266,7 +266,8 @@ function App(){
    setVisibleCount(saved?.visibleCount??40);
    setState(next);
    requestAnimationFrame(()=>{
-    scrollTo(0,saved?.scroll||0);
+    const anchor=!saved?.scroll&&next.page==='events'&&EVENT_ANCHORS.includes(location.hash)?document.getElementById(location.hash.slice(1)):null;
+    if(anchor)anchor.scrollIntoView({block:'start'});else scrollTo(0,saved?.scroll||0);
     if(listRef.current)listRef.current.scrollTop=saved?.listScroll||0;
     const trigger=saved?.cardTrigger?document.getElementById(saved.cardTrigger):detailTriggerRef.current;
     if(fromCard&&!next.detail&&trigger?.isConnected)trigger.focus({preventScroll:true});

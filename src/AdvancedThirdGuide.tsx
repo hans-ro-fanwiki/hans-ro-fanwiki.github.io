@@ -5,7 +5,7 @@ const adv=update.advancedThirdJob;
 export function AdvancedThirdGuide(){
  return <section aria-labelledby="advanced-third">
   <h3 id="advanced-third">進階三轉</h3>
-  <p>不是新的轉職任務，也沒有新職業可選：<strong>三轉角色轉生 {adv.rebirthRequired} 次</strong>後自動解鎖，內容是兩項加成。</p>
+  <p>不是新的轉職任務，也沒有新職業可選：<strong>三轉角色轉生 {adv.rebirthRequired} 次</strong>後解鎖，內容是兩項加成。次數由伺服器設定（預設 {adv.rebirthRequired} 次），外觀與技能增幅分開判定。</p>
   <ul>
    <li><strong>轉生職外觀</strong>：到角色面板「外觀」分頁換成騎士領主、超魔導士等造型，只改外觀。<a href="?page=combat#cosmetics">查看全部進階外觀</a></li>
    <li><strong>招牌技能增幅</strong>：指定技能傷害提高，PvP 不適用。十字斬首者沒有招牌技能增幅。</li>

@@ -1,7 +1,7 @@
 import hero from './data/hans-hero.json';
 
 const power=(n:number)=>n.toLocaleString('en-US');
-const strength=[['王 HP','bossHp'],['小怪 HP','mobHp'],['王傷害','bossDamage'],['小怪傷害','mobDamage'],['怪物數量','count'],['王招冷卻','skillCooldown'],['王招傷害','skillDamage']] as const;
+const strength=[['王 HP','bossHp'],['小怪 HP','mobHp'],['王傷害','bossDamage'],['小怪傷害','mobDamage'],['怪物數量','count'],['王招冷卻','skillCooldown'],['王招傷害（再乘王傷害）','skillDamage']] as const;
 
 export function HeroModeGuide(){
  return <section aria-labelledby="hero-mode">
@@ -12,7 +12,7 @@ export function HeroModeGuide(){
    <li><strong>組隊</strong>：2～4 人，每位隊員都要解鎖該級且戰力達標。難度滑桿固定。</li>
    <li><strong>復活</strong>：每人每場有次數上限，帶歐西里斯卡再多 {hero.osirisBonusRevives} 次（帶多張不疊加）。</li>
    <li><strong>保底</strong>：每個帳號每天 1 件「・T10・英雄」裝備（公告稱 T11 級），三級、四關共用，可交易，級別越高品質越好。當天拿過後，通關仍有一般掉落。</li>
-   <li><strong>通關獎勵</strong>：同一級四關全通，取得該級時裝與稱號。另有通關時間排行榜（單人／組隊）。</li>
+   <li><strong>通關獎勵</strong>：同一級四關全通，取得該級時裝與稱號。伺服器開啟排行時，另有通關時間排行榜（單人／組隊）。</li>
   </ul>
 
   <h4>各級戰力門檻與獎勵</h4>
@@ -31,10 +31,10 @@ export function HeroModeGuide(){
    <thead><tr><td/>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
    <tbody>{strength.map(([label,key])=><tr key={key}><th scope="row">{label}</th>{hero.tiers.map(t=><td key={t.tier}>×{t[key]}</td>)}</tr>)}</tbody>
   </table>
-  <p>倍率是遊戲程式的預設值，伺服器可以調整。</p>
+  <p>倍率、上表的戰力門檻與復活次數都是遊戲程式的預設值，伺服器可以調整，以遊戲內顯示為準。王招傷害倍率疊在王傷害上，例如「{hero.tiers[0].name}」王招約為一般第 {hero.unlockLap} 週目的 {hero.tiers[0].bossDamage*hero.tiers[0].skillDamage} 倍。</p>
 
   <h4>英雄精英</h4>
-  <p>局內定時出現帶詞綴的精英：{hero.tiers.map(t=>`${t.name}每 ${t.eliteEvery} 秒、${t.eliteAffixes}詞綴`).join('；')}。</p>
+  <p>局內定時出現帶詞綴的精英（剛好有其他公告時會稍微延後）：{hero.tiers.map(t=>`${t.name}每 ${t.eliteEvery} 秒、${t.eliteAffixes}詞綴`).join('；')}。</p>
   <ul>{hero.affixes.map(a=><li key={a.name}><strong>【{a.name}】</strong>{a.text}</li>)}</ul>
 
   <h4>各關機制（一般模式與英雄模式）</h4>

@@ -37,7 +37,7 @@ export function chapter4LapLootText(lap:number,stageId?:string):string{
   const leg=fest?.quality.legendary??r?.q.leg;
   if(rolls===undefined||up===undefined||leg===undefined)return '';
   const countList=(CHAPTER4_LOOT.count as Record<string,number[]>)[stageId]??CHAPTER4_LOOT.count.c4_juperos;
-  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器判定；MVP 與闖入 Boss 掉落該關專屬節慶卡並由伺服器擲骰寄至信箱，通關另累積獨立節慶點數至節慶司儀抽獎，獎池含 2 張對應專屬卡）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
+  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器判定；伺服器開放時，MVP 與闖入 Boss 掉落該關專屬節慶卡並擲骰寄至信箱，通關另累積獨立節慶點數至節慶司儀抽獎，獎池含 2 張對應專屬卡）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
  }
  const r=CHAPTER4_LOOT.loot[lap-1];if(!r)return '';
  return '掉落 T'+r.tier+(r.t10?'，每件 '+percent(r.t10.p)+' 升為 T10（每場／日各最多 '+r.t10.perRun+'／'+r.t10.perDay+' 件）':'')+'。品質：擲 '+r.q.rolls+' 次，每次 '+percent(r.q.up)+' 升級，史詩 '+percent(r.q.leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+CHAPTER4_LOOT.count.c4_juperos[lap-1]+'。';

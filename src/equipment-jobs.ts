@@ -26,7 +26,7 @@ export const EQUIPMENT_JOB_FAMILIES:readonly EquipmentJobFamily[]=[
   id:'mage',label:'法師',short:'法師系',
   branches:[
    {id:'wizard',label:'巫師／咒術',note:'含魔法師',covers:['mage','wizard','warlock']},
-   {id:'sage',label:'賢者／妖術',note:'可用書本',covers:['sage','sorcerer']},
+   {id:'sage',label:'賢者／元素使',note:'可用書本',covers:['sage','sorcerer']},
   ],
  },
  {
