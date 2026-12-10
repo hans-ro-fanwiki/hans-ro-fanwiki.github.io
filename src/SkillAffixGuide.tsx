@@ -98,7 +98,7 @@ export function EquipmentSkillAffixBox({item,tier}:{item:Equipment;tier:number})
     </details>)}
   </div>:<p className="tier-note">此條件下沒有可用的技能詞綴。</p>}
   {pool.notes.length>0&&<ul className="skill-affix-notes">{pool.notes.map(n=><li key={n}>{n}</li>)}</ul>}
-  <p className="tier-note"><a href="?page=combat#reforge">查看全部 16 職三轉洗鍊詞綴速查表 →</a></p>
+  <p className="tier-note"><a href="?page=combat#reforge">前往三轉洗鍊詞綴互動速查 →</a></p>
  </div>;
 }
 
@@ -112,8 +112,17 @@ const PREVIEW_KINDS:[ReforgePreviewKind,string][]=[
 export function ReforgeAffixGuide(){
  const [selectedJob,setSelectedJob]=useState<string>(THIRD_JOB_LIST[0]?.id??'rune_knight');
  const [kind,setKind]=useState<ReforgePreviewKind>('armor');
+ const [overviewQuery,setOverviewQuery]=useState('');
  const overview=useMemo(()=>thirdJobReforgeOverview(selectedJob,kind),[selectedJob,kind]);
  const allOverviews=useMemo(()=>THIRD_JOB_LIST.map(j=>thirdJobReforgeOverview(j.id,'armor')),[]);
+ const filteredOverviews=useMemo(()=>{
+  const q=overviewQuery.trim().toLowerCase();
+  if(!q)return allOverviews;
+  return allOverviews.filter(row=>
+   row.job.name.toLowerCase().includes(q)||
+   row.third.some(s=>s.name.toLowerCase().includes(q))
+  );
+ },[allOverviews,overviewQuery]);
  const {reforgeCost}=SKILL_AFFIX_RULES;
 
  return <div className="combat-section">
@@ -162,29 +171,30 @@ export function ReforgeAffixGuide(){
    </div>
   </section>
 
-  <details className="combat-details" open>
+  <details className="combat-details">
    <summary>全部 16 個三轉職業可洗三轉技一覽（T3 以上）</summary>
-   <div className="card-upgrade-scroll" role="region" aria-label="16 職業三轉洗鍊詞綴表" tabIndex={0}>
-    <table className="combat-table">
-     <thead>
-      <tr>
-       <th scope="col">三轉職業</th>
-       <th scope="col">可洗三轉技能（T3+ 該三轉職限定）</th>
-       <th scope="col">防具／飾品池總數</th>
-      </tr>
-     </thead>
-     <tbody>
-      {allOverviews.map(row=><tr key={row.job.id}>
-       <th scope="row">{row.job.name}</th>
-       <td>{row.third.map(s=>s.name).join('、')}</td>
-       <td>{row.total} 招（三轉 {row.third.length}＋{row.companionLabel.replace('同系','')} {row.companion.length}）</td>
-      </tr>)}
-     </tbody>
-    </table>
+   <div className="reforge-overview-search">
+    <input
+     type="search"
+     value={overviewQuery}
+     onChange={e=>setOverviewQuery(e.target.value)}
+     placeholder="反查職業或三轉技（如：龍息、咒術）"
+     aria-label="搜尋三轉職業或技能名稱"
+    />
    </div>
+   {filteredOverviews.length>0&&<ul className="reforge-overview-list" aria-label={`可洗三轉技職業清單（共 ${filteredOverviews.length} 筆）`}>
+    {filteredOverviews.map(row=><li key={row.job.id} className="reforge-overview-card">
+     <strong className="reforge-overview-job">{row.job.name}</strong>
+     <span className="reforge-overview-count" title={`共 ${row.total} 招（三轉 ${row.third.length}＋${row.companionLabel} ${row.companion.length}）`}>三轉 {row.third.length}／共 {row.total} 招</span>
+     <div className="reforge-overview-skills"><SkillPills skills={row.third} highlight/></div>
+    </li>)}
+   </ul>}
+   <p className="combat-note reforge-overview-status" role="status" aria-live="polite">
+    {overviewQuery.trim()?(filteredOverviews.length>0?`顯示 ${filteredOverviews.length}／${allOverviews.length} 個三轉職業`:`找不到符合「${overviewQuery.trim()}」的三轉職業或技能。`):''}
+   </p>
   </details>
 
-  <details className="combat-details" open>
+  <details className="combat-details">
    <summary>完整洗鍊與排除規則</summary>
    <ul className="combat-key-points">
     <li><strong>花費與重抽</strong>：鐵匠「升星／洗鍊」限傳說裝備，每次消耗 1 個鈽鐳礦石（武器優先）或鈣礦石（防具・飾品優先）＋ {reforgeCost.fee.toLocaleString('zh-TW')} 卡普拉點數；僅重抽選定的那一條詞綴且必換成不同技能，數值在 +{reforgeCost.minPct}%～{reforgeCost.maxPct}% 重新抽取。</li>

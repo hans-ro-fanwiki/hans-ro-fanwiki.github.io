@@ -1,6 +1,7 @@
 import {PetGuide} from './PetGuide';
 import {CosmeticsGuide,LibraryTablesGuide} from './LibraryReferenceGuide';
 import {ReforgeAffixGuide} from './SkillAffixGuide';
+import {OverflowDamageGuide} from './OverflowDamageGuide';
 import {EquipmentGsTool} from './EquipmentGsTool';
 import {useEffect, useId, useRef, useState} from 'react';
 import compatibility from './combat-compatibility.json';
@@ -144,6 +145,7 @@ export function SkillCompatibility({skillId, skillName}: {skillId: string; skill
 
 const combatSections = [
   ['formula', '傷害公式'],
+  ['overflow', '溢出轉傷害'],
   ['timing', '急速與冷卻'],
   ['cast', '詠唱速度'],
   ['geometry', '範圍與距離'],
@@ -196,7 +198,7 @@ export function CombatGuide() {
       <details className="combat-topic-catalog" ref={catalogRef}>
        <summary>全部主題 <small>{currentLabel}</small></summary>
        <div className="combat-topic-catalog-list">
-        {([['戰鬥', ['formula','timing','cast','geometry','defense','terms']], ['遠征與掉落', ['discovery','merge','party','recycler']], ['養成與交易', ['trading','newsys','abilities','sets','gs','pets','cosmetics','reforge','library']]] as const).map(([group, ids]) =>
+        {([['戰鬥', ['formula','overflow','timing','cast','geometry','defense','terms']], ['遠征與掉落', ['discovery','merge','party','recycler']], ['養成與交易', ['trading','newsys','abilities','sets','gs','pets','cosmetics','reforge','library']]] as const).map(([group, ids]) =>
          <div key={group} className="combat-nav-group">
           <span className="combat-nav-label">{group}</span>
           <div className="combat-nav-items">{combatSections.filter(([id])=>(ids as readonly CombatSection[]).includes(id)&&!(quick as readonly CombatSection[]).includes(id)).map(([id,label])=>
@@ -270,6 +272,7 @@ export function CombatGuide() {
         <p>一般遠征職業倍率、開場技能選擇與副本減傷提示取自客戶端靜態比對。實戰 DPS、伺服器結算與遊戲內操作仍待實測。</p>
       </details>
     </section>
+    <section id="overflow" hidden={active !== 'overflow'} aria-labelledby="overflow-title"><OverflowDamageGuide/></section>
     <section id="terms" hidden={active !== 'terms'} aria-label="詞條說明"><TermsGuide/></section>
     <section id="geometry" hidden={active !== 'geometry'} aria-labelledby="combat-geometry-title">
       <h2 id="combat-geometry-title">範圍與近戰距離</h2>

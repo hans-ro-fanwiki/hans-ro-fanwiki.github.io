@@ -163,6 +163,7 @@ test('Cosmetics (35 boss + 11 tower), Ch.4 monster merge thresholds, and lookup 
  assert.equal(findLookupResults([],'無限之塔詛咒','route')[0]?.href,'?page=combat#library');
  assert.equal(findLookupResults([],'稀有寵物','route')[0]?.href,'?page=combat#pets');
  assert.equal(findLookupResults([],'三轉洗鍊','route')[0]?.href,'?page=combat#reforge');
+ assert.equal(findLookupResults([],'溢出轉傷害','route')[0]?.href,'?page=combat#overflow');
 });
 
 test('Chapter 4 exclusive festival cards (4992-4995) and their two sets match 2026-12-10 18:00 snapshot',()=>{

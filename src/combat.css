@@ -236,3 +236,48 @@
 .skill-affix-notes{margin:0;padding-inline-start:1.15rem;font-size:.8rem;color:var(--wiki-muted);display:grid;gap:.2rem}
 .reforge-job-grid,.reforge-kind-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
 .reforge-result{display:grid;gap:.75rem;margin-top:.85rem;padding:.85rem .95rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface)}
+.reforge-overview-search{margin:.6rem 0 .75rem}
+.reforge-overview-search input{width:100%;min-height:42px;padding:.45rem .8rem;border:1px solid var(--wiki-border);border-radius:10px;background:var(--wiki-field,var(--wiki-surface));color:inherit;font:inherit;box-sizing:border-box}
+.reforge-overview-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.reforge-overview-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"job count" "skills skills";align-items:center;gap:.45rem .6rem;padding:.7rem .8rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface)}
+.reforge-overview-job{grid-area:job;font-size:.96rem;line-height:1.3;min-width:0}
+.reforge-overview-count{grid-area:count;justify-self:end;white-space:nowrap;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--wiki-border);font-size:.76rem;font-weight:600;color:var(--wiki-muted);font-variant-numeric:tabular-nums}
+.reforge-overview-skills{grid-area:skills;min-width:0}
+.reforge-overview-status:empty{display:none}
+@media(min-width:701px){
+ .reforge-overview-card{grid-template-columns:minmax(9.5rem,11rem) minmax(0,1fr) auto;grid-template-areas:"job skills count";gap:.5rem .9rem;padding:.65rem .85rem}
+}
+@media(max-width:340px){
+ .reforge-overview-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"job" "count" "skills"}
+ .reforge-overview-count{justify-self:start}
+}
+
+.overflow-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .8rem;margin-bottom:.75rem}
+.overflow-header h3{margin:0}
+.overflow-mode{display:flex;flex-wrap:wrap;gap:.4rem}
+.overflow-result{display:grid;gap:.55rem;padding:.85rem .95rem;margin-bottom:.9rem;border:1px solid var(--wiki-accent);border-radius:var(--wiki-radius-control);background:var(--wiki-accent-soft)}
+.overflow-result-main{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .8rem}
+.overflow-result-main span{font-size:.88rem;color:var(--wiki-muted);font-weight:600}
+.overflow-result-main strong{font-size:1.55rem;line-height:1.15;color:var(--wiki-accent);font-variant-numeric:tabular-nums}
+.overflow-result-sub{margin:0;font-size:.86rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.overflow-breakdown{display:flex;flex-wrap:wrap;gap:.4rem;font-variant-numeric:tabular-nums}
+.overflow-breakdown span{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--wiki-border);background:var(--wiki-surface);font-size:.8rem;color:var(--wiki-muted)}
+.overflow-breakdown span.is-active{border-color:var(--wiki-accent);color:inherit}
+.overflow-breakdown span.is-active b{color:var(--wiki-accent)}
+.overflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.overflow-group{margin:0;min-width:0;padding:.75rem .85rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface);display:grid;gap:.55rem;align-content:start}
+.overflow-group legend{padding:0 .3rem;font-size:.86rem;font-weight:700}
+.overflow-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.overflow-group .combat-field{min-width:0}
+.overflow-group .combat-field input{width:100%;min-width:0;box-sizing:border-box}
+.overflow-check{display:flex;align-items:center;gap:.5rem;font-size:.84rem;line-height:1.35;cursor:pointer;min-height:40px;padding:.15rem 0}
+.overflow-check input{flex:none;width:18px;height:18px}
+.overflow-cast-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.overflow-rule-cards{list-style:none;margin:.6rem 0 .75rem;padding:0;display:grid;gap:.55rem}
+.overflow-rule-cards li{padding:.7rem .85rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface);display:grid;gap:.3rem}
+.overflow-rule-cards li p{margin:0;font-size:.86rem;line-height:1.5;color:var(--wiki-muted)}
+.overflow-rule-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .6rem}
+.overflow-rule-head strong{font-size:.94rem}
+.overflow-rule-head span{font-size:.78rem;font-weight:600;color:var(--wiki-accent);font-variant-numeric:tabular-nums}
+@media(max-width:860px){.overflow-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.overflow-inline{grid-template-columns:minmax(0,1fr)}}

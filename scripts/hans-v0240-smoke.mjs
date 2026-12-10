@@ -156,13 +156,39 @@ try{
       await fits('combat-cosmetics-light');
       await page.emulateMedia({colorScheme:'dark'});
 
-      // 8. Combat: Reforge 3rd-job affix guide + Library tables + Merge Ch.4 120/80
+      // 8. Combat: Reforge 3rd-job affix guide (responsive 16-job card overview) + Overflow damage calculator + Library tables + Merge Ch.4 120/80
       await visit('?page=combat#reforge');
       await page.locator('#reforge-title').waitFor();
       await page.locator('#reforge').getByRole('group',{name:'選擇三轉職業'}).getByRole('button',{name:'咒術士'}).click();
       assert.match(await page.locator('#reforge').innerText(),/四重漩渦[\s\S]*彗星術[\s\S]*16 個三轉職業/);
       await fits('combat-reforge');
-      if(shotsDir&&(width===1280||width===390))await page.screenshot({path:path.join(shotsDir,`v0240-reforge-${width}.png`),fullPage:false});
+      // Expand 16-job overview card list, verify mobile readability & reverse search
+      const overviewDetails=page.locator('#reforge details',{hasText:'全部 16 個三轉職業'});
+      await overviewDetails.locator('summary').click();
+      await overviewDetails.locator('.reforge-overview-list').waitFor();
+      assert.equal(await overviewDetails.locator('.reforge-overview-card').count(),16);
+      await fits('combat-reforge-overview');
+      if(shotsDir&&(width===1280||width===390)){
+        await overviewDetails.locator('summary').scrollIntoViewIfNeeded();
+        await page.screenshot({path:path.join(shotsDir,`v0240-reforge-overview-${width}.png`),fullPage:false});
+      }
+      const overviewSearch=overviewDetails.getByLabel('搜尋三轉職業或技能名稱');
+      await overviewSearch.fill('龍息');
+      assert.equal(await overviewDetails.locator('.reforge-overview-card').count(),1);
+      assert.match(await overviewDetails.locator('.reforge-overview-card').innerText(),/盧恩騎士/);
+      await overviewSearch.fill('');
+
+      // 8b. Combat: Overflow damage guide & calculator (PvE default + PvP half + light/dark mode)
+      await visit('?page=combat#overflow');
+      await page.locator('#overflow-title').waitFor();
+      assert.match(await page.locator('#overflow .overflow-result').innerText(),/\+2\.50 倍率[\s\S]*×3\.50/);
+      await fits('combat-overflow');
+      if(shotsDir&&(width===1280||width===390))await page.screenshot({path:path.join(shotsDir,`v0240-overflow-${width}.png`),fullPage:false});
+      await page.locator('#overflow').getByRole('button',{name:/PVP／公會戰/}).click();
+      assert.match(await page.locator('#overflow .overflow-result').innerText(),/\+1\.25 倍率[\s\S]*×2\.25/);
+      await page.emulateMedia({colorScheme:'light'});
+      await fits('combat-overflow-light');
+      await page.emulateMedia({colorScheme:'dark'});
 
       await visit('?page=combat#library');
       await page.locator('#library-title').waitFor();
