@@ -17,7 +17,7 @@ assert.equal(deployed.official.baseUrl,audited.hans.baseUrl);
 for(const source of ['main','soul','manifest'])
  assert.equal(deployed.official[source].sha256,latest[source].sha256,'HANS source hash drift: '+source);
 assert.ok(deployed.items.length===744,'Unexpectedly incomplete HANS equipment');
-assert.ok(deployed.cards.length===276,'Unexpectedly incomplete HANS cards');
+assert.ok(deployed.cards.length===280,'Unexpectedly incomplete HANS cards');
 assert.ok(deployed.stages.length===27,'Unexpectedly incomplete HANS stage list');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter4[source].sha256,chapter4[source].sha256,'Chapter 4 source hash drift');
 const live=JSON.parse(readFileSync('docs/HANS_V0210_SOURCE.json','utf8'));
@@ -27,6 +27,8 @@ const v0220=JSON.parse(readFileSync('docs/HANS_V0220_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v0220[source].sha256,v0220[source].sha256,'V0.22.0 source hash drift');
 const v20261210=JSON.parse(readFileSync('docs/HANS_V20261210_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v20261210[source].sha256,v20261210[source].sha256,'2026-12-10 source hash drift');
+const v20261210c4f=JSON.parse(readFileSync('docs/HANS_V20261210_C4F_SOURCE.json','utf8'));
+for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v20261210c4f[source].sha256,v20261210c4f[source].sha256,'2026-12-10 c4f source hash drift');
 assert.ok(deployed.cards.find(c=>c.id===4001)?.tags?.includes('openingSkill'),'Missing Poring card 4001 openingSkill tag');
 assert.equal(deployed.schemaVersion,2,'HANS lap-aware catalog missing');
 assert.equal(deployed.lapRules.max,6);
@@ -63,8 +65,8 @@ for(const entry of [...deployed.items,...deployed.cards]){
   // The 2026-12-03 drop correction may cite its own snapshot, for those items only.
   const fixed=deployed.items.includes(entry)&&audited.dropFix.itemIds.includes(entry.id)&&source.sourceType==='monsterDrop'?[audited.dropFix.soul]:[];
   const c4=source.stageRefs?.some(ref=>ref.stageId.startsWith('c4_'))?[chapter4.soul]:[];
-  // 2026-12-10: item 1187 and Chapter 4 festival stages (c4f_*) cite the 2026-12-10 snapshot.
-  const c4f=source.stageRefs?.some(ref=>ref.stageId.startsWith('c4f_'))||(deployed.items.includes(entry)&&entry.id===1187)?[v20261210.soul]:[];
+  // 2026-12-10: item 1187 and Chapter 4 festival stage item drops cite v20261210; cards 4992-4995 cite v20261210c4f.
+  const c4f=deployed.cards.includes(entry)&&v20261210c4f.cardIds.includes(entry.id)?[v20261210c4f.soul]:(source.stageRefs?.some(ref=>ref.stageId.startsWith('c4f_'))||(deployed.items.includes(entry)&&entry.id===1187)?[v20261210.soul]:[]);
    // 2026-12-07: card 4988 is registered only in the later snapshot; it may cite that one, for that card only.
    const cardFix=deployed.cards.includes(entry)&&audited.cardFix.cardIds.includes(entry.id)?[audited.cardFix.soul]:[];
   const registered=[latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...cardFix].find(file=>file.file===source.evidence?.file);

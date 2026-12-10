@@ -15,7 +15,7 @@ test('wiki cannot silently serve Coffee or any non-HANS catalog',()=>{
 });
 test('HANS registered equipment, cards, stages are complete at snapshot baseline',()=>{
  assert.equal(catalog.items.length,744);
- assert.equal(catalog.cards.length,276);
+ assert.equal(catalog.cards.length,280);
  assert.equal(catalog.stages.length,27);
  assert.equal(catalog.monsters.length,337);
 });
@@ -187,7 +187,7 @@ test('audited HANS lap rules cover six laps, 39 professions, and all 244 card re
    }
   }
  }
- assert.equal(allIds.size,262*6);
+ assert.equal(allIds.size,266*6);
  const poring=catalog.cards.find(c=>c.id===4001);
  assert.deepEqual(cardEffects(poring,rules,2),['閃避 +4.5%','暴擊率 +3%']);
  assert.equal(cardId(poring,rules,2),1004001);

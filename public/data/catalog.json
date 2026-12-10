@@ -78,6 +78,22 @@
         "file": "manifest.json",
         "sha256": "822b2b3ef3cfce62a38738e9e25f965b3d6e2327b4ae04c79655c71ca7e03953"
       }
+    },
+    "v20261210c4f": {
+      "version": "0.24.0",
+      "date": "2026-12-10",
+      "main": {
+        "file": "main-BNOcv2PN.hz82523077.js",
+        "sha256": "45bc2f6e79a7699a7239db68f6393f9f602bdce8b0bcc094051d01069e150aee"
+      },
+      "soul": {
+        "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+        "sha256": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4"
+      },
+      "manifest": {
+        "file": "manifest.json",
+        "sha256": "b07c00ab9f2df710f01cd3f7d68581409e710d4fab9cbb969618dea6f6dcadea"
+      }
     }
   },
   "policy": "HANS server only. Monster equipment table is sourced from HANS. Card drops follow the audited HANS killEnemy registry and non-story stage pools, including intruders. Lap tiers/GS and card effects derive from the audited HANS rules. No external game artwork shipped.",
@@ -64485,6 +64501,254 @@
         "effects": "official"
       },
       "bossRank": "normal"
+    },
+    {
+      "id": 4992,
+      "name": "冬至・卡崙卡片",
+      "originalName": "Solstice Hatii Card",
+      "monsterId": "c4f_hatii",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "移動速度 +10%",
+        "閃避 +8%",
+        "傷害 +6%"
+      ],
+      "effects": [
+        {
+          "stat": "speedMult",
+          "value": 0.1
+        },
+        {
+          "stat": "flee",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "detail": "冬至 MVP 擊倒後由伺服器擲骰、寄至信箱（依 V0.24.0 公告，節慶司儀「冬至」獎池亦有小機率抽到，實際機率由伺服器設定）。",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+            "hash": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4",
+            "kind": "hans-static-registration",
+            "key": "Me:4992"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4992",
+        "officialPath": "cards/4992.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4993,
+      "name": "冬至・冰暴騎士卡片",
+      "originalName": "Solstice Stormy Knight Card",
+      "monsterId": "c4f_stormy_knight",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +12%",
+        "暴擊率 +6%",
+        "範圍 +12%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        },
+        {
+          "stat": "critChance",
+          "value": 0.06
+        },
+        {
+          "stat": "areaMult",
+          "value": 0.12
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "detail": "冬至 闖入 Boss 擊倒後由伺服器擲骰、寄至信箱（依 V0.24.0 公告，節慶司儀「冬至」獎池亦有小機率抽到，實際機率由伺服器設定）。",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+            "hash": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4",
+            "kind": "hans-static-registration",
+            "key": "Me:4993"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4993",
+        "officialPath": "cards/4993.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4994,
+      "name": "新年・豬婆龍卡片",
+      "originalName": "New Year Zhu Po Long Card",
+      "monsterId": "c4f_zhu_po_long",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害減免 +6%",
+        "最大 HP +8%",
+        "傷害 +6%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.06
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_zhu_po_long",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "detail": "新年 MVP 擊倒後由伺服器擲骰、寄至信箱（依 V0.24.0 公告，節慶司儀「新年」獎池亦有小機率抽到，實際機率由伺服器設定）。",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+            "hash": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4",
+            "kind": "hans-static-registration",
+            "key": "Me:4994"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4994",
+        "officialPath": "cards/4994.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4995,
+      "name": "新年・白素貞卡片",
+      "originalName": "New Year White Lady Card",
+      "monsterId": "c4f_white_lady",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "傷害 +10%",
+        "暴擊率 +8%",
+        "對頭目與菁英怪傷害 +20%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        },
+        {
+          "stat": "critChance",
+          "value": 0.08
+        },
+        {
+          "stat": "bossEliteMult",
+          "value": 0.2
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_white_lady",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "detail": "新年 闖入 Boss 擊倒後由伺服器擲骰、寄至信箱（依 V0.24.0 公告，節慶司儀「新年」獎池亦有小機率抽到，實際機率由伺服器設定）。",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+            "hash": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4",
+            "kind": "hans-static-registration",
+            "key": "Me:4995"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4995",
+        "officialPath": "cards/4995.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
     }
   ],
   "monsters": [

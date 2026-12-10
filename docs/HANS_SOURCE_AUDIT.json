@@ -93,28 +93,29 @@
   "mechanicsLatest": {
     "date": "2026-12-10",
     "version": "0.24.0",
-    "directory": "hans-20261210",
-    "note": "2026-12-10 更新：超級初心者、進階三轉、第四章節慶關卡冬至／新年、T10 勇士十字巨劍、8 隻新寵物、卡片回收員四章卡、節慶卡 +N、卡崙 +5、二～四章大王成就頭飾與無限之塔 800 層燦爛太陽。",
+    "directory": "hans-20261210-c4f",
+    "note": "2026-12-10 18:00 更新：新增第四章節慶專屬卡片 4 張（#4992 冬至・卡崙、#4993 冬至・冰暴騎士、#4994 新年・豬婆龍、#4995 新年・白素貞）、2 組王卡套裝與冬至／新年節慶抽獎專屬卡池。",
     "main": {
-      "file": "main-BNOcv2PN.hz2ada5932.js",
-      "sha256": "a7a36d7b52b37bf73df7091bb2c13792a5add7c6614c6fe4c22a66194c1b2620"
+      "file": "main-BNOcv2PN.hz82523077.js",
+      "sha256": "45bc2f6e79a7699a7239db68f6393f9f602bdce8b0bcc094051d01069e150aee"
     },
     "soul": {
-      "file": "soul_linker-DllBVIRO.hzc43929f2.js",
-      "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
+      "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+      "sha256": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4"
     },
     "manifest": {
       "file": "manifest.json",
-      "sha256": "822b2b3ef3cfce62a38738e9e25f965b3d6e2327b4ae04c79655c71ca7e03953"
+      "sha256": "b07c00ab9f2df710f01cd3f7d68581409e710d4fab9cbb969618dea6f6dcadea"
     },
-    "scope": "2026-12-10 全站同步：catalog、技能、天賦、寵物、平衡公告、外觀成就、四章節慶與經驗資料。",
+    "scope": "2026-12-10 18:00 增量同步：第四章節慶專屬卡片、特殊能力、套裝、GS 係數表、合成表與節慶抽獎卡池說明。",
     "previous": {
       "date": "2026-12-10",
       "version": "0.24.0",
       "directory": "hans-20261210",
+      "note": "2026-12-10 更新：超級初心者、進階三轉、第四章節慶關卡冬至／新年、T10 勇士十字巨劍、8 隻新寵物、卡片回收員四章卡、節慶卡 +N、卡崙 +5、二～四章大王成就頭飾與無限之塔 800 層燦爛太陽。",
       "main": {
-        "file": "main-BNOcv2PN.hz4ee259f8.js",
-        "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
+        "file": "main-BNOcv2PN.hz2ada5932.js",
+        "sha256": "a7a36d7b52b37bf73df7091bb2c13792a5add7c6614c6fe4c22a66194c1b2620"
       },
       "soul": {
         "file": "soul_linker-DllBVIRO.hzc43929f2.js",

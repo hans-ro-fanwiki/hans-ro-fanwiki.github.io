@@ -22,7 +22,7 @@ export function stageEquipmentTiers(stage:Stage,lap?:number):number[]{
 }
 export const CHAPTER4_FESTIVAL_STAGES:readonly string[]=(CHAPTER4_LIVE as {festStages?:string[]}).festStages??['c4f_dongzhi','c4f_newyear'];
 export const isChapter4FestivalStage=(stageId:string)=>CHAPTER4_FESTIVAL_STAGES.includes(stageId);
-export const CHAPTER4_T10_TEXT='一週目 T9；二、三週目 T9 裝備分別有 1%、3% 升為 T10（每場／每日各最多 1 件）；四至六週目全部 T10。第四章節慶關卡（冬至、新年）一至三週目純 T9、四至六週目純 T10（無升階與強化版），怪物不掉卡、改累積獨立節慶點數。節慶司儀抽獎一至三週目 T9、四至六週目 T10。';
+export const CHAPTER4_T10_TEXT='一週目 T9；二、三週目 T9 裝備分別有 1%、3% 升為 T10（每場／每日各最多 1 件）；四至六週目全部 T10。第四章節慶關卡（冬至、新年）一至三週目純 T9、四至六週目純 T10（無升階與強化版），MVP 與闖入 Boss 會掉落各關專屬節慶卡（伺服器擲骰、寄至信箱），通關另累積獨立節慶點數至節慶司儀抽獎（裝備一至三週目 T9、四至六週目 T10，冬至與新年獎池各有小機率抽到對應的 2 張專屬卡）。';
 export function chapter4LapLootText(lap:number,stageId?:string):string{
  if(stageId&&isChapter4FestivalStage(stageId)){
   const fest=(CHAPTER4_LIVE as {festivalLoot?:Array<{tier:number;quality:{rolls:number;upgrade:number;legendary:number}}>}).festivalLoot?.[lap-1];
@@ -33,7 +33,7 @@ export function chapter4LapLootText(lap:number,stageId?:string):string{
   const leg=fest?.quality.legendary??r?.q.leg;
   if(rolls===undefined||up===undefined||leg===undefined)return '';
   const countList=(CHAPTER4_LOOT.count as Record<string,number[]>)[stageId]??CHAPTER4_LOOT.count.c4_juperos;
-  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器以帳號最強角色計算；怪物不掉卡片，通關累積獨立節慶點數至節慶司儀抽獎）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
+  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器以帳號最強角色計算；MVP 與闖入 Boss 掉落該關專屬節慶卡並由伺服器擲骰寄至信箱，通關另累積獨立節慶點數至節慶司儀抽獎，獎池含 2 張對應專屬卡）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
  }
  const r=CHAPTER4_LOOT.loot[lap-1];if(!r)return '';
  return '掉落 T'+r.tier+(r.t10?'，每件 '+percent(r.t10.p)+' 升為 T10（每場／日各最多 '+r.t10.perRun+'／'+r.t10.perDay+' 件）':'')+'。品質：擲 '+r.q.rolls+' 次，每次 '+percent(r.q.up)+' 升級，史詩 '+percent(r.q.leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+CHAPTER4_LOOT.count.c4_juperos[lap-1]+'。';

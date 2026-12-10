@@ -12,6 +12,7 @@ type Params = Record<string,number>;
 type Description = (p:Params)=>string;
 interface Details {trigger:AbilityTrigger;tags?:AbilityTag[];describe:Description}
 const pct = (value:number)=>Number((value*100).toFixed(3))+'%';
+const num = (value:number)=>Number(value.toFixed(2));
 
 export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  [OPENING_SKILL.cardId]:{trigger:'start',tags:['openingSkill'],describe:()=>PORING_ABILITY_TEXT},
@@ -58,6 +59,10 @@ export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  4983:{trigger:'dodge',describe:p=>`成功閃避時回復最大 HP 的 ${pct(p.heal)}。間隔 ${p.cd} 秒。`},
  4985:{trigger:'health',tags:['conditional'],describe:p=>`目標 HP 低於 ${pct(p.hp)} 時，對頭目傷害為 ${p.boss} 倍，對其他目標為 ${p.mult} 倍。`},
  4988:{trigger:'start',describe:p=>`每場開始後的前 ${p.secs} 秒無敵（多張不疊加；PVP、公會戰、主戰場、世界王不生效）；尋寶率 +3%，卡片間不疊加，只算最高的一張。`},
+ 4992:{trigger:'hit',tags:['conditional'],describe:p=>`長夜狼嚎：每次命中在敵人身上疊 1 層霜咬（持續 ${p.secs} 秒，最多 ${p.stacks} 層），每層對該目標傷害 +${pct(p.per)}。疊滿時觸發狼嚎，對 ${p.r} 公尺內其他敵人造成該擊 ${pct(p.pct)} 傷害並各附加 1 層霜咬，原目標歸零（同一目標間隔 ${p.cd} 秒）。`},
+ 4993:{trigger:'interval',tags:['conditional'],describe:p=>`冬至・晝長：每經過 ${p.every} 秒傷害 +${pct(p.per)}（上限 ${pct(p.max)}；PVP、公會戰、主戰場、世界王上限減半）。疊滿後暴擊打出冰暴，對 ${p.r} 公尺內敵人造成該擊 ${pct(p.pct)} 傷害，間隔 ${p.cd} 秒。`},
+ 4994:{trigger:'kill',tags:['conditional'],describe:p=>`爆竹驅年：擊倒敵人有 ${pct(p.chance)} 機率點燃爆竹，對 ${p.r} 公尺內造成平均單次傷害 ${num(p.mult)} 倍；擊倒菁英或頭目必放大爆竹，對 ${p.bigR} 公尺內造成平均單次傷害 ${num(p.big)} 倍並於之後 ${p.secs} 秒傷害 +${pct(p.dmg)}（爆竹炸死不再點燃；PVP、公會戰、主戰場、世界王大爆竹倍數減半）。`},
+ 4995:{trigger:'interval',tags:['conditional'],describe:p=>`賀歲紅包：每 ${p.every} 秒隨機獲得一種效果：${p.secs} 秒內傷害 +${pct(p.dmg)}、回復最大 HP ${pct(p.heal)}，或下一次主攻擊傷害 ×${num(p.crit)}（PVP、公會戰、主戰場、世界王此下一次主攻擊的加成部分減半，改為 1＋(倍數−1)÷2）。`},
 };
 export const cardSets = [
  {sealed:4490,partner:4263,name:'九尾',effect:(p:Params)=>`狐火彈跳 ${p.setBounce} 個目標，閃避後傷害加成提高至 ${pct(p.setDmg)}。`},
@@ -65,6 +70,8 @@ export const cardSets = [
  {sealed:4487,partner:4430,name:'焰王',effect:(p:Params)=>`火柱傷害提高至 ${pct(p.setPct)}，伊夫利特卡的燃燒改為該次暴擊傷害的 ${pct(p.setSoul)}。`},
  {sealed:4367,partner:4365,name:'魔弓',effect:(p:Params)=>`距離增傷上限 ${pct(p.setMax)}；每命中 ${p.setN} 次放出獵鷹，獵鷹命中累積 1 層魔力過載。`},
  {sealed:4488,partner:4399,name:'冥府之主',effect:(p:Params)=>`亡魂最多 ${p.setMax} 個，亡魂的攻擊會留下亡魂印記，帶印記的敵人死亡時再召喚 1 個亡魂。`},
+ {sealed:4993,partner:4992,name:'冬至長夜',effect:(p:Params)=>`每 ${p.every} 秒傷害 +${pct(p.setPer)}、上限 ${pct(p.setMax)}（PVP、公會戰、主戰場、世界王上限減半）；冬至・卡崙的狼嚎範圍擴大至 ${p.setR} 公尺。`},
+ {sealed:4995,partner:4994,name:'龍蛇賀歲',effect:(p:Params)=>`紅包間隔縮短至每 ${p.setEvery} 秒 1 個；新年・豬婆龍爆竹觸發率 +${pct(p.setChance)}（合計上限 75%）。`},
 ] as const;
 export function cardAbilityText(id:number,level:number){
  if(id===OPENING_SKILL.cardId)return cardAbilityDetails[id]?.describe({});

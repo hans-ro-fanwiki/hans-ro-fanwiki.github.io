@@ -5,7 +5,7 @@ import {tradeFeeEstimate} from '../src/trade-calculators.ts';
 import {groupLayers,mergeLevel} from '../src/monster-merge.ts';
 import balance from '../public/data/balance.json' with {type:'json'};
 import officialMvp from '../src/data/hans-mvp-descriptions.json' with {type:'json'};
-import sourceAudit from '../docs/HANS_V0210_SOURCE.json' with {type:'json'};
+import sourceAudit from '../docs/HANS_V20261210_C4F_SOURCE.json' with {type:'json'};
 import {cardAbilityDetails,cardAbilityText} from '../src/card-abilities.ts';
 
 test('HANS 0.17.3 merge thresholds cap at fifth layer',()=>{
@@ -45,10 +45,10 @@ test('new balance records cover the official releases with no fake skill diffs',
  assert.ok(latest.pending.length>=1&&latest.pending.every(item=>typeof item==='string'&&item.length>10));
  assert.ok(latest.families.flatMap(f=>f.jobs).filter(job=>job.layers).length>=30);
 });
-test('V0.21.0 official 42 MVP cards retain all 714 audited Chinese descriptions',()=>{
- assert.equal(officialMvp.version,'0.21.0');
+test('audited 47 MVP/special cards retain all 1034 Chinese descriptions',()=>{
+ assert.equal(officialMvp.version,'0.24.0');
  assert.equal(officialMvp.soulSha256,sourceAudit.soul.sha256);
- assert.equal(Object.keys(officialMvp.descriptions).length,43);
+ assert.equal(Object.keys(officialMvp.descriptions).length,47);
  for(const [id,levels] of Object.entries(officialMvp.descriptions)){
   assert.equal(levels.length,22,id);
   for(const content of levels){
@@ -57,8 +57,8 @@ test('V0.21.0 official 42 MVP cards retain all 714 audited Chinese descriptions'
   }
  }
 });
-test('43 card ability variants remain complete',()=>{
- assert.equal(Object.keys(cardAbilityDetails).length,44);
+test('47 card ability variants plus Poring openingSkill remain complete',()=>{
+ assert.equal(Object.keys(cardAbilityDetails).length,48);
  for(const id of Object.keys(cardAbilityDetails))for(let level=1;level<=22;level++)
   assert.doesNotMatch(cardAbilityText(Number(id),level),/undefined|NaN/);
 });

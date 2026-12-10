@@ -12,7 +12,12 @@ import {EQUIPMENT_JOB_FAMILIES,canonicalEquipmentJob,equipmentJobLabel} from '..
 import {fixedEquipmentEffects} from '../src/equipment-stats.ts';
 import {checkBuild,createCareer,decodeCareer,encodeCareer,talentBudget} from '../src/talents.ts';
 import {petData,petGsContribution,petMultiplier} from '../src/pets.ts';
-import {plusMax,levelCost,levelMultiplier} from '../src/card-fusion.ts';
+import {plusMax,levelCost,levelMultiplier,fusionTier} from '../src/card-fusion.ts';
+import {cardAbilityText,cardSets,cardSetEffect} from '../src/card-abilities.ts';
+import {cardAbilities} from '../src/card-combat-score.ts';
+import {chapter4CardClass,CHAPTER4_LIVE} from '../src/chapter4-live.ts';
+import cardModel from '../src/data/hans-card-model.json' with {type:'json'};
+import c4fSource from '../docs/HANS_V20261210_C4F_SOURCE.json' with {type:'json'};
 import {plusLimit,plusMultiplier} from '../src/card-gs-rules.ts';
 import {isChapter4FestivalStage,chapter4LapLootText,chapter4GearTierText,stageEquipmentTiers} from '../src/equipment-difficulty.ts';
 import {experienceData} from '../src/experience.ts';
@@ -100,7 +105,7 @@ test('Chapter 4 festival stages (c4f_dongzhi, c4f_newyear) and T10 sword 1187 ar
  assert.equal(isChapter4FestivalStage('c4_biolab3'),false);
  assert.equal(catalog.monsters.filter(m=>m.id.startsWith('c4f_')).length,22);
  assert.equal(catalog.items.filter(i=>i.sources.some(s=>s.stageRefs.some(r=>r.stageId.startsWith('c4f_')))).length,74);
- assert.equal(catalog.cards.filter(c=>c.sources.some(s=>s.stageRefs.some(r=>r.stageId.startsWith('c4f_')))).length,0);
+ assert.equal(catalog.cards.filter(c=>c.sources.some(s=>s.stageRefs.some(r=>r.stageId.startsWith('c4f_')))).length,4);
 
  // Glorious Claymore #1187 replaces #1168 on seyren_windsor.
  const claymore=catalog.items.find(i=>i.id===1187);
@@ -157,4 +162,45 @@ test('Cosmetics (35 boss + 11 tower), Ch.4 monster merge thresholds, and lookup 
  assert.equal(findLookupResults([],'燦爛太陽','route')[0]?.href,'?page=combat#cosmetics');
  assert.equal(findLookupResults([],'無限之塔詛咒','route')[0]?.href,'?page=combat#library');
  assert.equal(findLookupResults([],'稀有寵物','route')[0]?.href,'?page=combat#pets');
+});
+
+test('Chapter 4 exclusive festival cards (4992-4995) and their two sets match 2026-12-10 18:00 snapshot',()=>{
+ const expected=[
+  {id:4992,name:'冬至・卡崙卡片',slot:'shoes',monster:'c4f_hatii',stage:'c4f_dongzhi',cls:'mvp',disc:0.03,gsFloor:'mvp'},
+  {id:4993,name:'冬至・冰暴騎士卡片',slot:'weapon',monster:'c4f_stormy_knight',stage:'c4f_dongzhi',cls:'hidden',disc:0.05,gsFloor:'normal'},
+  {id:4994,name:'新年・豬婆龍卡片',slot:'armor',monster:'c4f_zhu_po_long',stage:'c4f_newyear',cls:'mvp',disc:0.03,gsFloor:'mvp'},
+  {id:4995,name:'新年・白素貞卡片',slot:'accessory',monster:'c4f_white_lady',stage:'c4f_newyear',cls:'hidden',disc:0.05,gsFloor:'normal'},
+ ];
+ for(const spec of expected){
+  const c=catalog.cards.find(x=>x.id===spec.id);
+  assert.ok(c,'missing card '+spec.id);
+  assert.equal(c.name,spec.name);
+  assert.equal(c.equipSlot,spec.slot);
+  assert.equal(c.monsterId,spec.monster);
+  assert.equal(c.gsFloorRank,spec.gsFloor);
+  assert.equal(chapter4CardClass(spec.id),spec.cls);
+  assert.equal(fusionTier(c),spec.cls);
+  assert.equal(plusMax(spec.cls,spec.id),5);
+  assert.equal(c.sources[0].stageRefs[0].stageId,spec.stage);
+  assert.equal(c.sources[0].stageRefs[0].boss,true);
+  assert.equal(cardAbilities[spec.id].discovery,spec.disc);
+  assert.equal(cardAbilities[spec.id].levels.length,22);
+  for(let lv=1;lv<=22;lv++)assert.doesNotMatch(cardAbilityText(spec.id,lv),/undefined|NaN/);
+ }
+ assert.ok(cardSets.some(s=>s.sealed===4993&&s.partner===4992&&s.name==='冬至長夜'));
+ assert.ok(cardSets.some(s=>s.sealed===4995&&s.partner===4994&&s.name==='龍蛇賀歲'));
+ for(let lv=1;lv<=22;lv++){
+  assert.doesNotMatch(cardSetEffect(4993,lv),/undefined|NaN/);
+  assert.doesNotMatch(cardSetEffect(4995,lv),/undefined|NaN/);
+ }
+ assert.match(cardSetEffect(4993,1),/4\.26%.+42\.6%.+3\.5 公尺/);
+ assert.match(cardSetEffect(4995,1),/15 秒.+15%/);
+ for(const spec of expected){
+  assert.equal(cardModel.MX[String(spec.id)]?.length,22);
+  assert.equal(cardModel.MV2[String(spec.id)]?.length,22);
+  assert.equal(cardModel.CHM[spec.monster],undefined);
+ }
+ assert.deepEqual(CHAPTER4_LIVE.festivalCards.c4f_dongzhi.drawPoolCards,[4992,4993]);
+ assert.deepEqual(CHAPTER4_LIVE.festivalCards.c4f_newyear.drawPoolCards,[4994,4995]);
+ assert.equal(catalog.official.v20261210c4f.soul.sha256,c4fSource.soul.sha256);
 });

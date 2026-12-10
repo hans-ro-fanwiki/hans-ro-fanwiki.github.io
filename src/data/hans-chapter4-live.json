@@ -32,7 +32,11 @@
       "4370": "normal",
       "4371": "normal",
       "4374": "mvp",
-      "4403": "mvp"
+      "4403": "mvp",
+      "4992": "mvp",
+      "4993": "hidden",
+      "4994": "mvp",
+      "4995": "hidden"
     },
     "multipliers": {
       "normal": [
@@ -502,12 +506,42 @@
   "festivalSource": {
     "date": "2026-12-10",
     "main": {
-      "file": "main-BNOcv2PN.hz2ada5932.js",
-      "sha256": "a7a36d7b52b37bf73df7091bb2c13792a5add7c6614c6fe4c22a66194c1b2620"
+      "file": "main-BNOcv2PN.hz82523077.js",
+      "sha256": "45bc2f6e79a7699a7239db68f6393f9f602bdce8b0bcc094051d01069e150aee"
     },
     "soul": {
-      "file": "soul_linker-DllBVIRO.hzc43929f2.js",
-      "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
+      "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
+      "sha256": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4"
+    }
+  },
+  "festivalCards": {
+    "c4f_dongzhi": {
+      "mvp": {
+        "monsterId": "c4f_hatii",
+        "cardId": 4992
+      },
+      "intruder": {
+        "monsterId": "c4f_stormy_knight",
+        "cardId": 4993
+      },
+      "drawPoolCards": [
+        4992,
+        4993
+      ]
+    },
+    "c4f_newyear": {
+      "mvp": {
+        "monsterId": "c4f_zhu_po_long",
+        "cardId": 4994
+      },
+      "intruder": {
+        "monsterId": "c4f_white_lady",
+        "cardId": 4995
+      },
+      "drawPoolCards": [
+        4994,
+        4995
+      ]
     }
   }
 }

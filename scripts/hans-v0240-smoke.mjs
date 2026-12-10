@@ -55,10 +55,20 @@ try{
       await page.locator('#stage-heading-c4f_newyear').waitFor();
       await page.locator('#stage-heading-c4f_dongzhi').click();
       await page.locator('#stage-c4f_dongzhi').waitFor();
-      assert.match(await page.locator('#stage-c4f_dongzhi').innerText(),/12750[\s\S]*節慶關卡掉落 T9[\s\S]*伺服器以帳號最強角色計算/);
+      assert.match(await page.locator('#stage-c4f_dongzhi').innerText(),/12750[\s\S]*節慶關卡掉落 T9[\s\S]*伺服器以帳號最強角色計算[\s\S]*冬至・卡崙卡片[\s\S]*冬至・冰暴騎士卡片/);
       await fits('stages-c4');
 
-      // 3. Cards: Hatii #4324 supports +1..+5
+      // 3. Cards: Hatii #4324 supports +1..+5 and Ch.4 festival card #4993 shows set 冬至長夜 & +5
+      await visit('?page=cards&detail=card:4993');
+      if(width<1024){
+        await page.getByRole('dialog').waitFor();
+        assert.match(await page.getByRole('dialog').innerText(),/冬至・冰暴騎士卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
+        await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
+      }else{
+        await page.getByRole('heading',{name:'冬至・冰暴騎士卡片'}).waitFor();
+        assert.match(await page.locator('main').innerText(),/冬至・冰暴騎士卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
+        if(shotsDir)await page.screenshot({path:path.join(shotsDir,'v0240-c4f-card-1280.png'),fullPage:false});
+      }
       await visit('?page=cards&detail=card:4324');
       if(width<960){
         await page.getByRole('dialog').waitFor();
