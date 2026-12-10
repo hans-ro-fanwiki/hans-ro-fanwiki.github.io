@@ -73,15 +73,16 @@ test('Super Novice job: 10th equipment family, exact weapon/armor eligibility, 2
 
 test('Advanced 3rd Job signature multipliers and transcendent looks match 2026-12-10 client',()=>{
  assert.equal(update20261210.advancedThirdJob.entries.length,15);
- assert.equal(update20261210.advancedThirdJob.transcendentLooks.length,13);
+ assert.equal(update20261210.advancedThirdJob.transcendentLooks.length,19);
  assert.deepEqual(update20261210.advancedThirdJob.excludedThirdJobs,['guillotine_cross']);
  const rk=update20261210.advancedThirdJob.entries.find(e=>e.jobId==='rune_knight');
  assert.deepEqual(rk.skills,[{id:'bowling_bash',name:'怪物互擊',raid:1.4,expedition:1.6}]);
  const sorc=update20261210.advancedThirdJob.entries.find(e=>e.jobId==='sorcerer');
  assert.equal(sorc.skills.length,3);
- assert.equal(balance.releases[0].version,'0.24.0');
- assert.equal(balance.releases[0].families.flatMap(f=>f.jobs).filter(j=>j.advancedSignature).length,15);
- assert.ok(balance.releases[0].families.flatMap(f=>f.jobs).some(j=>j.id==='super_novice'&&j.superNoviceGrowth));
+ const rel024=balance.releases.find(r=>r.version==='0.24.0');
+ assert.ok(rel024);
+ assert.equal(rel024.families.flatMap(f=>f.jobs).filter(j=>j.advancedSignature).length,15);
+ assert.ok(rel024.families.flatMap(f=>f.jobs).some(j=>j.id==='super_novice'&&j.superNoviceGrowth));
 });
 
 test('Chapter 4 festival stages (c4f_dongzhi, c4f_newyear) and T10 sword 1187 are complete and accurate',()=>{
@@ -118,8 +119,8 @@ test('Chapter 4 festival stages (c4f_dongzhi, c4f_newyear) and T10 sword 1187 ar
  assert.ok(!old1168.sources.some(s=>s.monsterId==='seyren_windsor'));
 });
 
-test('Pet catalog has all 52 pets (4 Ch.4 + 8 new rare) and exact 3-profile GS calculator',()=>{
- assert.equal(petData.pets.length,52);
+test('Pet catalog has all 56 pets (4 Ch.4 + 4 Ch.5 + 8 new rare) and exact 3-profile GS calculator',()=>{
+ assert.equal(petData.pets.length,56);
  assert.equal(petData.rareEggMultiplier,0.1);
  const rare=petData.pets.filter(p=>p.rare);
  assert.equal(rare.length,8);

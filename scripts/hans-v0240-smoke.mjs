@@ -124,20 +124,22 @@ try{
       await visit('?page=notes');
       const firstNote=page.locator('.gear-set-list details').first();
       await firstNote.waitFor();
-      assert.match(await firstNote.innerText(),/V0\.24\.0/);
-      assert.match(await page.locator('.gear-set-list').innerText(),/V0\.23\.1/);
-      await fits('notes-v0240');
+      assert.match(await firstNote.innerText(),/V0\.25\.0/);
+      assert.match(await page.locator('.gear-set-list').innerText(),/V0\.24\.0[\s\S]*V0\.23\.1/);
+      await fits('notes-v0250');
 
-      // 6. Combat: 52 Pets + 6 Ch.4 pets + empty search state + 3-profile GS
+      // 6. Combat: 56 Pets + 6 Ch.4 pets + 4 Ch.5 pets + empty search state + 3-profile GS
       await visit('?page=combat#pets');
       await page.locator('#pets-title').waitFor();
-      assert.match(await page.locator('#pets-title').innerText(),/52 隻/);
-      assert.match(await page.locator('#pets').innerText(),/第四章（6）/);
+      assert.match(await page.locator('#pets-title').innerText(),/56 隻/);
+      assert.match(await page.locator('#pets').innerText(),/第四章（6）[\s\S]*第五章（4）/);
+      await page.locator('#pets').getByRole('button',{name:/第五章（4）/}).click();
+      assert.match(await page.locator('#pets').innerText(),/泥人|黑蟻|帕莎納|半龍人/);
       await page.locator('#pets').getByRole('button',{name:/12\/10 稀有/}).click();
       assert.match(await page.locator('#pets').innerText(),/近戰系 GS[\s\S]*遠程系 GS[\s\S]*魔法系 GS/);
       await fits('combat-pets');
       if(shotsDir&&width===390)await page.screenshot({path:path.join(shotsDir,'v0240-pets-390.png'),fullPage:false});
-      const petSearch=page.getByLabel('搜尋寵物或關卡');
+      const petSearch=page.getByLabel('搜尋寵物／關卡');
       await petSearch.fill('__no_such_pet__');
       assert.match(await page.locator('#pets [role="status"]').innerText(),/找不到符合條件的寵物/);
       await petSearch.fill('');
@@ -199,8 +201,47 @@ try{
       assert.match(await page.locator('#merge').innerText(),/120 隻[\s\S]*80 隻/);
       await fits('combat-merge');
 
+      // 9. Chapter 5: 4 stages, duo/intruder mechanics, Sand Dynasty set, #5166 T10・第五章 preview, #4991 Demon Body card
+      await visit('?page=stages&ch=5');
+      await page.locator('#stage-heading-c5_sograt').waitFor();
+      await page.locator('#stage-heading-c5_rift').waitFor();
+      await page.locator('#stage-heading-c5_rift').click();
+      await page.locator('#stage-c5_rift').waitFor();
+      assert.match(await page.locator('#stage-c5_rift').innerText(),/13450[\s\S]*掉落 T10[\s\S]*雙頭目[\s\S]*魔王莫洛克/);
+      await fits('stages-c5');
+      if(shotsDir&&(width===1280||width===390))await page.screenshot({path:path.join(shotsDir,`v0250-stages-c5-${width}.png`),fullPage:false});
+
+      await visit('?page=sets');
+      const sandSet=page.locator('.gear-set-list details',{hasText:'沙之王朝套裝'});
+      await sandSet.waitFor();
+      assert.match(await sandSet.innerText(),/限 T10・第五章/);
+      await fits('sets-c5');
+
+      await visit('?page=items&detail=item:5166');
+      await page.getByRole('dialog').waitFor();
+      assert.match(await page.getByRole('dialog').innerText(),/人面獅身帽[\s\S]*沙之王朝套裝[\s\S]*限 T10・第五章/);
+      await page.getByRole('dialog').getByLabel('裝備版本').selectOption({label:'T10・第五章（精良品）'});
+      assert.match(await page.getByRole('dialog').innerText(),/人面獅身帽・T10・第五章/);
+      await page.getByRole('dialog').locator('details.gear-set summary').click();
+      assert.match(await page.getByRole('dialog').innerText(),/此版本符合套裝計件條件/);
+      if(shotsDir&&width===1280)await page.screenshot({path:path.join(shotsDir,'v0250-item-5166-1280.png'),fullPage:false});
+      await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
+      await fits('item-5166');
+
+      await visit('?page=cards&detail=card:4991');
+      if(width<1024){
+        await page.getByRole('dialog').waitFor();
+        assert.match(await page.getByRole('dialog').innerText(),/魔王莫洛克卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
+        await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
+      }else{
+        await page.getByRole('heading',{name:'魔王莫洛克卡片'}).waitFor();
+        assert.match(await page.locator('main').innerText(),/魔王莫洛克卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
+        if(shotsDir)await page.screenshot({path:path.join(shotsDir,'v0250-card-4991-1280.png'),fullPage:false});
+      }
+      await fits('card-4991');
+
       assert.deepEqual(errors,[],'Errors at '+width+'px: '+errors.join('; '));
-      console.log('PASS V0.24.0 smoke',width,'px');
+      console.log('PASS V0.25.0 smoke',width,'px');
     }finally{await context.close();}
   }
 }finally{

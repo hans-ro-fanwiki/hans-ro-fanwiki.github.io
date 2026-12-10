@@ -6,7 +6,7 @@ export type LookupKind=Kind|'raid';
 export const LOOKUP_LABELS:Record<LookupKind,string>={item:'裝備',card:'卡片',stage:'關卡',monster:'怪物',raid:'團隊副本'};
 export type LookupFilter=LookupKind|'route'|'all';
 
-type LookupType={kind:'stage';chapter:1|2|3|4}|{kind:'item';unconfirmed:boolean}|{kind:Exclude<LookupKind,'stage'|'item'>};
+type LookupType={kind:'stage';chapter:1|2|3|4|5}|{kind:'item';unconfirmed:boolean}|{kind:Exclude<LookupKind,'stage'|'item'>};
 export type LookupResult={id:string;name:string;href:string;terms:string[];idTerm:string}&LookupType;
 
 const normalize=(value:string)=>value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
@@ -27,9 +27,9 @@ export const LOOKUP_SHORTCUTS=[
 export const LOOKUP_DIRECTORY=[
  {label:'圖鑑',routes:[
   route('裝備','?page=items','裝備圖鑑'),
-  route('套裝','?page=sets','裝備套裝','套裝效果'),
-  route('卡片','?page=cards','卡片圖鑑','卡冊'),
-  route('關卡','?page=stages','地圖','遠征','怪物圖鑑'),
+  route('套裝','?page=sets','裝備套裝','套裝效果','沙之王朝','沙之王朝套裝'),
+  route('卡片','?page=cards','卡片圖鑑','卡冊','魔王之軀'),
+  route('關卡','?page=stages','地圖','遠征','怪物圖鑑','第五章'),
   route('副本卡片','?page=cards&mode=stages&raid=all','副本卡','團本卡'),
  ]},
  {label:'角色',routes:[

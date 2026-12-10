@@ -12,17 +12,20 @@ const deployed=JSON.parse(readFileSync(path.join(root,'data/catalog.json'),'utf8
 const latest=JSON.parse(readFileSync('docs/HANS_CHAPTER3_SOURCE.json','utf8'));
 const audited=JSON.parse(readFileSync('docs/HANS_SOURCE_AUDIT.json','utf8'));
 const chapter4=JSON.parse(readFileSync('docs/HANS_CHAPTER4_SOURCE.json','utf8'));
+const chapter5=JSON.parse(readFileSync('docs/HANS_CHAPTER5_SOURCE.json','utf8'));
 assert.equal(deployed.server,'hans','Refuse publishing any non-HANS catalog');
 assert.equal(deployed.official.baseUrl,audited.hans.baseUrl);
 for(const source of ['main','soul','manifest'])
  assert.equal(deployed.official[source].sha256,latest[source].sha256,'HANS source hash drift: '+source);
-assert.ok(deployed.items.length===744,'Unexpectedly incomplete HANS equipment');
-assert.ok(deployed.cards.length===280,'Unexpectedly incomplete HANS cards');
-assert.ok(deployed.stages.length===27,'Unexpectedly incomplete HANS stage list');
+assert.ok(deployed.items.length===752,'Unexpectedly incomplete HANS equipment');
+assert.ok(deployed.cards.length===297,'Unexpectedly incomplete HANS cards');
+assert.ok(deployed.stages.length===31,'Unexpectedly incomplete HANS stage list');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter4[source].sha256,chapter4[source].sha256,'Chapter 4 source hash drift');
+for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter5[source].sha256,chapter5[source].sha256,'Chapter 5 source hash drift');
 const live=JSON.parse(readFileSync('docs/HANS_V0210_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter4Live[source].sha256,live[source].sha256,'Chapter 4 live source hash drift');
 assert.ok(deployed.stages.filter(s=>s.chapter===4).every(s=>s.open&&!s.planned&&s.lapTiers.join(',')==='9,9,9,10,10,10'));
+assert.ok(deployed.stages.filter(s=>s.chapter===5).length===4&&deployed.stages.filter(s=>s.chapter===5).every(s=>s.open&&!s.planned&&s.lapTiers.join(',')==='10,10,10,10,10,10'));
 const v0220=JSON.parse(readFileSync('docs/HANS_V0220_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v0220[source].sha256,v0220[source].sha256,'V0.22.0 source hash drift');
 const v20261210=JSON.parse(readFileSync('docs/HANS_V20261210_SOURCE.json','utf8'));
@@ -45,7 +48,7 @@ assert.equal(skills.jobs.reduce((n,j)=>n+j.skills.length,0),246);
 const balance=JSON.parse(readFileSync(path.join(root,'data/balance.json'),'utf8'));
 assert.equal(balance.checkedAt,skills.reviewedAt,'Balance and skill verification dates differ');
 const latestBalance=balance.releases[0];
-assert.equal(latestBalance.version,'0.24.0');
+assert.equal(latestBalance.version,'0.25.0');
 assert.equal(balance.releases.find(r=>r.version==='0.22.1').families.flatMap(family=>family.jobs).filter(job=>job.expeditionBalance).length,25);
 assert.ok(skills.skills.every(s=>s.description),'Missing HANS Chinese skill descriptions');
 const skillById=new Map(skills.skills.map(s=>[s.id,s]));
@@ -65,11 +68,12 @@ for(const entry of [...deployed.items,...deployed.cards]){
   // The 2026-12-03 drop correction may cite its own snapshot, for those items only.
   const fixed=deployed.items.includes(entry)&&audited.dropFix.itemIds.includes(entry.id)&&source.sourceType==='monsterDrop'?[audited.dropFix.soul]:[];
   const c4=source.stageRefs?.some(ref=>ref.stageId.startsWith('c4_'))?[chapter4.soul]:[];
-  // 2026-12-10: item 1187 and Chapter 4 festival stage item drops cite v20261210; cards 4992-4995 cite v20261210c4f.
+  // 2026-12-10: item 1187 and Chapter 4 festival stage item drops cite v20261210; cards 4992-4995 cite v20261210c4f; Chapter 5 drops/cards cite chapter5.
   const c4f=deployed.cards.includes(entry)&&v20261210c4f.cardIds.includes(entry.id)?[v20261210c4f.soul]:(source.stageRefs?.some(ref=>ref.stageId.startsWith('c4f_'))||(deployed.items.includes(entry)&&entry.id===1187)?[v20261210.soul]:[]);
+  const c5=(deployed.cards.includes(entry)&&chapter5.cardIds.includes(entry.id))||source.stageRefs?.some(ref=>ref.stageId.startsWith('c5_'))||(deployed.items.includes(entry)&&chapter5.itemIds.includes(entry.id))?[chapter5.soul]:[];
    // 2026-12-07: card 4988 is registered only in the later snapshot; it may cite that one, for that card only.
    const cardFix=deployed.cards.includes(entry)&&audited.cardFix.cardIds.includes(entry.id)?[audited.cardFix.soul]:[];
-  const registered=[latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...cardFix].find(file=>file.file===source.evidence?.file);
+  const registered=[latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
   assert.ok(registered&&registered.sha256===source.evidence?.hash,'Unreviewed source evidence present');
   for(const ref of source.stageRefs||[])assert.ok(stages.has(ref.stageId),'Non-HANS stage referenced: '+ref.stageId);
  }

@@ -102,7 +102,7 @@ export function ExperienceCalculator({onClose}:{onClose:()=>void}){
     {best?<div className="xp-results">
       <div className="xp-results-heading"><h2>單場 {label} 經驗排行</h2><span>理論出怪試算 · 非實際保證值</span></div>
       {!practical&&<p className="xp-hint">目前等級已滿。下列數字為試算結算經驗，升級效益為零。</p>}
-      {target==='base'&&baseLevel!==undefined&&baseLevel<experienceData.lap.minLv&&<p className="xp-hint">Lv {experienceData.lap.minLv} 前：第二至四章同地圖的低等級週目 Base 獎勵倍率相同；高週目不會自動獲得更多擊殺經驗。升到 Lv {experienceData.lap.minLv} 後會依新等級重新計算。</p>}
+      {target==='base'&&baseLevel!==undefined&&baseLevel<experienceData.lap.minLv&&<p className="xp-hint">Lv {experienceData.lap.minLv} 前：第二至五章同地圖的低等級週目 Base 獎勵倍率相同；高週目不會自動獲得更多擊殺經驗。升到 Lv {experienceData.lap.minLv} 後會依新等級重新計算。</p>}
       <p className="xp-hint">符合條件共 {rankings.length} 組{rankings.length>grouped.length?`，已合併 ${rankings.length-grouped.length} 組同收益週目`:''}；此排序不推測各週目的清怪速度。</p>
       <ol className="xp-list" role="list" aria-label={`單場 ${label} 經驗排行`}>
         {grouped.slice(0,all?undefined:5).map(({preferred:row,variants})=><li key={row.stage.id+'-'+row.lap}>
@@ -146,7 +146,7 @@ export function ExperienceCalculator({onClose}:{onClose:()=>void}){
         <li><strong>限制：</strong>實際擊殺、死亡與隨機亂入會影響收益；不含電腦效能或連刷時間假設。實際經驗以通關結算為準。</li>
         <li><strong>實戰校準：</strong>有結算畫面時，選擇該場關卡、週目，輸入「怪物」及 Base／Job EXP，推估相近設定的收益，不必輸入傷害或自行換算擊殺上限。</li>
       </ol>
-      <p className="xp-hint">HANS V{experienceData.source.version} 基礎資料；第四章 V{experienceData.chapter4Source.version} 已開放，按各關 GS 門檻及周目怪量倍率試算。</p>
+      <p className="xp-hint">HANS V{experienceData.source.version} 基礎資料；第四章 V{experienceData.chapter4Source.version}、第五章 V{experienceData.chapter5Source.version} 已開放，按各關 GS 門檻、週目怪量與地圖倍率試算。</p>
     </details>
     <ExperienceCalibration options={model}/>
     <ExperienceFormula baseLevel={baseLevel}/>

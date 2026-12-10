@@ -63,6 +63,13 @@ export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  4993:{trigger:'interval',tags:['conditional'],describe:p=>`冬至・晝長：每經過 ${p.every} 秒傷害 +${pct(p.per)}（上限 ${pct(p.max)}；PVP、公會戰、主戰場、世界王上限減半）。疊滿後暴擊打出冰暴，對 ${p.r} 公尺內敵人造成該擊 ${pct(p.pct)} 傷害，間隔 ${p.cd} 秒。`},
  4994:{trigger:'kill',tags:['conditional'],describe:p=>`爆竹驅年：擊倒敵人有 ${pct(p.chance)} 機率點燃爆竹，對 ${p.r} 公尺內造成平均單次傷害 ${num(p.mult)} 倍；擊倒菁英或頭目必放大爆竹，對 ${p.bigR} 公尺內造成平均單次傷害 ${num(p.big)} 倍並於之後 ${p.secs} 秒傷害 +${pct(p.dmg)}（爆竹炸死不再點燃；PVP、公會戰、主戰場、世界王大爆竹倍數減半）。`},
  4995:{trigger:'interval',tags:['conditional'],describe:p=>`賀歲紅包：每 ${p.every} 秒隨機獲得一種效果：${p.secs} 秒內傷害 +${pct(p.dmg)}、回復最大 HP ${pct(p.heal)}，或下一次主攻擊傷害 ×${num(p.crit)}（PVP、公會戰、主戰場、世界王此下一次主攻擊的加成部分減半，改為 1＋(倍數−1)÷2）。`},
+ 4121:{trigger:'hit',describe:p=>`鑽地突刺：每命中 ${p.n} 次，朝目標放出一條長 ${p.len} 公尺的直線突刺，穿透整排敵人，每隻受到該次傷害 ${num(p.mult)} 倍的傷害（每 ${p.cd} 秒最多一次）。`},
+ 4146:{trigger:'kill',describe:p=>`蟻群：擊殺敵人時 ${pct(p.chance)} 機率放出兵蟻（每 ${p.cd} 秒最多一次），從最近的敵人開始彈跳咬 ${p.bounce} 隻，每隻受到平均單次傷害 ${num(p.mult)} 倍的傷害。`},
+ 4148:{trigger:'hit',describe:p=>`法老詛咒：命中時在敵人身上疊 1 層詛咒（${p.secs} 秒沒再疊就消失）；疊滿 ${p.stacks} 層時引爆，對牠和 ${p.r} 公尺內的敵人造成該次傷害 ${num(p.mult)} 倍的傷害。`},
+ 4236:{trigger:'interval',describe:p=>`太陽審判：每 ${p.every} 秒在 ${p.range} 公尺內敵人最密集的地方落下光柱，對 ${p.r} 公尺內的敵人造成平均單次傷害 ${num(p.mult)} 倍的傷害。`},
+ 4989:{trigger:'health',tags:['conditional'],describe:p=>`魔王之血：HP 低於 ${pct(p.hp)} 時傷害 +${pct(p.dmg)}，命中時回復 ${pct(p.heal)} 最大 HP（每 ${p.cd} 秒最多一次）。`},
+ 4990:{trigger:'hurt',describe:p=>`化身：受到傷害或閃避時得到 1 層化身（每 ${p.gap} 秒最多 1 層）；疊滿 ${p.stacks} 層時放出暗影彈，從最近的敵人開始連鎖彈射 ${p.bounce} 隻，每隻受到平均單次傷害 ${num(p.mult)} 倍的傷害。`},
+ 4991:{trigger:'basic',describe:p=>`魔王降臨：普攻命中時 ${pct(p.chance)} 機率（每 ${p.cd} 秒最多一次）隨機施放一個技能（${num(p.cast)} 倍威力），並連鎖彈射 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍的傷害。`},
 };
 export const cardSets = [
  {sealed:4490,partner:4263,name:'九尾',effect:(p:Params)=>`狐火彈跳 ${p.setBounce} 個目標，閃避後傷害加成提高至 ${pct(p.setDmg)}。`},
@@ -72,6 +79,7 @@ export const cardSets = [
  {sealed:4488,partner:4399,name:'冥府之主',effect:(p:Params)=>`亡魂最多 ${p.setMax} 個，亡魂的攻擊會留下亡魂印記，帶印記的敵人死亡時再召喚 1 個亡魂。`},
  {sealed:4993,partner:4992,name:'冬至長夜',effect:(p:Params)=>`每 ${p.every} 秒傷害 +${pct(p.setPer)}、上限 ${pct(p.setMax)}（PVP、公會戰、主戰場、世界王上限減半）；冬至・卡崙的狼嚎範圍擴大至 ${p.setR} 公尺。`},
  {sealed:4995,partner:4994,name:'龍蛇賀歲',effect:(p:Params)=>`紅包間隔縮短至每 ${p.setEvery} 秒 1 個；新年・豬婆龍爆竹觸發率 +${pct(p.setChance)}（合計上限 75%）。`},
+ {sealed:4991,partner:4989,name:'魔王之軀',effect:(p:Params)=>`魔王之血發動中（HP 低於門檻）時，觸發機率為 ${pct(p.setChance)}、連鎖彈射 ${p.setBounce} 隻。`},
 ] as const;
 export function cardAbilityText(id:number,level:number){
  if(id===OPENING_SKILL.cardId)return cardAbilityDetails[id]?.describe({});

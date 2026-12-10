@@ -9,7 +9,7 @@ const SCALINGS:readonly {id:PetScaling;label:string}[]=[
 ];
 
 export function PetGuide(){
- const [filter,setFilter]=useState<'all'|'rare'|'c4'>('all');
+ const [filter,setFilter]=useState<'all'|'rare'|'c4'|'c5'>('all');
  const [query,setQuery]=useState('');
  const [id,setId]=useState(petData.pets[0].id);
  const [lap,setLap]=useState(1);
@@ -17,12 +17,15 @@ export function PetGuide(){
  const [accessory,setAccessory]=useState(false);
 
  const isChapter4Pet=(entry:typeof petData.pets[number])=>entry.stages.some(stage=>stage.id.startsWith('c4'));
+ const isChapter5Pet=(entry:typeof petData.pets[number])=>entry.stages.some(stage=>stage.id.startsWith('c5_'));
  const c4Count=useMemo(()=>petData.pets.filter(isChapter4Pet).length,[]);
+ const c5Count=useMemo(()=>petData.pets.filter(isChapter5Pet).length,[]);
  const visiblePets=useMemo(()=>{
   const q=query.trim().toLowerCase();
   return petData.pets.filter(entry=>{
    if(filter==='rare'&&!entry.rare)return false;
    if(filter==='c4'&&!isChapter4Pet(entry))return false;
+   if(filter==='c5'&&!isChapter5Pet(entry))return false;
    if(!q)return true;
    return entry.name.toLowerCase().includes(q)||entry.id.toLowerCase().includes(q)||String(entry.egg).includes(q)
     ||entry.stages.some(stage=>stage.name.toLowerCase().includes(q));
@@ -44,11 +47,12 @@ export function PetGuide(){
   </ul>
   <div className="combat-tool">
    <div className="combat-tool-controls">
-    <label className="combat-field">搜尋寵物／關卡<input type="search" aria-label="搜尋寵物或關卡" placeholder="名稱、蛋 ID 或關卡" value={query} onChange={event=>setQuery(event.target.value)}/></label>
+    <label className="combat-field">搜尋寵物／關卡<input type="search" placeholder="名稱、蛋 ID 或關卡" value={query} onChange={event=>setQuery(event.target.value)}/></label>
     <div className="combat-jump" role="group" aria-label="寵物分類篩選">
      <button type="button" aria-pressed={filter==='all'} onClick={()=>setFilter('all')}>全部（{petData.pets.length}）</button>
      <button type="button" aria-pressed={filter==='rare'} onClick={()=>setFilter('rare')}>12/10 稀有（{rareCount}）</button>
      <button type="button" aria-pressed={filter==='c4'} onClick={()=>setFilter('c4')}>第四章（{c4Count}）</button>
+     <button type="button" aria-pressed={filter==='c5'} onClick={()=>setFilter('c5')}>第五章（{c5Count}）</button>
     </div>
     {pet&&<>
      <label className="combat-field">寵物<select aria-label="寵物" value={pet.id} onChange={event=>setId(event.target.value)}>{visiblePets.map(entry=>
@@ -64,7 +68,7 @@ export function PetGuide(){
     </>}
    </div>
    {pet?<>
-    <h3>{pet.name} · 效果倍率 ×{mult}{pet.rare?' · 稀有蛋（0.1×）':''}</h3>
+    <h3>{pet.name} · 效果倍率 ×{mult}{pet.rare?` · 稀有蛋（${petData.rareEggMultiplier}×）`:''}</h3>
     <p>
      {from?`由 ${from.name} 進化`:`蛋 ID #${pet.egg}`}
      {pet.accessory!==null?' · 飾品 ID #'+pet.accessory:''}

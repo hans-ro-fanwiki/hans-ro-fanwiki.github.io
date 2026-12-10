@@ -22,7 +22,7 @@ import {CombatGuide} from './CombatGuide';
 import {BalanceHistory} from './BalanceHistory';
 import {equipmentTier,equipmentVersionOptions,equipmentMatchesVersion,formatEquipmentTiers,parseTierFilter,TIER_FILTER_OPTIONS} from './tier';
 import type {GearTierOption} from './tier';
-import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED_PREVIEW,chapter4LapLootText,chapter4GearTierText,gearVersionKey,gearVersionLabel,gearVersionSuffix,raidGearDifficulty,stageEquipmentTiers,gearSetPieceEligible,isChapter4FestivalStage} from './equipment-difficulty';
+import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED_PREVIEW,CHAPTER5_LOOT,CHAPTER5_T10_TEXT,CHAPTER5_ENHANCED_TEXT,CHAPTER5_ENHANCED_PREVIEW,chapter4LapLootText,chapter4GearTierText,chapter5LapLootText,chapter5StageMechanics,gearVersionKey,gearVersionLabel,gearVersionSuffix,raidGearDifficulty,stageEquipmentTiers,gearSetPieceEligible,isChapter4FestivalStage} from './equipment-difficulty';
 import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {GS_CLASSES,equipmentBaseGs} from './equipment-gs';
@@ -617,7 +617,7 @@ function App(){
      {state.page==='items'&&(state.mode!=='stages'?<div className="cards-list">
        {equip.slice(0,visibleCount).map(entry=>{
         const versions='slot'in entry?listGearOptions(entry):[],chosen=versions[0],filteredVersion=state.raidDifficulty!=='all'||state.tier!=='all'||state.stageChapter!=='all';
-        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(versions.length===1?gearVersionSuffix(chosen):'・'+(raidGearDifficulty(chosen.difficulty)?.name??'普通副本')):state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
+        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(versions.length===1?gearVersionSuffix(chosen):'・'+(raidGearDifficulty(chosen.difficulty)?.name??'普通副本')):state.stageChapter==='5'&&versions.length===1?'・五章T'+chosen.tier:state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
         return <LootResult key={entry.id} entry={entry} rules={catalog.lapRules} lap={state.lap}
          onOpen={openDetail} gearPreview={filteredVersion&&chosen?gearVersionKey(chosen):undefined} source={sourceLine(entry)}
          tier={'slot'in entry?(filteredVersion&&versions.length?formatEquipmentTiers(versions)+(state.raidDifficulty!=='all'?'・'+(raidGearDifficulty(chosen?.difficulty)?.name??'普通'):''):equipmentTier(entry,stages).text):undefined}
@@ -899,7 +899,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
  return <div className="stage-accordion" aria-label="可收合關卡掉落">
   <div className="stage-filters"><div className="stage-chapter-picker" role="group" aria-label="選擇章節">
    <span className="filter-label">章節</span>
-   <div className="chips">{([['all','全部章節'],['4','第四章'],['3','第三章'],['2','第二章'],['1','第一章']] as [StageChapter,string][]).map(([value,label])=>
+   <div className="chips">{([['all','全部章節'],['5','第五章'],['4','第四章'],['3','第三章'],['2','第二章'],['1','第一章']] as [StageChapter,string][]).map(([value,label])=>
     <Chip key={value} active={stageChapter===value} onClick={()=>onChapterChange(value)}>{label}<span className="stage-chip-count">（{value==='all'?data.stages.length:data.stages.filter(stage=>String(stage.chapter)===value).length}）</span></Chip>)}</div>
   </div>
   <details className="stage-secondary">
@@ -914,7 +914,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
   </details></div>
   <div className="stage-view-toolbar"><span className="search-hint" role="status">目前顯示 {visible.length} 個關卡</span>{visible.length>0&&<div className="stage-expansion-actions"><button type="button" className="search-more" onClick={()=>setExpanded(new Set(visible.map(s=>s.id)))}>全部展開</button><button type="button" className="search-more" onClick={()=>setExpanded(new Set())}>全部收合</button></div>}</div>
   {chapterGroups.map(group=><section className="stage-chapter-section" aria-label={stageChapterLabels[group.chapter]+'關卡'} key={group.chapter}>
-   <div className="stage-chapter-heading"><h2>{stageChapterLabels[group.chapter]}</h2><span>{group.stages.length} 個關卡</span><small>{group.chapter===4?'Lv 96–99 · 四至六週目 T10':group.chapter===3?'Lv 95–99 · 六週目皆為 T8':group.chapter===2?'Lv 71–99 · 裝備 Tier 依週目 T6–T8':'依 HANS 實際關卡與週目資料'}</small></div>
+   <div className="stage-chapter-heading"><h2>{stageChapterLabels[group.chapter]}</h2><span>{group.stages.length} 個關卡</span><small>{group.chapter===5?'Lv 97–99 · 六週目皆為 T10（可升級 T10・第五章）':group.chapter===4?'Lv 96–99 · 四至六週目 T10':group.chapter===3?'Lv 95–99 · 六週目皆為 T8':group.chapter===2?'Lv 71–99 · 裝備 Tier 依週目 T6–T8':'依 HANS 實際關卡與週目資料'}</small></div>
    {group.stages.map(stage=>{
    const rows=rowsByStage.get(stage.id)??stageRows(data,stage.id).filter(row=>eligible(row,stage.id,query));
    const opened=expanded.has(stage.id);
@@ -928,7 +928,9 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      <p className="stage-lap-note">{stageLapInfo(stage,lap)?'第'+lap+'週目：'+stageTierLabel(stage,lap)+(stage.chapter===1?data.lapRules.suffix[lap-1]:'')+' 裝備'+(isChapter4FestivalStage(stage.id)?'；MVP 與闖入 Boss 掉落'+data.lapRules.suffix[lap-1]+'專屬節慶卡（伺服器擲骰寄信箱），通關另累積節慶點數至節慶司儀抽獎':'、'+data.lapRules.suffix[lap-1]+'卡片')+'。GS '+stageLapInfo(stage,lap)!.gs+' 為入場門檻；實際裝備品質、詞綴與精煉仍為隨機。':'此關卡沒有該週目的遠征設定，不能將下列掉落當作該週目可取得。'}</p>
      {stage.lapHp&&stage.lapDamage&&<p className="stage-lap-note">怪物 HP ×{stage.lapHp[lap-1]} · 傷害 ×{stage.lapDamage[lap-1]}</p>}
      {stage.chapter===4&&<p className="stage-lap-note">{chapter4LapLootText(lap,stage.id)}{!isChapter4FestivalStage(stage.id)&&lap>=5?' '+CHAPTER4_ENHANCED_TEXT:''} 客戶端未登錄固定通關裝備。</p>}
-     {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
+     {stage.chapter===5&&<p className="stage-lap-note">{chapter5LapLootText(lap,stage.id)} 客戶端未登錄固定通關裝備。</p>}
+     {stage.chapter===5&&chapter5StageMechanics(stage.id).map((line,idx)=><p className="stage-lap-note" key={idx}>{line}</p>)}
+     {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{stage.id==='c5_sograt'?'通過第四章六週目「'+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+'」且戰力達 13,000 以上（組隊時每位隊員皆須解鎖第五章）':isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
      {stage.duoBossIds&&<p className="stage-lap-note"><strong>雙頭目・{stage.duoName}</strong>：{stage.duoBossIds.map(id=>monsterMap.get(id)?.name??id).join(' ＋ ')} 同時登場。</p>}
      <FestivalNotes id={stage.id}/>
      <div className="stage-encounters">
@@ -974,12 +976,13 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
     </div>}
    </section>;
   })}
+   {group.chapter===5&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>第五章「沙之王朝」已於 V0.25.0 開放：需第四章六週目最後一關「生體工學研究所・最深處」通關且戰力 13,000 以上（組隊時全員須解鎖），各關門檻依所選週目為 13,000～16,600。第 3、4 關為雙頭目，雙王靠近時每秒各回 1.5% HP。{CHAPTER5_T10_TEXT}</p></details>}
    {group.chapter===4&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>第四章已開放：需第三章六週目通關且 GS 8,000 以上，各關門檻依所選週目顯示。{CHAPTER4_T10_TEXT} {CHAPTER4_ENHANCED_TEXT} {CHAPTER4_V0220_TEXT} {FESTIVAL_V0220_TEXT}</p></details>}
    {group.chapter===3&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>通過第二章五週目「尼芙菲姆原野」後解鎖第三章。四張地圖的入場 GS 依週目為 4500／4950／5400／5900／6450／7000。第三章 n 週目須先打倒 n−1 週目的第 4 關「達納托斯之塔」才會開啟（V0.18.0 公告；已在打高週目的玩家需回頭先打倒前一週目的第 4 關）。</p></details>}
    {group.chapter===2&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>帳號任一角色擊敗第一章三週目「迷宮森林・改²」的 MVP 後解鎖。第二章有獨立週目，組隊時所有隊員的帳號都須解鎖欲挑戰的週目。</p></details>}
   </section>)}
   {!visible.length&&<EmptyState>沒有符合條件的關卡</EmptyState>}
- {stageChapter==='all'&&<p className="stage-lap-note"><a href="?page=events#chapter-4">第四章・禁忌的實驗</a> · 圖鑑已收錄，實際開放以遊戲公告為準</p>}
+ {stageChapter==='all'&&<p className="stage-lap-note"><a href="?page=events#chapter-5">第五章・沙之王朝</a> · <a href="?page=events#chapter-4">第四章・禁忌的實驗</a> · 開放狀態與細項以遊戲公告為準</p>}
  </div>;
 }
 function EmptyState({children}:{children:React.ReactNode}){return <div className="empty-state">{children}</div>;}
@@ -989,6 +992,7 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
    <div className="route-top"><strong>{s.sourceType==='monsterDrop'?(s.verificationState!=='official'?'取得方式待確認':s.stageRefs.every(ref=>ref.boss)?'Boss 掉落':'怪物掉落'):SOURCES[s.sourceType]||s.sourceType}</strong></div>
   {s.detail&&<p className="source-detail">{s.detail}{Number.isInteger(s.sourceTier)?' · Tier '+s.sourceTier:''}</p>}
   {s.raidId&&<a className="raid-route" href={raidUrl(s.raidId)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>{raids.find(raid=>raid.id===s.raidId)?.name}<ChevronRight size={14}/></a>}
+  {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&stages.get(r.stageId)?.chapter===5)&&<p className="source-detail">{CHAPTER5_T10_TEXT}</p>}
   {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&stages.get(r.stageId)?.chapter===4)&&<p className="source-detail">{CHAPTER4_T10_TEXT} {CHAPTER4_ENHANCED_TEXT}</p>}
   {equipment&&s.sourceType==='raid'&&<p className="source-detail">普通至地獄Ⅳ擲骰版本；首通及兌換不帶難度。</p>}
   {s.monsterId&&<button onClick={()=>openDetail('monster',s.monsterId!)}><Target size={16}/><span>{sourceMonsterName(s,monsters)}</span><ChevronRight size={16}/></button>}
@@ -1044,7 +1048,8 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const tier=equipmentTier(item,stages),record=gearRecord(item);
  const options=equipmentVersionOptions(item,stages);
  const hasChapter4=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER4_LOOT.stages.includes(r.stageId)));
- const previews=hasChapter4?[...options,CHAPTER4_ENHANCED_PREVIEW]:options;
+ const hasChapter5=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER5_LOOT.stages.includes(r.stageId)));
+ const previews=[...options,...(hasChapter4?[CHAPTER4_ENHANCED_PREVIEW]:[]),...(hasChapter5?[CHAPTER5_ENHANCED_PREVIEW]:[])];
  const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||x.raid&&String(x.difficulty??0)===raidDifficulty));
  const first=(tierFilter!=='all'||raidDifficulty!=='all'?matching[0]:undefined)??equipmentVersionOptions(item,stages,lap)[0]??options[0];
  const [quality,setQuality]=useState(0);
@@ -1074,7 +1079,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
    <h3 className="sheet-section">固定專屬效果</h3>
    {fixed.length?<div className="bonus-list">{fixed.map((t,i)=><span key={i}>{t}</span>)}</div>:<p className="tier-note">{record?'無固定專屬詞條。':'尚未核實固定專屬詞條。'}</p>}
    {record?.fixed.length&& !option?<p className="tier-note">已確認詞條種類；數值依實際 Tier 而定。</p>:null}
-   {option?.enhanced&&<p className="stage-lap-note">{CHAPTER4_ENHANCED_TEXT} 此預覽依官方命名分支以副本品級（有效 Tier 11）及整件倍率估算；伺服器實際品級、額外詞綴種類和數值尚未核實，不列為已確認掉落。</p>}
+   {option?.enhanced&&<p className="stage-lap-note">{option.enhancedChapter===5?CHAPTER5_ENHANCED_TEXT:CHAPTER4_ENHANCED_TEXT} 此預覽依官方客戶端命名分支以副本品級（有效 Tier 11）及整件 ×1.08 倍率估算；伺服器實際附加之額外詞綴種類與數值為隨機生成。</p>}
    {difficulty&&<section className="stage-lap-note difficulty-affix-preview" aria-label="額外難度詞綴">
     <h3>額外難度詞綴</h3>
     <p className="difficulty-affix-version">{difficulty.name} · 整件 ×{difficulty.multiplier} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
@@ -1104,7 +1109,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
   </section>
   {item.fieldProvenance.name==='unknown'&&<p className="tier-note">HANS 已登錄此裝備。名稱及圖片索引待確認，目前以遊戲 ID 顯示。</p>}
   {item.jobs.length>0&&<><h3 className="sheet-section">可用職業</h3><div className="bonus-list">{rules.jobs.filter(job=>equipmentUsableBy(item,job.id)).map(job=><span key={job.id}>{job.name}</span>)}</div>{item.gender&&<p className="tier-note">此裝備另有性別限制（{item.gender==='m'?'男性':item.gender==='f'?'女性':item.gender}）。</p>}</>}
-  {(()=>{const owned=gearSets.sets.filter(set=>set.pieces.some(slot=>slot.some(piece=>piece.id===item.id)));return owned.length>0&&<><h3 className="sheet-section">所屬套裝</h3>{owned.map(set=><details className="combat-details gear-set" key={set.id}><summary>{set.name}<small>{set.tier?'T'+set.tier+' · ':''}{set.pieces.length} 件</small></summary><dl className="gear-set-bonuses">{set.bonuses.map(bonus=><div key={bonus.pieces}><dt>{bonus.pieces} 件</dt><dd>{bonus.effects.join('、')}</dd></div>)}</dl><p className="tier-note">{option?(gearSetPieceEligible(set,item.id,option)?'此版本符合套裝計件條件。':'此版本未達套裝最低 Tier。'):'請先選擇裝備版本。'} 難度不改變套裝計件或套裝加成。<a href="?page=sets">看完整成員與取得方式</a></p></details>)}</>;})()}
+  {(()=>{const owned=gearSets.sets.filter(set=>set.pieces.some(slot=>slot.some(piece=>piece.id===item.id)));return owned.length>0&&<><h3 className="sheet-section">所屬套裝</h3>{owned.map(set=>{const needT11='needT11'in set&&Boolean(set.needT11);return <details className="combat-details gear-set" key={set.id}><summary>{set.name}<small>{needT11?'限 T10・第五章 · ':set.tier?'T'+set.tier+' · ':''}{set.pieces.length} 件</small></summary><dl className="gear-set-bonuses">{set.bonuses.map(bonus=><div key={bonus.pieces}><dt>{bonus.pieces} 件</dt><dd>{bonus.effects.join('、')}</dd></div>)}</dl><p className="tier-note">{option?(gearSetPieceEligible(set,item.id,option)?'此版本符合套裝計件條件。':needT11?'此版本不符合套裝條件（需選擇「T10・第五章」精良品）。':'此版本未達套裝最低 Tier。'):'請先選擇裝備版本。'} 難度不改變套裝計件或套裝加成。<a href="?page=sets">看完整成員與取得方式</a></p></details>;})}</>;})()}
   <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?option.difficulty??0:undefined}/>
  </>;
 }

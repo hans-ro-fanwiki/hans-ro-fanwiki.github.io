@@ -207,10 +207,10 @@ export function CosmeticsGuide() {
         <summary>職業外觀切換與進階外觀（12/10 新增）</summary>
         <ul className="combat-key-points">
           <li><strong>同系切換</strong>：二轉與三轉角色可在角色面板「外觀」分頁切換為同系列一轉或二轉的外觀。</li>
-          <li><strong>進階三轉外觀（{looks.length} 種）</strong>：三轉角色且轉生達 {update20261210.advancedThirdJob.lookRebirthRequired} 次以上解鎖；進階外觀不支援染色，僅改變外觀不影響能力。</li>
+          <li><strong>進階三轉外觀（{looks.length} 種）</strong>：三轉（含超級初心者）且轉生達 {update20261210.advancedThirdJob.lookRebirthRequired} 次以上解鎖；V0.25.0 擴增拳皇、獵靈士、影狼／朧、叛亂者、超級初心者 6 種進階外觀，並可在外觀頁花遠征勳章 800 個染色，僅改變外觀不影響能力。</li>
           <li><strong>外觀收藏規則</strong>：上／中／下頭可選裝備、隱藏或已收藏造型，並提供 3 組自訂預設組（按角色儲存）；外觀收藏本身為帳號共用。</li>
         </ul>
-        <div className="bonus-list" aria-label="13 種進階外觀列表">
+        <div className="bonus-list" aria-label={`${looks.length} 種進階外觀列表`}>
           {looks.map(look => (
             <span key={look.id}>{look.zh}（{look.en}）</span>
           ))}

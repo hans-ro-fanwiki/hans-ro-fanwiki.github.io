@@ -1,4 +1,4 @@
-import {CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT} from './equipment-difficulty';
+import {CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER5_T10_TEXT} from './equipment-difficulty';
 import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
 
 export const gameSite='https://ro.hans-webgametw.com/';
@@ -29,6 +29,13 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
  const Wrap=standalone?'div':'details';
  return <Wrap className="stage-lap-note">
   {!standalone&&<summary>世界王與其他活動</summary>}
+  <section aria-labelledby="chapter-5">
+   <h3 id="chapter-5">第五章・沙之王朝（V0.25.0）</h3>
+   <p><strong>12/10 V0.25.0 第五章已開放。</strong>共 4 張地圖（索格拉特沙漠、螞蟻地獄、人面獅身像、次元裂縫），其中第 3、4 關為雙頭目（雙王靠近時每秒各回 1.5% HP），次元裂縫約 8:00 出現闖入 Boss 魔王莫洛克。需通關第四章六週目「生體工學研究所・最深處」且戰力達 13,000 以上（六週目門檻 13,000～16,600）。</p>
+   <p>{CHAPTER5_T10_TEXT}</p>
+   <p>新增 17 張卡片（含 7 張王卡與【魔王之軀】套裝）、8 件新裝備、4 隻新寵物（泥人、黑蟻、帕莎納、半龍人）。<a href="?page=stages&ch=5">查看第五章關卡及掉落圖鑑</a> · <a href="?page=sets">查看沙之王朝套裝</a></p>
+   <p><strong>第四章英雄模式（V0.25.0 預告陸續開放）</strong>：第四章各關可切換「英雄／英雄改+1／英雄改+2」三級，怪物較少但更強、王招式增加、復活次數有限；每日保底 1 件 T11 級裝備，四關全通可獲專屬時裝與稱號，並設通關時間排行榜。開放時間與實際數值以伺服器即時狀態為準。</p>
+  </section>
   <section aria-labelledby="chapter-4">
    <h3 id="chapter-4">第四章・禁忌的實驗</h3>
    <p><strong>12/5 第四章已開放。</strong> V0.21.0 更新第四章卡片、裝備與戰力門檻。{CHAPTER4_T10_TEXT} {CHAPTER4_ENHANCED_TEXT}</p>

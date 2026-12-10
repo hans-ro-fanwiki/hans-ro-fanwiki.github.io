@@ -1101,6 +1101,118 @@
       ]
     },
     {
+      "id": "sandman",
+      "name": "泥人",
+      "egg": 9908,
+      "accessory": null,
+      "from": null,
+      "rare": false,
+      "stages": [
+        {
+          "id": "c5_sograt",
+          "name": "索格拉特沙漠・沙暴"
+        }
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.04
+        },
+        {
+          "stat": "armor",
+          "value": 2
+        },
+        {
+          "stat": "vit",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "vitata",
+      "name": "黑蟻",
+      "egg": 9909,
+      "accessory": null,
+      "from": null,
+      "rare": false,
+      "stages": [
+        {
+          "id": "c5_anthell",
+          "name": "螞蟻地獄・女王巢穴"
+        }
+      ],
+      "effects": [
+        {
+          "stat": "regen",
+          "value": 0.6
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.03
+        },
+        {
+          "stat": "vit",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pasana",
+      "name": "帕莎納",
+      "egg": 9910,
+      "accessory": null,
+      "from": null,
+      "rare": false,
+      "stages": [
+        {
+          "id": "c5_sphinx",
+          "name": "人面獅身像・王之試煉"
+        }
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.03
+        },
+        {
+          "stat": "critChance",
+          "value": 0.03
+        },
+        {
+          "stat": "str",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "mutant_dragonoid",
+      "name": "半龍人",
+      "egg": 9911,
+      "accessory": null,
+      "from": null,
+      "rare": false,
+      "stages": [
+        {
+          "id": "c5_rift",
+          "name": "次元裂縫・魔王甦醒"
+        }
+      ],
+      "effects": [
+        {
+          "stat": "castHaste",
+          "value": 0.1
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.02
+        },
+        {
+          "stat": "int",
+          "value": 3
+        }
+      ]
+    },
+    {
       "id": "baphomet_jr",
       "name": "小巴風特",
       "egg": 9024,

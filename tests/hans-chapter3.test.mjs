@@ -31,7 +31,7 @@ test('Chapter 3 has three complete stage pools, six T8 gates and equipment rever
 });
 
 test('47 special ability tables, trigger and effect searches, and all seven pair previews',()=>{
- assert.equal(Object.keys(cardAbilities).length,47);
+ assert.equal(Object.keys(cardAbilities).length,54);
  for(const [id,ability] of Object.entries(cardAbilities)){
   assert.equal(ability.levels.length,22);
   for(let level=1;level<=7;level++)
@@ -42,7 +42,7 @@ test('47 special ability tables, trigger and effect searches, and all seven pair
  }
  assert.ok(entryMatches(catalog.cards.find(card=>card.id===4490),'','trigger:dodge'));
  assert.ok(!entryMatches(catalog.cards.find(card=>card.id===4490),'','trigger:cast'));
- assert.deepEqual(cardSets.map(set=>[set.sealed,set.partner]),[[4490,4263],[4485,4407],[4487,4430],[4367,4365],[4488,4399],[4993,4992],[4995,4994]]);
+ assert.deepEqual(cardSets.map(set=>[set.sealed,set.partner]),[[4490,4263],[4485,4407],[4487,4430],[4367,4365],[4488,4399],[4993,4992],[4995,4994],[4991,4989]]);
  assert.match(cardSetEffect(4490,1),/5 個目標.+15%/);
  assert.match(cardSetEffect(4485,6),/7 秒.+52.5%/);
  assert.match(cardSetEffect(4487,1),/80%.+25%/);
@@ -50,7 +50,7 @@ test('47 special ability tables, trigger and effect searches, and all seven pair
 });
 
 test('pet modifiers multiply and evolved entries reference a registered parent',()=>{
- assert.equal(petData.pets.length,52);
+ assert.equal(petData.pets.length,56);
  assert.deepEqual(petData.lapMultipliers,[1,1.25,1.5,1.75,2,2.25]);
  assert.equal(petMultiplier(6,910,true),3.375);
  assert.equal(petMultiplier(2,750,false),.9375);

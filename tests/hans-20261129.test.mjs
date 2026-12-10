@@ -5,7 +5,7 @@ import {tradeFeeEstimate} from '../src/trade-calculators.ts';
 import {groupLayers,mergeLevel} from '../src/monster-merge.ts';
 import balance from '../public/data/balance.json' with {type:'json'};
 import officialMvp from '../src/data/hans-mvp-descriptions.json' with {type:'json'};
-import sourceAudit from '../docs/HANS_V20261210_C4F_SOURCE.json' with {type:'json'};
+import sourceAudit from '../docs/HANS_CHAPTER5_SOURCE.json' with {type:'json'};
 import {cardAbilityDetails,cardAbilityText} from '../src/card-abilities.ts';
 
 test('HANS 0.17.3 merge thresholds cap at fifth layer',()=>{
@@ -33,22 +33,23 @@ test('trading fee derives only from player supplied rate, integer-ceil',()=>{
  assert.throws(()=>tradeFeeEstimate(10000,-.1),RangeError);
 });
 test('new balance records cover the official releases with no fake skill diffs',()=>{
- assert.equal(balance.releases[0].version,'0.24.0');
- assert.equal(balance.releases[1].version,'0.23.1');
- assert.equal(balance.releases[2].version,'0.22.1');
- assert.equal(balance.releases[3].version,'0.22.0');
- assert.equal(balance.releases[4].version,'0.21.0');
- assert.deepEqual(balance.releases.slice(5,20).map(r=>r.version),['0.20.0','0.19.2','0.19.1','0.19.0','0.18.9','0.18.8','0.18.7','0.18.6','0.18.5','0.18.4','0.18.3','0.18.2','0.18.1','0.18.0','0.17.4']);
- assert.ok(balance.releases.slice(3,18).every(r=>r.changes.length===0&&r.families.length===0));
- assert.ok(balance.releases.slice(19,23).every(r=>r.changes.length===0&&r.families.length===0));
+ assert.equal(balance.releases[0].version,'0.25.0');
+ assert.equal(balance.releases[1].version,'0.24.0');
+ assert.equal(balance.releases[2].version,'0.23.1');
+ assert.equal(balance.releases[3].version,'0.22.1');
+ assert.equal(balance.releases[4].version,'0.22.0');
+ assert.equal(balance.releases[5].version,'0.21.0');
+ assert.deepEqual(balance.releases.slice(6,21).map(r=>r.version),['0.20.0','0.19.2','0.19.1','0.19.0','0.18.9','0.18.8','0.18.7','0.18.6','0.18.5','0.18.4','0.18.3','0.18.2','0.18.1','0.18.0','0.17.4']);
+ assert.ok(balance.releases.slice(4,19).every(r=>r.changes.length===0&&r.families.length===0));
+ assert.ok(balance.releases.slice(20,24).every(r=>r.changes.length===0&&r.families.length===0));
  const latest=balance.releases.find(r=>r.version==='0.18.0');
  assert.ok(latest.pending.length>=1&&latest.pending.every(item=>typeof item==='string'&&item.length>10));
  assert.ok(latest.families.flatMap(f=>f.jobs).filter(job=>job.layers).length>=30);
 });
-test('audited 47 MVP/special cards retain all 1034 Chinese descriptions',()=>{
- assert.equal(officialMvp.version,'0.24.0');
+test('audited 54 MVP/special cards retain all 1188 Chinese descriptions',()=>{
+ assert.equal(officialMvp.version,'0.25.0');
  assert.equal(officialMvp.soulSha256,sourceAudit.soul.sha256);
- assert.equal(Object.keys(officialMvp.descriptions).length,47);
+ assert.equal(Object.keys(officialMvp.descriptions).length,54);
  for(const [id,levels] of Object.entries(officialMvp.descriptions)){
   assert.equal(levels.length,22,id);
   for(const content of levels){
@@ -57,8 +58,8 @@ test('audited 47 MVP/special cards retain all 1034 Chinese descriptions',()=>{
   }
  }
 });
-test('47 card ability variants plus Poring openingSkill remain complete',()=>{
- assert.equal(Object.keys(cardAbilityDetails).length,48);
+test('54 card ability variants plus Poring openingSkill remain complete',()=>{
+ assert.equal(Object.keys(cardAbilityDetails).length,55);
  for(const id of Object.keys(cardAbilityDetails))for(let level=1;level<=22;level++)
   assert.doesNotMatch(cardAbilityText(Number(id),level),/undefined|NaN/);
 });

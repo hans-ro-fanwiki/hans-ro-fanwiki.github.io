@@ -86,6 +86,36 @@
         "id": "creator",
         "zh": "創造者",
         "en": "Creator"
+      },
+      {
+        "id": "star_gladiator_union",
+        "zh": "拳皇・聖鬥",
+        "en": "Star Emperor (Union)"
+      },
+      {
+        "id": "soul_reaper_adv",
+        "zh": "獵靈士・冥紫",
+        "en": "Soul Reaper (Dusk)"
+      },
+      {
+        "id": "kagerou_adv",
+        "zh": "影狼・赤",
+        "en": "Kagerou (Crimson)"
+      },
+      {
+        "id": "oboro_adv",
+        "zh": "朧・赤",
+        "en": "Oboro (Crimson)"
+      },
+      {
+        "id": "rebellion_adv",
+        "zh": "叛亂者・黑",
+        "en": "Rebellion (Black)"
+      },
+      {
+        "id": "super_novice_adv",
+        "zh": "超級初心者・金",
+        "en": "Super Novice (Gold)"
       }
     ],
     "entries": [

@@ -5,10 +5,11 @@ import {intruderTime,intruderLabel} from '../src/stage-intruder.ts';
 test('every catalog stage with an intruder boss has a scheduled time',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
  const stages=catalog.stages.filter(s=>s.intruderBossId);
- assert.equal(stages.length,11);
+ assert.equal(stages.length,12);
  assert.equal(intruderTime('c4_biolab3'),'8:00');
  assert.equal(intruderTime('c4f_dongzhi'),'8:00');
  assert.equal(intruderTime('c4f_newyear'),'8:00');
+ assert.equal(intruderTime('c5_rift'),'8:00');
  for(const s of stages)assert.ok(intruderTime(s.id),s.id);
  assert.equal(intruderTime('xmas'),'7:10');
  assert.equal(intruderLabel('c3_gefenia'),'闖入 Boss（約 8:00 出現）');
