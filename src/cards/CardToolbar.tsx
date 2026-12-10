@@ -20,7 +20,7 @@ function CardKindFilter({filters,onChange}:{filters:CardQuickFilters;onChange:(p
 }
 export function MissingDataPanel({reportHref}:{reportHref:string}){
  const gaps:ReadonlyArray<readonly [string,string]>=[
-  ['俄塞里斯卡片 改⁵＋2～＋5 的 GS','只有改⁵＋1（240 GS）有遊戲實測。'],
+  ['俄塞里斯卡片 改⁵＋3～＋5 的 GS','只有改⁵＋1（240 GS）與＋2（330 GS）有玩家實測。'],
   ['副本卡＋1～＋5 的遊戲實測','普通副本卡的 GS 為試算，只核對過一例；惡夢以上能否合成＋N 未證實。'],
   ['扣血卡高等級（如闇●騎士領主 賽依連卡片 改⁵＋5）','最大 HP 減幅放大後超過 100%，遊戲怎麼顯示、怎麼算 GS 還不清楚。'],
   ['卡片 GS 換算','屬試算，尚未和遊戲面板逐張比對。'],

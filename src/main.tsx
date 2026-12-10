@@ -62,6 +62,7 @@ import {defaultCardQuick,loadCardQuick,saveCardQuick,readCardQuick,writeCardQuic
 import type {CardQuickFilters,CardQuickMode} from './card-quick-filters';
 
 import {CardDetail} from './cards/CardDetail';
+import {CardImageZoom} from './cards/CardImageZoom';
 import {CardToolbar,MissingDataPanel} from './cards/CardToolbar';
 import {CardList,CardWorkbench,cardRowKey} from './cards/CardWorkbench';
 import type {CardRow} from './cards/CardWorkbench';
@@ -183,10 +184,12 @@ function Artwork({kind,entity,large=false}:{kind:Kind;entity?:Equipment|Card|Mon
  const frame=null as Monster['spriteFrame']|null;
  const edge=large?112:58;
  const scale=frame?Math.min((edge-8)/frame.width,(edge-8)/frame.height,large?1.5:1):1;
+ const onImageError=()=>setImageUrl(imageUrl===initial&&backup!==initial?backup:null);
  return <span className={'art '+kind+(large?' large':'')}>
-  {imageUrl?<img loading={large?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" src={imageUrl} alt={entity?.name||'裝備圖片'}
+  {imageUrl&&kind==='card'&&large?<CardImageZoom src={imageUrl} alt={entity?.name||'卡片圖片'} onError={onImageError}/>
+  :imageUrl?<img loading={large?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" src={imageUrl} alt={entity?.name||'裝備圖片'}
    className={kind==='card'?'card-image':kind==='monster'?'art-image':item?.image?.officialPath?.endsWith('_art.png')?'art-image':'art-icon-image'}
-   onError={()=>setImageUrl(imageUrl===initial&&backup!==initial?backup:null)}/>
+   onError={onImageError}/>
   :frame&&/^sprites\/[\w-]+\.png$/.test(frame.url)?<span className="sprite-frame" role="img" aria-label={monster?.name||'怪物'}
    style={{width:frame.width*scale,height:frame.height*scale,
     backgroundImage:`url("${ASSET_ROOT+frame.url}")`,backgroundSize:`${frame.sheetWidth*scale}px ${frame.sheetHeight*scale}px`,
