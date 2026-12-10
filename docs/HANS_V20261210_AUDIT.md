@@ -20,6 +20,7 @@
 ```powershell
 node scripts/import-hans-20261210.cjs
 node scripts/import-hans-20261210-c4f.cjs
+node scripts/import-hans-v0251-hero.cjs
 node scripts/build-hans-balance.cjs --latest-only
 npm run typecheck
 npm test
