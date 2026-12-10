@@ -116,6 +116,24 @@ function SkillDetail({skill,reviewedAt,jobs}:{skill:Skill;reviewedAt:string;jobs
  </div>;
 }
 
+// 進階三轉的招牌技能多半是一、二轉技能，在三轉分頁看不到，所以依職業路線另外列出。
+function AdvancedThirdSummary({job,skills,onOpen}:{job:SkillJob;skills:{id:string;rank:string}[];onOpen:(id:string)=>void}){
+ const adv=hans1210.advancedThirdJob;
+ const entry=adv.entries.find(item=>item.jobId===job.id);
+ if(!entry&&!adv.excludedThirdJobs.includes(job.id))return null;
+ return <section className="sk-advanced" aria-label={job.name+'的進階三轉加強'}>
+  <strong>進階三轉（三轉且轉生 {adv.rebirthRequired} 次）加強了什麼</strong>
+  {entry?entry.skills.map(item=>{
+   const rank=skills.find(skill=>skill.id===item.id)?.rank;
+   return <button type="button" key={item.id} onClick={()=>onOpen(item.id)}>
+    <b>{item.name}</b>{rank?<small>{rank}技能</small>:null}
+    <span>一般遠征 ×{item.expedition} · 團本 ×{item.raid}</span>
+   </button>;
+  }):<p>{job.name}沒有招牌技能增幅，只能解鎖轉生職外觀。</p>}
+  <p className="sk-source-note">{entry?'PvP 不適用。':''}<a href="?page=events#advanced-third">進階三轉說明</a></p>
+ </section>;
+}
+
 interface SkillGroup {id:string;name:string;rank:number|null;skills:Skill[]}
 export function SkillsEncyclopedia({jobId,rank,query,selectedId,onChange}:Props){
  const [data,setData]=useState<SkillCatalog|null>(null);
@@ -205,6 +223,8 @@ export function SkillsEncyclopedia({jobId,rank,query,selectedId,onChange}:Props)
    {selectedRoute&&!searching&&<p className="sk-result-count" aria-live="polite">符合 {total} 筆技能 · {groups.length} 個轉職階段</p>}
    {selectedRoute?.base.id==='super_novice'&&!searching&&<p className="sk-source-note">超級初心者除以下 2 招專屬技能外，對局中可學習六大一轉職業（劍士、魔法師、弓箭手、服事、盜賊、商人）共 48 招基本技能；一轉主動技能升級固定為傷害 +25%、一轉被動技能鎖定不升級。每多帶一種不同一轉職業的技能，全傷害 +5%（最多 6 種 +30%）、破格一擊傷害 +8%（最多 +48%）。</p>}
    {searching&&<p className="sk-result-count" aria-live="polite">搜尋到 {total} 種技能{rank!==0?' · '+RANK_LABELS[rank]:''}</p>}
+   {selectedRoute?.third&&!searching&&<AdvancedThirdSummary job={selectedRoute.third} onOpen={id=>onChange({skillId:id,skillRank:0},false)}
+    skills={selectedRoute.jobs.flatMap(job=>job.skills.map(id=>({id,rank:job.rank?RANK_LABELS[job.rank]:''})))}/>}
    {groups.length?<div className="sk-groups">
     {groups.map(group=><section className="sk-group" key={group.id} aria-label={group.name+'技能'}>
      <header className="sk-group-title"><div><strong>{group.name}</strong>{group.rank!==null&&<small>{RANK_LABELS[group.rank]}</small>}</div><span>{group.skills.length} 技能</span></header>
