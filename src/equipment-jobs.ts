@@ -71,6 +71,10 @@ export const EQUIPMENT_JOB_FAMILIES:readonly EquipmentJobFamily[]=[
   id:'gunslinger',label:'神槍手',short:'神槍手系',
   branches:[{id:'gunslinger',label:'神槍手系',note:'含反叛者',covers:['gunslinger','rebellion','rebellion_rank3']}],
  },
+ {
+  id:'super_novice',label:'超初',short:'超級初心者',
+  branches:[{id:'super_novice',label:'超級初心者',note:'六大一轉防具＋短劍・單手劍・斧・鈍器・法杖',covers:['super_novice']}],
+ },
 ];
 
 const JOB_LOOKUP=new Map<string,{family:EquipmentJobFamily;branch:EquipmentJobBranch}>();

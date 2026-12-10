@@ -1,6 +1,33 @@
 {
-  "dropFix": {"version": "0.19.1", "date": "2026-12-03", "directory": "hans-20261203", "soul": {"file": "soul_linker-DllBVIRO.hz84c9b7bd.js", "sha256": "d06d58b92b886a796e88b370885498fd49e942d1e8d3b0549d6dad3f82f5c8d4"}, "itemIds": [2536, 2645, 2647, 2683, 5142, 5420]},
-  "cardFix": {"version": "0.22.x", "date": "2026-12-07", "directory": "hans-20261207", "soul": {"file": "soul_linker-DllBVIRO.hz850be868.js", "sha256": "73b3615396f38b10631fdc7cc0ed7f49e2cc0ae74a38790a609342be288fd948"}, "cardIds": [4988]},
+  "dropFix": {
+    "version": "0.19.1",
+    "date": "2026-12-03",
+    "directory": "hans-20261203",
+    "soul": {
+      "file": "soul_linker-DllBVIRO.hz84c9b7bd.js",
+      "sha256": "d06d58b92b886a796e88b370885498fd49e942d1e8d3b0549d6dad3f82f5c8d4"
+    },
+    "itemIds": [
+      2536,
+      2645,
+      2647,
+      2683,
+      5142,
+      5420
+    ]
+  },
+  "cardFix": {
+    "version": "0.22.x",
+    "date": "2026-12-07",
+    "directory": "hans-20261207",
+    "soul": {
+      "file": "soul_linker-DllBVIRO.hz850be868.js",
+      "sha256": "73b3615396f38b10631fdc7cc0ed7f49e2cc0ae74a38790a609342be288fd948"
+    },
+    "cardIds": [
+      4988
+    ]
+  },
   "reviewedAt": "2026-11-22",
   "server": "hans",
   "hans": {
@@ -57,60 +84,47 @@
     "scope": "RO_JOBMULT.S target-specific multiplier; separate from the overall M table and the skill base damage."
   },
   "skillsSoul": {
-    "file": "soul_linker-DllBVIRO.hz9dfdf186.js",
-    "sha256": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
-    "date": "2026-11-30",
-    "version": "0.18.0",
-    "directory": "hans-20261130"
+    "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+    "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+    "date": "2026-12-10",
+    "version": "0.24.0",
+    "directory": "hans-20261210"
   },
   "mechanicsLatest": {
-    "date": "2026-11-30",
-    "version": "0.18.0",
-    "directory": "hans-20261130c",
-    "preMaintenance": {
-      "directory": "hans-20261130",
-      "main": "5ab94f13ee33c5300c548c6820833adcbb979a29e4a05e409d0cce424c2f3cc5",
-      "soul": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f"
-    },
-    "note": "11/30 夜間（遊戲內 V0.18.1）：卡片合成 ・改⁵+N、個人副本、打孔、補償卡、卡片擲骰 +40；22:00 版之後再更新：背包／倉庫篩選與格子標記、雲端存檔合併。",
+    "date": "2026-12-10",
+    "version": "0.24.0",
+    "directory": "hans-20261210",
+    "note": "2026-12-10 更新：超級初心者、進階三轉、第四章節慶關卡冬至／新年、T10 勇士十字巨劍、8 隻新寵物、卡片回收員四章卡、節慶卡 +N、卡崙 +5、二～四章大王成就頭飾與無限之塔 800 層燦爛太陽。",
     "main": {
-      "file": "main-BNOcv2PN.hzc35de934.js",
-      "sha256": "806c911ab71b1ffcbd962d561bec54887c21a9ff78d5df19c38f2fc30e2afce5"
+      "file": "main-BNOcv2PN.hz4ee259f8.js",
+      "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
     },
     "soul": {
-      "file": "soul_linker-DllBVIRO.hzdd1eb156.js",
-      "sha256": "70392f687498b9647404f5285a5701aece2ee37720de4c0922b1bc65c8df673d"
+      "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+      "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
     },
     "manifest": {
       "file": "manifest.json",
-      "directory": "hans-20261130",
-      "sha256": "bc64997cf4cf210349caa8303dde55f3acde2df6d125ae55d60e62c121b90577"
+      "sha256": "822b2b3ef3cfce62a38738e9e25f965b3d6e2327b4ae04c79655c71ca7e03953"
     },
-    "scope": "V0.17.4–V0.18.0：第三章第 4 關（達納托斯）、15 隻怪、16 件裝備、15 張卡（含 4399／4488 特殊能力與套裝）、靜止回血屬性；catalog、卡片與經驗以此快照匯入。副本入場費、平衡覆寫層、機制頁文字另列待驗證，詳見更新比對報告。",
+    "scope": "2026-12-10 全站同步：catalog、技能、天賦、寵物、平衡公告、外觀成就、四章節慶與經驗資料。",
     "previous": {
-      "date": "2026-11-29",
-      "version": "0.17.3",
-      "directory": "hans-20261129-audit",
+      "date": "2026-12-10",
+      "version": "2026-12-10",
+      "directory": "hans-20261210",
       "main": {
-        "file": "main-BNOcv2PN.hz4e1846fb.js",
-        "sha256": "de63fbad96ecefba5f83c11f15c06d08e442dee741e0d801c6ac6e461255d766"
+        "file": "main-BNOcv2PN.hz10c44420.js",
+        "sha256": "6a41909c701bb829929b3c6af0d3e5b0f6fea342e4173296501213784af707f9"
       },
       "soul": {
-        "file": "soul_linker-DllBVIRO.hz10d7743d.js",
-        "sha256": "bc57a80dbd288ca7122c598157a86f9c158b84e2d43eef0f31aa679a5dbdf5b0"
+        "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+        "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
       },
       "manifest": {
         "file": "manifest.json",
-        "directory": "hans-20261127-loot",
-        "sha256": "cb7c9a1af03f7d3461ae9ebb724bace6a67ff5d4c3aab1b7ff05fe018116a8b8"
+        "sha256": "822b2b3ef3cfce62a38738e9e25f965b3d6e2327b4ae04c79655c71ca7e03953"
       },
-      "scope": "V0.17.1–V0.17.3 mechanics, recycler announcements, party eligibility, heal, loot caps, monster merging, discovery label; catalog and skill numeric baselines stay independently pinned pending full import."
-    },
-    "eveningMaintenance": {
-      "directory": "hans-20261130b",
-      "main": "568557fa383197f8ca1e45e1da4dc8e62daecec39296cc52c62b01cd6e74bbf0",
-      "soul": "5e488d1a2c3a80d935422fa88a6c3230619cd861de8cdf64c08b8d91bc0909fd",
-      "note": "11/30 維修後（白天）版本"
+      "scope": "2026-12-10 全站同步：catalog、技能、天賦、寵物、平衡公告、外觀成就、四章節慶與經驗資料。"
     }
   },
   "snapshotDirectory": "evidence/hans-20261122",
@@ -160,6 +174,20 @@
       "date": "2026-11-27",
       "version": "0.16.0",
       "directory": "hans-20261127"
+    },
+    {
+      "file": "soul_linker-DllBVIRO.hz9dfdf186.js",
+      "sha256": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
+      "date": "2026-11-30",
+      "version": "0.18.0",
+      "directory": "hans-20261130"
+    },
+    {
+      "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+      "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+      "date": "2026-12-10",
+      "version": "2026-12-10",
+      "directory": "hans-20261210"
     }
   ],
   "gearSetsLatest": {

@@ -376,5 +376,138 @@
     "chapter4GearLinks": 224,
     "raidLinks": 487,
     "sets": 16
+  },
+  "festStages": [
+    "c4f_dongzhi",
+    "c4f_newyear"
+  ],
+  "gates": {
+    "c4_juperos": [
+      8000,
+      8600,
+      9200,
+      9800,
+      10400,
+      11000
+    ],
+    "c4_kiel": [
+      8150,
+      8750,
+      9400,
+      10000,
+      10600,
+      11200
+    ],
+    "c4_biolab": [
+      8300,
+      8950,
+      9550,
+      10200,
+      10800,
+      11450
+    ],
+    "c4_biolab3": [
+      8500,
+      9100,
+      9750,
+      10400,
+      11000,
+      11650
+    ],
+    "c4f_dongzhi": [
+      12750,
+      13650,
+      14650,
+      15600,
+      16500,
+      17500
+    ],
+    "c4f_newyear": [
+      12750,
+      13650,
+      14650,
+      15600,
+      16500,
+      17500
+    ]
+  },
+  "festivalLoot": [
+    {
+      "lap": 1,
+      "tier": 9,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.55,
+        "legendary": 0.2
+      }
+    },
+    {
+      "lap": 2,
+      "tier": 9,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.58,
+        "legendary": 0.21
+      }
+    },
+    {
+      "lap": 3,
+      "tier": 9,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.61,
+        "legendary": 0.22
+      }
+    },
+    {
+      "lap": 4,
+      "tier": 10,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.64,
+        "legendary": 0.23
+      }
+    },
+    {
+      "lap": 5,
+      "tier": 10,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.67,
+        "legendary": 0.24
+      }
+    },
+    {
+      "lap": 6,
+      "tier": 10,
+      "t10": null,
+      "enhanced": null,
+      "quality": {
+        "rolls": 2,
+        "upgrade": 0.7,
+        "legendary": 0.25
+      }
+    }
+  ],
+  "festivalSource": {
+    "date": "2026-12-10",
+    "main": {
+      "file": "main-BNOcv2PN.hz4ee259f8.js",
+      "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
+    },
+    "soul": {
+      "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+      "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
+    }
   }
 }

@@ -20,15 +20,21 @@ export function stageEquipmentTiers(stage:Stage,lap?:number):number[]{
  if(CHAPTER4_LOOT.stages.includes(stage.id)&&(lap===undefined?CHAPTER4_LOOT.loot.some(x=>x.t10):CHAPTER4_LOOT.loot[lap-1]?.t10))tiers.push(10);
  return [...new Set(tiers)].sort((a,b)=>a-b);
 }
-export const CHAPTER4_T10_TEXT='一週目 T9；二、三週目 T9 裝備分別有 1%、3% 升為 T10（每場／每日各最多 1 件）；四至六週目全部 T10。節慶司儀抽獎一至三週目 T9、四至六週目 T10。';
-export function chapter4LapLootText(lap:number):string{
+export const CHAPTER4_FESTIVAL_STAGES:readonly string[]=(CHAPTER4_LIVE as {festStages?:string[]}).festStages??['c4f_dongzhi','c4f_newyear'];
+export const isChapter4FestivalStage=(stageId:string)=>CHAPTER4_FESTIVAL_STAGES.includes(stageId);
+export const CHAPTER4_T10_TEXT='一週目 T9；二、三週目 T9 裝備分別有 1%、3% 升為 T10（每場／每日各最多 1 件）；四至六週目全部 T10。第四章節慶關卡（冬至、新年）一至三週目純 T9、四至六週目純 T10（無升階與強化版），怪物不掉卡、改累積獨立節慶點數。節慶司儀抽獎一至三週目 T9、四至六週目 T10。';
+export function chapter4LapLootText(lap:number,stageId?:string):string{
  const r=CHAPTER4_LOOT.loot[lap-1];if(!r)return '';
+ if(stageId&&isChapter4FestivalStage(stageId)){
+  const tier=lap<=3?9:10;
+  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器以帳號最強角色計算；怪物不掉卡片，通關累積獨立節慶點數至節慶司儀抽獎）。品質：擲 '+r.q.rolls+' 次，每次 '+percent(r.q.up)+' 升級，史詩 '+percent(r.q.leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+CHAPTER4_LOOT.count.c4_juperos[lap-1]+'。';
+ }
  return '掉落 T'+r.tier+(r.t10?'，每件 '+percent(r.t10.p)+' 升為 T10（每場／日各最多 '+r.t10.perRun+'／'+r.t10.perDay+' 件）':'')+'。品質：擲 '+r.q.rolls+' 次，每次 '+percent(r.q.up)+' 升級，史詩 '+percent(r.q.leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+CHAPTER4_LOOT.count.c4_juperos[lap-1]+'。';
 }
 export function chapter4GearTierText(stage:Stage,lap:number,filter:string):string{
  const tiers=stageEquipmentTiers(stage,lap).filter(t=>filter==='all'||String(t)===filter);
- const p=CHAPTER4_LOOT.loot[lap-1]?.t10?.p;
- return '四章 '+tiers.map(t=>'T'+t+(t===10&&p?'（'+percent(p)+'）':'')).join('／');
+ const p=isChapter4FestivalStage(stage.id)?undefined:CHAPTER4_LOOT.loot[lap-1]?.t10?.p;
+ return (isChapter4FestivalStage(stage.id)?'四章節慶 ':'四章 ')+tiers.map(t=>'T'+t+(t===10&&p?'（'+percent(p)+'）':'')).join('／');
 }
 export const gearVersionKey=(x:GearTierOption)=>x.enhanced?'c4:10:6':(x.raid?'raid:':'normal:')+x.tier+(x.raid&&x.difficulty?':'+x.difficulty:'');
 export const gearVersionLabel=(x:GearTierOption)=>x.enhanced?'T10・第四章強化（理論）':(x.raid?'副本 ':'')+'T'+x.tier+(x.raid?'・'+(raidGearDifficulty(x.difficulty)?.name??'普通'):'');

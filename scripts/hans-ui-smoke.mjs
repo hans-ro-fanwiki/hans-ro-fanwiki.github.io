@@ -344,7 +344,7 @@ try{
  assert.equal(await page.getByRole('button',{name:'分享配點'}).count(),0,'Redundant share button removed');
  assert.equal(await page.getByRole('button',{name:'複製連結'}).count(),1,'Copy link remains');
  await page.getByRole('button',{name:/職業選擇/}).click();
- assert.equal(await page.locator('.tg-jobs-grid .tg-job-group').count(),9,'Game-like nine class groups');
+ assert.equal(await page.locator('.tg-jobs-grid .tg-job-group').count(),10,'Game-like ten class groups');
  await page.getByRole('button',{name:/職業選擇/}).click();
  assert.equal(await page.locator('.tg-trees .tg-tree-panel').count(),3,'Three talent branches retained');
  assert.ok(await page.locator('.tg-tree-panel').first().locator('.tg-node').count()>8,'Each branch contains talent icons');

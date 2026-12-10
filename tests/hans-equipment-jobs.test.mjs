@@ -19,8 +19,8 @@ import {
 
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 
-test('9 job families cover all 39 HANS jobs with identical equipment eligibility',()=>{
- assert.equal(EQUIPMENT_JOB_FAMILIES.length,9);
+test('10 job families cover all 40 HANS jobs with identical equipment eligibility',()=>{
+ assert.equal(EQUIPMENT_JOB_FAMILIES.length,10);
  for(const job of catalog.lapRules.jobs){
   const resolved=resolveEquipmentJob(job.id);
   assert.ok(resolved,'missing job mapping: '+job.id);

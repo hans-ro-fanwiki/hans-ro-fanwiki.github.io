@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "server": "hans",
-  "generatedAt": "2026-12-05",
-  "sourceVersion": "HANS V0.18.0 基礎圖鑑 · 第四章 V0.21.0 · V0.22.0 核對",
+  "generatedAt": "2026-12-10",
+  "sourceVersion": "HANS 2026-12-10（四章節慶・超級初心者・進階三轉）",
   "official": {
     "main": {
       "directory": "hans-20261130",
@@ -63,6 +63,20 @@
       "manifest": {
         "file": "manifest.json",
         "sha256": "3b584ed110799fbd2946fb3a99546d8aeb16ed208391d41e6e8433956f0af04f"
+      }
+    },
+    "v20261210": {
+      "main": {
+        "file": "main-BNOcv2PN.hz4ee259f8.js",
+        "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
+      },
+      "soul": {
+        "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+        "sha256": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08"
+      },
+      "manifest": {
+        "file": "manifest.json",
+        "sha256": "822b2b3ef3cfce62a38738e9e25f965b3d6e2327b4ae04c79655c71ca7e03953"
       }
     }
   },
@@ -416,6 +430,12 @@
         "name": "咒術士",
         "rank": 3,
         "scaling": "magic"
+      },
+      {
+        "id": "super_novice",
+        "name": "超級初心者",
+        "rank": 1,
+        "scaling": "melee"
       }
     ]
   },
@@ -2309,6 +2329,26 @@
             "kind": "hans-static-registration",
             "key": "UA:stormy_knight:1164"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_wooden_golem",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_wooden_golem:1164"
+          }
         }
       ],
       "image": {
@@ -2479,26 +2519,6 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:doppelganger:1168"
-          }
-        },
-        {
-          "sourceType": "monsterDrop",
-          "monsterId": "seyren_windsor",
-          "stageRefs": [
-            {
-              "stageId": "c4_biolab",
-              "boss": true,
-              "verified": true,
-              "verificationState": "official"
-            }
-          ],
-          "rawRate": 100,
-          "verificationState": "official",
-          "evidence": {
-            "file": "soul_linker-DllBVIRO.hz1425c2d5.js",
-            "hash": "ecb9f54664575e28940a0b7d8a9da7c8fb245eba7ff275a46d092d9ef058be24",
-            "kind": "hans-static-registration",
-            "key": "UA:seyren_windsor:1168"
           }
         }
       ],
@@ -2953,6 +2973,63 @@
       "chapterThree": false
     },
     {
+      "id": 1187,
+      "name": "勇士十字巨劍",
+      "originalName": "Glorious Claymore",
+      "slot": "weapon",
+      "jobs": [
+        "swordsman"
+      ],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "seyren_windsor",
+          "stageRefs": [
+            {
+              "stageId": "c4_biolab",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:seyren_windsor:1187"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "1187",
+        "officialPath": "items/1187_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1187",
+        "officialPath": "items/1187.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 220,
+        "matk": 0,
+        "def": 0,
+        "wlv": 4,
+        "elv": 80
+      },
+      "chapterThree": false
+    },
+    {
       "id": 1189,
       "name": "克拉斯拿雅劍",
       "originalName": "Krasnaya",
@@ -3315,6 +3392,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:christmas_goblin:1211"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_gazeti",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_gazeti:1211"
           }
         }
       ],
@@ -5594,6 +5691,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:ice_titan:1275"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_freezer",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_freezer:1275"
           }
         }
       ],
@@ -9268,6 +9385,26 @@
             "kind": "hans-static-registration",
             "key": "UA:stormy_knight:1468"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_baby_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_baby_hatii:1468"
+          }
         }
       ],
       "image": {
@@ -9562,6 +9699,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:1471"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_wanderer",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_wanderer:1471"
+          }
         }
       ],
       "image": {
@@ -9732,6 +9889,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:evil_snake_lord:1474"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_wooden_golem",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_wooden_golem:1474"
           }
         }
       ],
@@ -10575,6 +10752,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:wooden_golem:1523"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_the_paper",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_the_paper:1523"
           }
         }
       ],
@@ -11907,6 +12104,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:white_lady:1559"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_spring_rabbit",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_spring_rabbit:1559"
           }
         }
       ],
@@ -14412,6 +14629,26 @@
             "kind": "hans-static-registration",
             "key": "UA:ice_titan:1646"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_baby_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_baby_hatii:1646"
+          }
         }
       ],
       "image": {
@@ -15116,6 +15353,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:1720"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_xmas_cookie",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_xmas_cookie:1720"
+          }
         }
       ],
       "image": {
@@ -15516,6 +15773,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:gazeti:1731"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_ice_titan",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_ice_titan:1731"
           }
         }
       ],
@@ -16322,6 +16599,26 @@
             "kind": "hans-static-registration",
             "key": "UA:iron_fist:1802"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_peach_tree",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_peach_tree:1802"
+          }
         }
       ],
       "image": {
@@ -16578,6 +16875,26 @@
             "kind": "hans-static-registration",
             "key": "UA:evil_snake_lord:1807"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stone_shooter",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stone_shooter:1807"
+          }
         }
       ],
       "image": {
@@ -16762,6 +17079,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:zhu_po_long:1810"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_leaf_cat",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_leaf_cat:1810"
           }
         }
       ],
@@ -17058,6 +17395,26 @@
             "kind": "hans-static-registration",
             "key": "UA:hatii:1815"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_ice_titan",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_ice_titan:1815"
+          }
         }
       ],
       "image": {
@@ -17285,6 +17642,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:snowier:1819"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_freezer",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_freezer:1819"
           }
         }
       ],
@@ -19548,6 +19925,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:1915"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_zhu_po_long",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_zhu_po_long:1915"
+          }
         }
       ],
       "image": {
@@ -20870,6 +21267,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:freezer:1966"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_gazeti",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_gazeti:1966"
           }
         }
       ],
@@ -22771,6 +23188,26 @@
             "kind": "hans-static-registration",
             "key": "UA:stormy_knight:2111"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_siroma",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_siroma:2111"
+          }
         }
       ],
       "image": {
@@ -24482,6 +24919,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:2236"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_hatii:2236"
+          }
         }
       ],
       "image": {
@@ -25729,6 +26186,26 @@
             "kind": "hans-static-registration",
             "key": "UA:wanderer:2270"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_white_lady",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_white_lady:2270"
+          }
         }
       ],
       "image": {
@@ -26280,6 +26757,26 @@
             "kind": "hans-static-registration",
             "key": "UA:baby_hatii:2284"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_xmas_cookie",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_xmas_cookie:2284"
+          }
         }
       ],
       "image": {
@@ -26760,6 +27257,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:cruiser:2294"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_cruiser",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_cruiser:2294"
           }
         }
       ],
@@ -28903,6 +29420,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:antonio:2358"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_cruiser",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_cruiser:2358"
           }
         }
       ],
@@ -31475,6 +32012,26 @@
             "kind": "hans-static-registration",
             "key": "UA:freezer:2513"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_the_paper",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_the_paper:2513"
+          }
         }
       ],
       "image": {
@@ -31818,6 +32375,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:antonio:2521"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_snowier",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_snowier:2521"
           }
         }
       ],
@@ -32202,6 +32779,26 @@
             "kind": "hans-static-registration",
             "key": "UA:green_maiden:2544"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_leaf_cat",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_leaf_cat:2544"
+          }
         }
       ],
       "image": {
@@ -32307,6 +32904,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:snowier:2550"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_dumpling",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_dumpling:2550"
           }
         }
       ],
@@ -33917,6 +34534,26 @@
             "kind": "hans-static-registration",
             "key": "UA:cookie:2636"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_xmas_cookie",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_xmas_cookie:2636"
+          }
         }
       ],
       "image": {
@@ -33969,6 +34606,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:christmas_cookie:2637"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_cruiser",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_cruiser:2637"
           }
         }
       ],
@@ -34460,6 +35117,26 @@
             "kind": "hans-static-registration",
             "key": "UA:baby_hatii:2664"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_snowier",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_snowier:2664"
+          }
         }
       ],
       "image": {
@@ -34868,6 +35545,26 @@
             "kind": "hans-static-registration",
             "key": "UA:gazeti:2700"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_green_maiden",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_green_maiden:2700"
+          }
         }
       ],
       "image": {
@@ -35168,6 +35865,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:2743"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_siroma",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_siroma:2743"
+          }
         }
       ],
       "image": {
@@ -35349,6 +36066,26 @@
             "kind": "hans-static-registration",
             "key": "UA:myst_case:2749"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_dumpling",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_dumpling:2749"
+          }
         }
       ],
       "image": {
@@ -35401,6 +36138,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:white_lady:2762"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_spring_rabbit",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_spring_rabbit:2762"
           }
         }
       ],
@@ -36111,6 +36868,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:5024"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_white_lady",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_white_lady:5024"
+          }
         }
       ],
       "image": {
@@ -36163,6 +36940,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:antonio:5025"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_siroma",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_siroma:5025"
           }
         }
       ],
@@ -36217,6 +37014,26 @@
             "kind": "hans-static-registration",
             "key": "UA:cookie:5028"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_snowier",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_snowier:5028"
+          }
         }
       ],
       "image": {
@@ -36269,6 +37086,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:leaf_cat:5030"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_leaf_cat",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_leaf_cat:5030"
           }
         }
       ],
@@ -36649,6 +37486,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:ice_titan:5042"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_white_lady",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_white_lady:5042"
           }
         }
       ],
@@ -37031,6 +37888,26 @@
             "kind": "hans-static-registration",
             "key": "UA:myst_case:5051"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_snowier",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_snowier:5051"
+          }
         }
       ],
       "image": {
@@ -37136,6 +38013,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:teddy_bear:5059"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_dumpling",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_dumpling:5059"
           }
         }
       ],
@@ -37595,6 +38492,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:5074"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_xmas_cookie",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_xmas_cookie:5074"
+          }
         }
       ],
       "image": {
@@ -37870,6 +38787,26 @@
             "kind": "hans-static-registration",
             "key": "UA:myst_case:5091"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stormy_knight:5091"
+          }
         }
       ],
       "image": {
@@ -38069,6 +39006,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:wanderer:5098"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stone_shooter",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stone_shooter:5098"
           }
         }
       ],
@@ -38271,6 +39228,26 @@
             "kind": "hans-static-registration",
             "key": "UA:gazeti:5111"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_siroma",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_siroma:5111"
+          }
         }
       ],
       "image": {
@@ -38376,6 +39353,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:siroma:5115"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_xmas_cookie",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_xmas_cookie:5115"
           }
         }
       ],
@@ -38823,6 +39820,26 @@
             "kind": "hans-static-registration",
             "key": "UA:the_paper:5130"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_peach_tree",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_peach_tree:5130"
+          }
         }
       ],
       "image": {
@@ -38875,6 +39892,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:antonio:5136"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_hatii:5136"
           }
         }
       ],
@@ -39109,6 +40146,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:enchanted_peach_tree:5152"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_kapha",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_kapha:5152"
           }
         }
       ],
@@ -39490,6 +40547,26 @@
             "kind": "hans-static-registration",
             "key": "UA:christmas_cookie:5197"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_cruiser",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_cruiser:5197"
+          }
         }
       ],
       "image": {
@@ -39542,6 +40619,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:siroma:5204"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stormy_knight:5204"
           }
         }
       ],
@@ -39866,6 +40963,26 @@
             "kind": "hans-static-registration",
             "key": "UA:stone_shooter:5226"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stone_shooter",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stone_shooter:5226"
+          }
         }
       ],
       "image": {
@@ -39973,6 +41090,26 @@
             "kind": "hans-static-registration",
             "key": "UA:spring_rabbit:5284"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_spring_rabbit",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_spring_rabbit:5284"
+          }
         }
       ],
       "image": {
@@ -40025,6 +41162,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:evil_snake_lord:5292"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stone_shooter",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stone_shooter:5292"
           }
         }
       ],
@@ -40132,6 +41289,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:kapha:5302"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_leaf_cat",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_leaf_cat:5302"
           }
         }
       ],
@@ -40389,6 +41566,26 @@
             "kind": "hans-static-registration",
             "key": "UA:cookie:5381"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_hatii:5381"
+          }
         }
       ],
       "image": {
@@ -40442,6 +41639,26 @@
             "kind": "hans-static-registration",
             "key": "UA:christmas_goblin:5382"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_hatii:5382"
+          }
         }
       ],
       "image": {
@@ -40494,6 +41711,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:stormy_knight:5384"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_hatii",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_hatii:5384"
           }
         }
       ],
@@ -40764,6 +42001,26 @@
             "kind": "hans-static-registration",
             "key": "UA:christmas_cookie:5441"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stormy_knight:5441"
+          }
         }
       ],
       "image": {
@@ -40817,6 +42074,26 @@
             "kind": "hans-static-registration",
             "key": "UA:christmas_goblin:5445"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_dumpling",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_dumpling:5445"
+          }
         }
       ],
       "image": {
@@ -40869,6 +42146,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:dumpling_child:5457"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_peach_tree",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_peach_tree:5457"
           }
         }
       ],
@@ -41031,6 +42328,26 @@
             "kind": "hans-static-registration",
             "key": "UA:wooden_golem:5497"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_spring_rabbit",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_spring_rabbit:5497"
+          }
         }
       ],
       "image": {
@@ -41137,6 +42454,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:zhu_po_long:5531"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_kapha",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_kapha:5531"
           }
         }
       ],
@@ -41555,6 +42892,26 @@
             "kind": "hans-static-registration",
             "key": "UA:snowier:5738"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stormy_knight:5738"
+          }
         }
       ],
       "image": {
@@ -41607,6 +42964,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:hatii:5742"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_stormy_knight",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_stormy_knight:5742"
           }
         }
       ],
@@ -41787,6 +43164,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:freezer:5811"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_gazeti",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_gazeti:5811"
           }
         }
       ],
@@ -42046,6 +43443,26 @@
             "kind": "hans-static-registration",
             "key": "UA:antonio:13005"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_siroma",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_siroma:13005"
+          }
         }
       ],
       "image": {
@@ -42107,6 +43524,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:wanderer:13006"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_kapha",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_kapha:13006"
           }
         }
       ],
@@ -42266,6 +43703,26 @@
             "kind": "hans-static-registration",
             "key": "UA:zhu_po_long:13008"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_zhu_po_long",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_zhu_po_long:13008"
+          }
         }
       ],
       "image": {
@@ -42367,6 +43824,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:antonio:13009"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_zhu_po_long",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_zhu_po_long:13009"
           }
         }
       ],
@@ -42609,6 +44086,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:hatii:13015"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_white_lady",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_white_lady:13015"
           }
         }
       ],
@@ -43289,6 +44786,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:teddy_bear:13106"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_dumpling",
+          "stageRefs": [
+            {
+              "stageId": "c4f_dongzhi",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_dumpling:13106"
           }
         }
       ],
@@ -45716,6 +47233,26 @@
             "hash": "71ac29f620069ff5d92eb3f28201c92c7e90ff0ee299f56647e5884ebe47235f",
             "kind": "hans-static-registration",
             "key": "UA:baby_hatii:13304"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c4f_zhu_po_long",
+          "stageRefs": [
+            {
+              "stageId": "c4f_newyear",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzc43929f2.js",
+            "hash": "6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08",
+            "kind": "hans-static-registration",
+            "key": "UA:c4f_zhu_po_long:13304"
           }
         }
       ],
@@ -63585,6 +65122,17 @@
       }
     },
     {
+      "name": "闇●神射手的庇護",
+      "sprite": null,
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official"
+      },
+      "id": "sniper_cecil_aegis",
+      "boss": false,
+      "stages": []
+    },
+    {
       "id": "assassin_cross_eremes",
       "name": "闇●十字刺客 艾勒梅斯",
       "originalName": "Assassin Cross Eremes",
@@ -63705,6 +65253,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_white_lady",
+      "name": "白素貞",
+      "originalName": "White Lady",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 89813850000000,
+        "damage": 44208,
+        "exp": 13504
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "白幽靈",
@@ -63917,6 +65491,32 @@
       ]
     },
     {
+      "id": "c4f_stormy_knight",
+      "name": "冰暴騎士",
+      "originalName": "Stormy Knight",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 89813850000000,
+        "damage": 44208,
+        "exp": 13504
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "冰巨人",
       "sprite": null,
       "fieldProvenance": {
@@ -63932,6 +65532,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_ice_titan",
+      "name": "冰巨人",
+      "originalName": "Ice Titan",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 17962770000000,
+        "damage": 38559,
+        "exp": 7877
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "波波利",
@@ -64073,6 +65699,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_spring_rabbit",
+      "name": "春兔",
+      "originalName": "Spring Rabbit",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 820039500000,
+        "damage": 33174,
+        "exp": 226
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "刺尾蜻蜓",
@@ -64338,6 +65990,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_kapha",
+      "name": "釣魚河童",
+      "originalName": "Kapha",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 898138500000,
+        "damage": 39808,
+        "exp": 237
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "毒魔菇",
@@ -64729,6 +66407,32 @@
       ]
     },
     {
+      "id": "c4f_gazeti",
+      "name": "蓋俄斯提",
+      "originalName": "Gazeti",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 13276830000000,
+        "damage": 32191,
+        "exp": 5822
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "哥布林",
       "sprite": null,
       "fieldProvenance": {
@@ -65109,6 +66813,32 @@
       ]
     },
     {
+      "id": "c4f_peach_tree",
+      "name": "猴桃木",
+      "originalName": "Enchanted Peach Tree",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 898138500000,
+        "damage": 29856,
+        "exp": 215
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "狐仙",
       "sprite": null,
       "fieldProvenance": {
@@ -65294,6 +67024,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_wooden_golem",
+      "name": "機木人",
+      "originalName": "Wooden Golem",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 13276830000000,
+        "damage": 32191,
+        "exp": 5822
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "假面鬼",
@@ -65542,6 +67298,32 @@
       ]
     },
     {
+      "id": "c4f_hatii",
+      "name": "卡崙",
+      "originalName": "Hatii",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 78099000000000,
+        "damage": 44208,
+        "exp": 15004
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "卡崙寶寶",
       "sprite": null,
       "fieldProvenance": {
@@ -65557,6 +67339,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_baby_hatii",
+      "name": "卡崙寶寶",
+      "originalName": "Hatii Bebe",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 16400790000000,
+        "damage": 36436,
+        "exp": 7192
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "卡那多斯",
@@ -66600,6 +68408,32 @@
       ]
     },
     {
+      "id": "c4f_leaf_cat",
+      "name": "群葉貓",
+      "originalName": "Leaf Cat",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 585742500000,
+        "damage": 28198,
+        "exp": 183
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "人魚",
       "sprite": null,
       "fieldProvenance": {
@@ -66824,6 +68658,32 @@
       ]
     },
     {
+      "id": "c4f_stone_shooter",
+      "name": "石炮火樹",
+      "originalName": "Stone Shooter",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 702891000000,
+        "damage": 33174,
+        "exp": 215
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "使徒",
       "sprite": null,
       "fieldProvenance": {
@@ -66831,17 +68691,6 @@
         "stage": "official"
       },
       "id": "raid_apostle",
-      "boss": false,
-      "stages": []
-    },
-    {
-      "name": "闇●神射手的庇護",
-      "sprite": null,
-      "fieldProvenance": {
-        "name": "official",
-        "stage": "official"
-      },
-      "id": "sniper_cecil_aegis",
       "boss": false,
       "stages": []
     },
@@ -67108,6 +68957,32 @@
       ]
     },
     {
+      "id": "c4f_freezer",
+      "name": "水靈龜",
+      "originalName": "Freezer",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 14838810000000,
+        "damage": 34314,
+        "exp": 6507
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "水母",
       "sprite": null,
       "fieldProvenance": {
@@ -67323,6 +69198,32 @@
       ]
     },
     {
+      "id": "c4f_xmas_cookie",
+      "name": "甜餅人",
+      "originalName": "Christmas Cookie",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 739885263160,
+        "damage": 31836,
+        "exp": 205
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "鐵蠍",
       "sprite": null,
       "fieldProvenance": {
@@ -67440,6 +69341,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_cruiser",
+      "name": "玩具士兵",
+      "originalName": "Cruiser",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 698780526320,
+        "damage": 31836,
+        "exp": 215
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "玩偶熊",
@@ -67811,6 +69738,32 @@
       ]
     },
     {
+      "id": "c4f_green_maiden",
+      "name": "小青",
+      "originalName": "Green Maiden",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 16400790000000,
+        "damage": 36436,
+        "exp": 7192
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "小雪獸",
       "sprite": null,
       "fieldProvenance": {
@@ -67826,6 +69779,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_siroma",
+      "name": "小雪獸",
+      "originalName": "Siroma",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 739885263160,
+        "damage": 35188,
+        "exp": 215
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "小野豬",
@@ -67944,6 +69923,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_wanderer",
+      "name": "邪骸浪人",
+      "originalName": "Wanderer",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 17962770000000,
+        "damage": 38559,
+        "exp": 7877
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "邪骸士兵",
@@ -68112,6 +70117,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_snowier",
+      "name": "雪獸",
+      "originalName": "Snowier",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 1068723157890,
+        "damage": 38539,
+        "exp": 248
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "雪熊",
@@ -68459,6 +70490,32 @@
       ]
     },
     {
+      "id": "c4f_dumpling",
+      "name": "元宵童子",
+      "originalName": "Dumpling Kid",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c4f_dongzhi",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 657675789470,
+        "damage": 26810,
+        "exp": 194
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "月蝕兔",
       "sprite": null,
       "fieldProvenance": {
@@ -68555,6 +70612,32 @@
       ]
     },
     {
+      "id": "c4f_the_paper",
+      "name": "紙妖",
+      "originalName": "The Paper",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 14838810000000,
+        "damage": 34314,
+        "exp": 6507
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "炙燄魔",
       "sprite": null,
       "fieldProvenance": {
@@ -68621,6 +70704,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c4f_zhu_po_long",
+      "name": "豬婆龍",
+      "originalName": "Zhu Po Long",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c4f_newyear",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 78099000000000,
+        "damage": 44208,
+        "exp": 15004
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "鑽地塔羅鼠",
@@ -70312,6 +72421,154 @@
       "runLengthSeconds": 990,
       "unlockAfterStageId": "c4_biolab",
       "candidatePoolCount": 4,
+      "candidateBossCount": 6,
+      "provenance": {
+        "stage": "official",
+        "monsterPool": "official"
+      }
+    },
+    {
+      "id": "c4f_dongzhi",
+      "name": "冬至",
+      "tier": 9,
+      "gsMin": 12750,
+      "levels": "96–99",
+      "chapter": 4,
+      "image": {
+        "assetId": "xmas",
+        "officialPath": "maps/xmas/minimap.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "lapTiers": [
+        9,
+        9,
+        9,
+        10,
+        10,
+        10
+      ],
+      "lapGS": [
+        12750,
+        13650,
+        14650,
+        15600,
+        16500,
+        17500
+      ],
+      "lapHp": [
+        1,
+        1.7351,
+        2.9981,
+        5.1654,
+        9.1019,
+        15.9478
+      ],
+      "lapDamage": [
+        1,
+        1.1515,
+        1.3133,
+        1.4855,
+        1.668,
+        1.8608
+      ],
+      "open": true,
+      "season": true,
+      "story": false,
+      "planned": false,
+      "normalMonsterIds": [
+        "c4f_dumpling",
+        "c4f_siroma",
+        "c4f_xmas_cookie",
+        "c4f_cruiser",
+        "c4f_snowier"
+      ],
+      "bossMonsterIds": [
+        "c4f_gazeti",
+        "c4f_freezer",
+        "c4f_baby_hatii",
+        "c4f_ice_titan",
+        "c4f_hatii",
+        "c4f_stormy_knight"
+      ],
+      "intruderBossId": "c4f_stormy_knight",
+      "runLengthSeconds": 900,
+      "unlockAfterStageId": "c4_biolab",
+      "candidatePoolCount": 5,
+      "candidateBossCount": 6,
+      "provenance": {
+        "stage": "official",
+        "monsterPool": "official"
+      }
+    },
+    {
+      "id": "c4f_newyear",
+      "name": "新年",
+      "tier": 9,
+      "gsMin": 12750,
+      "levels": "96–99",
+      "chapter": 4,
+      "image": {
+        "assetId": "louyang",
+        "officialPath": "maps/louyang/minimap.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "lapTiers": [
+        9,
+        9,
+        9,
+        10,
+        10,
+        10
+      ],
+      "lapGS": [
+        12750,
+        13650,
+        14650,
+        15600,
+        16500,
+        17500
+      ],
+      "lapHp": [
+        1,
+        1.7351,
+        2.9981,
+        5.1654,
+        9.1019,
+        15.9478
+      ],
+      "lapDamage": [
+        1,
+        1.1515,
+        1.3133,
+        1.4855,
+        1.668,
+        1.8608
+      ],
+      "open": true,
+      "season": true,
+      "story": false,
+      "planned": false,
+      "normalMonsterIds": [
+        "c4f_leaf_cat",
+        "c4f_spring_rabbit",
+        "c4f_stone_shooter",
+        "c4f_peach_tree",
+        "c4f_kapha"
+      ],
+      "bossMonsterIds": [
+        "c4f_wooden_golem",
+        "c4f_the_paper",
+        "c4f_green_maiden",
+        "c4f_wanderer",
+        "c4f_zhu_po_long",
+        "c4f_white_lady"
+      ],
+      "intruderBossId": "c4f_white_lady",
+      "runLengthSeconds": 900,
+      "unlockAfterStageId": "c4_biolab",
+      "candidatePoolCount": 5,
       "candidateBossCount": 6,
       "provenance": {
         "stage": "official",

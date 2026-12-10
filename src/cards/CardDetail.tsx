@@ -149,7 +149,9 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
  const tier=fusionTier(card);
  const costs=canFuse(card);
  const price=prices[card.id];
- const rows=costs?Array.from({length:Math.max(levels.length,plusMax(tier)+1)},(_,index)=>index):levels;
+ const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
+ const cardMaxPlus=plusMax(tier,baseId);
+ const rows=costs?Array.from({length:Math.max(levels.length,cardMaxPlus+1)},(_,index)=>index):levels;
  return <section className="card-upgrades">
   <h3 className="sheet-section">{raid?'副本合成':'合成'}</h3>
   {raid&&<a href="?page=fusion#raid-fusion">副本倍率與難度升階試算</a>}
@@ -163,7 +165,7 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
      const preview=levels.includes(level);
      const mult=level?cardPlusMultiplier(card,rules,level):raid?card.raid!.mult:cardMultiplier(card,rules,rules.max);
      const gs=preview?scoreFor(card,rules,rules.max,level,gsJob):null;
-     const cost=costs&&level<=plusMax(tier)?levelCost(level,tier):null;
+     const cost=costs&&level<=cardMaxPlus?levelCost(level,tier,baseId):null;
      const label=level?'＋'+level:raid?'副本':'改⁵';
      return <tr key={level} className={'plus-row'+(plus===level?' is-active':'')}>
       <th scope="row">{preview?<button type="button" className="chip" aria-pressed={plus===level} onClick={()=>onLevel(level)}>{label}</button>:label}</th>

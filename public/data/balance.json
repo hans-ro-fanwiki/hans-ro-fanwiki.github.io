@@ -1,6 +1,432 @@
 {
-  "checkedAt": "2026-11-30",
+  "checkedAt": "2026-12-10",
   "releases": [
+    {
+      "version": "0.24.0",
+      "date": "2026-12-10",
+      "title": "新職業超級初心者、進階三轉、第四章節慶關卡與新寵物",
+      "notes": [
+        "開放新職業「超級初心者」：建角可選，可學六大一轉職業技能，並具備專屬技能「突破極限」「破格一擊」與天賦樹「無限可能」。依 Base Lv 分段提升倍率（≤35 為 ×0.7、45～65 為 ×1.72、≥75 為 ×3.14），每多一種不同一轉技能全傷 +5%（最多 +30%）、破格一擊 +8%。",
+        "開放進階三轉：三轉角色轉生 3 次以上可換成轉生職外觀（騎士領主、超魔導士、神射手等 13 種，原色不支援染色），且 15 個三轉職業的招牌技能在非 PvP 模式獲得團本與一般遠征增幅；二／三轉亦可切換同系前轉外觀。",
+        "開放第四章節慶關卡「冬至」「新年」：強度高於四章末關，解鎖條件比照第四章最後一關（兩關不互鎖），6 周目戰力門檻 12,750～17,500（伺服器以帳號最強角色計算戰力）；1–3 周目掉 T9、4–6 周目掉 T10（無強化版），怪物不掉卡、改累計獨立節慶點數。節慶 NPC 整合為節慶、第三章、第四章三分頁，點數各池分開計算。",
+        "新增第四章 T10 雙手劍「勇士十字巨劍」（ATK 220、固定頭目傷害，生體工學研究所賽依連掉落，取代原巨大雙手劍）；裝備商人改依目前角色進貨；三轉角色於 T3 以上洗鍊可洗出三轉技能詞條。",
+        "卡片系統：卡片回收員加入第四章卡（每張機率為一、二章同級卡的 1/4，第三章維持 1/2）；選卡畫面新增搜尋與分類；節慶卡（含冬至、新年）開放合成 +N；卡崙卡片（小王卡）上限特例提升至 ・改⁵+5。",
+        "新增 8 隻稀有寵物（小巴風特、伊希斯、聖誕哥布靈、小青、邪骸浪人、小惡魔、傀儡娃娃、銀月魔女，蛋掉率 0.1×）；新增第二～四章大王 200 擊殺成就頭飾 13 件（合計 35 件）與無限之塔 800 層限定「燦爛太陽」。",
+        "改善：第四章怪物合體門檻調降為 120／80 隻以提升流暢度；組隊戰力顯示、惡夢以上副本面板文字與查看他人裝備修正。"
+      ],
+      "pending": [
+        "8 隻新寵物的伺服器動態掉率覆寫值、第四章節慶抽獎機率與進階三轉實戰 DPS 仍待遊戲內實測。"
+      ],
+      "snapshots": [
+        "V0.22.1",
+        "V0.24.0"
+      ],
+      "changes": [],
+      "families": [
+        {
+          "id": "swordsman",
+          "name": "劍士系",
+          "jobs": [
+            {
+              "id": "royal_guard",
+              "name": "皇家禁衛隊",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "聖殿十字軍",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "grand_cross",
+                    "name": "聖十字審判",
+                    "raid": 1.4,
+                    "expedition": 1.6
+                  }
+                ]
+              }
+            },
+            {
+              "id": "rune_knight",
+              "name": "盧恩騎士",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "騎士領主",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "bowling_bash",
+                    "name": "怪物互擊",
+                    "raid": 1.4,
+                    "expedition": 1.6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mage",
+          "name": "魔法師系",
+          "jobs": [
+            {
+              "id": "sorcerer",
+              "name": "妖術師",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "智者",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "firebolt",
+                    "name": "火箭術",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  },
+                  {
+                    "id": "coldbolt",
+                    "name": "冰箭術",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  },
+                  {
+                    "id": "lightning",
+                    "name": "雷擊術",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            },
+            {
+              "id": "warlock",
+              "name": "咒術士",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "超魔導士",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "storm_gust",
+                    "name": "暴風雪",
+                    "raid": 1.4,
+                    "expedition": 1.6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "archer",
+          "name": "弓箭手系",
+          "jobs": [
+            {
+              "id": "minstrel",
+              "name": "宮廷樂師／浪姬舞者",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "搞笑藝人",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "arrow_vulcan",
+                    "name": "奧義箭亂舞",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ranger",
+              "name": "遊俠",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "神射手",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "blitz_beat",
+                    "name": "閃電衝擊",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acolyte",
+          "name": "服事系",
+          "jobs": [
+            {
+              "id": "arch_bishop",
+              "name": "大主教",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "神官",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "magnus_exorcismus",
+                    "name": "十字驅魔攻擊",
+                    "raid": 1.4,
+                    "expedition": 1.6
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sura",
+              "name": "修羅",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "武術宗師",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "asura_strike",
+                    "name": "阿修羅霸凰拳",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "thief",
+          "name": "盜賊系",
+          "jobs": [
+            {
+              "id": "shadow_chaser",
+              "name": "魅影追蹤者",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "神行太保",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "back_stab",
+                    "name": "背刺",
+                    "raid": 1.05,
+                    "expedition": 1.1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "merchant",
+          "name": "商人系",
+          "jobs": [
+            {
+              "id": "genetic",
+              "name": "基因學者",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "創造者",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "acid_demonstration",
+                    "name": "強酸火煙瓶",
+                    "raid": 1.05,
+                    "expedition": 1.1
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mechanic",
+              "name": "機械工匠",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "神工匠",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "cart_revolution",
+                    "name": "手推車攻擊",
+                    "raid": 1.05,
+                    "expedition": 1.1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "taekwon",
+          "name": "跆拳少年系",
+          "jobs": [
+            {
+              "id": "soul_reaper",
+              "name": "獵靈士",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "進階三轉",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "estin",
+                    "name": "艾斯提",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            },
+            {
+              "id": "star_emperor",
+              "name": "星帝",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "進階三轉",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "full_moon_kick",
+                    "name": "滿月腳",
+                    "raid": 1.05,
+                    "expedition": 1.1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ninja",
+          "name": "忍者系",
+          "jobs": [
+            {
+              "id": "kagerou_rank3",
+              "name": "影狼／朧（三轉）",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "進階三轉",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "huuma",
+                    "name": "投擲風魔飛鏢",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "gunslinger",
+          "name": "神槍手系",
+          "jobs": [
+            {
+              "id": "rebellion_rank3",
+              "name": "反叛者（三轉）",
+              "rank": 3,
+              "skillIds": [],
+              "advancedSignature": {
+                "transcendentName": "進階三轉",
+                "rebirthRequired": 3,
+                "skills": [
+                  {
+                    "id": "desperado",
+                    "name": "亡命之徒",
+                    "raid": 1.15,
+                    "expedition": 1.25
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "super_novice",
+          "name": "超級初心者",
+          "jobs": [
+            {
+              "id": "super_novice",
+              "name": "超級初心者",
+              "rank": 1,
+              "skillIds": [],
+              "superNoviceGrowth": {
+                "hpByStage": [
+                  110,
+                  270,
+                  340
+                ],
+                "stageThresholds": [
+                  40,
+                  70
+                ],
+                "extraSlotAtStage3": 1,
+                "firstJobActiveUpgradeDmg": 0.25,
+                "firstJobPassiveLocked": true,
+                "growthMultipliers": [
+                  0.7,
+                  1.72,
+                  3.14
+                ],
+                "growthBlendLevels": [
+                  [
+                    35,
+                    45
+                  ],
+                  [
+                    65,
+                    75
+                  ]
+                ],
+                "soulBonusPerFirstJob": 0.05,
+                "soulMaxJobs": 6,
+                "breakthroughBonusPerFirstJob": 0.08,
+                "allowedWeaponTypes": [
+                  "단검",
+                  "검",
+                  "도끼",
+                  "클럽",
+                  "롯드"
+                ],
+                "jobCap": 70,
+                "mount": "波利"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.23.1",
+      "date": "2026-12-07",
+      "title": "卡片合成大開放：副本卡 +5、惡夢地獄卡升級、俄賽 +N",
+      "notes": [
+        "副本卡開放合成至 ・副本+1～+5（王卡 3 張、精英卡 5 張）；惡夢卡與地獄卡開放往上合成（惡夢 → 地獄 → … → 地獄Ⅳ）。",
+        "俄塞里斯卡片（俄賽）開放合成 +N，每升一級每局多 2 次滿血復活。",
+        "副本每日次數改為普通、惡夢、地獄分開計算並恢復顯示「今日剩餘次數」；第四章戰力門檻恢復；副本卡與俄賽 +N 戰力分數修正。",
+        "修正第四章裝備升級提示消失後上方按鈕點不到的問題、背包／倉庫偶發顯示上限 250 與副本提示遮擋；頂部掉落計數改顯示全隊與自己（傳說）件數。"
+      ],
+      "changes": [],
+      "families": []
+    },
     {
       "version": "0.22.1",
       "date": "2026-12-06",

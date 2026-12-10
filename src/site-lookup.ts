@@ -33,9 +33,9 @@ export const LOOKUP_DIRECTORY=[
   route('副本卡片','?page=cards&mode=stages&raid=all','副本卡','團本卡'),
  ]},
  {label:'角色',routes:[
-  route('技能','?page=skills','技能圖鑑'),
+  route('技能','?page=skills','技能圖鑑','超級初心者'),
   route('天賦','?page=talents','天賦樹','配點'),
-  route('職業平衡','?page=balance','職業倍率','職業調整'),
+  route('職業平衡','?page=balance','職業倍率','職業調整','進階三轉'),
  ]},
  {label:'計算與攻略',routes:[
   route('尋寶率與掉落','?page=combat#discovery','尋寶','尋寶率','掉落','掉寶','掉寶率','掉落率'),
@@ -46,6 +46,9 @@ export const LOOKUP_DIRECTORY=[
   route('裝備 GS 試算','?page=combat#gs','GS','裝備GS','戰力','裝備戰力'),
   route('遊戲機制','?page=combat','戰鬥機制','攻略'),
   route('活動與玩法','?page=events','活動','節慶'),
+  route('寵物圖鑑','?page=combat#pets','寵物','寵物GS','稀有寵物'),
+  route('外觀與成就','?page=combat#cosmetics','外觀','首領成就','燦爛太陽','無限之塔頭飾'),
+  route('圖書館速查','?page=combat#library','圖書館','無限之塔詛咒','詛咒','世界王禮包','試煉洞窟','精煉','升星'),
  ]},
 ];
 

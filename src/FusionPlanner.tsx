@@ -140,6 +140,7 @@ export function FusionPlanner({cards,rules,attr,onAttr}:{cards:Card[];rules:LapR
         </tbody>
       </table>
       <p>每一級都用同一等級的卡合成，張數不分改¹～改⁵ 與 +N。</p>
+      <p><strong>2026-12-10 規則補充</strong>：卡崙卡片（4324）雖屬小王卡（每次 5 張、倍率走小王欄），但上限特例可合成至 <strong>・改⁵+5</strong>；節慶卡（聖誕節、元宵燈會與第四章冬至／新年）皆可正常合成與做到 ＋N。</p>
     </details>
     <p className="fx-source">資料：{FUSION_SOURCE.version} 伺服器合成設定（{FUSION_SOURCE.fetchedAt}），之後可能調整。第四章分級、倍率與特殊能力已依 V0.21.0 客戶端更新，費用及合成資格沿用上次伺服器設定，尚待同版確認。</p>
   <p className="pending-note"><strong>待驗證</strong>俄塞里斯卡片 改⁵＋N 的戰力（GS）算法，公告只給復活次數（每級多 2 次），沒有 GS 公式。改⁵＋1 在遊戲內卡片詳情實測為 240 GS；＋2 以上沒有實測，這裡不顯示。</p>
@@ -153,7 +154,7 @@ function FusionCard({slotLabel,row,stat,rules,target,isBaseline,pinned,open,pric
   const [selectedLevel,setSelectedLevel]=useState<number|null>(null);
   const planLevel=Math.min(selectedLevel??(reach>=0?reach:1),row.max);
   const isHit=(value:number)=>hasTarget&&value>=target-0.005;
-  const planCost=levelCost(planLevel,row.tier);
+  const planCost=levelCost(planLevel,row.tier,row.card.id);
   const others=open?otherEffects(row.card,stat,rules,row.tier,0):[];
   return <li className={'fx-card'+(open?' open':'')+(isBaseline?' is-baseline':'')}>
     <button type="button" className="fx-head" aria-expanded={open} onClick={onToggle}>

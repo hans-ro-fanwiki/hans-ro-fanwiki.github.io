@@ -29,7 +29,10 @@
       1200000,
       1400000,
       1500000
-    ]
+    ],
+    "maxId": {
+      "4324": 5
+    }
   },
   "multipliers": {
     "base": 3.5,
@@ -229,5 +232,7 @@
       600000
     ],
     "source": "in-game 卡片合成師 window 2026-12-07"
-  }
+  },
+  "festivalPlusAllowed": true,
+  "updatedAt": "2026-12-10"
 }

@@ -41,14 +41,12 @@ export function checkBuild(job:TalentJob,build:TalentBuild,total:number,step:num
   if(!Number.isInteger(value)||value<0||value>node.maxRank)return '包含不合法的天賦等級';
  }
  if(usedPoints(build)>total)return '配點超過職業點數上限';
- if((job.rank??1)>=2){
-  const usedBranches=job.branches.filter(branch=>branch.talents.some(node=>(build[node.id]||0)>0));
-  if(usedBranches.length>1)return '二轉／三轉只能在一條專精分支配點';
-  for(const branch of usedBranches)for(const skill of ['s1','s2']){
-   const pathA=branch.talents.some(node=>node.path===skill+'a'&&(build[node.id]||0)>0);
-   const pathB=branch.talents.some(node=>node.path===skill+'b'&&(build[node.id]||0)>0);
-   if(pathA&&pathB)return '相同技能的兩條進階路線不能同時配點';
-  }
+ const usedBranches=job.branches.filter(branch=>branch.talents.some(node=>(build[node.id]||0)>0));
+ if((job.rank??1)>=2&&usedBranches.length>1)return '二轉／三轉只能在一條專精分支配點';
+ for(const branch of usedBranches)for(const skill of ['s1','s2']){
+  const pathA=branch.talents.some(node=>node.path===skill+'a'&&(build[node.id]||0)>0);
+  const pathB=branch.talents.some(node=>node.path===skill+'b'&&(build[node.id]||0)>0);
+  if(pathA&&pathB)return '相同技能的兩條進階路線不能同時配點';
  }
  for(const branch of job.branches)for(const node of branch.talents){
   if(!build[node.id])continue;

@@ -30,8 +30,12 @@ export function fusionTier(card:Card):FusionTier{
   return hiddenIds.has(card.id)?'hidden':mvpIds.has(card.id)?'mvp':miniIds.has(card.id)?'mini':'normal';
 }
 
-/** Highest +N the server allows for this tier (一般／小王 +3，王卡／隱藏王 +5). */
-export function plusMax(tier:FusionTier):number{
+/** Highest +N the server allows for this tier or card-specific override (一般／小王 +3，王卡／隱藏王 +5；卡崙 4324 例外 +5). */
+export function plusMax(tier:FusionTier,cardId?:number):number{
+  if(cardId!==undefined){
+    const override=(fusion.plus as {maxId?:Record<string,number>}).maxId?.[String(cardId)];
+    if(override!=null&&Number.isFinite(override)&&override>0)return Math.min(fusion.plus.max,override);
+  }
   return fusion.plus.maxBy[tier];
 }
 
@@ -52,11 +56,11 @@ export function levelMultiplier(tier:FusionTier,level:number,cardId?:number):num
 }
 
 /** Cards of 改⁵ and fee points needed to reach one card at the given level; every step takes `need[tier]` cards. */
-export function levelCost(level:number,tier:FusionTier):{cards:number;fee:number}{
+export function levelCost(level:number,tier:FusionTier,cardId?:number):{cards:number;fee:number}{
   const need=fusion.need[tier];
   let cards=1;
   let fee=0;
-  for(let step=1;step<=Math.min(level,plusMax(tier));step++){
+  for(let step=1;step<=Math.min(level,plusMax(tier,cardId));step++){
     cards*=need;
     fee=fee*need+fusion.plus.fees[step-1];
   }
@@ -85,7 +89,7 @@ export function fusionRow(card:Card,stat:string):FusionRow|null{
     return round(roundedStats.has(stat)?Math.round(scaled):scaled);
   });
   const group=GROUPS[stat];
-  return {card,tier,percent,levels,max:plusMax(tier),note:group?group.members[card.effects[index].stat]:undefined};
+  return {card,tier,percent,levels,max:plusMax(tier,card.id),note:group?group.members[card.effects[index].stat]:undefined};
 }
 
 export function fusionRows(cards:Card[],stat:string):FusionRow[]{
