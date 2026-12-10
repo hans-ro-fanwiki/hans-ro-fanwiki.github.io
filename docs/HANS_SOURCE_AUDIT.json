@@ -96,8 +96,8 @@
     "directory": "hans-20261210",
     "note": "2026-12-10 更新：超級初心者、進階三轉、第四章節慶關卡冬至／新年、T10 勇士十字巨劍、8 隻新寵物、卡片回收員四章卡、節慶卡 +N、卡崙 +5、二～四章大王成就頭飾與無限之塔 800 層燦爛太陽。",
     "main": {
-      "file": "main-BNOcv2PN.hz4ee259f8.js",
-      "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
+      "file": "main-BNOcv2PN.hz2ada5932.js",
+      "sha256": "a7a36d7b52b37bf73df7091bb2c13792a5add7c6614c6fe4c22a66194c1b2620"
     },
     "soul": {
       "file": "soul_linker-DllBVIRO.hzc43929f2.js",
@@ -110,11 +110,11 @@
     "scope": "2026-12-10 全站同步：catalog、技能、天賦、寵物、平衡公告、外觀成就、四章節慶與經驗資料。",
     "previous": {
       "date": "2026-12-10",
-      "version": "2026-12-10",
+      "version": "0.24.0",
       "directory": "hans-20261210",
       "main": {
-        "file": "main-BNOcv2PN.hz10c44420.js",
-        "sha256": "6a41909c701bb829929b3c6af0d3e5b0f6fea342e4173296501213784af707f9"
+        "file": "main-BNOcv2PN.hz4ee259f8.js",
+        "sha256": "b55829db12b546955993f1290d2775ae6bd6751ec3409f6da8f76e3fe2078e10"
       },
       "soul": {
         "file": "soul_linker-DllBVIRO.hzc43929f2.js",

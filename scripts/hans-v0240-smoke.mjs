@@ -69,6 +69,19 @@ try{
         assert.match(await page.locator('main').innerText(),/卡崙卡片[\s\S]*\+5/);
       }
 
+      // 3b. Fusion planner detail table for Hatii #4324 must show 625 / 3125 cards for +4 / +5
+      await visit('?page=fusion');
+      const fusionSearch=page.getByLabel('搜尋卡片（所有部位）');
+      await fusionSearch.waitFor();
+      await fusionSearch.fill('卡崙');
+      const hatiiCard=page.locator('.fx-card').filter({has:page.locator('.fx-title',{hasText:/^卡崙$/})}).first();
+      await hatiiCard.waitFor();
+      await hatiiCard.locator('.fx-head').click();
+      const costDetails=hatiiCard.locator('details.fx-disclosure').first();
+      await costDetails.locator('summary').click();
+      assert.match(await costDetails.innerText(),/625[\s\S]*3125/);
+      await fits('fusion-hatii');
+
       // 4. Skills & Talents: Super Novice
       await visit('?page=skills&sj=super_novice');
       await page.getByText('破格一擊').first().waitFor();
@@ -85,7 +98,12 @@ try{
       await page.getByLabel('更新版本').waitFor();
       assert.equal(await page.getByLabel('更新版本').inputValue(),'0.24.0');
       assert.match(await page.locator('main').innerText(),/進階三轉[\s\S]*盧恩騎士[\s\S]*怪物互擊[\s\S]*×1\.6[\s\S]*×1\.4/);
+      await fits('balance-adv3rd');
       if(shotsDir&&width===1280)await page.screenshot({path:path.join(shotsDir,'v0240-balance-1280.png'),fullPage:false});
+      // Verify Sorcerer multi-skill rowgroup accessibility
+      await page.getByRole('group',{name:'選擇職業系'}).getByRole('button',{name:'魔法師系'}).click();
+      assert.equal(await page.locator('th[scope="rowgroup"][rowspan="3"]').count(),1);
+      await fits('balance-mage-adv3rd');
       await page.getByRole('group',{name:'選擇職業系'}).getByRole('button',{name:'超級初心者'}).click();
       assert.match(await page.locator('main').innerText(),/0\.7[\s\S]*1\.72[\s\S]*3\.14/);
       await fits('balance-v0240');
@@ -97,21 +115,33 @@ try{
       assert.match(await page.locator('.gear-set-list').innerText(),/V0\.23\.1/);
       await fits('notes-v0240');
 
-      // 6. Combat: 52 Pets + 3-profile GS
+      // 6. Combat: 52 Pets + 6 Ch.4 pets + empty search state + 3-profile GS
       await visit('?page=combat#pets');
       await page.locator('#pets-title').waitFor();
       assert.match(await page.locator('#pets-title').innerText(),/52 隻/);
+      assert.match(await page.locator('#pets').innerText(),/第四章（6）/);
       await page.locator('#pets').getByRole('button',{name:/12\/10 稀有/}).click();
       assert.match(await page.locator('#pets').innerText(),/近戰系 GS[\s\S]*遠程系 GS[\s\S]*魔法系 GS/);
       await fits('combat-pets');
       if(shotsDir&&width===390)await page.screenshot({path:path.join(shotsDir,'v0240-pets-390.png'),fullPage:false});
+      const petSearch=page.getByLabel('搜尋寵物或關卡');
+      await petSearch.fill('__no_such_pet__');
+      assert.match(await page.locator('#pets [role="status"]').innerText(),/找不到符合條件的寵物/);
+      await petSearch.fill('');
 
-      // 7. Combat: Cosmetics (35 boss + 11 tower)
+      // 7. Combat: Cosmetics (35 boss + 11 tower) + icon load & light-mode check
       await visit('?page=combat#cosmetics');
       await page.locator('#cosmetics-title').waitFor();
       assert.match(await page.locator('#cosmetics').innerText(),/35 件[\s\S]*11 件[\s\S]*燦爛太陽/);
+      const firstIcon=page.locator('#cosmetics img.cosmetic-icon').first();
+      await firstIcon.waitFor();
+      await page.waitForFunction(el=>el instanceof HTMLImageElement&&el.complete&&el.naturalWidth>0,await firstIcon.elementHandle(),{timeout:15000});
       await fits('combat-cosmetics');
       if(shotsDir&&width===1280)await page.screenshot({path:path.join(shotsDir,'v0240-cosmetics-1280.png'),fullPage:false});
+      // Verify light color-scheme compatibility without overflow
+      await page.emulateMedia({colorScheme:'light'});
+      await fits('combat-cosmetics-light');
+      await page.emulateMedia({colorScheme:'dark'});
 
       // 8. Combat: Library tables + Merge Ch.4 120/80
       await visit('?page=combat#library');

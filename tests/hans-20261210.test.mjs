@@ -13,8 +13,8 @@ import {fixedEquipmentEffects} from '../src/equipment-stats.ts';
 import {checkBuild,createCareer,decodeCareer,encodeCareer,talentBudget} from '../src/talents.ts';
 import {petData,petGsContribution,petMultiplier} from '../src/pets.ts';
 import {plusMax,levelCost,levelMultiplier} from '../src/card-fusion.ts';
-import {plusLimit} from '../src/card-gs-rules.ts';
-import {isChapter4FestivalStage,chapter4LapLootText,chapter4GearTierText} from '../src/equipment-difficulty.ts';
+import {plusLimit,plusMultiplier} from '../src/card-gs-rules.ts';
+import {isChapter4FestivalStage,chapter4LapLootText,chapter4GearTierText,stageEquipmentTiers} from '../src/equipment-difficulty.ts';
 import {experienceData} from '../src/experience.ts';
 import {mergeThresholds} from '../src/monster-merge.ts';
 import {findLookupResults} from '../src/site-lookup.ts';
@@ -56,6 +56,14 @@ test('Super Novice job: 10th equipment family, exact weapon/armor eligibility, 2
  const career=createCareer(talents,snTalent,{[firstNode.id]:1});
  const token=encodeCareer(talents,career);
  assert.deepEqual(decodeCareer(talents,token),{career,error:null});
+ // Unknown careerSlots job throws cleanly instead of emitting invalid bytes.
+ assert.throws(()=>encodeCareer({...talents,careerSlots:talents.careerSlots.filter(id=>id!=='super_novice')},career),/careerSlots/);
+ // Generalized path mutual exclusion handles arbitrary path prefixes beyond s1/s2.
+ const customJob={job:'t',rank:1,branches:[{id:0,name:'b',originalName:'b',talents:[
+  {id:'t.0.a',row:0,col:0,name:'A',originalName:'A',maxRank:1,requires:[],icon:null,path:'s3a'},
+  {id:'t.0.b',row:0,col:1,name:'B',originalName:'B',maxRank:1,requires:[],icon:null,path:'s3b'},
+ ]}]};
+ assert.match(checkBuild(customJob,{'t.0.a':1,'t.0.b':1},10,5)||'',/路線/);
 });
 
 test('Advanced 3rd Job signature multipliers and transcendent looks match 2026-12-10 client',()=>{
@@ -85,6 +93,8 @@ test('Chapter 4 festival stages (c4f_dongzhi, c4f_newyear) and T10 sword 1187 ar
   assert.match(chapter4LapLootText(5,stage.id),/掉落 T10/);
   assert.equal(chapter4GearTierText(stage,2,'all'),'四章節慶 T9');
   assert.equal(chapter4GearTierText(stage,5,'all'),'四章節慶 T10');
+  assert.deepEqual(stageEquipmentTiers(stage,2),[9]);
+  assert.deepEqual(stageEquipmentTiers(stage,5),[10]);
   assert.ok(experienceData.stages.some(x=>x.id===stage.id));
  }
  assert.equal(isChapter4FestivalStage('c4_biolab3'),false);
@@ -127,8 +137,14 @@ test('Hatii Card 4324 +5 fusion exception preserves mini-boss cost & multiplier 
  assert.equal(plusLimit(4047),3);
  assert.equal(levelMultiplier('mini',4,4324),17.5);
  assert.equal(levelMultiplier('mini',5,4324),21);
+ assert.equal(levelCost(4,'mini',4324).cards,625);
+ assert.equal(levelCost(4,'mini',4324).fee,132400000);
  assert.equal(levelCost(5,'mini',4324).cards,3125);
+ assert.equal(levelCost(5,'mini',4324).fee,663500000);
  assert.equal(levelCost(5,'mini',4047).cards,125);
+ assert.equal(plusMultiplier(4324,5),21);
+ assert.equal(plusMultiplier(4324,99),21);
+ assert.equal(plusMultiplier(4324,0),3.5);
 });
 
 test('Cosmetics (35 boss + 11 tower), Ch.4 monster merge thresholds, and lookup routes are registered',()=>{

@@ -27,7 +27,7 @@ const v0220=JSON.parse(readFileSync('docs/HANS_V0220_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v0220[source].sha256,v0220[source].sha256,'V0.22.0 source hash drift');
 const v20261210=JSON.parse(readFileSync('docs/HANS_V20261210_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.v20261210[source].sha256,v20261210[source].sha256,'2026-12-10 source hash drift');
-assert.ok(deployed.cards.find(c=>c.id===4001).tags.includes('openingSkill'));
+assert.ok(deployed.cards.find(c=>c.id===4001)?.tags?.includes('openingSkill'),'Missing Poring card 4001 openingSkill tag');
 assert.equal(deployed.schemaVersion,2,'HANS lap-aware catalog missing');
 assert.equal(deployed.lapRules.max,6);
 assert.equal(deployed.lapRules.jobs.length,40);
@@ -84,7 +84,7 @@ assert.ok(!existsSync(path.join(root,'520520520')),'Private ranking must not shi
 for (const page of [html]) {
  const policy=page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
  assert.ok(policy&&policy.index<page.indexOf('<script'),'CSP must precede scripts');
- for (const directive of ["default-src 'none'","script-src 'self'","style-src 'self'","base-uri 'none'","form-action 'none'"])
+ for (const directive of ["default-src 'none'","script-src 'self'","style-src 'self'","img-src 'self' data: https://ro.hans-webgametw.com","base-uri 'none'","form-action 'none'"])
   assert.ok(policy[1].split('; ').includes(directive),'Missing CSP directive: '+directive);
  // connect-src may add exactly one reviewed origin: the anonymous usage counter.
  const connect=policy[1].split('; ').find(d=>d.startsWith('connect-src '));

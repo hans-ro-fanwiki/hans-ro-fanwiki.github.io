@@ -149,7 +149,7 @@ function AdvancedSignatureSection({family}:{family:Family}) {
    <table className="balance-table balance-expedition-table" aria-label={family.name+'進階三轉招牌技能增幅'}>
     <thead><tr><th scope="col">三轉職業</th><th scope="col">招牌技能</th><th scope="col">一般遠征</th><th scope="col">團本</th></tr></thead>
     <tbody>{advJobs.flatMap(job=>job.advancedSignature!.skills.map((skill,index)=><tr key={job.id+'-'+skill.id}>
-     <th scope="row">{index===0?<>{job.name}<small>{job.advancedSignature!.transcendentName}</small></>:''}</th>
+     {index===0&&<th scope={job.advancedSignature!.skills.length>1?'rowgroup':'row'} rowSpan={job.advancedSignature!.skills.length}>{job.name}<small>{job.advancedSignature!.transcendentName}</small></th>}
      <td><a href={'?'+new URLSearchParams({page:'skills',sj:job.id,sk:skill.id})}>{skill.name}</a></td>
      <td>{fixed(skill.expedition)}</td>
      <td>{fixed(skill.raid)}</td>

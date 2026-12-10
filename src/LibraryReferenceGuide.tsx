@@ -76,6 +76,10 @@ export function CosmeticsGuide() {
   );
 
   const looks = update20261210.advancedThirdJob.transcendentLooks;
+  const newBossCount = useMemo(
+    () => cosmeticsData.bossAchievements.filter(row => NEW_BOSS_IDS.has(row.monsterId)).length,
+    [],
+  );
 
   return (
     <div className="combat-guide">
@@ -86,7 +90,7 @@ export function CosmeticsGuide() {
       <dl className="combat-defenses combat-facts">
         <div>
           <dt>首領 200 殺頭飾<strong>{cosmeticsData.bossAchievements.length} 件</strong></dt>
-          <dd>含 12/10 新增二～四章 13 件</dd>
+          <dd>含 12/10 新增二～四章 {newBossCount} 件</dd>
         </div>
         <div>
           <dt>無限之塔頭飾<strong>{cosmeticsData.towerRewards.length} 件</strong></dt>
@@ -118,7 +122,7 @@ export function CosmeticsGuide() {
               首領 200 殺（{cosmeticsData.bossAchievements.length}）
             </button>
             <button type="button" aria-pressed={filter === 'newBoss'} onClick={() => setFilter('newBoss')}>
-              12/10 新增首領（{NEW_BOSS_IDS.size}）
+              12/10 新增首領（{newBossCount}）
             </button>
             <button type="button" aria-pressed={filter === 'tower'} onClick={() => setFilter('tower')}>
               無限之塔（{cosmeticsData.towerRewards.length}）

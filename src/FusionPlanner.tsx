@@ -187,7 +187,7 @@ function FusionCard({slotLabel,row,stat,rules,target,isBaseline,pinned,open,pric
         <thead><tr><th>等級</th><th>{statLabel(stat)}</th><th>改⁵ 張數</th><th>手續費</th>{price?<><th>總成本</th><th>每{row.percent?'1%':'1點'}</th></>:null}</tr></thead>
         <tbody>
           {row.levels.slice(0,row.max+1).map((value,level)=>{
-            const cost=levelCost(level,row.tier);
+            const cost=levelCost(level,row.tier,row.card.id);
             const total=price?cost.cards*price+cost.fee:0;
             return <tr key={level} className={isHit(value)?'hit':''}>
               <td>{FUSION_LEVELS[level]}</td><td>{formatValue(value,row.percent)}</td><td>{cost.cards}</td><td>{formatFee(cost.fee)}</td>

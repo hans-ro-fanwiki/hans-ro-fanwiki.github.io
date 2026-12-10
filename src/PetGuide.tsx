@@ -16,22 +16,23 @@ export function PetGuide(){
  const [intimacy,setIntimacy]=useState(910);
  const [accessory,setAccessory]=useState(false);
 
- const c4Ids=useMemo(()=>new Set(['venatu','constant','laurell_weinder','kathryne_keyron']),[]);
+ const isChapter4Pet=(entry:typeof petData.pets[number])=>entry.stages.some(stage=>stage.id.startsWith('c4'));
+ const c4Count=useMemo(()=>petData.pets.filter(isChapter4Pet).length,[]);
  const visiblePets=useMemo(()=>{
   const q=query.trim().toLowerCase();
   return petData.pets.filter(entry=>{
    if(filter==='rare'&&!entry.rare)return false;
-   if(filter==='c4'&&!c4Ids.has(entry.id))return false;
+   if(filter==='c4'&&!isChapter4Pet(entry))return false;
    if(!q)return true;
    return entry.name.toLowerCase().includes(q)||entry.id.toLowerCase().includes(q)||String(entry.egg).includes(q)
     ||entry.stages.some(stage=>stage.name.toLowerCase().includes(q));
   });
- },[filter,query,c4Ids]);
+ },[filter,query]);
 
- const pet=visiblePets.find(entry=>entry.id===id)??visiblePets[0]??petData.pets[0];
- const from=pet.from&&petData.pets.find(entry=>entry.id===pet.from);
- const mult=petMultiplier(lap,intimacy,accessory&&pet.accessory!==null);
- const gsByScaling=SCALINGS.map(s=>({...s,gs:petGsContribution(pet.effects,mult,s.id)}));
+ const pet=visiblePets.find(entry=>entry.id===id)??visiblePets[0]??null;
+ const from=pet?.from&&petData.pets.find(entry=>entry.id===pet.from);
+ const mult=pet?petMultiplier(lap,intimacy,accessory&&pet.accessory!==null):1;
+ const gsByScaling=pet?SCALINGS.map(s=>({...s,gs:petGsContribution(pet.effects,mult,s.id)})):[];
  const rareCount=petData.pets.filter(entry=>entry.rare).length;
 
  return <>
@@ -47,31 +48,35 @@ export function PetGuide(){
     <div className="combat-jump" role="group" aria-label="寵物分類篩選">
      <button type="button" aria-pressed={filter==='all'} onClick={()=>setFilter('all')}>全部（{petData.pets.length}）</button>
      <button type="button" aria-pressed={filter==='rare'} onClick={()=>setFilter('rare')}>12/10 稀有（{rareCount}）</button>
-     <button type="button" aria-pressed={filter==='c4'} onClick={()=>setFilter('c4')}>第四章（4）</button>
+     <button type="button" aria-pressed={filter==='c4'} onClick={()=>setFilter('c4')}>第四章（{c4Count}）</button>
     </div>
-    <label className="combat-field">寵物<select aria-label="寵物" value={pet.id} onChange={event=>setId(event.target.value)}>{visiblePets.map(entry=>
-     <option key={entry.id} value={entry.id}>{entry.name}{entry.rare?'（稀有）':''}</option>
-    )}</select></label>
-    <label className="combat-field">蛋的週目<select aria-label="蛋的週目" value={lap} onChange={event=>setLap(Number(event.target.value))}>{petData.lapMultipliers.map((factor,i)=>
-     <option key={i} value={i+1}>{i+1} 週目{i>0?'（改'+i+'，×'+factor+'）':'（原版，×'+factor+'）'}</option>
-    )}</select></label>
-    <label className="combat-field">親密度<select aria-label="親密度" value={intimacy} onChange={event=>setIntimacy(Number(event.target.value))}>{petData.intimacy.map((row,index)=>
-     <option key={row.min} value={row.min}>{['普通','親近','忠誠'][index]}（{row.min} 起，×{row.mult}）</option>
-    )}</select></label>
-    <label className="toggle"><input type="checkbox" checked={accessory&&pet.accessory!==null} disabled={pet.accessory===null} onChange={event=>setAccessory(event.target.checked)}/>裝備寵物飾品（×{petData.accessoryMultiplier}）</label>
+    {pet&&<>
+     <label className="combat-field">寵物<select aria-label="寵物" value={pet.id} onChange={event=>setId(event.target.value)}>{visiblePets.map(entry=>
+      <option key={entry.id} value={entry.id}>{entry.name}{entry.rare?'（稀有）':''}</option>
+     )}</select></label>
+     <label className="combat-field">蛋的週目<select aria-label="蛋的週目" value={lap} onChange={event=>setLap(Number(event.target.value))}>{petData.lapMultipliers.map((factor,i)=>
+      <option key={i} value={i+1}>{i+1} 週目{i>0?'（改'+i+'，×'+factor+'）':'（原版，×'+factor+'）'}</option>
+     )}</select></label>
+     <label className="combat-field">親密度<select aria-label="親密度" value={intimacy} onChange={event=>setIntimacy(Number(event.target.value))}>{petData.intimacy.map((row,index)=>
+      <option key={row.min} value={row.min}>{['普通','親近','忠誠'][index]}（{row.min} 起，×{row.mult}）</option>
+     )}</select></label>
+     <label className="toggle"><input type="checkbox" checked={accessory&&pet.accessory!==null} disabled={pet.accessory===null} onChange={event=>setAccessory(event.target.checked)}/>裝備寵物飾品（×{petData.accessoryMultiplier}）</label>
+    </>}
    </div>
-   <h3>{pet.name} · 效果倍率 ×{mult}{pet.rare?' · 稀有蛋（0.1×）':''}</h3>
-   <p>
-    {from?`由 ${from.name} 進化`:`蛋 ID #${pet.egg}`}
-    {pet.accessory!==null?' · 飾品 ID #'+pet.accessory:''}
-    {pet.stages.length>0?' · 出現關卡：'+pet.stages.map(stage=>stage.name).join('、'):''}
-   </p>
-   <div className="bonus-list">{pet.effects.map(effect=><span key={effect.stat}>{petEffectText(effect,mult)}</span>)}</div>
-   <div className="combat-tool-results" aria-label="寵物三系戰力 GS 試算">
-    {gsByScaling.map(row=><div className="combat-tool-result" key={row.id}>
-     <span>{row.label} GS</span><strong>+{row.gs}</strong><small>依遊戲 Dk 公式試算</small>
-    </div>)}
-   </div>
+   {pet?<>
+    <h3>{pet.name} · 效果倍率 ×{mult}{pet.rare?' · 稀有蛋（0.1×）':''}</h3>
+    <p>
+     {from?`由 ${from.name} 進化`:`蛋 ID #${pet.egg}`}
+     {pet.accessory!==null?' · 飾品 ID #'+pet.accessory:''}
+     {pet.stages.length>0?' · 出現關卡：'+pet.stages.map(stage=>stage.name).join('、'):''}
+    </p>
+    <div className="bonus-list">{pet.effects.map(effect=><span key={effect.stat}>{petEffectText(effect,mult)}</span>)}</div>
+    <div className="combat-tool-results" aria-label="寵物三系戰力 GS 試算">
+     {gsByScaling.map(row=><div className="combat-tool-result" key={row.id}>
+      <span>{row.label} GS</span><strong>+{row.gs}</strong><small>依遊戲 Dk 公式試算</small>
+     </div>)}
+    </div>
+   </>:<p className="combat-note" role="status">找不到符合條件的寵物。</p>}
   </div>
   <details className="combat-details"><summary>全部 {petData.pets.length} 隻寵物總覽與升級規則</summary>
    <ul className="combat-key-points">

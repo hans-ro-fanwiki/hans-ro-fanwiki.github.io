@@ -6,7 +6,7 @@ export const petData = data;
 export type PetScaling = 'melee'|'ranged'|'magic';
 const labels:Record<string,{label:string}> = statLabels;
 const attributes=new Set(['str','agi','vit','int','dex','luk']);
-const flat=new Set([...attributes,'maxHp','armor']);
+const flat=new Set([...attributes,'maxHp','armor','atk','matk','extraProjectiles']);
 const points=new Set(['haste','castHaste']);
 
 // HANS Bk + CC[scaling] weights used by Dk(petId, job) for pet GS.
