@@ -49,6 +49,7 @@ import {feedbackUrl} from './feedback';
 import gearSets from './data/hans-gear-sets.json';
 import {GearSetGuide} from './GearSetGuide';
 import {GameAnnouncements} from './GameAnnouncements';
+import {EquipmentSkillAffixBox} from './SkillAffixGuide';
 import {SiteLookup} from './SiteLookup';
 import {buildLookupIndex} from './site-lookup';
 import type {LookupResult} from './site-lookup';
@@ -1096,7 +1097,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
      <div className="equipment-affix-group"><strong>能力值</strong><div className="bonus-list">{affixes.attributes.map(t=><span key={t}>{t}</span>)}</div></div>
      <div className="equipment-affix-group"><strong>攻擊類</strong><div className="bonus-list">{affixes.offensive.map(t=><span key={t}>{t}</span>)}</div></div>
      <div className="equipment-affix-group"><strong>防禦類</strong><div className="bonus-list">{affixes.defensive.map(t=><span key={t}>{t}</span>)}</div></div>
-     <div className="equipment-affix-group"><strong>技能傷害</strong><p className="tier-note">傳說裝備依職業、裝備限制與 Tier 產生適用技能；基礎傷害詞綴 +10%～20%。</p></div>
+     <div className="equipment-affix-group"><strong>技能傷害</strong><EquipmentSkillAffixBox key={item.id} item={item} tier={option?.tier??tier??1}/></div>
      {option?.raid&&<p className="tier-note">副本普通詞綴按 Tier+1 試算，已套用所選難度整件倍率；技能詞綴上列為未乘倍率的基礎值。實際詞綴依伺服器生成。</p>}
     </details>
    </>}

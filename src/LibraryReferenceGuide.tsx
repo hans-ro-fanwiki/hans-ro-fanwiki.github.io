@@ -446,7 +446,7 @@ export function LibraryTablesGuide() {
         </div>
         <h3>傳說洗鍊與裝備商人（2026-12-10 更新）</h3>
         <ul className="combat-key-points">
-          <li><strong>傳說洗鍊</strong>：消耗 1 個鈽鐳礦石或鈣礦石＋11,600 卡普拉點數，重抽指定一條詞綴且必換不同項。<strong>12/10 規則</strong>：技能詞綴洗鍊以操作角色目前職業為準，<strong>三轉角色洗 T3 以上傳說裝可洗出自身三轉技能</strong>。</li>
+          <li><strong>傳說洗鍊</strong>：消耗 1 個鈽鐳礦石或鈣礦石＋11,600 卡普拉點數，重抽指定一條詞綴且必換不同項。<strong>12/10 規則</strong>：技能詞綴洗鍊以操作角色目前職業為準，<strong>三轉角色洗 T3 以上傳說裝可洗出自身三轉技能</strong>。<a href="?page=combat#reforge">前往 16 職三轉洗鍊詞綴速查 →</a></li>
           <li><strong>裝備商人</strong>：整點刷新 8 格貨，每帳號每日限購 3 件（裝備＋卡片合計），買到的裝備綁定帳號。<strong>12/10 規則</strong>：進貨清單改依目前操作角色分別計算；貨源為已通關 MVP 的第一章一周目與第二章關卡（T6），不賣周目與節慶裝。</li>
         </ul>
       </details>

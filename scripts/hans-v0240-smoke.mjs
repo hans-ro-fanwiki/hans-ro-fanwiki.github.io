@@ -41,6 +41,9 @@ try{
       assert.match(await page.getByRole('dialog').innerText(),/勇士十字巨劍[\s\S]*對頭目與不死系傷害 \+27%[\s\S]*賽依連/);
       await page.getByRole('dialog').getByLabel('裝備版本').selectOption({label:'T10'});
       assert.match(await page.getByRole('dialog').innerText(),/對頭目與不死系傷害 \+30%/);
+      await page.getByRole('dialog').getByText('查看可出現的隨機詞綴').click();
+      await page.getByRole('dialog').getByRole('group',{name:'預覽洗鍊角色職業'}).getByRole('button',{name:'盧恩騎士'}).click();
+      assert.match(await page.getByRole('dialog').innerText(),/龍息[\s\S]*點火爆破[\s\S]*雙手武器/);
       await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
       await page.locator('.job-picker-trigger').first().click();
       const snBtn=page.getByRole('group',{name:'職業系'}).getByRole('button',{name:/超初/});
@@ -153,7 +156,14 @@ try{
       await fits('combat-cosmetics-light');
       await page.emulateMedia({colorScheme:'dark'});
 
-      // 8. Combat: Library tables + Merge Ch.4 120/80
+      // 8. Combat: Reforge 3rd-job affix guide + Library tables + Merge Ch.4 120/80
+      await visit('?page=combat#reforge');
+      await page.locator('#reforge-title').waitFor();
+      await page.locator('#reforge').getByRole('group',{name:'選擇三轉職業'}).getByRole('button',{name:'咒術士'}).click();
+      assert.match(await page.locator('#reforge').innerText(),/四重漩渦[\s\S]*彗星術[\s\S]*16 個三轉職業/);
+      await fits('combat-reforge');
+      if(shotsDir&&(width===1280||width===390))await page.screenshot({path:path.join(shotsDir,`v0240-reforge-${width}.png`),fullPage:false});
+
       await visit('?page=combat#library');
       await page.locator('#library-title').waitFor();
       assert.match(await page.locator('#library').innerText(),/怪物潮[\s\S]*世界王[\s\S]*裝備強化[\s\S]*試煉洞窟/);

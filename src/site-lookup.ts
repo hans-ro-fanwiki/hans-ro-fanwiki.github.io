@@ -48,6 +48,7 @@ export const LOOKUP_DIRECTORY=[
   route('活動與玩法','?page=events','活動','節慶'),
   route('寵物圖鑑','?page=combat#pets','寵物','寵物GS','稀有寵物'),
   route('外觀與成就','?page=combat#cosmetics','外觀','首領成就','燦爛太陽','無限之塔頭飾'),
+  route('三轉洗鍊詞綴','?page=combat#reforge','洗鍊','洗鍊詞條','三轉洗鍊','三轉詞條','技能詞綴','傳說洗鍊'),
   route('圖書館速查','?page=combat#library','圖書館','無限之塔詛咒','詛咒','世界王禮包','試煉洞窟','精煉','升星'),
  ]},
 ];

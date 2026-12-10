@@ -1,5 +1,6 @@
 import {PetGuide} from './PetGuide';
 import {CosmeticsGuide,LibraryTablesGuide} from './LibraryReferenceGuide';
+import {ReforgeAffixGuide} from './SkillAffixGuide';
 import {EquipmentGsTool} from './EquipmentGsTool';
 import {useEffect, useId, useRef, useState} from 'react';
 import compatibility from './combat-compatibility.json';
@@ -159,6 +160,7 @@ const combatSections = [
   ['gs', '裝備 GS 試算'],
   ['pets', '寵物圖鑑'],
   ['cosmetics', '外觀與成就'],
+  ['reforge', '三轉洗鍊詞綴'],
   ['library', '圖書館速查'],
 ] as const;
 type CombatSection = typeof combatSections[number][0];
@@ -194,7 +196,7 @@ export function CombatGuide() {
       <details className="combat-topic-catalog" ref={catalogRef}>
        <summary>全部主題 <small>{currentLabel}</small></summary>
        <div className="combat-topic-catalog-list">
-        {([['戰鬥', ['formula','timing','cast','geometry','defense','terms']], ['遠征與掉落', ['discovery','merge','party','recycler']], ['養成與交易', ['trading','newsys','abilities','sets','gs','pets','cosmetics','library']]] as const).map(([group, ids]) =>
+        {([['戰鬥', ['formula','timing','cast','geometry','defense','terms']], ['遠征與掉落', ['discovery','merge','party','recycler']], ['養成與交易', ['trading','newsys','abilities','sets','gs','pets','cosmetics','reforge','library']]] as const).map(([group, ids]) =>
          <div key={group} className="combat-nav-group">
           <span className="combat-nav-label">{group}</span>
           <div className="combat-nav-items">{combatSections.filter(([id])=>(ids as readonly CombatSection[]).includes(id)&&!(quick as readonly CombatSection[]).includes(id)).map(([id,label])=>
@@ -305,6 +307,7 @@ export function CombatGuide() {
     <section id="gs" hidden={active !== 'gs'} aria-label="裝備 GS 試算"><EquipmentGsTool/></section>
     <section id="pets" hidden={active !== 'pets'} aria-labelledby="pets-title"><PetGuide/></section>
     <section id="cosmetics" hidden={active !== 'cosmetics'} aria-labelledby="cosmetics-title"><CosmeticsGuide/></section>
+    <section id="reforge" hidden={active !== 'reforge'} aria-labelledby="reforge-title"><ReforgeAffixGuide/></section>
     <section id="library" hidden={active !== 'library'} aria-labelledby="library-title"><LibraryTablesGuide/></section>
     <details className="combat-details"><summary>11/25 平衡更新：能力點、閃避與暴擊</summary><ul><li>單項能力分配上限 150；自行分配的 STR／INT／DEX 超過 99 的點數對 ATK／MATK 的貢獻減半，不是全部面板屬性或施法 DEX 減半。</li><li>自身閃避上限 50%，含增益後 PvE 75%、PvP／公會戰 50%。</li><li>暴擊率超過 100% 時，每超過 1 個百分點，暴擊傷害增加 5 個百分點；PvP／公會戰增加 2.5 個百分點。例如 120% 暴擊率額外增加 100% 暴擊傷害（PvP 50%）。</li></ul><p><a href="?page=skills">查看技能平衡紀錄</a></p></details>
     <p className="combat-note">試算依已核對的 HANS 客戶端公式；召喚、持續傷害等可能有獨立計時（<a href="?page=skills&sk=ruwach">光獵例</a>）。</p>

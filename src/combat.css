@@ -215,3 +215,24 @@
 .cosmetic-icon{width:28px;height:28px;object-fit:contain;flex:none;image-rendering:pixelated}
 .cosmetic-fallback{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 .25rem;border:1px solid var(--wiki-border);border-radius:6px;font-size:.7rem;color:var(--wiki-muted)}
 .cosmetic-tag{display:inline-block;margin-inline-start:.4rem;padding:.05rem .35rem;border-radius:999px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.72rem;font-weight:600}
+.skill-affix-box{display:grid;gap:.55rem;margin-top:.35rem;padding:.65rem .75rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface)}
+.skill-affix-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .75rem}
+.skill-affix-badge{display:inline-flex;align-items:center;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--wiki-border);font-size:.78rem;font-weight:700;color:var(--wiki-muted)}
+.skill-affix-badge.is-high{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent)}
+.skill-affix-meta{font-size:.82rem;color:var(--wiki-muted)}
+.skill-affix-picker{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.skill-affix-label{font-size:.82rem;color:var(--wiki-muted);font-weight:600}
+.skill-affix-select{display:grid;gap:.25rem;font-size:.84rem;color:var(--wiki-muted)}
+.skill-affix-select select{min-height:40px;padding:.35rem .65rem;border:1px solid var(--wiki-border);border-radius:10px;background:var(--wiki-field,var(--wiki-surface));color:inherit;font:inherit;max-width:100%}
+.skill-affix-groups{display:grid;gap:.55rem}
+.skill-affix-tier{display:grid;gap:.35rem}
+.skill-affix-tier-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .6rem;font-size:.85rem}
+.skill-affix-tier-title small{color:var(--wiki-muted);font-size:.78rem}
+.skill-affix-pills{display:flex;flex-wrap:wrap;gap:.35rem}
+.skill-affix-pill,.combat-guide a.skill-affix-pill{display:inline-flex;align-items:center;min-height:32px;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--wiki-border);background:transparent;color:inherit;text-decoration:none;font-size:.82rem;line-height:1.25}
+.skill-affix-pill:hover,.skill-affix-pill:focus-visible,.combat-guide a.skill-affix-pill:hover,.combat-guide a.skill-affix-pill:focus-visible{border-color:var(--wiki-accent);color:var(--wiki-accent);text-decoration:none}
+.skill-affix-pill.is-third,.combat-guide a.skill-affix-pill.is-third{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent);font-weight:700}
+.skill-affix-more summary{font-size:.84rem}
+.skill-affix-notes{margin:0;padding-inline-start:1.15rem;font-size:.8rem;color:var(--wiki-muted);display:grid;gap:.2rem}
+.reforge-job-grid,.reforge-kind-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.reforge-result{display:grid;gap:.75rem;margin-top:.85rem;padding:.85rem .95rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-surface)}
