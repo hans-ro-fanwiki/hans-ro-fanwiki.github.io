@@ -2,6 +2,18 @@
   "checkedAt": "2026-12-10",
   "releases": [
     {
+      "version": "0.25.1",
+      "date": "2026-12-10",
+      "title": "加開註冊名額、進階三轉解鎖提示",
+      "notes": [
+        "慶祝第五章開放，加開 1,000 個註冊名額。",
+        "進階三轉解鎖時會顯示祝賀，技能說明標示招牌技能增幅，角色面板和選角畫面加上「進階三轉」徽章，招牌技能傷害數字改為淡金色。"
+      ],
+      "pending": [],
+      "changes": [],
+      "families": []
+    },
+    {
       "version": "0.25.0",
       "date": "2026-12-10",
       "title": "第五章「沙之王朝」開放、第四章英雄模式與職業新外觀",
@@ -88,7 +100,7 @@
           "jobs": [
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [],
               "advancedSignature": {
@@ -310,7 +322,7 @@
             },
             {
               "id": "star_emperor",
-              "name": "星帝",
+              "name": "拳皇",
               "rank": 3,
               "skillIds": [],
               "advancedSignature": {
@@ -358,7 +370,7 @@
           "jobs": [
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [],
               "advancedSignature": {
@@ -537,7 +549,7 @@
           "jobs": [
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [],
               "expeditionBalance": {
@@ -788,7 +800,7 @@
             },
             {
               "id": "star_emperor",
-              "name": "星帝",
+              "name": "拳皇",
               "rank": 3,
               "skillIds": [],
               "expeditionBalance": {
@@ -826,7 +838,7 @@
           "jobs": [
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [],
               "expeditionBalance": {
@@ -1382,7 +1394,7 @@
             },
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [],
               "layers": {
@@ -2574,7 +2586,7 @@
             },
             {
               "id": "star_emperor",
-              "name": "星帝",
+              "name": "拳皇",
               "rank": 3,
               "skillIds": [],
               "layers": {
@@ -2757,7 +2769,7 @@
             },
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [],
               "layers": {
@@ -2921,7 +2933,7 @@
           "jobs": [
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [],
               "bossSkills": [
@@ -3253,7 +3265,7 @@
           "jobs": [
             {
               "id": "star_emperor",
-              "name": "星帝",
+              "name": "拳皇",
               "rank": 3,
               "skillIds": [],
               "bossSkills": [
@@ -3336,7 +3348,7 @@
           "jobs": [
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [],
               "bossSkills": [
@@ -3569,7 +3581,7 @@
             },
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [],
               "damage": [
@@ -3854,7 +3866,7 @@
             },
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [
                 "crimson_marker",
@@ -4936,7 +4948,7 @@
             },
             {
               "id": "sorcerer",
-              "name": "妖術師",
+              "name": "元素使",
               "rank": 3,
               "skillIds": [
                 "varetyr_spear",
@@ -5198,7 +5210,7 @@
             },
             {
               "id": "star_emperor",
-              "name": "星帝",
+              "name": "拳皇",
               "rank": 3,
               "skillIds": [
                 "prominence_kick"
@@ -5244,7 +5256,7 @@
             },
             {
               "id": "rebellion_rank3",
-              "name": "反叛者（三轉）",
+              "name": "叛亂者",
               "rank": 3,
               "skillIds": [
                 "fire_dance",

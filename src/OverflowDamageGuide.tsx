@@ -72,7 +72,7 @@ export function OverflowDamageGuide(){
    <div className="overflow-grid">
     <fieldset className="overflow-group">
      <legend>1. 雙重施放（上限 100%）</legend>
-     <label className="combat-field">面板雙重施放（%）
+     <label className="combat-field">雙重施放總值（面板＋溢出，%）
       <input type="number" inputMode="decimal" min="0" step="1" value={doublePct} onChange={e=>setDoublePct(e.target.value)}/>
      </label>
      <label className="overflow-check">
@@ -84,7 +84,7 @@ export function OverflowDamageGuide(){
     <fieldset className="overflow-group">
      <legend>2. 穿透率（上限 {pierceCapPct}%）</legend>
      <div className="overflow-inline">
-      <label className="combat-field">面板穿透率（%）
+      <label className="combat-field">穿透率總值（面板＋溢出，%）
        <input type="number" inputMode="decimal" min="0" step="1" value={piercePct} onChange={e=>setPiercePct(e.target.value)}/>
       </label>
       <label className="combat-field">局內穿透增益（%）

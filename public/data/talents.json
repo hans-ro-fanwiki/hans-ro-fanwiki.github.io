@@ -48206,7 +48206,7 @@
     {
       "job": "rebellion_rank3",
       "sourceJobId": "rebellion",
-      "name": "反叛者（三轉）",
+      "name": "叛亂者",
       "originalName": "Rebellion",
       "rank": 3,
       "developing": false,
@@ -56732,7 +56732,7 @@
     {
       "job": "sorcerer",
       "sourceJobId": "sorcerer",
-      "name": "妖術師",
+      "name": "元素使",
       "originalName": "Sorcerer",
       "rank": 3,
       "developing": false,
@@ -60991,7 +60991,7 @@
     {
       "job": "star_emperor",
       "sourceJobId": "star_emperor",
-      "name": "星帝",
+      "name": "拳皇",
       "originalName": "Star Emperor",
       "rank": 3,
       "developing": false,

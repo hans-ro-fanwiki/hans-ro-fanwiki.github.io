@@ -167,7 +167,7 @@
       {
         "jobId": "sorcerer",
         "sourceJobId": "sorcerer",
-        "jobName": "妖術師",
+        "jobName": "元素使",
         "transcendentName": "智者",
         "transcendentNameEn": "Professor",
         "skills": [
@@ -299,7 +299,7 @@
       {
         "jobId": "star_emperor",
         "sourceJobId": "star_emperor",
-        "jobName": "星帝",
+        "jobName": "拳皇",
         "transcendentName": "進階三轉",
         "transcendentNameEn": "Advanced 3rd Job",
         "skills": [
@@ -344,7 +344,7 @@
       {
         "jobId": "rebellion_rank3",
         "sourceJobId": "rebellion",
-        "jobName": "反叛者（三轉）",
+        "jobName": "叛亂者",
         "transcendentName": "進階三轉",
         "transcendentNameEn": "Advanced 3rd Job",
         "skills": [

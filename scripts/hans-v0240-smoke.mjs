@@ -58,7 +58,7 @@ try{
       await page.locator('#stage-heading-c4f_newyear').waitFor();
       await page.locator('#stage-heading-c4f_dongzhi').click();
       await page.locator('#stage-c4f_dongzhi').waitFor();
-      assert.match(await page.locator('#stage-c4f_dongzhi').innerText(),/12750[\s\S]*節慶關卡掉落 T9[\s\S]*伺服器以帳號最強角色計算[\s\S]*冬至・卡崙卡片[\s\S]*冬至・冰暴騎士卡片/);
+      assert.match(await page.locator('#stage-c4f_dongzhi').innerText(),/12750[\s\S]*節慶關卡掉落 T9[\s\S]*戰力門檻由伺服器判定[\s\S]*冬至・卡崙卡片[\s\S]*冬至・冰暴騎士卡片/);
       await fits('stages-c4');
 
       // 3. Cards: Hatii #4324 supports +1..+5 and Ch.4 festival card #4993 shows set 冬至長夜 & +5
@@ -124,7 +124,7 @@ try{
       await visit('?page=notes');
       const firstNote=page.locator('.gear-set-list details').first();
       await firstNote.waitFor();
-      assert.match(await firstNote.innerText(),/V0\.25\.0/);
+      assert.match(await firstNote.innerText(),/V0\.25\.1/);
       assert.match(await page.locator('.gear-set-list').innerText(),/V0\.24\.0[\s\S]*V0\.23\.1/);
       await fits('notes-v0250');
 
@@ -132,7 +132,7 @@ try{
       await visit('?page=combat#pets');
       await page.locator('#pets-title').waitFor();
       assert.match(await page.locator('#pets-title').innerText(),/56 隻/);
-      assert.match(await page.locator('#pets').innerText(),/第四章（6）[\s\S]*第五章（4）/);
+      assert.match(await page.locator('#pets').innerText(),/第四章（4）[\s\S]*第五章（4）/);
       await page.locator('#pets').getByRole('button',{name:/第五章（4）/}).click();
       assert.match(await page.locator('#pets').innerText(),/泥人|黑蟻|帕莎納|半龍人/);
       await page.locator('#pets').getByRole('button',{name:/12\/10 稀有/}).click();

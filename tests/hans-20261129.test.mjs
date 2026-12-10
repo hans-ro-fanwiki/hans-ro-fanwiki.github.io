@@ -33,15 +33,16 @@ test('trading fee derives only from player supplied rate, integer-ceil',()=>{
  assert.throws(()=>tradeFeeEstimate(10000,-.1),RangeError);
 });
 test('new balance records cover the official releases with no fake skill diffs',()=>{
- assert.equal(balance.releases[0].version,'0.25.0');
- assert.equal(balance.releases[1].version,'0.24.0');
- assert.equal(balance.releases[2].version,'0.23.1');
- assert.equal(balance.releases[3].version,'0.22.1');
- assert.equal(balance.releases[4].version,'0.22.0');
- assert.equal(balance.releases[5].version,'0.21.0');
- assert.deepEqual(balance.releases.slice(6,21).map(r=>r.version),['0.20.0','0.19.2','0.19.1','0.19.0','0.18.9','0.18.8','0.18.7','0.18.6','0.18.5','0.18.4','0.18.3','0.18.2','0.18.1','0.18.0','0.17.4']);
- assert.ok(balance.releases.slice(4,19).every(r=>r.changes.length===0&&r.families.length===0));
- assert.ok(balance.releases.slice(20,24).every(r=>r.changes.length===0&&r.families.length===0));
+ assert.equal(balance.releases[0].version,'0.25.1');
+ assert.equal(balance.releases[1].version,'0.25.0');
+ assert.equal(balance.releases[2].version,'0.24.0');
+ assert.equal(balance.releases[3].version,'0.23.1');
+ assert.equal(balance.releases[4].version,'0.22.1');
+ assert.equal(balance.releases[5].version,'0.22.0');
+ assert.equal(balance.releases[6].version,'0.21.0');
+ assert.deepEqual(balance.releases.slice(7,22).map(r=>r.version),['0.20.0','0.19.2','0.19.1','0.19.0','0.18.9','0.18.8','0.18.7','0.18.6','0.18.5','0.18.4','0.18.3','0.18.2','0.18.1','0.18.0','0.17.4']);
+ assert.ok(balance.releases.slice(5,20).every(r=>r.changes.length===0&&r.families.length===0));
+ assert.ok(balance.releases.slice(21,25).every(r=>r.changes.length===0&&r.families.length===0));
  const latest=balance.releases.find(r=>r.version==='0.18.0');
  assert.ok(latest.pending.length>=1&&latest.pending.every(item=>typeof item==='string'&&item.length>10));
  assert.ok(latest.families.flatMap(f=>f.jobs).filter(job=>job.layers).length>=30);

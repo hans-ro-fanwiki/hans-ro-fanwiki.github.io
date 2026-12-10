@@ -58,7 +58,7 @@ export const EQUIPMENT_JOB_FAMILIES:readonly EquipmentJobFamily[]=[
  {
   id:'taekwon',label:'跆拳',short:'跆拳系',
   branches:[
-   {id:'star_gladiator',label:'拳聖／星帝',note:'可用書本',covers:['star_gladiator','star_emperor']},
+   {id:'star_gladiator',label:'拳聖／拳皇',note:'可用書本',covers:['star_gladiator','star_emperor']},
    {id:'soul_linker',label:'悟靈／獵靈',note:'可用法杖',covers:['soul_linker','soul_reaper']},
    {id:'taekwon',label:'跆拳（一轉）',note:'不含書・法杖',covers:['taekwon']},
   ],
@@ -69,7 +69,7 @@ export const EQUIPMENT_JOB_FAMILIES:readonly EquipmentJobFamily[]=[
  },
  {
   id:'gunslinger',label:'神槍手',short:'神槍手系',
-  branches:[{id:'gunslinger',label:'神槍手系',note:'含反叛者',covers:['gunslinger','rebellion','rebellion_rank3']}],
+  branches:[{id:'gunslinger',label:'神槍手系',note:'含叛亂者',covers:['gunslinger','rebellion','rebellion_rank3']}],
  },
  {
   id:'super_novice',label:'超初',short:'超級初心者',

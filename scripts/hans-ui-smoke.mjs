@@ -276,7 +276,7 @@ try{
  await page.locator('.sk-route-choice').filter({hasText:'賢者'}).click();
  assert.equal(new URL(page.url()).searchParams.get('sj'),'sorcerer','Switching path updates shareable job URL');
  assert.equal(await page.locator('.sk-group').count(),3,'One selected route shows exactly three professions');
- assert.match(await page.locator('.sk-path-summary').innerText(),/魔法師 → 賢者 → 妖術師/);
+ assert.match(await page.locator('.sk-path-summary').innerText(),/魔法師 → 賢者 → 元素使/);
  await page.goBack({waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>new URL(location.href).searchParams.get('sj')==='warlock');
  assert.equal(await page.locator('.sk-group').count(),1,'Back restores prior third-rank Warlock selection');
@@ -317,7 +317,7 @@ try{
  assert.equal(new URL(page.url()).searchParams.get('sj'),'sorcerer');
  await page.goto(base+'?page=skills',{waitUntil:'networkidle'});
  await page.waitForFunction(()=>new URL(location.href).searchParams.get('sj')==='sorcerer');
- assert.match(await page.locator('.sk-path-summary').innerText(),/魔法師 → 賢者 → 妖術師/,'Last selected career route is restored');
+ assert.match(await page.locator('.sk-path-summary').innerText(),/魔法師 → 賢者 → 元素使/,'Last selected career route is restored');
  await page.evaluate(()=>localStorage.removeItem('hans-wiki-skills-recent-route-v1'));
  await page.goto(base+'?page=skills',{waitUntil:'networkidle'});
  await skillSearch.waitFor();

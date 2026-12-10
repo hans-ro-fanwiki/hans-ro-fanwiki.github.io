@@ -16,7 +16,7 @@ export const gearEffectiveTier=(option:GearTierOption)=>option.tier+(option.raid
 export const CHAPTER4_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:4};
 export const CHAPTER5_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:5};
 export const CHAPTER4_ENHANCED_TEXT='第四章強化 T10：五／六週目公告有機會強化，設定機率 0.25%／0.5%，整件 ×1.08、額外詞綴 ×1.3。當前客戶端開關關閉，實際取得待確認。';
-export const CHAPTER5_T10_TEXT='第五章六個週目皆掉落 T10 裝備，撿取裝備於伺服器認領後有小機率升級為「T10・第五章」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。第五章專屬套裝「沙之王朝套裝」僅採計「T10・第五章」精良品。';
+export const CHAPTER5_T10_TEXT='第五章六個週目皆掉落 T10 裝備，撿取裝備於伺服器認領後有小機率升級為「T10・第五章」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定，未開放時遊戲會顯示「目前沒有開放」）。第五章專屬套裝「沙之王朝套裝」僅採計「T10・第五章」精良品。';
 export const CHAPTER5_ENHANCED_TEXT='T10・第五章（T11 級精良品）：撿取的第五章裝備由伺服器認領後有機會升級，整件 ×1.08、額外詞綴 ×1.3、有效 Tier 11，機率與每日上限依伺服器即時設定為準；「沙之王朝套裝」僅計算此精良品。';
 const percent=(p:number)=>Number((100*p).toFixed(4))+'%';
 export function stageEquipmentTiers(stage:Stage,lap?:number):number[]{
@@ -37,7 +37,7 @@ export function chapter4LapLootText(lap:number,stageId?:string):string{
   const leg=fest?.quality.legendary??r?.q.leg;
   if(rolls===undefined||up===undefined||leg===undefined)return '';
   const countList=(CHAPTER4_LOOT.count as Record<string,number[]>)[stageId]??CHAPTER4_LOOT.count.c4_juperos;
-  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器以帳號最強角色計算；MVP 與闖入 Boss 掉落該關專屬節慶卡並由伺服器擲骰寄至信箱，通關另累積獨立節慶點數至節慶司儀抽獎，獎池含 2 張對應專屬卡）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
+  return '節慶關卡掉落 T'+tier+'（無 T10 升階與第四章強化版；戰力門檻由伺服器判定；MVP 與闖入 Boss 掉落該關專屬節慶卡並由伺服器擲骰寄至信箱，通關另累積獨立節慶點數至節慶司儀抽獎，獎池含 2 張對應專屬卡）。品質：擲 '+rolls+' 次，每次 '+percent(up)+' 升級，史詩 '+percent(leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+countList[lap-1]+'。';
  }
  const r=CHAPTER4_LOOT.loot[lap-1];if(!r)return '';
  return '掉落 T'+r.tier+(r.t10?'，每件 '+percent(r.t10.p)+' 升為 T10（每場／日各最多 '+r.t10.perRun+'／'+r.t10.perDay+' 件）':'')+'。品質：擲 '+r.q.rolls+' 次，每次 '+percent(r.q.up)+' 升級，史詩 '+percent(r.q.leg)+' 升傳說；進階精煉材料 ×'+CHAPTER4_LOOT.advancedMaterialMultiplier[lap-1]+'；怪量 ×'+CHAPTER4_LOOT.count.c4_juperos[lap-1]+'。';

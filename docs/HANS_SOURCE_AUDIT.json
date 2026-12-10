@@ -92,12 +92,12 @@
   },
   "mechanicsLatest": {
     "date": "2026-12-10",
-    "version": "0.25.0",
-    "directory": "hans-20261210-ch5",
-    "note": "2026-12-10 第五章遠征更新：新增第五章 4 張地圖（索格拉特沙漠、螞蟻地獄、人面獅身像、次元裂縫）、41 隻怪物、17 張卡片（含 7 張王卡與套裝【魔王之軀】）、8 件裝備與「沙之王朝套裝」、4 隻新寵物及「T10・第五章」強化規則。",
+    "version": "0.25.1",
+    "directory": "hans-20261210-d",
+    "note": "V0.25.1：新增第四章英雄模式與王招機制資料，見 scripts/import-hans-v0251-hero.cjs；其餘第五章資料依 HANS_CHAPTER5_SOURCE.json。",
     "main": {
-      "file": "main-BNOcv2PN.hzb82ec3f3.js",
-      "sha256": "e9efed0abf6d04ed2fc3408372fd6209e05a742babc5480aa54c794d78efe513"
+      "file": "main-BNOcv2PN.hz6cc9de6b.js",
+      "sha256": "ccd023f8c82296b6ff9ad5e85ff380e85be5104b38cdc77ba3269c6262c2d032"
     },
     "soul": {
       "file": "soul_linker-DllBVIRO.hz2ed99380.js",

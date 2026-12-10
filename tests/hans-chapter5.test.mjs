@@ -123,7 +123,7 @@ test('Chapter 5 17 cards, c5_* multipliers, 7 MVP abilities, Demon Body set, pet
   assert.ok(pet&&pet.stages.some(s=>s.id.startsWith('c5_')),'missing c5 pet '+pid);
  }
 
- // V0.25.0 announcement at top
- assert.equal(balance.releases[0].version,'0.25.0');
+ // V0.25.0 announcement follows the V0.25.1 notice
+ assert.equal(balance.releases[1].version,'0.25.0');
  assert.equal(catalog.official.chapter5.main.sha256,c5Source.main.sha256);
 });

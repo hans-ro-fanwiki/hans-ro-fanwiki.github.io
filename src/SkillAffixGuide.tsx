@@ -69,7 +69,7 @@ export function EquipmentSkillAffixBox({item,tier}:{item:Equipment;tier:number})
     :<label className="skill-affix-select">
      <span>洗鍊角色職業</span>
      <select value={job} onChange={e=>setJob(e.target.value)}>
-      <option value="">未指定（此裝備全部適用職業聯集）</option>
+      <option value="">未指定（不含三轉技）</option>
       {usableThirdJobs.length>0&&<optgroup label="三轉職業（T3+ 加自身三轉技）">
        {usableThirdJobs.map(j=><option key={j.id} value={j.id}>{j.name}</option>)}
       </optgroup>}
@@ -199,7 +199,7 @@ export function ReforgeAffixGuide(){
    <ul className="combat-key-points">
     <li><strong>花費與重抽</strong>：鐵匠「升星／洗鍊」限傳說裝備，每次消耗 1 個鈽鐳礦石（武器優先）或鈣礦石（防具・飾品優先）＋ {reforgeCost.fee.toLocaleString('zh-TW')} 卡普拉點數；僅重抽選定的那一條詞綴且必換成不同技能，數值在 +{reforgeCost.minPct}%～{reforgeCost.maxPct}% 重新抽取。</li>
     <li><strong>Tier 與職業判定</strong>：T1～T2 出一轉技能（二轉專用裝備如拳刃、書、拳套、樂器、鞭子於 T1～T2 出對應一轉技）；T3 以上出二轉技能，三轉角色洗鍊或掉落時額外加入自身三轉傷害技（不含純增益與控場技能，且須為該裝備可用職業）。</li>
-    <li><strong>特殊職業</strong>：忍者與神槍手無二轉，T3 以上維持一轉技，轉三轉（影狼／朧、反叛者）後再加自身三轉技；<strong>超級初心者</strong>固定從六大一轉職業的可出傷害技抽選。</li>
+    <li><strong>特殊職業</strong>：忍者與神槍手無二轉，T3 以上維持一轉技，轉三轉（影狼／朧、叛亂者）後再加自身三轉技；<strong>超級初心者</strong>固定從六大一轉職業的可出傷害技抽選。</li>
     <li><strong>固定排除</strong>：冰凍術不會出現；雙手武器類（{TWO_HAND_LABELS}）不出需盾牌技能（盾擊、迴旋盾擊、盾牌衝鋒）；盾牌不出弓箭手、獵人、神槍手技能；限定武器技能（神聖打擊限鈍器、拳套、書本）僅出現在對應武器上。</li>
    </ul>
    <p className="combat-note">來源：HANS 2026-12-10 客戶端靜態規則（HZAF）與遊戲內圖書館；實際洗鍊結果以遊戲內為準。</p>

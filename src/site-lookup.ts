@@ -35,7 +35,8 @@ export const LOOKUP_DIRECTORY=[
  {label:'角色',routes:[
   route('技能','?page=skills','技能圖鑑','超級初心者'),
   route('天賦','?page=talents','天賦樹','配點'),
-  route('職業平衡','?page=balance','職業倍率','職業調整','進階三轉'),
+  route('職業平衡','?page=balance','職業倍率','職業調整'),
+  route('進階三轉','?page=events#advanced-third','進階3轉','招牌技能','轉生職外觀','進階外觀'),
  ]},
  {label:'計算與攻略',routes:[
   route('尋寶率與掉落','?page=combat#discovery','尋寶','尋寶率','掉落','掉寶','掉寶率','掉落率'),
@@ -46,6 +47,7 @@ export const LOOKUP_DIRECTORY=[
   route('裝備 GS 試算','?page=combat#gs','GS','裝備GS','戰力','裝備戰力'),
   route('遊戲機制','?page=combat','戰鬥機制','攻略'),
   route('活動與玩法','?page=events','活動','節慶'),
+  route('英雄模式','?page=events#hero-mode','英雄副本','英雄關卡','英雄精英','第四章英雄','生體工學研究所','研究所'),
   route('寵物圖鑑','?page=combat#pets','寵物','寵物GS','稀有寵物'),
   route('外觀與成就','?page=combat#cosmetics','外觀','首領成就','燦爛太陽','無限之塔頭飾'),
   route('三轉洗鍊詞綴','?page=combat#reforge','洗鍊','洗鍊詞條','三轉洗鍊','三轉詞條','技能詞綴','傳說洗鍊'),

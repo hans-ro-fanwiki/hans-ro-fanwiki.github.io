@@ -502,7 +502,7 @@
     {
       "id": "rebellion_rank3",
       "sourceId": "rebellion",
-      "name": "反叛者（三轉）",
+      "name": "叛亂者",
       "rank": 3,
       "base": "gunslinger",
       "developing": false,
@@ -566,7 +566,7 @@
     {
       "id": "sorcerer",
       "sourceId": "sorcerer",
-      "name": "妖術師",
+      "name": "元素使",
       "rank": 3,
       "base": "sage",
       "developing": false,
@@ -598,7 +598,7 @@
     {
       "id": "star_emperor",
       "sourceId": "star_emperor",
-      "name": "星帝",
+      "name": "拳皇",
       "rank": 3,
       "base": "star_gladiator",
       "developing": false,

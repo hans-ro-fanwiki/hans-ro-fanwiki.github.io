@@ -653,7 +653,8 @@ const petStagesOf = (petId) => {
   for (const st of catalog.stages) {
     if (st.story) continue;
     const allMobs = [...st.normalMonsterIds, ...st.bossMonsterIds];
-    if (allMobs.includes(petId) || allMobs.includes('c4f_' + petId)) {
+    // Egg drops are keyed by the exact monster id; c4f_* variants have no egg entry.
+    if (allMobs.includes(petId)) {
       found.push({ id: st.id, name: st.name });
     }
   }
@@ -715,7 +716,7 @@ const skillNameMap = new Map(skillsData.skills.map((s) => [s.id, s.name]));
 const jobNameMap = new Map(skillsData.jobs.map((j) => [j.sourceId, j.name]));
 // Ensure kagerou/rebellion map cleanly
 jobNameMap.set('kagerou', '影狼／朧（三轉）');
-jobNameMap.set('rebellion', '反叛者（三轉）');
+jobNameMap.set('rebellion', '叛亂者');
 
 const advEntries = Object.entries(aParsed).map(([jobId, skillMap]) => ({
   jobId: jobId === 'kagerou' ? 'kagerou_rank3' : jobId === 'rebellion' ? 'rebellion_rank3' : jobId,

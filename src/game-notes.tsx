@@ -1,4 +1,6 @@
 import {CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER5_T10_TEXT} from './equipment-difficulty';
+import {AdvancedThirdGuide} from './AdvancedThirdGuide';
+import {HeroModeGuide} from './HeroModeGuide';
 import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
 
 export const gameSite='https://ro.hans-webgametw.com/';
@@ -19,7 +21,7 @@ export function FestivalNotes({id}:{id:string}){
    {event.duo&&<li>雙王 {event.duo}。靠近時互相回血，擊倒一隻後另一隻會強化並召怪。</li>}
    <li>闖入首領 {event.intruder}{event.exclusiveCards?'。':'（10% 機率）。遇到時須擊倒才能通關，擊倒後額外獲得 1 點節慶點數。'}</li>
    <li>MVP {event.mvp}。全關 {event.length} 分鐘{event.points?`，至少撐過 ${event.points} 分鐘才能獲得節慶點數`:'（撐到 MVP 出場通關可累積該關獨立節慶點數）'}。</li>
-   {event.exclusiveCards&&<li>專屬卡片與抽獎池：{event.exclusiveCards}。MVP 與闖入首領掉落由伺服器擲骰寄至信箱；依 V0.24.0 公告，節慶司儀「{event.poolName}」獎池亦有小機率抽到這 2 張專屬卡（實際機率由伺服器設定）。</li>}
+   {event.exclusiveCards&&<li>專屬卡片與抽獎池：{event.exclusiveCards}。MVP 與闖入首領掉落由伺服器開關控制、擲骰後寄至信箱；依 V0.24.0 公告，節慶司儀「{event.poolName}」獎池亦有小機率抽到這 2 張專屬卡（實際機率由伺服器設定）。</li>}
   </ul>
   活動開放狀態依遊戲內為準。
  </div>;
@@ -31,10 +33,10 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
   {!standalone&&<summary>世界王與其他活動</summary>}
   <section aria-labelledby="chapter-5">
    <h3 id="chapter-5">第五章・沙之王朝（V0.25.0）</h3>
-   <p><strong>12/10 V0.25.0 第五章已開放。</strong>共 4 張地圖（索格拉特沙漠、螞蟻地獄、人面獅身像、次元裂縫），其中第 3、4 關為雙頭目（雙王靠近時每秒各回 1.5% HP），次元裂縫約 8:00 出現闖入 Boss 魔王莫洛克。需通關第四章六週目「生體工學研究所・最深處」且戰力達 13,000 以上（六週目門檻 13,000～16,600）。</p>
+   <p><strong>12/10 V0.25.0 第五章已開放。</strong>共 4 張地圖（索格拉特沙漠、螞蟻地獄、人面獅身像、次元裂縫），其中第 3、4 關為雙頭目（雙王靠近時每秒各回 1.5% HP），次元裂縫約 8:00 出現闖入 Boss 魔王莫洛克（是否出現由伺服器決定）。第一週目需通關第四章六週目「生體工學研究所・最深處」且戰力達 13,000 以上（各關、各週目門檻 13,000～16,600）。第二週目起，第 1 關改需通關第五章上一週目的「次元裂縫・魔王甦醒」；同週目其餘關卡需先通關前一關。</p>
    <p>{CHAPTER5_T10_TEXT}</p>
    <p>新增 17 張卡片（含 7 張王卡與【魔王之軀】套裝）、8 件新裝備、4 隻新寵物（泥人、黑蟻、帕莎納、半龍人）。<a href="?page=stages&ch=5">查看第五章關卡及掉落圖鑑</a> · <a href="?page=sets">查看沙之王朝套裝</a></p>
-   <p><strong>第四章英雄模式（V0.25.0 預告陸續開放）</strong>：第四章各關可切換「英雄／英雄改+1／英雄改+2」三級，怪物較少但更強、王招式增加、復活次數有限；每日保底 1 件 T11 級裝備，四關全通可獲專屬時裝與稱號，並設通關時間排行榜。開放時間與實際數值以伺服器即時狀態為準。</p>
+   <p><strong>第四章英雄模式</strong>：第四章各關的加強版，分三級。<a href="?page=events#hero-mode">查看解鎖條件、戰力門檻、獎勵與各關機制</a></p>
   </section>
   <section aria-labelledby="chapter-4">
    <h3 id="chapter-4">第四章・禁忌的實驗</h3>
@@ -43,6 +45,8 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    <p>{FESTIVAL_V0220_TEXT}</p>
    <p><a href="?page=stages&ch=4">查看第四章關卡及掉落圖鑑</a>：已依 V0.22.0 客戶端重新核對四圖、六週目門檻、怪物、雙頭目、卡片與裝備掉落。</p>
   </section>
+  <HeroModeGuide/>
+  <AdvancedThirdGuide/>
   <section aria-labelledby="battlefield">
    <h3 id="battlefield">主戰場</h3>
    <p>公告開放時間為每日 21:00～22:00（台灣時間），從第三主城進入。蒼鷹軍與赤獅軍爭奪三個據點，參戰滿 5 分鐘可獲禮包。</p>
