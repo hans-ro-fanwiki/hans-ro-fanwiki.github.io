@@ -37,11 +37,24 @@ test('deduplicate only after filters and sorting, using base IDs across versions
  const a=cards.find(c=>!c.raidVariant),b={...a,id:a.id+1};
  assert.equal(highestCardVersions([{card:a,score:4},{card:a,score:3},{card:b,score:2}],rules).length,2);
 });
+test('hiding Hero cards drops exactly the 41 of them and keeps links and saved settings working',()=>{
+ for(const mode of ['gs','list']){
+  const all=cards.filter(c=>matchesCardQuick(c,defaultCardQuick(mode)));
+  const kept=cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick(mode),cardNoHero:true}));
+  assert.equal(all.length-kept.length,41);
+  assert.ok(kept.every(c=>!c.name.startsWith('英雄・')));
+  assert.ok(kept.some(c=>c.id===4143));
+ }
+ const saved={...defaultCardQuick('gs'),cardNoHero:true};
+ assert.equal(readCardQuick(new URLSearchParams(),'gs',saved).cardNoHero,true);
+ assert.equal(readCardQuick(new URLSearchParams('nh=0'),'gs',saved).cardNoHero,false);
+ assert.equal(readCardQuick(new URLSearchParams('cv=all&cr=all&cu=0'),'gs').cardNoHero,false);
+});
 test('URL roundtrip and explicit settings override stored preference, including all/none and legacy rd',()=>{
- const saved={cardVersions:['hard'],cardRank:'mvp',cardUnique:true,raidDifficulty:'5'};
+ const saved={cardVersions:['hard'],cardRank:'mvp',cardUnique:true,cardNoHero:true,raidDifficulty:'5'};
  assert.deepEqual(readCardQuick(new URLSearchParams(),'gs',saved),saved);
  for(const versions of [[],['normal'],['normal','raid'],['normal','raid','hard']]){
-  const filters={cardVersions:versions,cardRank:'mini',cardUnique:true,raidDifficulty:'4'};
+  const filters={cardVersions:versions,cardRank:'mini',cardUnique:true,cardNoHero:false,raidDifficulty:'4'};
   const q=new URLSearchParams();writeCardQuick(q,filters);
   assert.deepEqual(readCardQuick(q,'gs',saved),filters);
  }

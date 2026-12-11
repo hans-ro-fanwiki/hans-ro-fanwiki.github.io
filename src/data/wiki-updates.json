@@ -9,11 +9,15 @@
       },
       {
         "text": "新增 6 張節慶卡與 41 張英雄卡",
-        "href": "?page=cards&q=%E8%8B%B1%E9%9B%84%E3%83%BB"
+        "href": "?page=cards&q=%E8%8B%B1%E9%9B%84&nh=0"
       },
       {
         "text": "新增 12 件節慶裝備與 2 組套裝",
         "href": "?page=sets"
+      },
+      {
+        "text": "介面調整",
+        "href": "?page=cards&mode=gs"
       }
     ]
   },

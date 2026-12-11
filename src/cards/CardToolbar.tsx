@@ -41,7 +41,7 @@ function CardQuickPanel({filters,gs,onChange}:{filters:CardQuickFilters;gs:boole
  const difficulty=RAID_DIFFICULTIES.find(d=>String(d.id)===filters.raidDifficulty)?.name;
  return <section className="card-quick-panel" aria-label="卡片快速篩選">
   <details className="card-quick-disclosure" open>
-   <summary><strong>卡片版本與類型</strong><small>{versions} · {rank}{difficulty?' · '+difficulty:''}{gs&&filters.cardUnique?' · 僅最高 GS':''}</small></summary>
+   <summary><strong>卡片版本與類型</strong><small>{versions} · {rank}{difficulty?' · '+difficulty:''}{gs&&filters.cardUnique?' · 僅最高 GS':''}{filters.cardNoHero?' · 不含英雄卡':''}</small></summary>
    <div className="card-quick-options">
     <div className="card-source-heading"><span className="filter-label">卡片版本</span><button className="search-more" type="button" onClick={()=>onChange({cardVersions:all?[]:CARD_VERSIONS,raidDifficulty:'all'})}>{all?'取消版本全選':'版本全選'}</button></div>
     <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">{CARD_VERSIONS.map(v=><label key={v} className={'card-quick-choice'+(filters.cardVersions.includes(v)?' selected':'')}>
@@ -49,6 +49,7 @@ function CardQuickPanel({filters,gs,onChange}:{filters:CardQuickFilters;gs:boole
     </label>)}</div>
     <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
     {filters.cardVersions.includes('hard')&&<CatalogSelect label="團本卡難度" value={filters.raidDifficulty} options={[['all','所有高難度'],...RAID_DIFFICULTIES.filter(d=>d.id>0).map(d=>[String(d.id),d.name] as const)]} onChange={raidDifficulty=>onChange({raidDifficulty})}/>}
+    <label className="gs-all-laps card-quick-unique"><input type="checkbox" checked={filters.cardNoHero} onChange={e=>onChange({cardNoHero:e.target.checked})}/>隱藏英雄卡</label>
     {gs&&<label className="gs-all-laps card-quick-unique"><input type="checkbox" checked={filters.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/>同卡片僅顯示最高 GS 版本</label>}
    </div>
   </details>
@@ -85,6 +86,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
   ...(gs&&view.allLaps?[{label:'全週目',patch:{allLaps:false,includePlus:false}}]:[]),
   ...(gs&&view.allLaps&&view.includePlus?[{label:'加列合成',patch:{includePlus:false}}]:[]),
   ...(gs&&view.cardUnique?[{label:'同卡僅最高 GS',patch:{cardUnique:false}}]:[]),
+  ...(!locations&&view.cardNoHero?[{label:'不含英雄卡',patch:{cardNoHero:false}}]:[]),
  ];
  return <section className="card-toolbar" aria-label="本頁搜尋與篩選">
   <div className="card-toolbar-primary">
