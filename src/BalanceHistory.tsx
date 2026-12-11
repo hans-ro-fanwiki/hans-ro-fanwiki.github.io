@@ -57,6 +57,7 @@ export interface Release {
  notes:string[];
  snapshots?:[string,string];
  pending?:string[];
+ balancePending?:string;
  changes:SkillChange[];
  families:Family[];
 }
@@ -241,7 +242,7 @@ export function BalanceHistory() {
  const [familyId,setFamilyId]=useState('');
  if(error)return <p className="empty-state">平衡紀錄載入失敗，請重新整理。</p>;
  if(!history)return <p role="status">載入平衡紀錄…</p>;
- const releases=history.releases.filter(entry=>(entry.families?.length??0)>0||entry.changes.length>0);
+ const releases=history.releases.filter(entry=>(entry.families?.length??0)>0||entry.changes.length>0||!!entry.balancePending);
  const release=releases.find(entry=>entry.version===version)??releases[0];
  if(!release)return <p className="empty-state">目前沒有平衡紀錄。</p>;
  const families=release.families??[];
@@ -265,6 +266,11 @@ export function BalanceHistory() {
    <strong>待驗證</strong>
    <ul>{release.pending.map(item=><li key={item}>{item}</li>)}</ul>
   </aside>}
+  {release.balancePending&&!families.length&&(()=>{const last=releases.find(entry=>(entry.families?.length??0)>0&&entry.date<=release.date&&entry.version!==release.version);return <aside className="pending-note balance-pending" aria-label="本版職業倍率">
+   <strong>本版職業倍率待驗證</strong>
+   <p>{release.balancePending}</p>
+   {last&&<p>這版還沒有各職業數值；最近一次有數值的是 <a href={'?page=balance&v='+encodeURIComponent(last.version)} onClick={event=>{event.preventDefault();setVersion(last.version);const url=new URL(location.href);url.searchParams.set('v',last.version);window.history.replaceState(window.history.state,'',url);}}>{formatReleaseLabel(last.version)} {last.title}</a>（這次調整前）。</p>}
+  </aside>;})()}
   {family&&<section className="balance-family-panel" aria-label="職業系變動">
    <div className="balance-picker" role="group" aria-label="選擇職業系">
     {families.map(entry=><button key={entry.id} type="button" aria-pressed={family.id===entry.id}

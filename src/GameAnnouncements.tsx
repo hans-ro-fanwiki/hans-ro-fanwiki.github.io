@@ -12,7 +12,7 @@ export function GameAnnouncements() {
     <ul>{release.notes.map(note=><li key={note}>{note}</li>)}</ul>
     {!!release.pending?.length&&<aside className="pending-note" aria-label="待驗證項目"><strong>待驗證</strong><ul>{release.pending.map(item=><li key={item}>{item}</li>)}</ul></aside>}
     {release.snapshots&&<p className="balance-source">客戶端快照 {release.snapshots.join(' → ')}</p>}
-    {((release.families?.length??0)>0||release.changes.length>0)&&<p className="balance-source"><a href={'?page=balance&v='+encodeURIComponent(release.version)}>看這版的職業平衡</a></p>}
+    {((release.families?.length??0)>0||release.changes.length>0||!!release.balancePending)&&<p className="balance-source"><a href={'?page=balance&v='+encodeURIComponent(release.version)}>看這版的職業平衡</a></p>}
    </details>)}
   </div>
  </div>;

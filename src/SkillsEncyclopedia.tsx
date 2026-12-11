@@ -7,6 +7,7 @@ import './skills.css';
 import {SkillCompatibility} from './CombatGuide';
 import bossBalance from './data/hans-boss-skill-multipliers.json';
 import hans1210 from './data/hans-20261210.json';
+import v0260 from './data/hans-v0260.json';
 
 type SkillChange={skillJob?:string;skillRank?:number;query?:string;skillId?:string|null};
 type Props={
@@ -98,7 +99,7 @@ function SkillDetail({skill,reviewedAt,jobs}:{skill:Skill;reviewedAt:string;jobs
   {!!advMatches.length&&<div className="sk-description">
    <b>進階三轉招牌技能增幅 · {hans1210.date}（轉生 {hans1210.advancedThirdJob.rebirthRequired} 次以上）</b>
    {advMatches.map(({entry,item})=><p key={entry.jobId}>{entry.jobName}（{entry.transcendentName}）：一般遠征 ×{item.expedition} · 團本 ×{item.raid}</p>)}
-   <p className="sk-source-note">非 PvP 模式生效；需三轉角色且轉生 {hans1210.advancedThirdJob.rebirthRequired} 次以上。</p>
+   <p className="sk-source-note">非 PvP 模式生效；需三轉角色且轉生 {hans1210.advancedThirdJob.rebirthRequired} 次以上。V{v0260.version} 起可改選其他招，這是沒選過時的倍率。</p>
   </div>}
   {skill.id==='new_moon_kick'&&<div className="sk-description">
    <b>合體怪相性 · HANS V0.17.3</b>
@@ -130,6 +131,7 @@ function AdvancedThirdSummary({job,skills,onOpen}:{job:SkillJob;skills:{id:strin
     <span>一般遠征 ×{item.expedition} · 團本 ×{item.raid}</span>
    </button>;
   }):<p>{job.name}沒有招牌技能增幅，只能解鎖轉生職外觀。</p>}
+  <p className="sk-source-note">V{v0260.version} 起可自選招牌技能：轉生 {v0260.signature.slotRebirths.join('／')} 次各開一格，從一轉～三轉的傷害技能挑選；上面是沒選過時的原本招牌技能，自選後倍率待驗證。<a href="?page=events#signature-pick">自選招牌技能說明</a></p>
   <p className="sk-source-note">{entry?'PvP 不適用。':''}<a href="?page=events#advanced-third">進階三轉說明</a></p>
  </section>;
 }

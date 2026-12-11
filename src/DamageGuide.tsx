@@ -1,13 +1,15 @@
 // Formulas checked against the V0.19.2 client snapshot.
 import {attackPower,basicAttackPower} from './damage-formula';
+import v0260 from './data/hans-v0260.json';
+const s0260=v0260.stats;
 
 const stats:[string,string][]=[
  ['STR','近戰 ATK +3、遠程 ATK +1'],
  ['DEX','遠程 ATK +3、雙重施放 +0.1%；另影響施法時間'],
  ['INT','MATK +3'],
- ['AGI','急速 +0.67（99 點約讓冷卻縮短 40%）、閃避 +0.2%；V0.26.0 遊戲面板註明每點 AGI 約 +0.5% 輸出'],
- ['VIT','最大 HP +2%、每秒回復 +0.1、藥水效果 +2%；V0.26.0 起另有傷害 +0.2%、減傷評分 +0.2'],
- ['LUK','暴擊率 +0.3%、閃避 +0.1%、雙重施放 +0.05%；V0.26.0 起另有暴擊傷害 +0.0015'],
+ ['AGI',`急速 +0.67（99 點約讓冷卻縮短 40%）、閃避 +0.2%；V${v0260.version} 遊戲面板註明${s0260.agiNote}`],
+ ['VIT',`最大 HP +2%、每秒回復 +0.1、藥水效果 +2%；V${v0260.version} 起另有傷害 +${s0260.vitDamagePct}%、減傷評分 +${s0260.vitReductionRating}`],
+ ['LUK',`暴擊率 +0.3%、閃避 +0.1%、雙重施放 +0.05%；V${v0260.version} 起另有暴擊傷害 +${s0260.lukCritDamage}`],
 ];
 
 const layers:[string,string][]=[

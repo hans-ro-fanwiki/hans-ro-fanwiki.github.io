@@ -45,6 +45,7 @@ export const LOOKUP_DIRECTORY=[
   route('卡片合成','?page=fusion','合成計算','合卡','改5'),
   route('副本卡倍率','?page=fusion#raid-fusion','副本卡合成','副本卡預覽'),
   route('交易手續費','?page=combat#trading','手續費','交易','拍賣','擺攤'),
+  route('時裝交易、招募與交易頻道','?page=combat#trading','時裝交易','時裝拍賣','招募','招募頻道','交易頻道'),
   route('裝備 GS 試算','?page=combat#gs','GS','裝備GS','戰力','裝備戰力'),
   route('遊戲機制','?page=combat','戰鬥機制','攻略'),
   route('活動與玩法','?page=events','活動','節慶'),
