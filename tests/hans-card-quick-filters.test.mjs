@@ -42,7 +42,7 @@ test('hiding Hero cards drops exactly the 41 of them and keeps links and saved s
   const all=cards.filter(c=>matchesCardQuick(c,defaultCardQuick(mode)));
   const kept=cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick(mode),cardNoHero:true}));
   assert.equal(all.length-kept.length,41);
-  assert.ok(kept.every(c=>!c.name.startsWith('英雄・')));
+  assert.ok(kept.every(c=>!/^英雄(精英)?・/.test(c.name)));
   assert.ok(kept.some(c=>c.id===4143));
  }
  const saved={...defaultCardQuick('gs'),cardNoHero:true};

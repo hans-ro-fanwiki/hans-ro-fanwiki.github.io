@@ -77,6 +77,6 @@ export function HeroModeGuide(){
    <li>都由伺服器擲骰、寄到信箱。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
    <li>可以在卡片合成師合成；一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
   </ul>
-  <p><a href="?page=cards&q=英雄&nh=0">查看英雄卡的效果與 GS</a></p>
+  <p><a href="?page=cards&q=英雄&nh=0&mode=gs">查看英雄卡的效果與 GS</a></p>
  </section>;
 }

@@ -334,7 +334,8 @@ function App(){
   }
   if(!state.detail)detailTriggerRef.current=trigger;
   const page=result.kind==='item'?'items':result.kind==='card'?'cards':'stages';
-  navigate({...EMPTY,page,lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
+  // 保留已儲存的卡片篩選：同頁開啟搜尋結果時不可用預設值覆寫。
+  navigate({...EMPTY,...(page==='cards'?loadCardQuick('list'):{}),page,lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
   if(desktop&&result.kind==='card')requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
  };
  const openDetail=(kind:Kind,id:string|number,plus=0,gearPreview='')=>{
