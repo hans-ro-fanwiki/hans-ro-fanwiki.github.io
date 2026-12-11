@@ -372,9 +372,9 @@ const newCards = rows.map((row) => {
     gsFloorRank = 'normal'; // Hero monster ids are not stage mvp/minis, so the client applies no boss floor.
     const where = hero.kind === 'elite'
       ? `第${hero.chapter === 4 ? '四' : '五'}章英雄關卡的英雄精英`
-      : `「${stageName(hero.stageId)}」英雄關卡的${hero.kind === 'mvp' ? ' MVP' : '小王'}`;
+      : `「${stageName(hero.stageId)}」英雄關卡的${hero.kind === 'mvp' ? ' MVP ' : '小王'}`;
     cardSource = {
-      sourceType: 'event', monsterId: null, stageRefs: [], ...base,
+      sourceType: 'event', label: '英雄關卡', monsterId: null, stageRefs: [], ...base,
       detail: `${where}掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：${HERO_RATES[hero.kind]}）。`,
     };
   } else if (FEST_DRAW_ONLY.has(id)) {
@@ -382,7 +382,7 @@ const newCards = rows.map((row) => {
     bossRank = m.boss === 'mini' ? 'mini' : m.boss === 'mvp' ? 'mvp' : 'normal';
     gsFloorRank = floorRank.get(monsterId) || 'normal';
     cardSource = {
-      sourceType: 'event', monsterId: null, stageRefs: [], ...base,
+      sourceType: 'event', label: '節慶抽獎', monsterId: null, stageRefs: [], ...base,
       detail: `節慶司儀「${stageNameOf(monsterId)}」獎池抽取（V0.26.0 公告：小王卡只能在節慶 NPC 抽到，機率由伺服器設定）。`,
     };
   } else {
