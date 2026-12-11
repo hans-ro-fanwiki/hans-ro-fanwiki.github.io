@@ -91,41 +91,41 @@
     "directory": "hans-20261210"
   },
   "mechanicsLatest": {
-    "date": "2026-12-10",
-    "version": "0.25.1",
-    "directory": "hans-20261210-d",
-    "note": "V0.25.1：新增第四章英雄模式與王招機制資料，見 scripts/import-hans-v0251-hero.cjs；其餘第五章資料依 HANS_CHAPTER5_SOURCE.json。",
+    "date": "2026-12-12",
+    "version": "0.26.0",
+    "directory": "hans-20261212",
+    "note": "V0.26.0 用戶端增量：第五章節慶關卡「冰原長夜」「新春聚會」、節慶裝備與套裝、節慶卡與英雄卡。",
     "main": {
-      "file": "main-BNOcv2PN.hz6cc9de6b.js",
-      "sha256": "ccd023f8c82296b6ff9ad5e85ff380e85be5104b38cdc77ba3269c6262c2d032"
+      "file": "main-BNOcv2PN.hz126b3069.js",
+      "sha256": "315f41313dc1f6bf9d5d21e8d2c1b67c7b0d47375f9fc87cec54443037f901e9"
     },
     "soul": {
-      "file": "soul_linker-DllBVIRO.hz2ed99380.js",
-      "sha256": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5"
+      "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+      "sha256": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb"
     },
     "manifest": {
       "file": "manifest.json",
-      "sha256": "ffc4a3d390019f000ce399b478bf7cf264bed39e3f49b0994e87f989f13e07e8"
+      "sha256": "4c052a6eaaa157aeb79b77374382c4e4f6627b92d89e3841db91287b25fc908c"
     },
-    "scope": "2026-12-10 第五章遠征增量同步：關卡、怪物、裝備與固定詞綴、沙之王朝套裝、卡片與 GS 係數表、特殊能力與合成表、經驗試算與寵物圖鑑。",
+    "scope": "2026-12-12 增量同步：第五章節慶關卡與怪物、節慶裝備與套裝、節慶卡與英雄卡、特殊能力、卡片倍率與合成分級、經驗試算。",
     "previous": {
       "date": "2026-12-10",
-      "version": "0.24.0",
-      "directory": "hans-20261210-c4f",
-      "note": "2026-12-10 18:00 更新：新增第四章節慶專屬卡片 4 張（#4992 冬至・卡崙、#4993 冬至・冰暴騎士、#4994 新年・豬婆龍、#4995 新年・白素貞）、2 組王卡套裝與冬至／新年節慶抽獎專屬卡池。",
+      "version": "0.25.1",
+      "directory": "hans-20261210-d",
+      "note": "V0.25.1：新增第四章英雄模式與王招機制資料，見 scripts/import-hans-v0251-hero.cjs；其餘第五章資料依 HANS_CHAPTER5_SOURCE.json。",
       "main": {
-        "file": "main-BNOcv2PN.hz82523077.js",
-        "sha256": "45bc2f6e79a7699a7239db68f6393f9f602bdce8b0bcc094051d01069e150aee"
+        "file": "main-BNOcv2PN.hz6cc9de6b.js",
+        "sha256": "ccd023f8c82296b6ff9ad5e85ff380e85be5104b38cdc77ba3269c6262c2d032"
       },
       "soul": {
-        "file": "soul_linker-DllBVIRO.hz14bf9a52.js",
-        "sha256": "e0b3ef076892046bf0dbe8dd4e6cb1db86a5723768817ea95c3192f2c886dff4"
+        "file": "soul_linker-DllBVIRO.hz2ed99380.js",
+        "sha256": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5"
       },
       "manifest": {
         "file": "manifest.json",
-        "sha256": "b07c00ab9f2df710f01cd3f7d68581409e710d4fab9cbb969618dea6f6dcadea"
+        "sha256": "ffc4a3d390019f000ce399b478bf7cf264bed39e3f49b0994e87f989f13e07e8"
       },
-      "scope": "2026-12-10 18:00 增量同步：第四章節慶專屬卡片、特殊能力、套裝、GS 係數表、合成表與節慶抽獎卡池說明。"
+      "scope": "2026-12-10 第五章遠征增量同步：關卡、怪物、裝備與固定詞綴、沙之王朝套裝、卡片與 GS 係數表、特殊能力與合成表、經驗試算與寵物圖鑑。"
     }
   },
   "snapshotDirectory": "evidence/hans-20261122",
@@ -192,12 +192,12 @@
     }
   ],
   "gearSetsLatest": {
-    "version": "0.25.0",
-    "date": "2026-12-10",
-    "directory": "hans-20261210-ch5",
+    "version": "0.26.0",
+    "date": "2026-12-12",
+    "directory": "hans-20261212",
     "main": {
-      "file": "main-BNOcv2PN.hzb82ec3f3.js",
-      "sha256": "e9efed0abf6d04ed2fc3408372fd6209e05a742babc5480aa54c794d78efe513"
+      "file": "main-BNOcv2PN.hz126b3069.js",
+      "sha256": "315f41313dc1f6bf9d5d21e8d2c1b67c7b0d47375f9fc87cec54443037f901e9"
     }
   }
 }

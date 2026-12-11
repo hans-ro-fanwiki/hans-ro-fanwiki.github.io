@@ -332,6 +332,14 @@
         "crit"
       ]
     },
+    "1180": {
+      "slot": "weapon",
+      "fixed": [
+        "boss",
+        "crit"
+      ],
+      "weaponType": "양손검"
+    },
     "1181": {
       "slot": "weapon",
       "fixed": [
@@ -911,6 +919,13 @@
         "str",
         "critDmg"
       ]
+    },
+    "1393": {
+      "slot": "weapon",
+      "fixed": [
+        "stun"
+      ],
+      "weaponType": "양손도끼"
     },
     "1401": {
       "slot": "weapon",
@@ -2850,6 +2865,12 @@
         "dr"
       ]
     },
+    "2283": {
+      "slot": "head_top",
+      "fixed": [
+        "hp"
+      ]
+    },
     "2284": {
       "slot": "head_top",
       "fixed": [
@@ -3329,6 +3350,18 @@
         "hp"
       ]
     },
+    "2475": {
+      "slot": "shoes",
+      "fixed": [
+        "hp"
+      ]
+    },
+    "2478": {
+      "slot": "shoes",
+      "fixed": [
+        "flee"
+      ]
+    },
     "2501": {
       "slot": "garment",
       "fixed": []
@@ -3485,7 +3518,19 @@
         "dr"
       ]
     },
+    "2574": {
+      "slot": "garment",
+      "fixed": [
+        "hp"
+      ]
+    },
     "2577": {
+      "slot": "garment",
+      "fixed": [
+        "flee"
+      ]
+    },
+    "2578": {
       "slot": "garment",
       "fixed": [
         "flee"
@@ -3797,6 +3842,18 @@
       "slot": "acc",
       "fixed": [
         "luk"
+      ]
+    },
+    "2883": {
+      "slot": "acc",
+      "fixed": [
+        "hp"
+      ]
+    },
+    "2887": {
+      "slot": "acc",
+      "fixed": [
+        "cast"
       ]
     },
     "5002": {
@@ -4227,6 +4284,12 @@
       "slot": "head_top",
       "fixed": [
         "agi"
+      ]
+    },
+    "5271": {
+      "slot": "head_top",
+      "fixed": [
+        "dr"
       ]
     },
     "5284": {
@@ -4956,6 +5019,18 @@
       "fixed": [
         "str",
         "dr"
+      ]
+    },
+    "15036": {
+      "slot": "armor",
+      "fixed": [
+        "dr"
+      ]
+    },
+    "15039": {
+      "slot": "armor",
+      "fixed": [
+        "str"
       ]
     },
     "16000": {

@@ -22,7 +22,7 @@ import {CombatGuide} from './CombatGuide';
 import {BalanceHistory} from './BalanceHistory';
 import {equipmentTier,equipmentVersionOptions,equipmentMatchesVersion,formatEquipmentTiers,parseTierFilter,TIER_FILTER_OPTIONS} from './tier';
 import type {GearTierOption} from './tier';
-import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED_PREVIEW,CHAPTER5_LOOT,CHAPTER5_T10_TEXT,CHAPTER5_ENHANCED_TEXT,CHAPTER5_ENHANCED_PREVIEW,chapter4LapLootText,chapter4GearTierText,chapter5LapLootText,chapter5StageMechanics,gearVersionKey,gearVersionLabel,gearVersionSuffix,raidGearDifficulty,stageEquipmentTiers,gearSetPieceEligible,isChapter4FestivalStage} from './equipment-difficulty';
+import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED_PREVIEW,CHAPTER5_LOOT,CHAPTER5_T10_TEXT,CHAPTER5_FESTIVAL_T10_TEXT,isChapter5Festival,CHAPTER5_ENHANCED_TEXT,CHAPTER5_ENHANCED_PREVIEW,chapter4LapLootText,chapter4GearTierText,chapter5LapLootText,chapter5StageMechanics,gearVersionKey,gearVersionLabel,gearVersionSuffix,raidGearDifficulty,stageEquipmentTiers,gearSetPieceEligible,isChapter4FestivalStage} from './equipment-difficulty';
 import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {GS_CLASSES,equipmentBaseGs} from './equipment-gs';
@@ -935,12 +935,12 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      <ChevronDown size={20} style={{transform:opened?'rotate(180deg)':undefined}}/>
     </button>
     {opened&&<div id={'stage-'+stage.id} className="stage-body">
-     <p className="stage-lap-note">{stageLapInfo(stage,lap)?'第'+lap+'週目：'+stageTierLabel(stage,lap)+(stage.chapter===1?data.lapRules.suffix[lap-1]:'')+' 裝備'+(isChapter4FestivalStage(stage.id)?'；MVP 與闖入 Boss 掉落'+data.lapRules.suffix[lap-1]+'專屬節慶卡（伺服器擲骰寄信箱），通關另累積節慶點數至節慶司儀抽獎':'、'+data.lapRules.suffix[lap-1]+'卡片')+'。GS '+stageLapInfo(stage,lap)!.gs+' 為入場門檻；實際裝備品質、詞綴與精煉仍為隨機。':'此關卡沒有該週目的遠征設定，不能將下列掉落當作該週目可取得。'}</p>
+     <p className="stage-lap-note">{stageLapInfo(stage,lap)?'第'+lap+'週目：'+stageTierLabel(stage,lap)+(stage.chapter===1?data.lapRules.suffix[lap-1]:'')+' 裝備'+(isChapter4FestivalStage(stage.id)||isChapter5Festival(stage.id)?'；MVP 與闖入 Boss 掉落'+data.lapRules.suffix[lap-1]+'專屬節慶卡（伺服器擲骰寄信箱），通關另累積節慶點數至節慶司儀抽獎':'、'+data.lapRules.suffix[lap-1]+'卡片')+'。GS '+stageLapInfo(stage,lap)!.gs+' 為入場門檻；實際裝備品質、詞綴與精煉仍為隨機。':'此關卡沒有該週目的遠征設定，不能將下列掉落當作該週目可取得。'}</p>
      {stage.lapHp&&stage.lapDamage&&<p className="stage-lap-note">怪物 HP ×{stage.lapHp[lap-1]} · 傷害 ×{stage.lapDamage[lap-1]}</p>}
      {stage.chapter===4&&<p className="stage-lap-note">{chapter4LapLootText(lap,stage.id)}{!isChapter4FestivalStage(stage.id)&&lap>=5?' '+CHAPTER4_ENHANCED_TEXT:''} 客戶端未登錄固定通關裝備。</p>}
-     {stage.chapter===5&&<p className="stage-lap-note">{chapter5LapLootText(lap,stage.id)} 客戶端未登錄固定通關裝備。</p>}
+     {stage.chapter===5&&<p className="stage-lap-note">{isChapter5Festival(stage.id)?CHAPTER5_FESTIVAL_T10_TEXT:chapter5LapLootText(lap,stage.id)} 客戶端未登錄固定通關裝備。</p>}
      {stage.chapter===5&&chapter5StageMechanics(stage.id).map((line,idx)=><p className="stage-lap-note" key={idx}>{line}</p>)}
-     {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{stage.id==='c5_sograt'&&lap>1?'通過第五章上一週目的「次元裂縫・魔王甦醒」（組隊時每位隊員皆須解鎖）':stage.id==='c5_sograt'?'通過第四章六週目「'+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+'」且戰力達 13,000 以上（組隊時每位隊員皆須解鎖第五章）':isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
+     {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{stage.id==='c5_sograt'&&lap>1?'通過第五章上一週目的「次元裂縫・魔王甦醒」（組隊時每位隊員皆須解鎖）':stage.id==='c5_sograt'?'通過第四章六週目「'+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+'」且戰力達 13,000 以上（組隊時每位隊員皆須解鎖第五章）':isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':isChapter5Festival(stage.id)?'可打的週目與第五章最後一關相同（兩個節慶關卡不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
      {stage.duoBossIds&&<p className="stage-lap-note"><strong>雙頭目・{stage.duoName}</strong>：{stage.duoBossIds.map(id=>monsterMap.get(id)?.name??id).join(' ＋ ')} 同時登場。</p>}
      <FestivalNotes id={stage.id}/>
      <div className="stage-encounters">
@@ -1002,7 +1002,8 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
    <div className="route-top"><strong>{s.sourceType==='monsterDrop'?(s.verificationState!=='official'?'取得方式待確認':s.stageRefs.every(ref=>ref.boss)?'Boss 掉落':'怪物掉落'):SOURCES[s.sourceType]||s.sourceType}</strong></div>
   {s.detail&&<p className="source-detail">{s.detail}{Number.isInteger(s.sourceTier)?' · Tier '+s.sourceTier:''}</p>}
   {s.raidId&&<a className="raid-route" href={raidUrl(s.raidId)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>{raids.find(raid=>raid.id===s.raidId)?.name}<ChevronRight size={14}/></a>}
-  {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&stages.get(r.stageId)?.chapter===5)&&<p className="source-detail">{CHAPTER5_T10_TEXT}</p>}
+  {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&CHAPTER5_LOOT.stages.includes(r.stageId))&&<p className="source-detail">{CHAPTER5_T10_TEXT}</p>}
+  {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&isChapter5Festival(r.stageId))&&<p className="source-detail">{CHAPTER5_FESTIVAL_T10_TEXT}</p>}
   {equipment&&s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>r.verified&&stages.get(r.stageId)?.chapter===4)&&<p className="source-detail">{CHAPTER4_T10_TEXT} {CHAPTER4_ENHANCED_TEXT}</p>}
   {equipment&&s.sourceType==='raid'&&<p className="source-detail">普通至地獄Ⅳ擲骰版本；首通及兌換不帶難度。</p>}
   {s.monsterId&&<button onClick={()=>openDetail('monster',s.monsterId!)}><Target size={16}/><span>{sourceMonsterName(s,monsters)}</span><ChevronRight size={16}/></button>}
@@ -1058,7 +1059,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const tier=equipmentTier(item,stages),record=gearRecord(item);
  const options=equipmentVersionOptions(item,stages);
  const hasChapter4=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER4_LOOT.stages.includes(r.stageId)));
- const hasChapter5=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER5_LOOT.stages.includes(r.stageId)));
+ const hasChapter5=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&(CHAPTER5_LOOT.stages.includes(r.stageId)||isChapter5Festival(r.stageId))));
  const previews=[...options,...(hasChapter4?[CHAPTER4_ENHANCED_PREVIEW]:[]),...(hasChapter5?[CHAPTER5_ENHANCED_PREVIEW]:[])];
  const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||x.raid&&String(x.difficulty??0)===raidDifficulty));
  const first=(tierFilter!=='all'||raidDifficulty!=='all'?matching[0]:undefined)??equipmentVersionOptions(item,stages,lap)[0]??options[0];

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "server": "hans",
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-12",
   "sourceVersion": "HANS 2026-12-10（四章節慶・超級初心者・進階三轉）",
   "official": {
     "main": {
@@ -109,6 +109,22 @@
       "manifest": {
         "file": "manifest.json",
         "sha256": "ffc4a3d390019f000ce399b478bf7cf264bed39e3f49b0994e87f989f13e07e8"
+      }
+    },
+    "v0260": {
+      "version": "0.26.0",
+      "date": "2026-12-12",
+      "main": {
+        "file": "main-BNOcv2PN.hz126b3069.js",
+        "sha256": "315f41313dc1f6bf9d5d21e8d2c1b67c7b0d47375f9fc87cec54443037f901e9"
+      },
+      "soul": {
+        "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+        "sha256": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb"
+      },
+      "manifest": {
+        "file": "manifest.json",
+        "sha256": "4c052a6eaaa157aeb79b77374382c4e4f6627b92d89e3841db91287b25fc908c"
       }
     }
   },
@@ -831,6 +847,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1111"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_cornus",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_cornus:1111"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_rice_cake",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_rice_cake:1111"
           }
         }
       ],
@@ -1807,6 +1863,46 @@
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1139"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tendrilion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tendrilion:1139"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_new_year_doll",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_new_year_doll:1139"
+          }
         }
       ],
       "image": {
@@ -2219,6 +2315,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1155"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_naga",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_naga:1155"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_mime_monkey",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_mime_monkey:1155"
           }
         }
       ],
@@ -2869,6 +3005,46 @@
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1170"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tendrilion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tendrilion:1170"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_new_year_doll",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_new_year_doll:1170"
+          }
         }
       ],
       "image": {
@@ -2950,6 +3126,63 @@
         "def": 0,
         "wlv": 4,
         "elv": 55
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 1180,
+      "name": "龍牙劍",
+      "originalName": "Lunar Dragon Fang",
+      "slot": "weapon",
+      "jobs": [
+        "swordsman"
+      ],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:1180"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "1180",
+        "officialPath": "items/1180_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1180",
+        "officialPath": "items/1180.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "wlv": 4,
+        "elv": 70
       },
       "chapterThree": false
     },
@@ -4860,6 +5093,46 @@
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1238"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_cornus",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_cornus:1238"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_rice_cake",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_rice_cake:1238"
+          }
         }
       ],
       "image": {
@@ -6359,6 +6632,46 @@
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:1279"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tendrilion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tendrilion:1279"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_new_year_doll",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_new_year_doll:1279"
+          }
         }
       ],
       "image": {
@@ -6772,6 +7085,46 @@
             "kind": "hans-static-registration",
             "key": "UA:mutant_dragonoid:1283"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_cornus",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_cornus:1283"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_rice_cake",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_rice_cake:1283"
+          }
         }
       ],
       "image": {
@@ -7179,6 +7532,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_1:1306"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_naga",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_naga:1306"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_mime_monkey",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_mime_monkey:1306"
           }
         }
       ],
@@ -7613,6 +8006,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_2:1310"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tendrilion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tendrilion:1310"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_new_year_doll",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_new_year_doll:1310"
           }
         }
       ],
@@ -8195,6 +8628,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:mutant_dragonoid:1365"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:1365"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:1365"
           }
         }
       ],
@@ -8841,6 +9314,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_3:1385"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:1385"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:1385"
+          }
         }
       ],
       "image": {
@@ -8922,6 +9435,63 @@
         "def": 0,
         "wlv": 3,
         "elv": 50
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 1393,
+      "name": "急凍戰斧",
+      "originalName": "Frostbound Glacier Axe",
+      "slot": "weapon",
+      "jobs": [
+        "merchant"
+      ],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:1393"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "1393",
+        "officialPath": "items/1393_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1393",
+        "officialPath": "items/1393.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 250,
+        "matk": 0,
+        "def": 0,
+        "wlv": 4,
+        "elv": 70
       },
       "chapterThree": false
     },
@@ -9299,6 +9869,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_3:1411"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:1411"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:1411"
+          }
         }
       ],
       "image": {
@@ -9612,6 +10222,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_1:1417"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:1417"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:1417"
           }
         }
       ],
@@ -10000,6 +10650,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_2:1425"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:1425"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:1425"
           }
         }
       ],
@@ -10654,6 +11344,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:mutant_dragonoid:1469"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:1469"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:1469"
           }
         }
       ],
@@ -12427,6 +13157,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:1529"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:1529"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:1529"
+          }
         }
       ],
       "image": {
@@ -12939,6 +13709,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:1546"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:1546"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:1546"
           }
         }
       ],
@@ -14209,6 +15019,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_matyr:1574"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:1574"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:1574"
+          }
         }
       ],
       "image": {
@@ -14650,6 +15500,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:arclouze:1578"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:1578"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:1578"
           }
         }
       ],
@@ -15810,6 +16700,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_1:1631"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:1631"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:1631"
+          }
         }
       ],
       "image": {
@@ -16858,6 +17788,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:1715"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:1715"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:1715"
           }
         }
       ],
@@ -18006,6 +18976,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:1740"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:1740"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:1740"
           }
         }
       ],
@@ -20498,6 +21508,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_matyr:1832"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:1832"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:1832"
+          }
         }
       ],
       "image": {
@@ -20714,6 +21764,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:1834"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:1834"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:1834"
           }
         }
       ],
@@ -21289,6 +22379,46 @@
             "kind": "hans-static-registration",
             "key": "UA:arclouze:1862"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:1862"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:1862"
+          }
         }
       ],
       "image": {
@@ -21484,6 +22614,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:1867"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:1867"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:1867"
           }
         }
       ],
@@ -22314,6 +23484,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:1916"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:1916"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:1916"
+          }
         }
       ],
       "image": {
@@ -23089,6 +24299,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:1928"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:1928"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:1928"
           }
         }
       ],
@@ -23952,6 +25202,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_matyr:1969"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:1969"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:1969"
+          }
         }
       ],
       "image": {
@@ -24614,6 +25904,46 @@
             "kind": "hans-static-registration",
             "key": "UA:arclouze:1980"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:1980"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:1980"
+          }
         }
       ],
       "image": {
@@ -24925,6 +26255,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:arclouze:2002"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:2002"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:2002"
           }
         }
       ],
@@ -26419,6 +27789,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2139"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2139"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2139"
           }
         }
       ],
@@ -29473,6 +30883,59 @@
       }
     },
     {
+      "id": 2283,
+      "name": "耳罩",
+      "originalName": "Frostbound Ear Muffs",
+      "slot": "head_top",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tendrilion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tendrilion:2283"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2283",
+        "officialPath": "items/2283_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2283",
+        "officialPath": "items/2283.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 5
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2284,
       "name": "鹿角頭飾",
       "originalName": "Antlers",
@@ -31589,6 +33052,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2333"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2333"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2333"
+          }
         }
       ],
       "image": {
@@ -33438,6 +34941,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2417"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2417"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2417"
+          }
         }
       ],
       "image": {
@@ -34267,6 +35810,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2441"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2441"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2441"
+          }
         }
       ],
       "image": {
@@ -34464,6 +36047,112 @@
       "icon": {
         "assetId": "2459",
         "officialPath": "items/2459.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 4
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2475,
+      "name": "烏勒戰靴",
+      "originalName": "Frostbound Ur's Greaves",
+      "slot": "shoes",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:2475"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2475",
+        "officialPath": "items/2475_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2475",
+        "officialPath": "items/2475.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 4
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2478,
+      "name": "納福戰靴",
+      "originalName": "Lunar Fortune Boots",
+      "slot": "shoes",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_mime_monkey",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_mime_monkey:2478"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2478",
+        "officialPath": "items/2478_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2478",
+        "officialPath": "items/2478.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -35386,6 +37075,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2518"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2518"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2518"
+          }
         }
       ],
       "image": {
@@ -36227,6 +37956,59 @@
       "chapterThree": true
     },
     {
+      "id": 2574,
+      "name": "烏勒斗篷",
+      "originalName": "Frostbound Ur's Manteau",
+      "slot": "garment",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_naga",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_naga:2574"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2574",
+        "officialPath": "items/2574_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2574",
+        "officialPath": "items/2574.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 3
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2577,
       "name": "沙巴赫披風",
       "originalName": "Sand Dynasty Hood of Sabbah",
@@ -36265,6 +38047,59 @@
       "icon": {
         "assetId": "2577",
         "officialPath": "items/2577.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 3
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2578,
+      "name": "納福披風",
+      "originalName": "Lunar Fortune Cape",
+      "slot": "garment",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_rice_cake",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_rice_cake:2578"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2578",
+        "officialPath": "items/2578_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2578",
+        "officialPath": "items/2578.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -38366,6 +40201,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2654"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2654"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2654"
+          }
         }
       ],
       "image": {
@@ -39774,6 +41649,46 @@
             "kind": "hans-static-registration",
             "key": "UA:morocc_incarnation_true:2802"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2802"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2802"
+          }
         }
       ],
       "image": {
@@ -39798,6 +41713,112 @@
         "def": 0
       },
       "chapterThree": true
+    },
+    {
+      "id": 2883,
+      "name": "烏勒印鑑",
+      "originalName": "Frostbound Ur's Seal",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_koshei:2883"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2883",
+        "officialPath": "items/2883_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2883",
+        "officialPath": "items/2883.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2887,
+      "name": "納福魔戒",
+      "originalName": "Lunar Fortune Ring",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_leak:2887"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2887",
+        "officialPath": "items/2887_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2887",
+        "officialPath": "items/2887.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
     },
     {
       "id": 5002,
@@ -40676,6 +42697,46 @@
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5031"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5031"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5031"
+          }
         }
       ],
       "image": {
@@ -41115,6 +43176,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5043"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5043"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5043"
           }
         }
       ],
@@ -41702,6 +43803,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5060"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5060"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5060"
           }
         }
       ],
@@ -42835,6 +44976,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5103"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5103"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5103"
           }
         }
       ],
@@ -44382,6 +46563,46 @@
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5177"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5177"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5177"
+          }
         }
       ],
       "image": {
@@ -44949,6 +47170,59 @@
         "def": 1
       },
       "chapterThree": true
+    },
+    {
+      "id": 5271,
+      "name": "鳳冠",
+      "originalName": "Lunar Phoenix Crown",
+      "slot": "head_top",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5271"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "5271",
+        "officialPath": "items/5271_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "5271",
+        "officialPath": "items/5271.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 5
+      },
+      "chapterThree": false
     },
     {
       "id": 5284,
@@ -46679,6 +48953,46 @@
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5594"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5594"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5594"
+          }
         }
       ],
       "image": {
@@ -47026,6 +49340,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:wounded_morocc:5788"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hardrock_mammoth:5788"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_lady_tanee:5788"
           }
         }
       ],
@@ -48218,6 +50572,46 @@
             "kind": "hans-static-registration",
             "key": "UA:satan_morocc:13026"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_naga",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_naga:13026"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_mime_monkey",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_mime_monkey:13026"
+          }
         }
       ],
       "image": {
@@ -48840,6 +51234,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:13105"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:13105"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:13105"
+          }
         }
       ],
       "image": {
@@ -49248,6 +51682,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:13109"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:13109"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:13109"
           }
         }
       ],
@@ -50108,6 +52582,46 @@
             "kind": "hans-static-registration",
             "key": "UA:arclouze:13163"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede_larva",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede_larva:13163"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_wild_rose",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_wild_rose:13163"
+          }
         }
       ],
       "image": {
@@ -50261,6 +52775,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_matyr:13165"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:13165"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:13165"
           }
         }
       ],
@@ -51277,6 +53831,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_verit:13178"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tatacho",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tatacho:13178"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_tamruan",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 5,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_tamruan:13178"
+          }
         }
       ],
       "image": {
@@ -51472,6 +54066,46 @@
             "hash": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5",
             "kind": "hans-static-registration",
             "key": "UA:c5_mummy:13186"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_seal",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_seal:13186"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_grove",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_grove:13186"
           }
         }
       ],
@@ -52522,6 +55156,46 @@
             "kind": "hans-static-registration",
             "key": "UA:c5_matyr:13313"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hillslion",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_hillslion:13313"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_kraben",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 6,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_kraben:13313"
+          }
         }
       ],
       "image": {
@@ -52956,6 +55630,46 @@
             "kind": "hans-static-registration",
             "key": "UA:arclouze:13317"
           }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_centipede",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_centipede:13317"
+          }
+        },
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_sea_otter",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 4,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_sea_otter:13317"
+          }
         }
       ],
       "image": {
@@ -53292,6 +56006,112 @@
         "def": 7
       },
       "chapterThree": true
+    },
+    {
+      "id": 15036,
+      "name": "烏勒鎧甲",
+      "originalName": "Frostbound Ur's Plate",
+      "slot": "armor",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_cornus",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_cornus:15036"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "15036",
+        "officialPath": "items/15036_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15036",
+        "officialPath": "items/15036.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 6
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 15039,
+      "name": "納福風衣",
+      "originalName": "Lunar Fortune Coat",
+      "slot": "armor",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_new_year_doll",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "rawRate": 100,
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "UA:c5f_new_year_doll:15039"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "15039",
+        "officialPath": "items/15039_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15039",
+        "officialPath": "items/15039.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 6
+      },
+      "chapterThree": false
     },
     {
       "id": 16000,
@@ -66611,6 +69431,68 @@
       "bossRank": "normal"
     },
     {
+      "id": 4376,
+      "name": "嗒妮小姐卡片",
+      "originalName": "Lady Tanee Card",
+      "monsterId": "c5f_lady_tanee",
+      "equipSlot": "garment",
+      "bonuses": [
+        "急速 +8",
+        "傷害 +8%",
+        "閃避 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.08
+        },
+        {
+          "stat": "flee",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_lady_tanee",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4376"
+          },
+          "detail": "擊倒後由伺服器擲骰、寄至信箱（V0.26.0 公告，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4376",
+        "officialPath": "cards/4376.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
       "id": 4378,
       "name": "黃俄希托斯卡片",
       "originalName": "Gold Acidus Card",
@@ -69005,6 +71887,118 @@
       ]
     },
     {
+      "id": 4462,
+      "name": "硬石猛瑪卡片",
+      "originalName": "Hardrock Mammoth Card",
+      "monsterId": "c5f_hardrock_mammoth",
+      "equipSlot": "shield",
+      "bonuses": [
+        "傷害減免 +8%",
+        "最大 HP +12%",
+        "傷害 +3%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.08
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.12
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.03
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_hardrock_mammoth",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4462"
+          },
+          "detail": "擊倒後由伺服器擲骰、寄至信箱（V0.26.0 公告，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4462",
+        "officialPath": "cards/4462.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4463,
+      "name": "藤獅卡片",
+      "originalName": "Tendrilion Card",
+      "monsterId": "c5f_tendrilion",
+      "equipSlot": "armor",
+      "bonuses": [
+        "最大 HP +8%",
+        "傷害減免 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "maxHpPct",
+          "value": 0.08
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4463"
+          },
+          "detail": "節慶司儀「冰原長夜」獎池抽取（V0.26.0 公告：小王卡只能在節慶 NPC 抽到，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4463",
+        "officialPath": "cards/4463.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
       "id": 4485,
       "name": "封印幽暗夢魘卡片",
       "originalName": "Sealed Gloom Under Night Card",
@@ -69581,6 +72575,2166 @@
       "nameAliases": [
         "墮落根莖卡片・副本"
       ]
+    },
+    {
+      "id": 4640,
+      "name": "英雄・監視者卡片",
+      "originalName": "Hero Dame of Sentinel Card",
+      "monsterId": "herox_dame_of_sentinel",
+      "equipSlot": "armor",
+      "bonuses": [
+        "DEX +5",
+        "傷害減免 +5%",
+        "最大 HP +3.5%"
+      ],
+      "effects": [
+        {
+          "stat": "dex",
+          "value": 5
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.05
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.035
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4640"
+          },
+          "detail": "「朱諾遺跡・過載核心」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4640",
+        "officialPath": "cards/4640.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4641,
+      "name": "英雄・雙子星-S58卡片",
+      "originalName": "Hero Gemini-S58 Card",
+      "monsterId": "herox_gemini_s58",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "護甲 +4",
+        "傷害減免 +3%",
+        "HP +15"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 4
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.03
+        },
+        {
+          "stat": "maxHp",
+          "value": 15
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4641"
+          },
+          "detail": "「朱諾遺跡・過載核心」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4641",
+        "officialPath": "cards/4641.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4642,
+      "name": "英雄・莫內慕斯卡片",
+      "originalName": "Hero Monemus Card",
+      "monsterId": "herox_monemus",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +7%",
+        "範圍 +8%",
+        "暈眩機率 +2.5%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.07
+        },
+        {
+          "stat": "areaMult",
+          "value": 0.08
+        },
+        {
+          "stat": "stunChance",
+          "value": 0.025
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4642"
+          },
+          "detail": "「朱諾遺跡・過載核心」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4642",
+        "officialPath": "cards/4642.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4643,
+      "name": "英雄・阿修羅機械戰士卡片",
+      "originalName": "Hero Apocalypse Card",
+      "monsterId": "herox_apocalipse",
+      "equipSlot": "armor",
+      "bonuses": [
+        "HP +88",
+        "護甲 +2"
+      ],
+      "effects": [
+        {
+          "stat": "maxHp",
+          "value": 88
+        },
+        {
+          "stat": "armor",
+          "value": 2
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4643"
+          },
+          "detail": "「朱諾遺跡・過載核心」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4643",
+        "officialPath": "cards/4643.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4644,
+      "name": "英雄・RSX-0806卡片",
+      "originalName": "Hero RSX-0806 Card",
+      "monsterId": "herox_rsx_0806",
+      "equipSlot": "armor",
+      "bonuses": [
+        "護甲 +4",
+        "HP +88"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 4
+        },
+        {
+          "stat": "maxHp",
+          "value": 88
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4644"
+          },
+          "detail": "「齊爾的機械工廠」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4644",
+        "officialPath": "cards/4644.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4645,
+      "name": "英雄・愛麗瑟原型機卡片",
+      "originalName": "Hero Alicel Prototype Card",
+      "monsterId": "herox_alicel_prototype",
+      "equipSlot": "armor",
+      "bonuses": [
+        "閃避 +9%",
+        "護甲 +2"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.09
+        },
+        {
+          "stat": "armor",
+          "value": 2
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4645"
+          },
+          "detail": "「齊爾的機械工廠」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4645",
+        "officialPath": "cards/4645.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4646,
+      "name": "英雄・愛麗俄守衛卡片",
+      "originalName": "Hero Aliot Guardian Card",
+      "monsterId": "herox_aliot_guardian",
+      "equipSlot": "garment",
+      "bonuses": [
+        "急速 +7",
+        "最大 HP +6%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.07
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4646"
+          },
+          "detail": "「齊爾的機械工廠」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4646",
+        "officialPath": "cards/4646.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4647,
+      "name": "英雄・愛麗莎女僕長卡片",
+      "originalName": "Hero Aliza Head Maid Card",
+      "monsterId": "herox_aliza_head_maid",
+      "equipSlot": "armor",
+      "bonuses": [
+        "暈眩機率 +8%",
+        "傷害減免 +8%"
+      ],
+      "effects": [
+        {
+          "stat": "stunChance",
+          "value": 0.08
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.08
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4647"
+          },
+          "detail": "「齊爾的機械工廠」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4647",
+        "officialPath": "cards/4647.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4648,
+      "name": "英雄・賽倫卡片",
+      "originalName": "Hero Seyren Windsor Card",
+      "monsterId": "herox_seyren_windsor",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "傷害 +9%",
+        "STR +4"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.09
+        },
+        {
+          "stat": "str",
+          "value": 4
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4648"
+          },
+          "detail": "「生體工學研究所」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4648",
+        "officialPath": "cards/4648.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4649,
+      "name": "英雄・艾勒梅斯卡片",
+      "originalName": "Hero Eremes Guile Card",
+      "monsterId": "herox_eremes_guile",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "暴擊率 +8%",
+        "傷害 +6.5%"
+      ],
+      "effects": [
+        {
+          "stat": "critChance",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.065
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4649"
+          },
+          "detail": "「生體工學研究所」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4649",
+        "officialPath": "cards/4649.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4650,
+      "name": "英雄・闇●神工匠 哈沃得卡片",
+      "originalName": "Hero Whitesmith Howard Card",
+      "monsterId": "herox_whitesmith_howard",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "對頭目與菁英怪傷害 +20%",
+        "傷害 +6.5%"
+      ],
+      "effects": [
+        {
+          "stat": "bossEliteMult",
+          "value": 0.2
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.065
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4650"
+          },
+          "detail": "「生體工學研究所」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4650",
+        "officialPath": "cards/4650.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4651,
+      "name": "英雄・變異的闇●劍士卡片",
+      "originalName": "Hero Mutated Egnigem Card",
+      "monsterId": "herox_mutated_egnigem",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "急速 +10.4",
+        "最大 HP +7.2%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.104
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.072
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4651"
+          },
+          "detail": "「生體工學研究所・最深處」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4651",
+        "officialPath": "cards/4651.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4652,
+      "name": "英雄・變異的闇●弓箭手卡片",
+      "originalName": "Hero Mutated Kavach Card",
+      "monsterId": "herox_mutated_kavach",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +10%",
+        "暴擊率 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.1
+        },
+        {
+          "stat": "critChance",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4652"
+          },
+          "detail": "「生體工學研究所・最深處」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4652",
+        "officialPath": "cards/4652.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4653,
+      "name": "英雄・變異的闇●服事卡片",
+      "originalName": "Hero Mutated Errende Card",
+      "monsterId": "herox_mutated_errende",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "暈眩機率 +6%",
+        "傷害減免 +7%",
+        "HP 回復 +0.4 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "stunChance",
+          "value": 0.06
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.07
+        },
+        {
+          "stat": "regen",
+          "value": 0.4
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4653"
+          },
+          "detail": "「生體工學研究所・最深處」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4653",
+        "officialPath": "cards/4653.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4654,
+      "name": "英雄・沙漠之狼首領卡片",
+      "originalName": "Hero Desert Wolf Alpha Card",
+      "monsterId": "herox_desert_wolf_alpha",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +9%",
+        "暴擊率 +4.5%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.09
+        },
+        {
+          "stat": "critChance",
+          "value": 0.045
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4654"
+          },
+          "detail": "「索格拉特沙漠・沙暴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4654",
+        "officialPath": "cards/4654.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4655,
+      "name": "英雄・傘蜥王卡片",
+      "originalName": "Hero Frilldora King Card",
+      "monsterId": "herox_frilldora_king",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +10%",
+        "移動速度 +7.5%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.1
+        },
+        {
+          "stat": "speedMult",
+          "value": 0.075
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4655"
+          },
+          "detail": "「索格拉特沙漠・沙暴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4655",
+        "officialPath": "cards/4655.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4656,
+      "name": "英雄・泥人巨像卡片",
+      "originalName": "Hero Sandman Colossus Card",
+      "monsterId": "herox_sandman_colossus",
+      "equipSlot": "armor",
+      "bonuses": [
+        "最大 HP +9.5%",
+        "護甲 +4"
+      ],
+      "effects": [
+        {
+          "stat": "maxHpPct",
+          "value": 0.095
+        },
+        {
+          "stat": "armor",
+          "value": 4
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4656"
+          },
+          "detail": "「索格拉特沙漠・沙暴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4656",
+        "officialPath": "cards/4656.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4657,
+      "name": "英雄・狂暴蟻后卡片",
+      "originalName": "Hero Maya Purple Card",
+      "monsterId": "herox_maya_purple",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "傷害 +8%",
+        "閃避 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.08
+        },
+        {
+          "stat": "flee",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4657"
+          },
+          "detail": "「螞蟻地獄・女王巢穴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4657",
+        "officialPath": "cards/4657.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4658,
+      "name": "英雄・兵蟻隊長卡片",
+      "originalName": "Hero Soldier Ant Captain Card",
+      "monsterId": "herox_soldier_ant_captain",
+      "equipSlot": "armor",
+      "bonuses": [
+        "護甲 +3",
+        "傷害減免 +6%",
+        "HP +16"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 3
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.06
+        },
+        {
+          "stat": "maxHp",
+          "value": 16
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4658"
+          },
+          "detail": "「螞蟻地獄・女王巢穴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4658",
+        "officialPath": "cards/4658.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4659,
+      "name": "英雄・巨卵巢卡片",
+      "originalName": "Hero Ant Egg Nest Card",
+      "monsterId": "herox_ant_egg_nest",
+      "equipSlot": "shield",
+      "bonuses": [
+        "最大 HP +12%",
+        "傷害減免 +4.5%"
+      ],
+      "effects": [
+        {
+          "stat": "maxHpPct",
+          "value": 0.12
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.045
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4659"
+          },
+          "detail": "「螞蟻地獄・女王巢穴」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4659",
+        "officialPath": "cards/4659.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4660,
+      "name": "英雄・胡狼頭神卡片",
+      "originalName": "Hero Anubis Card",
+      "monsterId": "herox_anubis",
+      "equipSlot": "shield",
+      "bonuses": [
+        "傷害減免 +9%",
+        "HP 回復 +0.6 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.09
+        },
+        {
+          "stat": "regen",
+          "value": 0.6
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4660"
+          },
+          "detail": "「人面獅身像・王之試煉」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4660",
+        "officialPath": "cards/4660.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4661,
+      "name": "英雄・狂暴木乃伊卡片",
+      "originalName": "Hero Ancient Mummy Card",
+      "monsterId": "herox_c5_ancient_mummy",
+      "equipSlot": "shield",
+      "bonuses": [
+        "HP 回復 +1.3 HP/s",
+        "HP +42",
+        "傷害減免 +2%"
+      ],
+      "effects": [
+        {
+          "stat": "regen",
+          "value": 1.3
+        },
+        {
+          "stat": "maxHp",
+          "value": 42
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4661"
+          },
+          "detail": "「人面獅身像・王之試煉」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4661",
+        "officialPath": "cards/4661.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4662,
+      "name": "英雄・邪惡箱卡片",
+      "originalName": "Hero Mimic Card",
+      "monsterId": "herox_c5_mimic",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "Zeny 獲得 +20%",
+        "拾取範圍 +37.5%",
+        "暴擊率 +8%"
+      ],
+      "effects": [
+        {
+          "stat": "zenyMult",
+          "value": 0.2
+        },
+        {
+          "stat": "pickupRadius",
+          "value": 0.375
+        },
+        {
+          "stat": "critChance",
+          "value": 0.08
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4662"
+          },
+          "detail": "「人面獅身像・王之試煉」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4662",
+        "officialPath": "cards/4662.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4663,
+      "name": "英雄・半龍人卡片",
+      "originalName": "Hero Mutant Dragonoid Card",
+      "monsterId": "herox_mutant_dragonoid",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +8%",
+        "範圍 +10%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.08
+        },
+        {
+          "stat": "areaMult",
+          "value": 0.1
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4663"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4663",
+        "officialPath": "cards/4663.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4664,
+      "name": "英雄・莫洛克化身・憤怒卡片",
+      "originalName": "Hero Incarnation of Morocc (Wrath) Card",
+      "monsterId": "herox_morocc_incarnation_1",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +9%",
+        "暴擊傷害 +16%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.09
+        },
+        {
+          "stat": "critMult",
+          "value": 0.16
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4664"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4664",
+        "officialPath": "cards/4664.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4665,
+      "name": "英雄・莫洛克化身・暗影卡片",
+      "originalName": "Hero Incarnation of Morocc (Shadow) Card",
+      "monsterId": "herox_morocc_incarnation_2",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +9%",
+        "急速 +4.5"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.09
+        },
+        {
+          "stat": "haste",
+          "value": 0.045
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4665"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4665",
+        "officialPath": "cards/4665.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4666,
+      "name": "英雄・莫洛克化身・不死卡片",
+      "originalName": "Hero Incarnation of Morocc (Undying) Card",
+      "monsterId": "herox_morocc_incarnation_3",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害減免 +9%",
+        "最大 HP +6%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.09
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4666"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的小王掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.6%／改+2 0.9%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4666",
+        "officialPath": "cards/4666.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4667,
+      "name": "英雄精英・闇之研究所卡片",
+      "originalName": "Hero Elite・Dark Bio Laboratory Card",
+      "monsterId": "herox_elite4",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "對頭目與菁英怪傷害 +20%",
+        "傷害 +7%"
+      ],
+      "effects": [
+        {
+          "stat": "bossEliteMult",
+          "value": 0.2
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.07
+        }
+      ],
+      "bossRank": "normal",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4667"
+          },
+          "detail": "第四章英雄關卡的英雄精英掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.33%／改+1 0.45%／改+2 0.60%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4667",
+        "officialPath": "cards/4667.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4668,
+      "name": "英雄精英・沙之王朝卡片",
+      "originalName": "Hero Elite・Sand Dynasty Card",
+      "monsterId": "herox_elite5",
+      "equipSlot": "garment",
+      "bonuses": [
+        "對頭目與菁英怪傷害 +20%",
+        "傷害 +8.5%"
+      ],
+      "effects": [
+        {
+          "stat": "bossEliteMult",
+          "value": 0.2
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.085
+        }
+      ],
+      "bossRank": "normal",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4668"
+          },
+          "detail": "第五章英雄關卡的英雄精英掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.33%／改+1 0.45%／改+2 0.60%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4668",
+        "officialPath": "cards/4668.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4968,
+      "name": "英雄・闇●十字刺客 艾勒梅斯卡片",
+      "originalName": "Hero Assassin Cross Eremes Card",
+      "monsterId": "hero_assassin_cross_eremes",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +10%",
+        "暴擊率 +5%",
+        "傷害 +10%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.1
+        },
+        {
+          "stat": "critChance",
+          "value": 0.05
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4968"
+          },
+          "detail": "「生體工學研究所」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4968",
+        "officialPath": "cards/4968.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4969,
+      "name": "英雄・闇●神官 瑪嘉雷特卡片",
+      "originalName": "Hero High Priest Margaretha Card",
+      "monsterId": "hero_high_priest_margaretha",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害減免 +7%",
+        "最大 HP +8%",
+        "HP 回復 +1 HP/s",
+        "傷害 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.07
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.08
+        },
+        {
+          "stat": "regen",
+          "value": 1
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4969"
+          },
+          "detail": "「生體工學研究所・最深處」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4969",
+        "officialPath": "cards/4969.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4970,
+      "name": "英雄・古埃及王卡片",
+      "originalName": "Hero Amon Ra Card",
+      "monsterId": "hero_amon_ra",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "範圍 +12%",
+        "傷害 +14%",
+        "HP 回復 +1 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "areaMult",
+          "value": 0.12
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.14
+        },
+        {
+          "stat": "regen",
+          "value": 1
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4970"
+          },
+          "detail": "「人面獅身像・王之試煉」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4970",
+        "officialPath": "cards/4970.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4971,
+      "name": "英雄・莫洛克化身・真卡片",
+      "originalName": "Hero True Incarnation of Morocc Card",
+      "monsterId": "hero_morocc_incarnation_true",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +10%",
+        "暴擊傷害 +15%",
+        "傷害 +12%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.1
+        },
+        {
+          "stat": "critMult",
+          "value": 0.15
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4971"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4971",
+        "officialPath": "cards/4971.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4972,
+      "name": "英雄・貝思波卡片",
+      "originalName": "Hero Vesper Card",
+      "monsterId": "hero_vesper",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "對頭目與菁英怪傷害 +18%",
+        "傷害 +14%",
+        "暴擊率 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "bossEliteMult",
+          "value": 0.18
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.14
+        },
+        {
+          "stat": "critChance",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4972"
+          },
+          "detail": "「朱諾遺跡・過載核心」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4972",
+        "officialPath": "cards/4972.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4973,
+      "name": "英雄・齊爾-D-01卡片",
+      "originalName": "Hero Kiel D-01 Card",
+      "monsterId": "hero_kiel_d01",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "急速 +10",
+        "詠唱速度 +8",
+        "傷害 +10%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.1
+        },
+        {
+          "stat": "castHaste",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4973"
+          },
+          "detail": "「齊爾的機械工廠」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4973",
+        "officialPath": "cards/4973.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4974,
+      "name": "英雄・闇●騎士領主 賽依連卡片",
+      "originalName": "Hero Lord Knight Seyren Card",
+      "monsterId": "hero_lord_knight_seyren",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "傷害 +16%",
+        "暴擊傷害 +15%",
+        "對頭目與菁英怪傷害 +15%",
+        "最大 HP -4%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.16
+        },
+        {
+          "stat": "critMult",
+          "value": 0.15
+        },
+        {
+          "stat": "bossEliteMult",
+          "value": 0.15
+        },
+        {
+          "stat": "maxHpPct",
+          "value": -0.04
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4974"
+          },
+          "detail": "「生體工學研究所」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4974",
+        "officialPath": "cards/4974.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4975,
+      "name": "英雄・闇●超魔導師 凱特莉娜卡片",
+      "originalName": "Hero High Wizard Kathryne Card",
+      "monsterId": "hero_high_wizard_kathryne",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "詠唱速度 +12",
+        "傷害 +14%",
+        "範圍 +10%"
+      ],
+      "effects": [
+        {
+          "stat": "castHaste",
+          "value": 0.12
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.14
+        },
+        {
+          "stat": "areaMult",
+          "value": 0.1
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4975"
+          },
+          "detail": "「生體工學研究所・最深處」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4975",
+        "officialPath": "cards/4975.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4976,
+      "name": "英雄・皮里恩卡片",
+      "originalName": "Hero Phreeoni Card",
+      "monsterId": "hero_phreeoni",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "穿透率 +18%",
+        "傷害 +16%",
+        "暴擊率 +5%"
+      ],
+      "effects": [
+        {
+          "stat": "pierceChance",
+          "value": 0.18
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.16
+        },
+        {
+          "stat": "critChance",
+          "value": 0.05
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4976"
+          },
+          "detail": "「索格拉特沙漠・沙暴」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4976",
+        "officialPath": "cards/4976.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4977,
+      "name": "英雄・蟻后卡片",
+      "originalName": "Hero Maya Card",
+      "monsterId": "hero_maya",
+      "equipSlot": "shield",
+      "bonuses": [
+        "傷害減免 +10%",
+        "最大 HP +8%",
+        "護甲 +2",
+        "傷害 +4%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.1
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.08
+        },
+        {
+          "stat": "armor",
+          "value": 2
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.04
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4977"
+          },
+          "detail": "「螞蟻地獄・女王巢穴」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4977",
+        "officialPath": "cards/4977.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4978,
+      "name": "英雄・法老王卡片",
+      "originalName": "Hero Pharaoh Card",
+      "monsterId": "hero_pharaoh",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "急速 +10",
+        "詠唱速度 +10",
+        "傷害 +12%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.1
+        },
+        {
+          "stat": "castHaste",
+          "value": 0.1
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4978"
+          },
+          "detail": "「人面獅身像・王之試煉」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4978",
+        "officialPath": "cards/4978.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4979,
+      "name": "英雄・受傷的莫洛克卡片",
+      "originalName": "Hero Wounded Morocc Card",
+      "monsterId": "hero_wounded_morocc",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害 +16%",
+        "最大 HP +6%",
+        "對頭目與菁英怪傷害 +12%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.16
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.06
+        },
+        {
+          "stat": "bossEliteMult",
+          "value": 0.12
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4979"
+          },
+          "detail": "「次元裂縫・魔王甦醒」英雄關卡的 MVP掉落，由伺服器擲骰、寄至信箱，組隊時每人各自擲（V0.26.0 公告機率：英雄 0.5%／改+1 0.8%／改+2 1.2%）。"
+        }
+      ],
+      "image": {
+        "assetId": "4979",
+        "officialPath": "cards/4979.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
     },
     {
       "id": 4980,
@@ -70502,6 +75656,180 @@
       "image": {
         "assetId": "4995",
         "officialPath": "cards/4995.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4996,
+      "name": "不死的柯謝伊卡片",
+      "originalName": "Immortal Koshei Card",
+      "monsterId": "c5f_koshei",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "傷害 +12%",
+        "最大 HP +10%",
+        "暴擊率 +6%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.1
+        },
+        {
+          "stat": "critChance",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_koshei",
+          "stageRefs": [
+            {
+              "stageId": "c5f_frost",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4996"
+          },
+          "detail": "擊倒後由伺服器擲骰、寄至信箱（V0.26.0 公告，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4996",
+        "officialPath": "cards/4996.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4997,
+      "name": "讓特卡片",
+      "originalName": "Leak Card",
+      "monsterId": "c5f_leak",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +12%",
+        "暴擊率 +8%",
+        "範圍 +15%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        },
+        {
+          "stat": "critChance",
+          "value": 0.08
+        },
+        {
+          "stat": "areaMult",
+          "value": 0.15
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "normal",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "c5f_leak",
+          "stageRefs": [
+            {
+              "stageId": "c5f_lunar",
+              "boss": true,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4997"
+          },
+          "detail": "擊倒後由伺服器擲骰、寄至信箱（V0.26.0 公告，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4997",
+        "officialPath": "cards/4997.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4998,
+      "name": "新年娃娃卡片",
+      "originalName": "New Year Doll Card",
+      "monsterId": "c5f_new_year_doll",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "傷害 +7%",
+        "暴擊率 +5%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.07
+        },
+        {
+          "stat": "critChance",
+          "value": 0.05
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "monsterId": null,
+          "stageRefs": [],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz3e6f55b2.js",
+            "hash": "152a320272ec51f3a0f50e0f23edf2b03fe6cb5ccb7c786591e9f80a65b813bb",
+            "kind": "hans-static-registration",
+            "key": "Me:4998"
+          },
+          "detail": "節慶司儀「新春聚會」獎池抽取（V0.26.0 公告：小王卡只能在節慶 NPC 抽到，機率由伺服器設定）。"
+        }
+      ],
+      "image": {
+        "assetId": "4998",
+        "officialPath": "cards/4998.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -71540,6 +76868,58 @@
       }
     },
     {
+      "id": "c5f_centipede",
+      "name": "變異蜈蚣",
+      "originalName": "Centipede",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 22752382978720,
+        "damage": 93062,
+        "exp": 242
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
+      "id": "c5f_centipede_larva",
+      "name": "變異蜈蚣幼蟲",
+      "originalName": "Centipede Larva",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 14838510638300,
+        "damage": 71912,
+        "exp": 187
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "別西卜",
       "sprite": null,
       "fieldProvenance": {
@@ -71719,6 +77099,32 @@
       ]
     },
     {
+      "id": "c5f_koshei",
+      "name": "不死的柯謝伊",
+      "originalName": "The Immortal Koshei",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 2244984000000000,
+        "damage": 112741,
+        "exp": 13504
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "蒼蠅",
       "sprite": null,
       "fieldProvenance": {
@@ -71845,6 +77251,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c5f_lady_tanee",
+      "name": "嗒妮小姐",
+      "originalName": "Lady Tanee",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 1952160000000000,
+        "damage": 112741,
+        "exp": 15004
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "大腳龍蝦",
@@ -72157,6 +77589,32 @@
         "exp": 172
       },
       "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
+      "id": "c5f_cornus",
+      "name": "獨角飛馬",
+      "originalName": "Cornus",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 372120000000000,
+        "damage": 90216,
+        "exp": 6850
+      },
+      "bossRank": "mini",
       "fieldProvenance": {
         "name": "official",
         "stage": "official",
@@ -72802,6 +78260,32 @@
       }
     },
     {
+      "id": "c5f_seal",
+      "name": "海豹寶寶",
+      "originalName": "Seal",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 17806212765960,
+        "damage": 80372,
+        "exp": 209
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "海盜之王",
       "sprite": null,
       "fieldProvenance": {
@@ -72851,6 +78335,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c5f_sea_otter",
+      "name": "海獺",
+      "originalName": "Sea Otter",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 18393230769230,
+        "damage": 82029,
+        "exp": 224
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "黑暗祭司",
@@ -73859,6 +79369,32 @@
       }
     },
     {
+      "id": "c5f_kraben",
+      "name": "克萊本",
+      "originalName": "Kraben",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 16349538461540,
+        "damage": 73394,
+        "exp": 202
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "克瑞米",
       "sprite": null,
       "fieldProvenance": {
@@ -74002,6 +79538,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c5f_wild_rose",
+      "name": "狂暴野貓",
+      "originalName": "Wild Rose",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 15327692307690,
+        "damage": 86346,
+        "exp": 191
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "id": "maya_purple",
@@ -74186,6 +79748,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c5f_grove",
+      "name": "綠變色龍",
+      "originalName": "Grove",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 97,
+        "hp": 22480615384620,
+        "damage": 86346,
+        "exp": 235
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "綠餅人",
@@ -74425,6 +80013,32 @@
         }
       ],
       "boss": false
+    },
+    {
+      "id": "c5f_mime_monkey",
+      "name": "模仿猴",
+      "originalName": "Mime Monkey",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 427938000000000,
+        "damage": 98335,
+        "exp": 7877
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "魔菇",
@@ -74737,6 +80351,32 @@
       }
     },
     {
+      "id": "c5f_naga",
+      "name": "那迦",
+      "originalName": "Naga",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 427938000000000,
+        "damage": 98335,
+        "exp": 7877
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "南瓜魂",
       "sprite": null,
       "fieldProvenance": {
@@ -74810,6 +80450,32 @@
         "hp": 254725000000000,
         "damage": 66965,
         "exp": 7877
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
+      "id": "c5f_rice_cake",
+      "name": "年糕",
+      "originalName": "Rice Cake",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 372120000000000,
+        "damage": 90216,
+        "exp": 6850
       },
       "bossRank": "mini",
       "fieldProvenance": {
@@ -75239,6 +80905,32 @@
       }
     },
     {
+      "id": "c5f_leak",
+      "name": "讓特",
+      "originalName": "Leak",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 2244984000000000,
+        "damage": 112741,
+        "exp": 13504
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "人魚",
       "sprite": null,
       "fieldProvenance": {
@@ -75509,6 +81201,32 @@
         "exp": 5822
       },
       "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
+      "id": "c5f_hillslion",
+      "name": "山獅",
+      "originalName": "Hillslion",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 17806212765960,
+        "damage": 88832,
+        "exp": 220
+      },
+      "bossRank": "normal",
       "fieldProvenance": {
         "name": "official",
         "stage": "official",
@@ -76040,6 +81758,32 @@
       "boss": true
     },
     {
+      "id": "c5f_tamruan",
+      "name": "塔嚕安",
+      "originalName": "Tamruan",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 20436923076920,
+        "damage": 90663,
+        "exp": 224
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "塔納托斯的悲哀",
       "sprite": null,
       "fieldProvenance": {
@@ -76106,6 +81850,58 @@
         }
       ],
       "boss": true
+    },
+    {
+      "id": "c5f_tatacho",
+      "name": "塔塔丘",
+      "originalName": "Tatacho",
+      "boss": false,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": false,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 96,
+        "hp": 19784680851060,
+        "damage": 84602,
+        "exp": 220
+      },
+      "bossRank": "normal",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
+      "id": "c5f_tendrilion",
+      "name": "藤獅",
+      "originalName": "Tendrilion",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 316302000000000,
+        "damage": 82096,
+        "exp": 5822
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "天狗",
@@ -77064,6 +82860,32 @@
       ]
     },
     {
+      "id": "c5f_new_year_doll",
+      "name": "新年娃娃",
+      "originalName": "New Year Doll",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_lunar",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 98,
+        "hp": 316302000000000,
+        "damage": 82096,
+        "exp": 5822
+      },
+      "bossRank": "mini",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
+    },
+    {
       "name": "行刑者",
       "sprite": null,
       "fieldProvenance": {
@@ -77489,6 +83311,32 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "c5f_hardrock_mammoth",
+      "name": "硬石猛瑪",
+      "originalName": "Hardrock Mammoth",
+      "boss": true,
+      "stages": [
+        {
+          "id": "c5f_frost",
+          "boss": true,
+          "verified": true
+        }
+      ],
+      "sprite": null,
+      "stats": {
+        "level": 99,
+        "hp": 1952160000000000,
+        "damage": 112741,
+        "exp": 15004
+      },
+      "bossRank": "mvp",
+      "fieldProvenance": {
+        "name": "official",
+        "stage": "official",
+        "stats": "official"
+      }
     },
     {
       "name": "幽靈波利",
@@ -79961,6 +85809,152 @@
       "unlockAfterStageId": "c5_sphinx",
       "candidatePoolCount": 4,
       "candidateBossCount": 7,
+      "provenance": {
+        "stage": "official",
+        "monsterPool": "official"
+      }
+    },
+    {
+      "id": "c5f_frost",
+      "name": "冰原長夜",
+      "tier": 10,
+      "gsMin": 16150,
+      "levels": "97–99",
+      "chapter": 5,
+      "image": {
+        "assetId": "man_fild01",
+        "officialPath": "maps/man_fild01/minimap.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "lapTiers": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "lapGS": [
+        16150,
+        16900,
+        17650,
+        18400,
+        19150,
+        19900
+      ],
+      "lapHp": [
+        1,
+        1.7358,
+        2.9991,
+        5.1678,
+        9.105,
+        15.9552
+      ],
+      "lapDamage": [
+        1,
+        1.1515,
+        1.3133,
+        1.4855,
+        1.668,
+        1.8608
+      ],
+      "open": true,
+      "season": true,
+      "story": false,
+      "planned": false,
+      "normalMonsterIds": [
+        "c5f_tatacho",
+        "c5f_seal",
+        "c5f_centipede_larva",
+        "c5f_hillslion",
+        "c5f_centipede"
+      ],
+      "bossMonsterIds": [
+        "c5f_tendrilion",
+        "c5f_cornus",
+        "c5f_naga",
+        "c5f_hardrock_mammoth",
+        "c5f_koshei"
+      ],
+      "intruderBossId": "c5f_koshei",
+      "runLengthSeconds": 900,
+      "unlockAfterStageId": "c5_rift",
+      "candidatePoolCount": 5,
+      "candidateBossCount": 5,
+      "provenance": {
+        "stage": "official",
+        "monsterPool": "official"
+      }
+    },
+    {
+      "id": "c5f_lunar",
+      "name": "新春聚會",
+      "tier": 10,
+      "gsMin": 16150,
+      "levels": "97–99",
+      "chapter": 5,
+      "image": {
+        "assetId": "ayo_fild02",
+        "officialPath": "maps/ayo_fild02/minimap.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "lapTiers": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "lapGS": [
+        16150,
+        16900,
+        17650,
+        18400,
+        19150,
+        19900
+      ],
+      "lapHp": [
+        1,
+        1.7358,
+        2.9991,
+        5.1678,
+        9.105,
+        15.9552
+      ],
+      "lapDamage": [
+        1,
+        1.1515,
+        1.3133,
+        1.4855,
+        1.668,
+        1.8608
+      ],
+      "open": true,
+      "season": true,
+      "story": false,
+      "planned": false,
+      "normalMonsterIds": [
+        "c5f_wild_rose",
+        "c5f_sea_otter",
+        "c5f_kraben",
+        "c5f_tamruan",
+        "c5f_grove"
+      ],
+      "bossMonsterIds": [
+        "c5f_new_year_doll",
+        "c5f_rice_cake",
+        "c5f_mime_monkey",
+        "c5f_lady_tanee",
+        "c5f_leak"
+      ],
+      "intruderBossId": "c5f_leak",
+      "runLengthSeconds": 900,
+      "unlockAfterStageId": "c5_rift",
+      "candidatePoolCount": 5,
+      "candidateBossCount": 5,
       "provenance": {
         "stage": "official",
         "monsterPool": "official"

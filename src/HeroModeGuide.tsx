@@ -77,6 +77,6 @@ export function HeroModeGuide(){
    <li>都由伺服器擲骰、寄到信箱。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
    <li>可以在卡片合成師合成；一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
   </ul>
-  <p className="combat-note"><PendingBadge reason="announcement"/> 41 張英雄卡的名稱與數值尚未收進卡片圖鑑，待用戶端核對。</p>
+  <p><a href="?page=cards&q=英雄">查看 41 張英雄卡的效果與 GS</a></p>
  </section>;
 }

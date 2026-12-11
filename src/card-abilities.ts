@@ -70,7 +70,14 @@ export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  4989:{trigger:'health',tags:['conditional'],describe:p=>`魔王之血：HP 低於 ${pct(p.hp)} 時傷害 +${pct(p.dmg)}，命中時回復 ${pct(p.heal)} 最大 HP（每 ${p.cd} 秒最多一次）。`},
  4990:{trigger:'hurt',describe:p=>`化身：受到傷害或閃避時得到 1 層化身（每 ${p.gap} 秒最多 1 層）；疊滿 ${p.stacks} 層時放出暗影彈，從最近的敵人開始連鎖彈射 ${p.bounce} 隻，每隻受到平均單次傷害 ${num(p.mult)} 倍的傷害。`},
  4991:{trigger:'basic',describe:p=>`魔王降臨：普攻命中時 ${pct(p.chance)} 機率（每 ${p.cd} 秒最多一次）隨機施放一個技能（${num(p.cast)} 倍威力），並連鎖彈射 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍的傷害。`},
+ 4376:{trigger:'kill',tags:['conditional'],describe:p=>`豐收供品：擊倒菁英或頭目時掉下供品（${p.life} 秒內撿起），撿到後 ${p.secs} 秒傷害 +${pct(p.dmg)}（最多 ${p.stacks} 層；PVP、公會戰、主戰場、世界王減半）。`},
+ 4462:{trigger:'hit',describe:p=>`冰原踐踏：每 ${p.n} 次命中踩地，${p.r} 公尺內敵人受到平均單次傷害 ${num(p.mult)} 倍（再乘 1＋最大 HP 加成 × ${num(p.hpMul)}），非頭目移速減半 ${p.secs} 秒（PVP、公會戰、主戰場、世界王傷害減半）。`},
+ 4996:{trigger:'hurt',tags:['conditional'],describe:p=>`不死之心：受到致命傷害時保留 1 HP，放出冰霜新星，${p.r} 公尺內受到平均單次傷害 ${num(p.mult)} 倍，非頭目凍結 ${p.secs} 秒（冷卻 ${p.cd} 秒；PVP、公會戰、主戰場、世界王傷害減半）。`},
+ 4997:{trigger:'critical',describe:p=>`火山爆竹：暴擊時點燃爆竹（每 ${p.cd} 秒最多一次），彈跳到 ${p.range} 公尺內 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍（PVP、公會戰、主戰場、世界王減半）。`},
 };
+/** Hero MVP cards use their original card's mechanic with higher values. */
+export const HERO_BASE_CARD:Readonly<Record<number,number>>={4968:4359,4969:4363,4970:4236,4971:4990,4972:4374,4973:4403,4974:4357,4975:4365,4976:4121,4977:4146,4978:4148,4979:4989};
+for(const [hero,base] of Object.entries(HERO_BASE_CARD))(cardAbilityDetails as Record<number,Details>)[Number(hero)]=cardAbilityDetails[base]!;
 export const cardSets = [
  {sealed:4490,partner:4263,name:'九尾',effect:(p:Params)=>`狐火彈跳 ${p.setBounce} 個目標，閃避後傷害加成提高至 ${pct(p.setDmg)}。`},
  {sealed:4485,partner:4407,name:'夢魘',effect:(p:Params)=>`夢魘標記延長到 ${p.setSecs} 秒，對標記目標傷害加成提高至 ${pct(p.setDmg)}。`},
@@ -80,6 +87,8 @@ export const cardSets = [
  {sealed:4993,partner:4992,name:'冬至長夜',effect:(p:Params)=>`每 ${p.every} 秒傷害 +${pct(p.setPer)}、上限 ${pct(p.setMax)}（PVP、公會戰、主戰場、世界王上限減半）；冬至・卡崙的狼嚎範圍擴大至 ${p.setR} 公尺。`},
  {sealed:4995,partner:4994,name:'龍蛇賀歲',effect:(p:Params)=>`紅包間隔縮短至每 ${p.setEvery} 秒 1 個；新年・豬婆龍爆竹觸發率 +${pct(p.setChance)}（合計上限 75%）。`},
  {sealed:4991,partner:4989,name:'魔王之軀',effect:(p:Params)=>`魔王之血發動中（HP 低於門檻）時，觸發機率為 ${pct(p.setChance)}、連鎖彈射 ${p.setBounce} 隻。`},
+ {sealed:4996,partner:4462,name:'長夜寒冬',effect:(p:Params)=>`冰原踐踏範圍 +${p.setR} 公尺，冰霜新星再連鎖 ${p.setChain} 隻（每隻 ${num(p.setMult)} 倍）。`},
+ {sealed:4997,partner:4376,name:'新春賀歲',effect:(p:Params)=>`豐收供品必定是「大吉」（加成 ×${p.setX}）。`},
 ] as const;
 export function cardAbilityText(id:number,level:number){
  if(id===OPENING_SKILL.cardId)return cardAbilityDetails[id]?.describe({});

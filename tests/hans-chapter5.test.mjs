@@ -19,7 +19,7 @@ import {experienceData,estimateExperience,defaultExperienceOptions} from '../src
 const rules=catalog.lapRules;
 
 test('Chapter 5 stages, duo bosses, intruder, monsters, and experience lapCount match V0.25.0',()=>{
- const stages=catalog.stages.filter(s=>s.chapter===5);
+ const stages=catalog.stages.filter(s=>s.chapter===5&&!s.season);
  assert.deepEqual(stages.map(s=>s.id),['c5_sograt','c5_anthell','c5_sphinx','c5_rift']);
  for(const stage of stages){
   assert.equal(stage.open,true);
