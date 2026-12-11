@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {NumberInput} from './NumberInput';
 import {MAX_TRADE_AMOUNT,tradeFeeEstimate} from './trade-calculators';
 import {V0220} from './v0220';
+import v0260 from './data/hans-v0260.json';
 const fmt=(n:number)=>n.toLocaleString('zh-TW',{maximumFractionDigits:0});
 export function TradingGuide(){
  const [amount,setAmount]=useState(1000000);
@@ -11,9 +12,19 @@ export function TradingGuide(){
  const result=valid?tradeFeeEstimate(amount,pct/100):null;
  return <div className="combat-guide">
   <h2>交易與拍賣所</h2>
-  <details className="combat-details" open><summary>聊天交易、組隊與邀請權限（V0.22.0）</summary>
+  <details className="combat-details"><summary>聊天交易、組隊與邀請權限（V0.22.0）</summary>
    <ul className="combat-key-points"><li>點擊聊天中的玩家名稱即可發起交易或邀請組隊；對方在其他大廳時，會先詢問是否移動過去。</li><li>收到跨大廳組隊邀請可選「{V0220.chat.crossLobbyPartyOptions[0]}」或「{V0220.chat.crossLobbyPartyOptions[1]}」。</li><li>密語的設定可分別控制誰能發起交易與組隊邀請：{V0220.chat.permissions.join('／')}。</li></ul>
    <p className="combat-note">來源：12/6 V0.22.0 官方公告；實際操作未逐項實測。</p>
+  </details>
+  <details className="combat-details" open><summary>時裝交易、招募與交易頻道（V{v0260.version}）</summary>
+   <ul className="combat-key-points">
+    <li>頭飾時裝和時裝武器都能面對面交易、上拍賣所、擺攤，三個地方都多了「時裝」分類，可以搜尋，也能依部位或來源篩選。一次交易最多放 {v0260.costumeTradeMax} 件；正在穿的時裝上架時會自動脫下。</li>
+    <li>不能交易的時裝會反灰，點一下會說明原因，例如綁定帳號、從背包頭飾收進收藏、已經在拍賣所／攤位／交易視窗裡；買方已經擁有的時裝也不能再買。</li>
+    <li>聊天新增「招募」頻道：團長在副本的團視窗按「📣 分享到招募」，其他人點貼文就能直接加入；團滿、出發或解散時貼文會自動變灰。</li>
+    <li>聊天新增「交易」頻道：每則要附 1 件物品，每則 {v0260.tradeChannelCost.toLocaleString('en-US')} 卡普拉點數，別人點物品名就能看到詳細說明。</li>
+    <li>轉蛋代幣也能交易；拍賣、擺攤只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣。<a href="?page=events#gacha">轉蛋機說明</a></li>
+   </ul>
+   <p className="combat-note">來源：12/11 V{v0260.version} 官方公告；實際操作未逐項實測。</p>
   </details>
   <dl className="combat-defenses combat-facts"><div><dt>上架費<strong>2%</strong></dt><dd>最少 5 點，不退還</dd></div><div><dt>拍賣上架<strong>同時 100 件</strong></dt><dd>每天 200 次</dd></div><div><dt>擺攤<strong>每攤 20 件</strong></dt><dd>放 12 小時</dd></div></dl>
   <div className="combat-tool"><div className="combat-tool-heading"><h3>交易手續費計算機</h3><p>級距見下表，請填遊戲結算視窗顯示的費率。</p></div>
