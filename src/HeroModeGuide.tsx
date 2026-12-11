@@ -1,4 +1,6 @@
 import hero from './data/hans-hero.json';
+import v0260 from './data/hans-v0260.json';
+import {PendingBadge} from './PendingBadge';
 
 const power=(n:number)=>n.toLocaleString('en-US');
 const strength=[['王 HP','bossHp'],['小怪 HP','mobHp'],['王傷害','bossDamage'],['小怪傷害','mobDamage'],['怪物數量','count'],['王招冷卻','skillCooldown'],['王招傷害（再乘王傷害）','skillDamage']] as const;
@@ -6,7 +8,7 @@ const strength=[['王 HP','bossHp'],['小怪 HP','mobHp'],['王傷害','bossDama
 export function HeroModeGuide(){
  return <section aria-labelledby="hero-mode">
   <h3 id="hero-mode">第四章英雄模式（V{hero.version}）</h3>
-  <p>第四章四個關卡的加強版，分{hero.tiers.map(t=>t.name).join('、')}三級。V0.25.0 公告為「近期陸續開放」；關卡視窗有沒有出現「英雄模式」按鈕，以遊戲內為準。</p>
+  <p>第四章四個關卡的加強版，分{hero.tiers.map(t=>t.name).join('、')}三級。V0.25.0 預告、V0.26.0 公告英雄卡上線，同版加開<a href="#hero-mode-c5">第五章英雄模式</a>；關卡視窗有沒有出現「英雄模式」按鈕，以遊戲內為準。</p>
   <ul>
    <li><strong>解鎖</strong>：「{hero.tiers[0].name}」需打倒該關第 {hero.unlockLap} 週目（・改⁵）MVP；「{hero.tiers[1].name}」「{hero.tiers[2].name}」需先通關同一關的前一級。帳號內任一角色達成即可。</li>
    <li><strong>組隊</strong>：2～4 人，每位隊員都要解鎖該級且戰力達標。難度滑桿固定。</li>
@@ -48,5 +50,33 @@ export function HeroModeGuide(){
    </ul>
   </details>)}
   <p><a href="?page=stages&ch=4">查看第四章關卡及掉落圖鑑</a></p>
+
+  <h3 id="hero-mode-c5">第五章英雄模式（V{v0260.version}）</h3>
+  <p>第五章四關也能挑戰{v0260.heroChapter5.tiers.map(t=>t.name).join('／')}，{v0260.heroChapter5.unlock}。以下依 V{v0260.version} 公告整理。</p>
+  <table className="wiki-mini-table" aria-label="第五章英雄模式戰力門檻與獎勵">
+   <thead><tr><td/>{v0260.heroChapter5.tiers.map(t=><th scope="col" key={t.name}>{t.name}</th>)}</tr></thead>
+   <tbody>
+    <tr><th scope="row">戰力門檻</th>{v0260.heroChapter5.tiers.map(t=><td key={t.name}>{power(t.minPower)} 起</td>)}</tr>
+    <tr><th scope="row">時裝</th>{v0260.heroChapter5.tiers.map(t=><td key={t.name}>{t.costume}</td>)}</tr>
+   </tbody>
+  </table>
+  <ul>
+   <li><strong>英雄限定招式</strong>：每關多一招，公告依序列出{v0260.heroChapter5.heroMoves.map(m=>'「'+m+'」').join('、')}。</li>
+   <li><strong>保底</strong>：每天保底一件「T10・英雄」裝備，帶「英雄詞綴」，而且算進<a href="?page=sets">沙之王朝套裝</a>。</li>
+   <li><strong>通關獎勵</strong>：同一級四關全通送稱號和上表時裝，並有通關時間排行榜。</li>
+  </ul>
+  <p className="combat-note"><PendingBadge/> 各關戰力門檻（公告只給最低值）、強度倍率、復活次數與英雄詞綴內容待用戶端核對。</p>
+
+  <h4 id="hero-cards">英雄卡（第四、五章）</h4>
+  <table className="wiki-mini-table" aria-label="英雄卡機率">
+   <thead><tr><td/><th scope="col">張數</th>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
+   <tbody>{v0260.heroCards.map(card=><tr key={card.kind}><th scope="row">{card.kind}<br/><small>{card.scope}</small></th><td>{card.count}</td>{card.rates.map((rate,i)=><td key={i}>{rate}%</td>)}</tr>)}</tbody>
+  </table>
+  <ul>
+   <li>英雄 MVP 卡的機制跟原卡相同、數值高一階；跟原卡一起裝只算較強的那張。主戰場、世界王、PVP 以原卡參數計算。</li>
+   <li>都由伺服器擲骰、寄到信箱。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
+   <li>可以在卡片合成師合成；一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
+  </ul>
+  <p className="combat-note"><PendingBadge/> 41 張英雄卡的名稱與數值尚未收進卡片圖鑑，待用戶端核對。</p>
  </section>;
 }

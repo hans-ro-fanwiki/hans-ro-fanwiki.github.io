@@ -1,8 +1,40 @@
 [
   {
     "date": "2026-12-11",
-    "title": "俄塞里斯卡片改⁵＋2 GS、卡圖放大與卡片頁、職業技能頁介面調整",
+    "title": "V0.26.0 轉蛋機、第五章英雄模式、英雄卡與節慶關卡；俄塞里斯卡片改⁵＋2 GS、卡圖放大與介面調整",
     "items": [
+      {
+        "text": "新增 V0.26.0 遊戲公告",
+        "href": "?page=notes"
+      },
+      {
+        "text": "新增第五章英雄模式說明與英雄卡機率",
+        "href": "?page=events#hero-mode-c5"
+      },
+      {
+        "text": "新增轉蛋機說明",
+        "href": "?page=events#gacha"
+      },
+      {
+        "text": "新增第五章節慶關卡「冰原長夜」「新春聚會」說明",
+        "href": "?page=events#festival-c5"
+      },
+      {
+        "text": "新增自選招牌技能說明",
+        "href": "?page=events#signature-pick"
+      },
+      {
+        "text": "交易頁新增時裝交易與招募、交易頻道",
+        "href": "?page=combat#trading"
+      },
+      {
+        "text": "傷害公式補上 V0.26.0 的 VIT、LUK 新效果",
+        "href": "?page=combat#formula"
+      },
+      {
+        "text": "沙之王朝套裝補註第五章「T10・英雄」裝備也算件數",
+        "href": "?page=sets"
+      },
       {
         "text": "俄塞里斯卡片改⁵＋2 補上玩家實測 GS 330（三系相同）",
         "href": "?page=cards&q=%E4%BF%84%E5%A1%9E&mode=gs"
