@@ -1,7 +1,7 @@
 import {abilityGsEffects,cardCombatScore} from './card-combat-score.ts';
 import type {Card,LapRules,Stage} from './types';
 import {RAID_FUSION_PREVIEW} from './raid-fusion-preview.ts';
-import {RAID_GS_RULES,RAID_GS_MIN_COEFFICIENT,RAID_GS_EXTRA_MULTIPLIER,OSIRIS_PLUS1_GS,CARD_PER_LAP_IDS,PER_LAP_GS_INCREMENT,PLUS_LEVELS,plusLimit,plusMultiplier} from './card-gs-rules.ts';
+import {RAID_GS_RULES,RAID_GS_MIN_COEFFICIENT,RAID_GS_EXTRA_MULTIPLIER,OSIRIS_PLUS_GS,CARD_PER_LAP_IDS,PER_LAP_GS_INCREMENT,PLUS_LEVELS,plusLimit,plusMultiplier} from './card-gs-rules.ts';
 
 import {RAID_DIFFICULTIES,cardAbilityLevel} from './raid-difficulties.ts';
 import {chapter4CardMultiplier} from './chapter4-live.ts';
@@ -69,7 +69,7 @@ export function gsRepresentativeJob(rules:LapRules,scaling:string):string|null{
 export function plusCardScore(card:Card,rules:LapRules,plus:number,jobId:string):number|null{
  if(card.raidVariant)return raidPlusScore(card,rules,plus,jobId);
  if(!Number.isInteger(plus)||plus<1||plus>PLUS_LEVELS||plus>plusLimit(card.id))return null;
- if(card.id===4144)return plus===1?OSIRIS_PLUS1_GS:null;
+ if(card.id===4144)return OSIRIS_PLUS_GS[plus]??null;
  if(isRaidOnlyCard(card)||rules.noScaleCardIds.includes(card.id))return null;
  const score=cardScore(card,rules,rules.max,jobId,plusMultiplier(card.id,plus),plus);
  if(score===null)return null;
