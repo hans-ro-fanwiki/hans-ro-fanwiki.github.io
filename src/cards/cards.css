@@ -111,6 +111,8 @@
  .card-toolbar-primary .card-kind-filter {flex-basis:100%;order:1}
  .card-toolbar-primary .card-kind-tabs {flex:1}
  .card-toolbar-secondary {display:grid;justify-content:stretch;gap:.25rem}
+ .card-slot-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+ .card-slot-strip .chip {padding-inline:.3rem;text-align:center}
  .card-toolbar-score {justify-content:space-between;gap:.35rem}
  .card-toolbar-score :is(select,.gs-class-choice) {padding-inline:.4rem}
  .card-toolbar-score .catalog-select svg {display:none}
