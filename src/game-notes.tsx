@@ -12,8 +12,8 @@ const festivalStages:Record<string,{cardNote?:string;duo?:string;intruder:string
  xmas:{duo:'8:40 卡崙、卡崙寶寶',intruder:'7:10 冰暴騎士',mvp:'12:30 安東尼奧',length:15,points:12},
  c4f_dongzhi:{intruder:'8:00 冰暴騎士（掉冬至・冰暴騎士卡片 #4993）',mvp:'12:30 卡崙（掉冬至・卡崙卡片 #4992）',length:15,exclusiveCards:'冬至・卡崙卡片、冬至・冰暴騎士卡片（成套【冬至長夜】）',poolName:'冬至'},
  c4f_newyear:{intruder:'8:00 白素貞（掉新年・白素貞卡片 #4995）',mvp:'12:30 豬婆龍（掉新年・豬婆龍卡片 #4994）',length:15,exclusiveCards:'新年・豬婆龍卡片、新年・白素貞卡片（成套【龍蛇賀歲】）',poolName:'新年'},
- c5f_frost:{intruder:'8:00 不死的柯謝伊',mvp:'12:30 硬石猛瑪',length:15,exclusiveCards:'硬石猛瑪、不死的柯謝伊、藤獅卡片',cardNote:'MVP 與闖入首領的卡由伺服器擲骰、寄至信箱；藤獅卡片只能在節慶 NPC 抽到（V0.26.0 公告，機率由伺服器設定）。'},
- c5f_lunar:{intruder:'8:00 讓特',mvp:'12:30 嗒妮小姐',length:15,exclusiveCards:'嗒妮小姐、讓特、新年娃娃卡片',cardNote:'MVP 與闖入首領的卡由伺服器擲骰、寄至信箱；新年娃娃卡片只能在節慶 NPC 抽到（V0.26.0 公告，機率由伺服器設定）。'},
+ c5f_frost:{intruder:'8:00 不死的柯謝伊',mvp:'12:30 硬石猛瑪',length:15,exclusiveCards:'硬石猛瑪、不死的柯謝伊、藤獅卡片',cardNote:'節慶卡掉落由伺服器開啟時，MVP 與闖入首領的卡擲骰寄至信箱；藤獅卡片只能在節慶 NPC 抽到（V0.26.0 公告，機率由伺服器設定）。'},
+ c5f_lunar:{intruder:'8:00 讓特',mvp:'12:30 嗒妮小姐',length:15,exclusiveCards:'嗒妮小姐、讓特、新年娃娃卡片',cardNote:'節慶卡掉落由伺服器開啟時，MVP 與闖入首領的卡擲骰寄至信箱；新年娃娃卡片只能在節慶 NPC 抽到（V0.26.0 公告，機率由伺服器設定）。'},
 };
 
 export function FestivalNotes({id}:{id:string}){
@@ -25,6 +25,7 @@ export function FestivalNotes({id}:{id:string}){
    {event.duo&&<li>雙王 {event.duo}。靠近時互相回血，擊倒一隻後另一隻會強化並召怪。</li>}
    <li>闖入首領 {event.intruder}{event.exclusiveCards?'。':'（10% 機率）。遇到時須擊倒才能通關，擊倒後額外獲得 1 點節慶點數。'}</li>
    <li>MVP {event.mvp}。全關 {event.length} 分鐘{event.points?`，至少撐過 ${event.points} 分鐘才能獲得節慶點數`:'（撐到 MVP 出場通關可累積該關獨立節慶點數）'}。</li>
+   {event.cardNote&&<li>戰力門檻為用戶端內建值（比照次元裂縫同週目換算），伺服器可調整，以遊戲內顯示為準。</li>}
    {event.cardNote&&<li>專屬卡片：{event.exclusiveCards}。{event.cardNote}</li>}
    {event.exclusiveCards&&!event.cardNote&&<li>專屬卡片與抽獎池：{event.exclusiveCards}。MVP 與闖入首領掉落由伺服器開關控制、擲骰後寄至信箱；依 V0.24.0 公告，節慶司儀「{event.poolName}」獎池亦有小機率抽到這 2 張專屬卡（實際機率由伺服器設定）。</li>}
   </ul>

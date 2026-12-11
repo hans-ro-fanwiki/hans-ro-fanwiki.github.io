@@ -71,8 +71,8 @@ export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  4990:{trigger:'hurt',describe:p=>`化身：受到傷害或閃避時得到 1 層化身（每 ${p.gap} 秒最多 1 層）；疊滿 ${p.stacks} 層時放出暗影彈，從最近的敵人開始連鎖彈射 ${p.bounce} 隻，每隻受到平均單次傷害 ${num(p.mult)} 倍的傷害。`},
  4991:{trigger:'basic',describe:p=>`魔王降臨：普攻命中時 ${pct(p.chance)} 機率（每 ${p.cd} 秒最多一次）隨機施放一個技能（${num(p.cast)} 倍威力），並連鎖彈射 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍的傷害。`},
  4376:{trigger:'kill',tags:['conditional'],describe:p=>`豐收供品：擊倒菁英或頭目時掉下供品（${p.life} 秒內撿起），撿到後 ${p.secs} 秒傷害 +${pct(p.dmg)}（最多 ${p.stacks} 層；PVP、公會戰、主戰場、世界王減半）。`},
- 4462:{trigger:'hit',describe:p=>`冰原踐踏：每 ${p.n} 次命中踩地，${p.r} 公尺內敵人受到平均單次傷害 ${num(p.mult)} 倍（再乘 1＋最大 HP 加成 × ${num(p.hpMul)}），非頭目移速減半 ${p.secs} 秒（PVP、公會戰、主戰場、世界王傷害減半）。`},
- 4996:{trigger:'hurt',tags:['conditional'],describe:p=>`不死之心：受到致命傷害時保留 1 HP，放出冰霜新星，${p.r} 公尺內受到平均單次傷害 ${num(p.mult)} 倍，非頭目凍結 ${p.secs} 秒（冷卻 ${p.cd} 秒；PVP、公會戰、主戰場、世界王傷害減半）。`},
+ 4462:{trigger:'hit',describe:p=>`冰原踐踏：每 ${p.n} 次主攻擊命中踩地，${p.r} 公尺內敵人受到平均單次傷害 ${num(p.mult)} 倍（再乘 1＋最大 HP 加成 × ${num(p.hpMul)}），非頭目移速減半 ${p.secs} 秒（PVP、公會戰、主戰場、世界王傷害減半）。`},
+ 4996:{trigger:'hurt',tags:['conditional'],describe:p=>`不死之心：HP 高於 1 時受到致命傷害會保留 1 HP，放出冰霜新星，${p.r} 公尺內受到平均單次傷害 ${num(p.mult)} 倍，非頭目凍結 ${p.secs} 秒（冷卻 ${p.cd} 秒；PVP、公會戰、主戰場、世界王傷害減半）。`},
  4997:{trigger:'critical',describe:p=>`火山爆竹：暴擊時點燃爆竹（每 ${p.cd} 秒最多一次），彈跳到 ${p.range} 公尺內 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍（PVP、公會戰、主戰場、世界王減半）。`},
 };
 /** Hero MVP cards use their original card's mechanic with higher values. */

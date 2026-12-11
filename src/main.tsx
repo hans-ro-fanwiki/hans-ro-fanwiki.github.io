@@ -986,7 +986,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
     </div>}
    </section>;
   })}
-   {group.chapter===5&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>第五章「沙之王朝」已於 V0.25.0 開放：需第四章六週目最後一關「生體工學研究所・最深處」通關且戰力 13,000 以上（組隊時全員須解鎖），各關門檻依所選週目為 13,000～16,600。第二週目起，第 1 關改需通關第五章上一週目的「次元裂縫・魔王甦醒」；同週目其餘關卡需先通關前一關。第 3、4 關為雙頭目，雙王靠近時每秒各回 1.5% HP。{CHAPTER5_T10_TEXT}</p></details>}
+   {group.chapter===5&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>第五章「沙之王朝」已於 V0.25.0 開放：需第四章六週目最後一關「生體工學研究所・最深處」通關且戰力 13,000 以上（組隊時全員須解鎖），各關門檻依所選週目為 13,000～16,600。第二週目起，第 1 關改需通關第五章上一週目的「次元裂縫・魔王甦醒」；同週目其餘關卡需先通關前一關。第 3、4 關為雙頭目，雙王靠近時每秒各回 1.5% HP。{CHAPTER5_T10_TEXT}以上為主線四關；節慶關卡「冰原長夜」「新春聚會」的門檻、解鎖與掉落另見各關卡說明。</p></details>}
    {group.chapter===4&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>第四章已開放：需第三章六週目通關且 GS 8,000 以上，各關門檻依所選週目顯示。{CHAPTER4_T10_TEXT} {CHAPTER4_ENHANCED_TEXT} {CHAPTER4_V0220_TEXT} {FESTIVAL_V0220_TEXT}</p><p><a href="?page=events#hero-mode">英雄模式：解鎖、戰力門檻、獎勵與各關機制</a></p></details>}
    {group.chapter===3&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>通過第二章五週目「尼芙菲姆原野」後解鎖第三章。四張地圖的入場 GS 依週目為 4500／4950／5400／5900／6450／7000。第三章 n 週目須先打倒 n−1 週目的第 4 關「達納托斯之塔」才會開啟（V0.18.0 公告；已在打高週目的玩家需回頭先打倒前一週目的第 4 關）。</p></details>}
    {group.chapter===2&&<details className="stage-lap-note stage-chapter-note"><summary>章節解鎖與規則</summary><p>帳號任一角色擊敗第一章三週目「迷宮森林・改²」的 MVP 後解鎖。第二章有獨立週目，組隊時所有隊員的帳號都須解鎖欲挑戰的週目。</p></details>}

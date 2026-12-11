@@ -392,7 +392,7 @@ const newCards = rows.map((row) => {
     gsFloorRank = floorRank.get(monsterId) || 'normal';
     cardSource = {
       sourceType: 'monsterDrop', monsterId, stageRefs: membership.get(monsterId), ...base,
-      detail: `擊倒後由伺服器擲骰、寄至信箱（V0.26.0 公告，機率由伺服器設定）。`,
+      detail: `伺服器開啟節慶卡掉落時，擊倒後擲骰寄至信箱（V0.26.0 用戶端與公告，機率由伺服器設定）。`,
     };
   }
   return {
