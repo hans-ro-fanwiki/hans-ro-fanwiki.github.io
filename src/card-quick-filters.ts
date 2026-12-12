@@ -1,6 +1,7 @@
 import type {Card,LapRules} from './types';
 import {RAID_DIFFICULTIES} from './raid-difficulties.ts';
 import {chapter4CardClass} from './chapter4-live.ts';
+import fusionData from './data/hans-card-fusion.json' with {type:'json'};
 export const CARD_VERSIONS=['normal','raid','hard'] as const;
 export type CardVersion=(typeof CARD_VERSIONS)[number];
 export type CardRank='all'|'normal'|'mini'|'mvp';
@@ -43,13 +44,19 @@ export function readCardQuick(q:URLSearchParams,mode:CardQuickMode,saved?:CardQu
 export function cardVersion(card:Card):CardVersion{
  return !card.raidVariant?'normal':(card.raidDifficulty??0)>0?'hard':'raid';
 }
+/** 小怪／小王／MVP 依用戶端卡片等級表（合成也用同一份）；隱藏王算 MVP。不在表內的沿用怪物分類。 */
+const RANK_MVP=new Set<number>([...fusionData.tiers.mvp,...fusionData.tiers.hidden]),RANK_MINI=new Set<number>(fusionData.tiers.mini);
+export function cardRankOf(card:Card):Exclude<CardRank,'all'>{
+ const id=card.id%1000000;
+ return RANK_MVP.has(id)?'mvp':RANK_MINI.has(id)?'mini':card.bossRank==='mini'||card.bossRank==='mvp'?card.bossRank:'normal';
+}
 export const isHeroCard=(id:number):boolean=>/^c[45]h_/.test(chapter4CardClass(id)??'');
 /** 英雄卡自成一個開關：開著就顯示（不受「一般卡片」影響），關著就整批藏起來。 */
 export function matchesCardQuick(card:Card,filters:CardQuickFilters):boolean{
  const version=cardVersion(card),hero=isHeroCard(card.id);
  if(hero&&filters.cardNoHero)return false;
  const versionOk=hero&&version==='normal'?true:filters.cardVersions.includes(version);
- return versionOk&&(filters.cardRank==='all'||card.bossRank===filters.cardRank)&&
+ return versionOk&&(filters.cardRank==='all'||cardRankOf(card)===filters.cardRank)&&
   (version!=='hard'||filters.raidDifficulty==='all'||String(card.raidDifficulty)===filters.raidDifficulty);
 }
 export const baseCardId=(card:Card,rules:LapRules)=>card.raidVariant?card.id%rules.cardStep:card.id;

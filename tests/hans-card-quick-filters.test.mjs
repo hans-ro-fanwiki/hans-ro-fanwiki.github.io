@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalogCardVariants,rankCardsByGs} from '../src/card-ranking.ts';
-import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard} from '../src/card-quick-filters.ts';
+import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard,cardRankOf} from '../src/card-quick-filters.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 const rules=catalog.lapRules,cards=catalogCardVariants(catalog.cards,rules);
 test('GS defaults hide high difficulty and Hero cards; list retains every version',()=>{
@@ -16,10 +16,21 @@ test('versions and rank intersect independently of exact high difficulty',()=>{
  for(const rank of ['normal','mini','mvp','all'])for(const rd of ['all','1','2','3','4','5']){
   const f={cardVersions:['normal','raid','hard'],cardRank:rank,cardUnique:false,raidDifficulty:rd};
   const actual=cards.filter(c=>matchesCardQuick(c,f));
-  const expected=cards.filter(c=>(rank==='all'||c.bossRank===rank)&&(!c.raidVariant||!c.raidDifficulty||rd==='all'||String(c.raidDifficulty)===rd));
+  const expected=cards.filter(c=>(rank==='all'||cardRankOf(c)===rank)&&(!c.raidVariant||!c.raidDifficulty||rd==='all'||String(c.raidDifficulty)===rd));
   assert.deepEqual(actual,expected);
  }
  assert.equal(cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick('gs'),cardVersions:[]})).length,0);
+});
+test('小怪／小王／MVP follow the client card-tier table (sealed = hidden king → MVP; raid boss/elite)',()=>{
+ const rank=name=>[...new Set(cards.filter(c=>c.name===name).map(cardRankOf))];
+ assert.deepEqual(rank('封印伊夫利特卡片'),['mvp']);
+ assert.deepEqual(rank('死神 安庫卡片'),['mvp']);
+ assert.deepEqual(rank('邪惡章魚卡片'),['mvp']);
+ assert.deepEqual(rank('章魚腳卡片'),['mini']);
+ assert.deepEqual(rank('狂暴蟻后卡片'),['mini']);
+ assert.deepEqual(rank('波利卡片'),['normal']);
+ const normals=cards.filter(c=>cardRankOf(c)==='normal');
+ assert.ok(normals.every(c=>!/^封印/.test(c.name)&&!c.raidVariant),'no sealed or raid cards under 小怪');
 });
 test('deduplicate only after filters and sorting, using base IDs across versions and laps',()=>{
  for(const job of ['swordsman','archer','mage'])for(const lap of [1,6]){
