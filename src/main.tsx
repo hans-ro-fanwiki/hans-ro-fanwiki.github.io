@@ -15,7 +15,6 @@ import {equipmentChapterSuffix} from './equipment-name';
 import {parseStageChapter,stageChapterGroups,stageChapterLabels} from './stage-chapter';
 import type {StageChapter} from './stage-chapter';
 import {SiteFooter,SiteTopLinks} from './SiteFooter';
-import {HandoverNotice} from './HandoverNotice';
 import {TalentSimulator} from './TalentSimulator';
 import {SkillsEncyclopedia} from './SkillsEncyclopedia';
 import {CombatGuide} from './CombatGuide';
@@ -64,7 +63,7 @@ import type {CardQuickFilters,CardQuickMode} from './card-quick-filters';
 
 import {CardDetail} from './cards/CardDetail';
 import {CardImageZoom} from './cards/CardImageZoom';
-import {CardToolbar,MissingDataPanel} from './cards/CardToolbar';
+import {CardToolbar} from './cards/CardToolbar';
 import {CardList,CardWorkbench,cardRowKey} from './cards/CardWorkbench';
 import type {CardRow} from './cards/CardWorkbench';
 import {CatalogSelect,Chip,cardSlot,GsClassPicker,CARD_SLOTS} from './cards/controls';
@@ -548,7 +547,6 @@ function App(){
  return <>
   <a className="wiki-skip" href="#wiki-main">跳到主要內容</a>
   <SiteTopLinks feedbackHref={reportHref}/>
-  <HandoverNotice/>
   <header className="topbar">
    <div className="top-inner">
     <span className="brand-mark" aria-hidden="true">H</span>
@@ -589,7 +587,7 @@ function App(){
          <button type="button" className="search-more" onClick={clearSearchFilters}>清除搜尋與篩選</button>
          {state.mode==='gs'&&<button type="button" className="search-more" onClick={()=>navigate({mode:'list'})}>回查卡片</button>}
         </div>}/>}
-       footer={<div className="card-list-links"><MissingDataPanel reportHref={reportHref}/><CardSetPreview cards={cards} lap={state.lap} openDetail={openDetail}/>
+       footer={<div className="card-list-links"><CardSetPreview cards={cards} lap={state.lap} openDetail={openDetail}/>
         <a href="?page=combat#discovery" className="search-more">尋寶率與掉落</a>
        </div>}/>
      </>:<>

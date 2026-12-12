@@ -10,20 +10,6 @@ import {RAID_DIFFICULTIES} from '../raid-difficulties';
 import type {LapRules} from '../types';
 import {CARD_SLOTS,CatalogSelect,Chip,GsClassPicker} from './controls';
 
-export function MissingDataPanel({reportHref}:{reportHref:string}){
- const gaps:ReadonlyArray<readonly [string,string]>=[
-  ['俄塞里斯卡片 改⁵＋3～＋5 的 GS','只有改⁵＋1（240 GS）與＋2（330 GS）有玩家實測。'],
-  ['副本卡＋1～＋5 的遊戲實測','普通副本卡的 GS 為試算，只核對過一例；惡夢以上能否合成＋N 未證實。'],
-  ['扣血卡高等級（如闇●騎士領主 賽依連卡片 改⁵＋5）','最大 HP 減幅放大後超過 100%，遊戲怎麼顯示、怎麼算 GS 還不清楚。'],
-  ['卡片 GS 換算','屬試算，尚未和遊戲面板逐張比對。'],
- ];
- return <details className="missing-panel">
-  <summary><span className="missing-title">資料缺口，歡迎補充</span><span className="missing-count">{gaps.length} 項</span></summary>
-  <ul className="missing-items">{gaps.map(([title,note])=><li key={title}><strong>{title}</strong><span>{note}</span></li>)}</ul>
-  <p className="missing-help">手上有遊戲內截圖（卡片詳情的 GS 那一行最有用）或實測數字嗎？按「回報資料」告訴我們，也可以到社群或 Discord 找「大M」。感謝大家一起把資料補齊。</p>
-  <a className="missing-report" href={reportHref} target="_blank" rel="noopener noreferrer">回報資料</a>
- </details>;
-}
 /** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。 */
 function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void}){
  const labels:Record<CardVersion,string>={normal:'一般卡片',raid:'普通團本',hard:'惡夢以上'};
