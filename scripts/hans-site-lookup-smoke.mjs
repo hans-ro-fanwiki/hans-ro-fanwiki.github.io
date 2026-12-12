@@ -158,13 +158,12 @@ try{
     assert.match(await notes.innerText(),/GS 8,000/);
     await go('?page=cards&cv=normal&cr=mvp');
     const panel=page.getByRole('region',{name:'卡片快速篩選'});
-    const disclosure=panel.locator('details');
     const filters=page.getByRole('button',{name:'篩選',exact:true});
     await filters.waitFor();
     assert.equal(await filters.getAttribute('aria-expanded'),'false');
     await page.locator('.card-quick-status').waitFor();
     await press(filters);
-    assert.match(await disclosure.locator('summary').innerText(),/一般卡片.*MVP/s);
+    assert.equal(await panel.getByRole('button',{name:'MVP',exact:true}).getAttribute('aria-pressed'),'true');
     assert.ok(await panel.getByRole('checkbox',{name:'一般卡片'}).isChecked());
    }
 

@@ -14,13 +14,14 @@ try{
   const url=base+'?page=cards&mode=gs&q='+encodeURIComponent('獸人英雄');
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const panel=page.getByRole('region',{name:'卡片快速篩選'}),rows=page.locator('.card-results .card-result');
-  const filter=page.getByRole('button',{name:'篩選',exact:true});
-  const openFilters=async()=>{await filter.waitFor();if(await filter.getAttribute('aria-expanded')==='false')await filter.click();await panel.waitFor()};
+  // 常用快篩常駐在列表上方，不需要先打開「篩選」。
+  const openFilters=async()=>{await panel.waitFor()};
   const hard=panel.getByRole('checkbox',{name:'惡夢以上'}),normal=panel.getByRole('checkbox',{name:'一般卡片'}),raid=panel.getByRole('checkbox',{name:'普通團本'});
-  const unique=panel.getByRole('checkbox',{name:'同卡片僅顯示最高 GS 版本'}),difficulty=panel.getByLabel('團本卡難度',{exact:true});
+  const hero=panel.getByRole('checkbox',{name:'英雄卡'}),unique=page.getByRole('checkbox',{name:'同卡片僅顯示最高 GS 版本'}),difficulty=panel.getByLabel('團本卡難度',{exact:true});
   await rows.first().waitFor();
   await openFilters();
-  assert.equal(await normal.isChecked(),true);assert.equal(await raid.isChecked(),true);assert.equal(await hard.isChecked(),false);
+  assert.equal(await normal.isChecked(),true);assert.equal(await raid.isChecked(),true);assert.equal(await hard.isChecked(),false);assert.equal(await hero.isChecked(),false,'GS hides Hero cards by default');
+  assert.equal(await page.getByRole('button',{name:'篩選',exact:true}).getAttribute('aria-expanded'),'false');
   assert.equal(await difficulty.count(),0);assert.doesNotMatch(await rows.allTextContents().then(x=>x.join(' ')),/惡夢|地獄/);
   const before=await rows.count();
   await hard.check();await difficulty.waitFor();
@@ -28,7 +29,6 @@ try{
   assert.match(await rows.first().innerText(),/地獄Ⅳ/);
   await unique.check();assert.equal(await rows.count(),1);assert.match(await rows.first().innerText(),/地獄Ⅳ/);
   await difficulty.selectOption('2');assert.equal(await rows.count(),1);assert.match(await rows.first().innerText(),/地獄/);assert.doesNotMatch(await rows.first().innerText(),/地獄Ⅱ|地獄Ⅲ|地獄Ⅳ/);
-  await filter.click();
   await rows.first().click();
   const dialog=width<1024?page.getByRole('dialog',{name:'詳細資訊'}):page.getByRole('complementary',{name:'卡片詳情'});
   const versions=dialog.getByRole('group',{name:'卡片版本',exact:true});
@@ -46,7 +46,7 @@ try{
   await openFilters();
   await hard.uncheck();assert.doesNotMatch(await rows.allTextContents().then(x=>x.join(' ')),/惡夢|地獄/);assert.equal(await rows.count(),1);
   await normal.uncheck();await raid.uncheck();assert.equal(await rows.count(),0);assert.match(await page.locator('.card-quick-status').innerText(),/0 筆結果/);
-  await page.getByRole('button',{name:'版本全選',exact:true}).click();assert.equal(await rows.count(),1);
+  await normal.check();await raid.check();await hard.check();assert.equal(await rows.count(),1);
   await panel.getByRole('button',{name:'小怪',exact:true}).click();assert.equal(await rows.count(),0);
   await panel.getByRole('button',{name:'MVP',exact:true}).click();assert.equal(await rows.count(),1);
   await page.reload({waitUntil:'domcontentloaded'});await openFilters();
