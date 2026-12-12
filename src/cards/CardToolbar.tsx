@@ -49,7 +49,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
   ...(view.source!=='all'?[{label:sources[view.source]??view.source,patch:{source:'all'}}]:[]),
   ...(!locations&&view.cardSources.length!==CARD_SOURCES.length?[{label:'取得方式：'+(view.cardSources.map(s=>sources[s]).join('、')||'未選取'),patch:{cardSources:CARD_SOURCES}}]:[]),
   ...(locations&&difficultyName?[{label:difficultyName,patch:{raidDifficulty:'all'}}]:[]),
-  ...(!locations&&view.plus&&!view.allLaps?[{label:'合成＋'+view.plus,patch:{plus:0}}]:[]),
   ...(gs&&view.minGs?[{label:'最低 '+view.minGs+' GS',patch:{minGs:''}}]:[]),
   ...(gs&&view.allLaps?[{label:'全週目',patch:{allLaps:false,includePlus:false}}]:[]),
   ...(gs&&view.allLaps&&view.includePlus?[{label:'加列合成',patch:{includePlus:false}}]:[]),
@@ -70,11 +69,12 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
     {[['all','全部部位'],...Object.entries(CARD_SLOTS)].map(([slot,label])=><Chip key={slot} active={view.slot===slot} onClick={()=>onChange({slot})}>{label}</Chip>)}
    </div>
    <div className="card-toolbar-score">
-    <CatalogSelect label="週目" value={String(view.lap)} options={rules.labels.map((label,i)=>[String(i+1),label])} onChange={lap=>onChange({lap:Number(lap),plus:0})}/>
+    <CatalogSelect label="週目" value={view.plus&&!locations&&!(gs&&view.allLaps)?'p'+view.plus:String(view.lap)} options={[...rules.labels.map((label,i)=>[String(i+1),label] as const),...(locations||gs&&view.allLaps?[]:[1,2,3,4,5].map(n=>['p'+n,'改⁵＋'+n+' 以下'] as const))]} onChange={value=>onChange(value.startsWith('p')?{plus:Number(value.slice(1)),lap:rules.max}:{lap:Number(value),plus:0})}/>
     <GsClassPicker rules={rules} gsJob={view.gsJob} onChange={gsJob=>onChange({gsJob})}/>
    </div>
   </div>
   {!locations&&<CardQuickBar filters={view} onChange={onChange}/>}
+  {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，{gs?'GS 排行維持原分數。':'效果為試算。'}卡片列會標出實際採用的等級。</p>}
   <div className="card-toolbar-status">
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>
    <div className="card-status-actions">
@@ -99,9 +99,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
       </Chip>;
      })}</div>
     </div>
-    {!(gs&&view.allLaps)&&<div className="plus-view"><CatalogSelect label="合成等級" value={String(view.plus)} options={[['0','依週目'],...[1,2,3,4,5].map(n=>[String(n),'改⁵＋'+n] as const)]} onChange={value=>{const plus=Number(value);onChange(plus?{plus,lap:rules.max}:{plus:0})}}/>
-     {view.plus>0&&<p className="card-gs-note">列表每張卡顯示改⁵＋{view.plus}的效果。一般卡、小王卡最高＋3，不能合成到這級的卡維持原樣；副本卡依副本合成倍率試算（首領最高＋5、精英最高＋3；GS 僅普通難度），GS 還未確認的卡不顯示分數，排序時放在最後。</p>}
-    </div>}
     {gs&&<div className="gs-filter-row">
      <label className="combat-field">最低 GS<input type="number" inputMode="numeric" min="0" value={view.minGs} placeholder="不限" onChange={e=>onChange({minGs:e.target.value},true)}/></label>
      <label className="gs-all-laps"><input type="checkbox" checked={view.allLaps} onChange={e=>onChange({allLaps:e.target.checked,includePlus:e.target.checked&&view.includePlus})}/> 同時列出所有週目（一般～改5）</label>

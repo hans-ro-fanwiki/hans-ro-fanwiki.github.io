@@ -247,7 +247,8 @@ test('・改⁵+N GS estimate: monotonic, tracks multiplier ratio and respects i
  assert.equal(plusCardScore(catalog.cards[0],catalog.lapRules,6,job),null);
  assert.equal(plusCardScore(catalog.cards.find(c=>c.id===4144),catalog.lapRules,1,job),240);
   assert.equal(plusCardScore(catalog.cards.find(c=>c.id===4144),catalog.lapRules,2,job),330);
-  assert.equal(plusCardScore(catalog.cards.find(c=>c.id===4144),catalog.lapRules,3,job),null);
+  assert.equal(plusCardScore(catalog.cards.find(c=>c.id===4144),catalog.lapRules,3,job),420);
+  assert.equal(plusCardScore(catalog.cards.find(c=>c.id===4144),catalog.lapRules,5,job),600);
 });
 
 test('low-score lift: a player saw 109 on 改⁵＋1 豹皮怪; Osiris is exempt',async()=>{

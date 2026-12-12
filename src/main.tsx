@@ -33,7 +33,7 @@ import {intruderLabel} from './stage-intruder';
 import {equipmentMatchesSlot,equipmentUsableBy,normalizeEquipmentSlot,weaponOptions,weaponLabel,isWeaponSubtype} from './weapon-filters';
 import {canonicalEquipmentJob,equipmentJobLabel,loadSavedEquipmentJob,pauseAutoEquipmentJob,shouldAutoRestoreEquipmentJob} from './equipment-jobs';
 import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPicker';
-import {cardPlusLimit,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
+import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
@@ -425,7 +425,7 @@ function App(){
  const rankedCards=useMemo(()=>{
   if(!catalog||state.page!=='cards'||state.mode!=='gs')return [];
   if(state.plus>0&&!allLaps){
-   return cardList.map(card=>{const p=state.plus<=cardPlusLimit(card,catalog.lapRules)?state.plus:0;const score=p?plusCardScore(card,catalog.lapRules,p,state.gsJob):cardGsContribution(card,catalog.lapRules,state.lap,state.gsJob);return {card,score:score??0}}).sort((a,b)=>b.score-a.score||a.card.id-b.card.id);
+   return cardList.map(card=>{const p=cappedPlus(card,catalog.lapRules,state.plus,state.gsJob,true);const score=p?plusCardScore(card,catalog.lapRules,p,state.gsJob):cardGsContribution(card,catalog.lapRules,state.lap,state.gsJob);return {card,score:score??0}}).sort((a,b)=>b.score-a.score||a.card.id-b.card.id);
   }
   return rankCardsByGs(cardList,catalog.lapRules,state.lap,state.gsJob);
  },[catalog,cardList,state.page,state.mode,state.lap,state.plus,allLaps,state.gsJob]);
@@ -454,7 +454,7 @@ function App(){
   if(state.mode==='gs'&&allLaps)return lapRows;
   const rules=catalog.lapRules;
   return (state.mode==='gs'?gsRows.map(row=>row.card):cardList).map(card=>{
-   const plus=state.plus<=cardPlusLimit(card,rules)?state.plus:0;
+   const plus=cappedPlus(card,rules,state.plus,state.gsJob,state.mode==='gs');
    const lap=plus?rules.max:state.lap;
    const score=plus?plusCardScore(card,rules,plus,state.gsJob):cardGsContribution(card,rules,lap,state.gsJob);
    return {card,lap,plus,score};
@@ -525,7 +525,7 @@ function App(){
    }
    navigate(patch,false,true);
   };
-  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={(row&&previewSelection?.lap)??row?.lap??state.lap} plus={(row&&previewSelection?.plus)??row?.plus??state.plus}
+  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={(row&&previewSelection?.lap)??row?.lap??state.lap} plus={(row&&previewSelection?.plus)??row?.plus??(state.plus&&!allLaps&&state.mode!=='stages'?cappedPlus(card,rules,state.plus,state.gsJob,state.mode==='gs'):state.plus)}
    setPlus={plus=>update({plus,lap:rules.max})} setLap={lap=>update({lap,plus:0})} gsJob={state.gsJob} setGsJob={gsJob=>update({gsJob})}
    setVersion={version=>{if(version.id!==card.id)chooseCard(version)}} artwork={<Artwork kind="card" entity={card} large/>}
    routes={<DropRoutes sources={card.sources} stages={stages} monsters={monsters} openDetail={openDetail} raidDifficulty={card.raidDifficulty}/>}
@@ -579,7 +579,7 @@ function App(){
         {raidSwitch}{showRaids?renderRaid():renderStages()}
        </>:<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'}
         active={inspectedCard?{id:inspectedCard.id,lap:preview?.lap??state.lap,plus:preview?.plus??state.plus}:undefined} onOpen={(row,trigger,keyboard)=>{
-         chooseCard(row.card,row.lap,row.plus,trigger);
+         chooseCard(row.card,row.lap,allLaps?row.plus:state.plus,trigger);
          if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
         }}
         artwork={card=><Artwork kind="card" entity={card}/>} onMore={()=>setVisibleCount(v=>v+40)}
