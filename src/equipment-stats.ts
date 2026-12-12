@@ -85,7 +85,8 @@ const ordinaryBase:Record<string,number>={crit:.01,cd:.01,area:.01,pierce:.01,hp
 export function equipmentAffixPools(item:Equipment,option?:GearTierOption){
  const r=gearRecord(item);if(!r||r.starter)return null;
  const t=option?gearEffectiveTier(option):undefined,mult=gearDifficultyMultiplier(option);
- const value=(k:string,v:number)=>effect(k,t===undefined?undefined:scaledValue(k,v*t,mult));
+ const twoHand=isTwoHandedGear(item)?twoHanded.affixMultiplier:1;
+ const value=(k:string,v:number)=>effect(k,t===undefined?undefined:scaledValue(k,v*t*twoHand,mult));
  const offensive=[...GEAR_DIFFICULTY_SOURCE.ordinaryAffix.attack,...(canPierce(r)?['pierce']:[])];
  return {attributes:primaryKeys.map(k=>value(k,1)),
   offensive:offensive.map(k=>value(k,ordinaryBase[k])),defensive:GEAR_DIFFICULTY_SOURCE.ordinaryAffix.defense.map(k=>value(k,ordinaryBase[k]))};
@@ -94,12 +95,12 @@ export interface DifficultyAffix {
  key:string;stat:string;name:string;rawValue:number|null;displayValue:string|null;label:string;group:'主屬性'|'攻擊'|'防禦'
 }
 
-function difficultyAffixValue(key:string,tier:number,difficulty:(typeof GEAR_DIFFICULTIES)[number]){
+function difficultyAffixValue(key:string,tier:number,difficulty:(typeof GEAR_DIFFICULTIES)[number],twoHand=1){
  const base=isPrimary(key)?1:ordinaryBase[key];
  if(base===undefined)return {rawValue:null,displayValue:null};
  const value=(tier+1)*difficulty.affixMultiplier*base;
  const rawValue=isPrimary(key)?Math.max(1,Math.round(value)):key==='hp'?Math.round(value):Number(value.toFixed(4));
- return {rawValue,displayValue:formatEffectValue(key,scaledValue(key,rawValue,difficulty.multiplier))};
+ return {rawValue,displayValue:formatEffectValue(key,scaledValue(key,rawValue*twoHand,difficulty.multiplier))};
 }
 
 const comparisonStats=[
@@ -123,7 +124,7 @@ export function difficultyAffixOptions(item:Equipment,option?:GearTierOption):Di
  if(!r||r.starter||!option||!d)return [];
  const make=(key:string,group:DifficultyAffix['group']):DifficultyAffix=>{
   const name=statName(key);
-  const values=difficultyAffixValue(key,option.tier,d);
+  const values=difficultyAffixValue(key,option.tier,d,isTwoHandedGear(item)?twoHanded.affixMultiplier:1);
   const label=values.displayValue===null?name+'（基礎數值待核實）':name+' '+values.displayValue;
   return {key,stat:equipmentStatId(key),name,group,label,...values};
  };

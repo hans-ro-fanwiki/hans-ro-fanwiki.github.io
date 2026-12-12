@@ -17,7 +17,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
    <small>人數・次數・入場費・難度倍率・8 關王血總表・擲骰與刻印</small>
   </summary>
   <div className="raid-rules-body">
-   <p>到廣場找「遠征副本管理員」。每團 {rulesData.v0270.minPlayers.normal}～{rulesData.v0270.minPlayers.max} 人（人數下限依難度：普通 {rulesData.v0270.minPlayers.normal}、惡夢 {rulesData.v0270.minPlayers.nightmare}、地獄 {rulesData.v0270.minPlayers.hell} 人；V0.27.0 前一律 6 人。配對池湊滿 {rulesData.v0270.matchmakingAutoStart} 人才自動開團，{rulesData.v0270.minPlayers.normal}～{rulesData.v0270.matchmakingAutoStart-1} 人要手動開團），須 Base Lv 50 且達到該關個人 GS。每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
+   <p>到廣場找「遠征副本管理員」。每團 {rulesData.v0270.minPlayers.normal}～{rulesData.v0270.minPlayers.max} 人（人數下限依難度：普通 {rulesData.v0270.minPlayers.normal}、惡夢 {rulesData.v0270.minPlayers.nightmare}、地獄 {rulesData.v0270.minPlayers.hell} 人；V0.27.0 前一律 6 人。配對池湊滿 {rulesData.v0270.matchmakingAutoStart} 人才自動開團，{rulesData.v0270.minPlayers.normal}～{rulesData.v0270.matchmakingAutoStart-1} 人要手動開團）<PendingBadge/>，須 Base Lv 50 且達到該關個人 GS。每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
    <p>補師（服事、祭司、大主教）有 ×1.3 加成。</p>
    <p>一般怪裝備拾取上限為 {V0221.gearPickupCap.raid} 件 × 隊伍人數，首領裝備與卡片另計。{V0221.raidDamageHint}</p>
    <p><strong>入場費（V0.18.0）</strong>　{raidFeeNote.announcement}各副本費用見副本列表。<strong>V0.27.0 公告入場費減半</strong>：{rulesData.v0270.entryFeeNote}<PendingBadge/></p>

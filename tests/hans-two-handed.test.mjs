@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {equipmentBaseGs,equipmentBaseGsWith} from '../src/equipment-gs.ts';
-import {equipmentBaseStats,equipmentBaseValues,isTwoHandedGear} from '../src/equipment-stats.ts';
+import {difficultyAffixOptions,equipmentAffixPools,equipmentBaseStats,equipmentBaseValues,isTwoHandedGear} from '../src/equipment-stats.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 const two=JSON.parse(readFileSync(new URL('../src/data/hans-two-handed.json',import.meta.url),'utf8'));
 const item=id=>catalog.items.find(x=>x.id===id);
@@ -54,4 +54,20 @@ test('raid extra difficulty affix doubles only on two-handed weapons after the u
   if(bowNext&&bowLegacy)assert.ok(bowNext.values.melee>=bowLegacy.values.melee);
   const sword=equipmentBaseGsWith(item(1107),raidOpt,0,extra,false),swordLegacy=equipmentBaseGsWith(item(1107),raidOpt,0,extra,true);
   if(sword&&swordLegacy)assert.deepEqual(sword.values,swordLegacy.values);
+});
+
+test('two-handed raid weapon: affix tables show ×2 values and the ×1.3 branch wins on 地獄Ⅱ（武士刀 T6, INT）',()=>{
+  const katana=item(1117),raidOpt={tier:6,raid:true,difficulty:3};
+  const int=difficultyAffixOptions(katana,raidOpt).find(x=>x.key==='int');
+  assert.equal(int.rawValue,11);
+  assert.equal(int.label,'INT +24');
+  const extra={stat:int.stat,value:int.rawValue};
+  const next=equipmentBaseGsWith(katana,raidOpt,0,extra,false),legacy=equipmentBaseGsWith(katana,raidOpt,0,extra,true);
+  assert.equal(Math.round(next.values.magic*1.3),160);
+  assert.equal(Math.round(legacy.values.magic*1.75),152);
+  assert.equal(equipmentBaseGs(katana,raidOpt,0,extra).values.magic,160);
+  const pools=equipmentAffixPools(katana,{tier:5,raid:false});
+  assert.equal(pools.attributes[0].includes('+10'),true);
+  const sword=equipmentAffixPools(item(1107),{tier:5,raid:false});
+  assert.equal(sword.attributes[0].includes('+5'),true);
 });

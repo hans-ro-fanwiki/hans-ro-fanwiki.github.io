@@ -125,7 +125,26 @@
         "file": "manifest.json",
         "sha256": "4c052a6eaaa157aeb79b77374382c4e4f6627b92d89e3841db91287b25fc908c"
       },
-      "scope": "2026-12-12 增量同步：第五章節慶關卡與怪物、節慶裝備與套裝、節慶卡與英雄卡、特殊能力、卡片倍率與合成分級、經驗試算。"
+      "scope": "2026-12-12 增量同步：第五章節慶關卡與怪物、節慶裝備與套裝、節慶卡與英雄卡、特殊能力、卡片倍率與合成分級、經驗試算。",
+      "previous": {
+        "date": "2026-12-10",
+        "version": "0.25.1",
+        "directory": "hans-20261210-d",
+        "note": "V0.25.1：新增第四章英雄模式與王招機制資料，見 scripts/import-hans-v0251-hero.cjs；其餘第五章資料依 HANS_CHAPTER5_SOURCE.json。",
+        "main": {
+          "file": "main-BNOcv2PN.hz6cc9de6b.js",
+          "sha256": "ccd023f8c82296b6ff9ad5e85ff380e85be5104b38cdc77ba3269c6262c2d032"
+        },
+        "soul": {
+          "file": "soul_linker-DllBVIRO.hz2ed99380.js",
+          "sha256": "9b715db130262bf7c3cb130ccc2170a008812e63290c17742a0208ff479746f5"
+        },
+        "manifest": {
+          "file": "manifest.json",
+          "sha256": "ffc4a3d390019f000ce399b478bf7cf264bed39e3f49b0994e87f989f13e07e8"
+        },
+        "scope": "2026-12-10 第五章遠征增量同步：關卡、怪物、裝備與固定詞綴、沙之王朝套裝、卡片與 GS 係數表、特殊能力與合成表、經驗試算與寵物圖鑑。"
+      }
     }
   },
   "snapshotDirectory": "evidence/hans-20261122",
