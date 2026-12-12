@@ -52,6 +52,17 @@ test('hiding Hero cards drops exactly the 41 of them and keeps links and saved s
  assert.equal(defaultCardQuick('gs').cardNoHero,true,'GS ranking hides Hero cards by default, like nightmare+ raid cards');
  assert.equal(defaultCardQuick('list').cardNoHero,false);
 });
+test('legacy nh links keep their old meaning; hc is the new independent toggle',()=>{
+ const count=s=>{const f=readCardQuick(new URLSearchParams(s),'gs');return cards.filter(c=>matchesCardQuick(c,f)).length};
+ const raidOnly=cards.filter(c=>c.raidVariant).length;
+ assert.equal(count('cv=raid,hard&cr=all&cu=0&nh=0'),raidOnly,'old 副本卡 link must not pull in Hero cards');
+ assert.equal(readCardQuick(new URLSearchParams('cv=raid,hard&nh=0'),'gs').cardNoHero,true);
+ assert.equal(readCardQuick(new URLSearchParams('cv=normal&nh=0'),'gs').cardNoHero,false);
+ assert.equal(readCardQuick(new URLSearchParams('q=x&nh=0'),'gs').cardNoHero,false,'HeroModeGuide-style link without cv');
+ assert.equal(readCardQuick(new URLSearchParams('cv=raid&hc=1'),'gs').cardNoHero,false);
+ const q=new URLSearchParams();writeCardQuick(q,{...defaultCardQuick('gs'),cardNoHero:false});
+ assert.equal(q.get('hc'),'1');assert.equal(q.has('nh'),false);
+});
 test('Hero cards follow their own toggle, independent of the 一般卡片 version',()=>{
  const heroes=cards.filter(c=>/^英雄(精英)?・/.test(c.name));
  assert.equal(heroes.length,41);

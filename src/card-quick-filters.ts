@@ -26,7 +26,7 @@ const highDifficulty=(raw:string|null):string=>RAID_DIFFICULTIES.some(d=>d.id>0&
 export function readCardQuick(q:URLSearchParams,mode:CardQuickMode,saved?:CardQuickFilters):CardQuickFilters{
  const defaults=defaultCardQuick(mode),fallback=saved??defaults,rd=q.get('rd');
  // Legacy exact difficulty links must remain reachable. Explicit URL settings outrank local preferences.
- const explicit=['cv','cr','cu','nh','rd'].some(k=>q.has(k));
+ const explicit=['cv','cr','cu','nh','hc','rd'].some(k=>q.has(k));
  const base=explicit?defaults:fallback;
  // Preserve legacy mixed-source links as well as raid-only links.
  const legacySources=q.get('sources');
@@ -36,7 +36,8 @@ export function readCardQuick(q:URLSearchParams,mode:CardQuickMode,saved?:CardQu
   rd==='0'||highDifficulty(rd)!=='all'?legacyVersions:base.cardVersions;
  return {cardVersions:versions,cardRank:q.has('cr')?parseCardRank(q.get('cr')):base.cardRank,
   cardUnique:q.has('cu')?q.get('cu')==='1':base.cardUnique,
-  cardNoHero:q.has('nh')?q.get('nh')==='1':base.cardNoHero??false,
+  // hc＝英雄卡獨立開關（1 顯示、0 隱藏）。舊網址的 nh 時期英雄卡還算「一般卡片」，沒勾一般卡片就不會出現。
+  cardNoHero:q.has('hc')?q.get('hc')!=='1':q.has('nh')?q.get('nh')==='1'||!versions.includes('normal'):base.cardNoHero??false,
   raidDifficulty:q.has('rd')?highDifficulty(rd):base.raidDifficulty};
 }
 export function cardVersion(card:Card):CardVersion{
@@ -61,14 +62,14 @@ const storageKey=(mode:CardQuickMode,version=2)=>'hans-card-quick-v'+version+':'
 export function loadCardQuick(mode:CardQuickMode):CardQuickFilters{
  try{
   const value=localStorage.getItem(storageKey(mode));if(value)return readCardQuick(new URLSearchParams(value),mode);
-  // v1 一律存了 nh=0；英雄卡改為 GS 排行預設隱藏，舊設定只沿用其他欄位。
+  // v1 一律存了 nh=0；英雄卡改為獨立開關且 GS 排行預設隱藏，舊設定只沿用其他欄位。
   const legacy=localStorage.getItem(storageKey(mode,1));
   if(legacy)return {...readCardQuick(new URLSearchParams(legacy),mode),cardNoHero:defaultCardQuick(mode).cardNoHero};
  }catch{}
  return defaultCardQuick(mode);
 }
 export function writeCardQuick(q:URLSearchParams,filters:CardQuickFilters){
- q.set('cv',writeVersions(filters.cardVersions));q.set('cr',filters.cardRank);q.set('cu',filters.cardUnique?'1':'0');q.set('nh',filters.cardNoHero?'1':'0');
+ q.set('cv',writeVersions(filters.cardVersions));q.set('cr',filters.cardRank);q.set('cu',filters.cardUnique?'1':'0');q.set('hc',filters.cardNoHero?'0':'1');
  if(filters.raidDifficulty!=='all')q.set('rd',filters.raidDifficulty);
 }
 export function saveCardQuick(mode:CardQuickMode,filters:CardQuickFilters){

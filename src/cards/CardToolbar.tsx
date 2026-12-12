@@ -54,6 +54,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
 }){
  const [expanded,setExpanded]=useState(false);
  const gs=view.mode==='gs', locations=view.mode==='stages';
+ const difficultyName=RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name;
  const attributeName=ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
   ??(view.attr==='special'?'有特殊能力':Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
  const applied:{label:string;patch:Partial<ToolbarState>}[]=[
@@ -61,7 +62,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
   ...(view.attr!=='all'?[{label:attributeName,patch:{attr:'all'}}]:[]),
   ...(view.source!=='all'?[{label:sources[view.source]??view.source,patch:{source:'all'}}]:[]),
   ...(!locations&&view.cardSources.length!==CARD_SOURCES.length?[{label:'取得方式：'+(view.cardSources.map(s=>sources[s]).join('、')||'未選取'),patch:{cardSources:CARD_SOURCES}}]:[]),
-  ...(locations&&view.raidDifficulty!=='all'?[{label:RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name??view.raidDifficulty,patch:{raidDifficulty:'all'}}]:[]),
+  ...(locations&&difficultyName?[{label:difficultyName,patch:{raidDifficulty:'all'}}]:[]),
   ...(!locations&&view.plus&&!view.allLaps?[{label:'合成＋'+view.plus,patch:{plus:0}}]:[]),
   ...(gs&&view.minGs?[{label:'最低 '+view.minGs+' GS',patch:{minGs:''}}]:[]),
   ...(gs&&view.allLaps?[{label:'全週目',patch:{allLaps:false,includePlus:false}}]:[]),
