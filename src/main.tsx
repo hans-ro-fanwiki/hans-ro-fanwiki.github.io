@@ -525,7 +525,7 @@ function App(){
    }
    navigate(patch,false,true);
   };
-  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={(row&&previewSelection?.lap)??row?.lap??state.lap} plus={(row&&previewSelection?.plus)??row?.plus??state.plus}
+  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={(row&&previewSelection?.lap)??row?.lap??state.lap} plus={(row&&previewSelection?.plus)??row?.plus??(state.plus&&!allLaps&&state.mode!=='stages'?cappedPlus(card,rules,state.plus,state.gsJob,state.mode==='gs'):state.plus)}
    setPlus={plus=>update({plus,lap:rules.max})} setLap={lap=>update({lap,plus:0})} gsJob={state.gsJob} setGsJob={gsJob=>update({gsJob})}
    setVersion={version=>{if(version.id!==card.id)chooseCard(version)}} artwork={<Artwork kind="card" entity={card} large/>}
    routes={<DropRoutes sources={card.sources} stages={stages} monsters={monsters} openDetail={openDetail} raidDifficulty={card.raidDifficulty}/>}
@@ -579,7 +579,7 @@ function App(){
         {raidSwitch}{showRaids?renderRaid():renderStages()}
        </>:<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'}
         active={inspectedCard?{id:inspectedCard.id,lap:preview?.lap??state.lap,plus:preview?.plus??state.plus}:undefined} onOpen={(row,trigger,keyboard)=>{
-         chooseCard(row.card,row.lap,row.plus,trigger);
+         chooseCard(row.card,row.lap,allLaps?row.plus:state.plus,trigger);
          if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
         }}
         artwork={card=><Artwork kind="card" entity={card}/>} onMore={()=>setVisibleCount(v=>v+40)}

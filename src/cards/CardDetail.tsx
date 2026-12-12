@@ -93,7 +93,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   <h3 className="sheet-section">{raid?'副本卡片效果（×'+Math.round(mult*100)/100+'）':plus?'改⁵＋'+plus+' 卡片效果':'此週目卡片效果'}</h3>
   <div className="bonus-list">{cardEffects(card,rules,lap,mult).map((value,index)=><span key={index}>{value}</span>)}{(overflow||raid&&plus>0)&&pending()}</div>
   <section className="card-gs-section card-score-overview">
-   <div className="card-gs-title"><h3>卡片 GS 貢獻</h3><strong>{score===null?'尚未確認':scoreText(score)}</strong>{(score===null||baseId===4988||overflow)&&pending()}</div>
+   <div className="card-gs-title"><h3>卡片 GS 貢獻</h3><strong>{score===null?'尚未確認':scoreText(score)}</strong>{(score===null||baseId===4988||overflow||baseId===4144&&!raid&&osirisPlusEstimated(plus))&&pending()}</div>
    <div className="card-class-bars" role="group" aria-label="GS 計算類型">
     {classes.map(row=><button key={row.id} type="button" aria-label={row.label+' '+scoreSpeech(row.score)} aria-pressed={row.id===group} onClick={()=>setGsJob(row.job)}>
      <span>{row.label}</span>
