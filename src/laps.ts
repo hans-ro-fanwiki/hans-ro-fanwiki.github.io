@@ -162,7 +162,6 @@ function raidFusionRank(card:Card,rules:LapRules):'mvp'|'mini'|null{
  return RAID_GS_RULES[card.id%rules.cardStep]?.rank??null;
 }
 /** 該卡能查到的最高合成等級：一般卡依分級、副本卡依副本合成設定（首領 ＋5、精英 ＋3）。 */
-/** 「改⁵＋N 以下」：取這張卡能合到的最高等級（不超過 N）。GS 模式下該級分數未確認就往下取。 */
 /** 卡片在該週目／合成等級的某項數值（與卡片列顯示的效果同一倍率）；多項取最大，沒有回傳 null。 */
 export function cardStatValue(card:Card,rules:LapRules,lap:number,plus:number,stats:readonly string[]):number|null{
  const mult=plus?cardPlusMultiplier(card,rules,plus):isRaidOnlyCard(card)?card.raid!.mult:cardMultiplier(card,rules,lap);
@@ -170,6 +169,7 @@ export function cardStatValue(card:Card,rules:LapRules,lap:number,plus:number,st
  for(const effect of card.effects)if(stats.includes(effect.stat)){const value=appliedValue(effect.stat,effect.value,mult);if(best===null||value>best)best=value;}
  return best;
 }
+/** 「改⁵＋N 以下」：取這張卡能合到的最高等級（不超過 N）。GS 模式下該級分數未確認就往下取。 */
 export function cappedPlus(card:Card,rules:LapRules,plus:number,jobId:string,needScore:boolean):number{
  let p=Math.min(plus,cardPlusLimit(card,rules));
  if(needScore)while(p>0&&plusCardScore(card,rules,p,jobId)===null)p--;

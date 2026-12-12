@@ -46,7 +46,7 @@ export function readCardQuick(q:URLSearchParams,saved?:CardQuickFilters):CardQui
   cardRank:q.has('cr')?parseCardRank(q.get('cr')):base.cardRank,
   cardUnique:q.has('cu')?q.get('cu')==='1':base.cardUnique,
   // hc＝英雄卡獨立開關（1 顯示、0 隱藏）。舊網址的 nh 時期英雄卡還算「一般卡片」，沒勾一般卡片就不會出現。
-  cardNoHero:q.has('hc')?q.get('hc')!=='1':q.has('nh')?q.get('nh')==='1'||!(versions??CARD_VERSIONS).includes('normal'):base.cardNoHero};
+  cardNoHero:q.has('hc')?q.get('hc')!=='1':q.has('nh')?q.get('nh')==='1'||!(versions?versions.includes('normal'):base.cardNormal):base.cardNoHero};
 }
 export function cardVersion(card:Card):CardVersion{
  return !card.raidVariant?'normal':(card.raidDifficulty??0)>0?'hard':'raid';
