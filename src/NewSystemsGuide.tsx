@@ -1,5 +1,6 @@
 import {PendingBadge} from './PendingBadge';
 import {feeMultiplierPending,formatFee,scaleFee} from './card-fusion';
+import twoHanded from './data/hans-two-handed.json';
 
 // 卡片合成師：數字取自遊戲內公告 V0.18.2／V0.18.3／V0.18.7／V0.18.8 與伺服器合成設定 V0.18.8（2026-12-01）；打孔、個人副本取自客戶端與更新說明（V0.18.1）。公告沒寫的標待驗證。
 // 原價（王卡／隱藏王）；V0.27.0 起一般卡 ×0.1、小王卡 ×0.2（待驗證），倍率來自 hans-card-fusion.json 的 feeMul。
@@ -7,7 +8,7 @@ const synthFees = [['・改', 50000], ['・改²', 100000], ['・改³', 200000]
 // 一般卡與小王卡預設最高到 ・改⁵+3；卡崙卡片（4324）為小王卡特例，2026-12-10 開放至 ・改⁵+5（×17.5／×21）。
 const plusMult = [['・改⁵', '3.5', '3.5', '3.5'], ['・改⁵+1', '7', '7', '7'], ['・改⁵+2', '9.1', '10.5', '11.9'], ['・改⁵+3', '11.2', '14', '17.85'], ['・改⁵+4', '—', '17.5（僅卡崙）', '23.205'], ['・改⁵+5', '—', '21（僅卡崙）', '27.86']] as const;
 const showMult = (value: string) => (value === '—' ? '—' : '×' + value);
-const holePrice = [50, 100, 200, 350, 500, 800] as const;
+const holePrice = twoHanded.holePrice;
 
 export function NewSystemsGuide() {
  return <div className="combat-guide">
@@ -57,7 +58,7 @@ export function NewSystemsGuide() {
    <p>一般副本卡另有「副本 +N」合成路線。可選等級、材料、手續費以遊戲內為準（V0.27.0 的手續費倍率是否同樣套用在副本卡上，尚未核對）；不用一般卡改⁵的公式。<a href="?page=fusion#raid-fusion">看副本卡倍率預覽</a></p>
   </details>
   <details className="combat-details"><summary>打孔（多一個卡孔）</summary>
-   <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.join('／')} 枚；一般裝備最多 4 孔、武器最多 6 孔。打出來的孔是空的，用卡片鑲嵌。</p>
+   <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.slice(0, 6).join('／')} 枚；一般裝備最多 {twoHanded.cardSlots.other} 孔、單手武器最多 {twoHanded.cardSlots.oneHand} 孔。<strong>V0.27.0 起雙手武器最多 {twoHanded.cardSlots.twoHand} 孔</strong>（第 7、8 孔花 {holePrice.slice(6).join('／')} 枚遠征勳章）。雙手武器指雙手劍／槍／斧、弓、手槍、步槍、霰彈槍、手裏劍、拳刃、樂器與鞭子。打出來的孔是空的，用卡片鑲嵌。</p>
    <p>V0.18.7 起打孔不再綁定帳號，可以交易、拍賣、擺攤、存公會倉庫，孔和鑲著的卡跟著裝備走；精煉失敗裝備消失時，打的孔一起消失；初始裝備不能打孔。遊戲內更新說明與客戶端數字一致；遠征副本關閉時不能打孔。</p>
   </details>
   <details className="combat-details"><summary>個人副本「試煉洞窟」</summary>

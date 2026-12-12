@@ -1,6 +1,7 @@
 import type {Equipment} from './types.ts';
 import data from './data/hans-equipment-rules.json' with {type:'json'};
-import {equipmentBaseValues,gearRecord,equipmentStatId} from './equipment-stats.ts';
+import {equipmentBaseValues,gearRecord,equipmentStatId,isTwoHandedGear} from './equipment-stats.ts';
+import twoHanded from './data/hans-two-handed.json' with {type:'json'};
 import {GEAR_DIFFICULTY_SOURCE,gearDifficultyMultiplier,gearEffectiveTier} from './equipment-difficulty.ts';
 import type {GearTierOption} from './tier.ts';
 
@@ -28,8 +29,21 @@ const weight=(cls:GsClass,stat:string)=>({...BASE,...CLASS[cls]})[stat]??0;
 export const gsPerUnit=(cls:GsClass,stat:string)=>{const option=GS_EFFECT_OPTIONS.find(x=>x.id===stat);return weight(cls,stat)/(option?.unit==='pct'||option?.unit==='points'?100:1);};
 
 export interface EquipmentBaseGs{values:Record<GsClass,number>;partial:boolean}
+/**
+ * 雙手武器（V0.27.0）：額外難度詞綴 ×2、樂器與鞭子基本攻擊改用弓的權重；戰力取 max(更新前 ×1.75, 更新後 ×1.3)，不會低於更新前。
+ * 公式照用戶端 or()：Math.max(round(舊×1.75), round(新×1.3))；這裡不含卡片。
+ */
 export function equipmentBaseGs(item:Equipment,option:GearTierOption,quality=0,extra?:{stat:string;value:number}):EquipmentBaseGs|null{
- const record=gearRecord(item),base=equipmentBaseValues(item,option,quality);
+ const next=equipmentBaseGsWith(item,option,quality,extra,false);
+ if(!next||!isTwoHandedGear(item))return next;
+ const legacy=equipmentBaseGsWith(item,option,quality,extra,true);
+ if(!legacy)return next;
+ const values={} as Record<GsClass,number>;
+ for(const [cls] of GS_CLASSES)values[cls]=Math.max(Math.round(legacy.values[cls]*twoHanded.gs.legacy),Math.round(next.values[cls]*twoHanded.gs.next));
+ return {values,partial:next.partial};
+}
+export function equipmentBaseGsWith(item:Equipment,option:GearTierOption,quality:number,extra:{stat:string;value:number}|undefined,legacy:boolean):EquipmentBaseGs|null{
+ const record=gearRecord(item),base=equipmentBaseValues(item,option,quality,legacy);
  if(!record||!base)return null;
  const factor=gearEffectiveTier(option);
  let partial=false;
@@ -41,7 +55,7 @@ export function equipmentBaseGs(item:Equipment,option:GearTierOption,quality=0,e
   deltas.push([stat,(m[2]==='-'?-1:1)*Number(m[3])/(m[4]==='%'||POINT_STATS.has(stat)?100:1)]);
  }
  for(const key of record.fixed)deltas.push([equipmentStatId(key),fixedValues[key]*factor]);
- if(extra&&option.raid&&option.difficulty&&Number.isFinite(extra.value)&&extra.value>0)deltas.push([extra.stat,extra.value]);
+ if(extra&&option.raid&&option.difficulty&&Number.isFinite(extra.value)&&extra.value>0)deltas.push([extra.stat,extra.value*(!legacy&&isTwoHandedGear(item)?twoHanded.affixMultiplier:1)]);
  const multiplier=gearDifficultyMultiplier(option);
  const flat=record.starter?0:TIER_FLAT*factor*(1+QUALITY_STEP*quality);
  const values={} as Record<GsClass,number>;

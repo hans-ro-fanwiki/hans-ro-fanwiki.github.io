@@ -2,6 +2,7 @@ import type {Equipment} from './types.ts';
 import data from './data/hans-equipment-rules.json' with {type:'json'};
 import type {GearTierOption} from './tier.ts';
 import statLabels from './data/hans-stat-labels.json' with {type:'json'};
+import twoHanded from './data/hans-two-handed.json' with {type:'json'};
 import {GEAR_DIFFICULTIES,GEAR_DIFFICULTY_SOURCE,gearDifficultyMultiplier,gearEffectiveTier,raidGearDifficulty} from './equipment-difficulty.ts';
 
 type GearRecord={slot:string;weaponType?:string;starter?:boolean;secret?:boolean;magicBase?:boolean;fixed:string[]};
@@ -50,14 +51,18 @@ export function fixedEquipmentEffects(item:Equipment,option?:GearTierOption):str
  return [...item.bonuses.map(text=>scaleBonus(text,mult)),...record.fixed.map(key=>effect(key,factor===undefined?undefined:scaledValue(key,fixedValues[key]*factor,mult)))];
 }
 export interface EquipmentBaseValues{atk:number;matk:number;def:number}
-export function equipmentBaseValues(item:Equipment,option:GearTierOption,quality=0):EquipmentBaseValues|null{
+const TWO_HAND_TYPES=new Set<string>(twoHanded.types);
+/** 用戶端 AW()：武器欄位且武器類型在雙手武器清單裡（弓、槍、樂器、鞭等也算）。 */
+export const isTwoHandedGear=(item:Equipment)=>{const r=gearRecord(item);return !!r&&r.slot==='weapon'&&TWO_HAND_TYPES.has(r.weaponType??'');};
+/** V0.27.0 起樂器、鞭子的基本攻擊權重與弓相同；legacy=true 取更新前的權重。 */
+export function equipmentBaseValues(item:Equipment,option:GearTierOption,quality=0,legacy=false):EquipmentBaseValues|null{
  const r=gearRecord(item);if(!r)return null;
  if(r.starter)return {atk:0,matk:0,def:0};
  const t=option.tier;
  const tier=(option.raid||option.enhanced)?Math.min(11,gearEffectiveTier(option)):Math.min(t>8?10:t>3?8:3,t+(r.secret?1:0));
  const mult=gearDifficultyMultiplier(option);
  if(r.slot!=='weapon')return {atk:0,matk:0,def:Math.round((defense[r.slot]??0)*tier*mult*10)/10};
- const weight=weaponWeights[r.weaponType??'']??(!r.weaponType&&item.jobs.includes('taekwon')?.8:.15);
+ const weight=(legacy?undefined:(twoHanded.weaponWeight as Record<string,number>)[r.weaponType??''])??weaponWeights[r.weaponType??'']??(!r.weaponType&&item.jobs.includes('taekwon')?.8:.15);
  const [low,high]=data.weaponRange;
  const raw=(low+(high-low)*weight)*Math.pow(data.weaponGrowth,tier-1)*(data.qualityBase[quality]??1);
  const magic=r.weaponType==='롯드'||r.weaponType==='책';
