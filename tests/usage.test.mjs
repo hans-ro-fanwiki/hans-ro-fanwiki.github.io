@@ -20,7 +20,9 @@ test('usage events: first view, navigation, detail, search and filters map to kn
  r=step(r.next,{detail:null});assert.deepEqual(r.ev,[]);
  r=step(r.next,{query:'a'});assert.deepEqual(r.ev,['search:cards']);
  r=step(r.next,{query:'ab'});assert.deepEqual(r.ev,[],'typing more letters is not another search');
+ r=step(r.next,{mode:'stages'});assert.deepEqual(r.ev,['mode:stages']);
  r=step(r.next,{mode:'gs'});assert.deepEqual(r.ev,['mode:gs']);
+ r=step(r.next,{page:'items',mode:'list'});r=step(r.next,{page:'cards',mode:'gs'});assert.deepEqual(r.ev,['page:cards'],'entering the merged card list is a page view, not a mode switch');
  r=step(r.next,{slot:'weapon',job:'all'});assert.deepEqual(r.ev,['filter:slot']);
  r=step(r.next,{slot:'all'});assert.deepEqual(r.ev,[],'clearing a filter is not a use');
  r=step(r.next,{page:'talents',t:'xyz'});assert.deepEqual(r.ev,['page:talents','talents:build']);
