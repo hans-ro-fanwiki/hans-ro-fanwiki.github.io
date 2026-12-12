@@ -5,42 +5,46 @@ import {ATTRIBUTE_GROUPS} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
 import type {CardSource} from '../card-sources';
-import {CARD_VERSIONS} from '../card-quick-filters';
-import type {CardQuickFilters,CardRank,CardVersion} from '../card-quick-filters';
+import {RAID_MAX_VALUES} from '../card-quick-filters';
+import type {CardQuickFilters,CardRaidMax,CardRank} from '../card-quick-filters';
+import {effectiveCardSort} from '../card-sort';
+import type {CardSort} from '../card-sort';
+import {sortStatsFor} from '../search';
 import {RAID_DIFFICULTIES} from '../raid-difficulties';
 import type {LapRules} from '../types';
 import {CARD_SLOTS,CatalogSelect,Chip,GsClassPicker} from './controls';
 
-/** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。 */
+const raidMaxLabel=(value:CardRaidMax)=>value==='none'?'不顯示':value==='0'?'普通':RAID_DIFFICULTIES[Number(value)].name+'以下';
+/** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。副本卡選「某難度以下」時列出普通到該難度的每個版本。 */
 function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void}){
- const labels:Record<CardVersion,string>={normal:'一般卡片',raid:'普通團本',hard:'惡夢以上'};
  const ranks:ReadonlyArray<readonly [CardRank,string]>=[['all','全部'],['normal','小怪'],['mini','小王'],['mvp','MVP']];
  const choice=(key:string,label:string,checked:boolean,change:(checked:boolean)=>void)=><label key={key} className={'card-quick-choice'+(checked?' selected':'')}>
   <input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/><span>{label}</span>
  </label>;
  return <section className="card-quick-bar" aria-label="卡片快速篩選">
   <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">
-   {CARD_VERSIONS.map(v=>choice(v,labels[v],filters.cardVersions.includes(v),checked=>onChange({cardVersions:CARD_VERSIONS.filter(k=>k===v?checked:filters.cardVersions.includes(k)),...(v==='hard'?{raidDifficulty:'all'}:{})})))}
+   {choice('normal','一般卡片',filters.cardNormal,checked=>onChange({cardNormal:checked}))}
    {choice('hero','英雄卡',!filters.cardNoHero,checked=>onChange({cardNoHero:!checked}))}
+   <div className="card-quick-raid"><CatalogSelect label="副本卡" value={filters.cardRaidMax} options={RAID_MAX_VALUES.map(value=>[value,raidMaxLabel(value)] as const)} onChange={value=>onChange({cardRaidMax:value as CardRaidMax})}/></div>
   </div>
-  {filters.cardVersions.includes('hard')&&<CatalogSelect label="團本卡難度" value={filters.raidDifficulty} options={[['all','所有高難度'],...RAID_DIFFICULTIES.filter(d=>d.id>0).map(d=>[String(d.id),d.name] as const)]} onChange={raidDifficulty=>onChange({raidDifficulty})}/>}
   <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
  </section>;
 }
 
 type CardMode='list'|'gs'|'stages';
 type ToolbarState=CardQuickFilters&{
- query:string;mode:CardMode;slot:string;lap:number;gsJob:string;attr:string;source:string;
+ query:string;mode:CardMode;sort:CardSort;raidDifficulty:string;slot:string;lap:number;gsJob:string;attr:string;source:string;
  cardSources:readonly CardSource[];plus:number;minGs:string;allLaps:boolean;includePlus:boolean;stage:string|null;
 };
-const MODES:ReadonlyArray<readonly [CardMode,string]>=[['list','查卡片'],['gs','GS 排行'],['stages','依關卡看']];
+const MODES:ReadonlyArray<readonly [CardMode,string]>=[['gs','卡片列表'],['stages','依關卡看']];
 
 export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}:{
  view:ToolbarState;rules:LapRules;count:number;sources:Record<string,string>;
  onChange:(patch:Partial<ToolbarState>,replace?:boolean)=>void;onClear:()=>void;onFusion:()=>void;
 }){
  const [expanded,setExpanded]=useState(false);
- const gs=view.mode==='gs', locations=view.mode==='stages';
+ const locations=view.mode==='stages', gs=!locations;
+ const sortable=sortStatsFor(view.attr)!==null;
  const difficultyName=RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name;
  const attributeName=ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
   ??(view.attr==='special'?'有特殊能力':Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
@@ -75,9 +79,10 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    </div>
   </div>
   {!locations&&<CardQuickBar filters={view} onChange={onChange}/>}
-  {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，{gs?'GS 排行維持原分數。':'效果為試算。'}卡片列會標出實際採用的等級。</p>}
+  {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，GS 維持原分數。卡片列會標出實際採用的等級。</p>}
   <div className="card-toolbar-status">
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>
+   {gs&&<div className="card-sort"><CatalogSelect label="排序" value={effectiveCardSort(view.sort,view.attr)} options={[['gs','GS 高→低'],['gs-asc','GS 低→高'],...(sortable?[['attr',attributeName+' 高→低'],['attr-asc',attributeName+' 低→高']] as const:[])]} onChange={value=>onChange({sort:value as CardSort})}/></div>}
    <div className="card-status-actions">
     {gs&&<label className="card-quick-unique"><input type="checkbox" aria-label="同卡片僅顯示最高 GS 版本" checked={view.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/><span className="unique-long" aria-hidden="true">同卡片僅顯示最高 GS 版本</span><span className="unique-short" aria-hidden="true">同卡只留最高 GS</span></label>}
     <button type="button" id="card-filter-trigger" className={'search-more filter-trigger card-filter-trigger'+(applied.length?' has-active':'')} aria-haspopup="dialog" aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(true)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{applied.length>0&&<span className="filter-count" aria-hidden="true">{applied.length}</span>}</button>
