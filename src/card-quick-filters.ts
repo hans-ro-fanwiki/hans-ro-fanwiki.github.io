@@ -72,15 +72,11 @@ export function highestCardVersions<T extends {card:Card}>(rows:readonly T[],rul
  return rows.filter(row=>{const id=baseCardId(row.card,rules);if(seen.has(id))return false;seen.add(id);return true});
 }
 const STORAGE_KEY='hans-card-quick-v3';
-const legacyKey=(version:number)=>'hans-card-quick-v'+version+':gs';
-/** 查卡片與 GS 排行合併後只存一份；第一次讀取時沿用舊的 GS 排行設定（不沿用查卡片的「全部版本」）。 */
+/** 查卡片與 GS 排行合併後只存一份；第一次讀取時沿用 v2 的 GS 排行設定（不沿用查卡片的「全部版本」，更舊的 v1 不再沿用）。 */
 export function loadCardQuick():CardQuickFilters{
  try{
   const value=localStorage.getItem(STORAGE_KEY);if(value)return readCardQuick(new URLSearchParams(value));
-  const v2=localStorage.getItem(legacyKey(2));if(v2)return readCardQuick(new URLSearchParams(v2));
-  // v1 一律存了 nh=0；英雄卡改為獨立開關且預設隱藏，舊設定只沿用其他欄位。
-  const v1=localStorage.getItem(legacyKey(1));
-  if(v1)return {...readCardQuick(new URLSearchParams(v1)),cardNoHero:defaultCardQuick().cardNoHero};
+  const v2=localStorage.getItem('hans-card-quick-v2:gs');if(v2)return readCardQuick(new URLSearchParams(v2));
  }catch{}
  return defaultCardQuick();
 }

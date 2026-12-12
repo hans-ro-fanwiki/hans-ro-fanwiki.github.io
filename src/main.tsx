@@ -297,8 +297,8 @@ function App(){
   const switchingCard=isCardDetail(state.detail)&&isCardDetail(next.detail);
   const openingCard=!state.detail&&isCardDetail(next.detail);
   const detailChange=switchingCard||openingCard;
-  const filterKeys=['page','mode','query','slot','job','tier','source','cardSources','attr','stageType','stageChapter','showUnknown','raidDifficulty','cardNormal','cardRaidMax','cardRank','cardUnique','cardNoHero','sort','minGs','allLaps','includePlus','lap','gsJob'] as const;
-  const reset=filterKeys.some(key=>state[key]!==next[key]&&(!detailChange||(key!=='lap'&&key!=='gsJob')));
+  const filterKeys=['page','mode','query','slot','job','tier','source','cardSources','attr','stageType','stageChapter','showUnknown','raidDifficulty','cardNormal','cardRaidMax','cardRank','cardUnique','cardNoHero','sort','minGs','allLaps','includePlus','lap','plus','gsJob'] as const;
+  const reset=filterKeys.some(key=>state[key]!==next[key]&&(!detailChange||(key!=='lap'&&key!=='plus'&&key!=='gsJob')));
   const cardTrigger=openingCard?detailTriggerRef.current?.id||undefined:undefined;
   const saved={...history.state,scroll:scrollY,listScroll:listRef.current?.scrollTop||0,visibleCount,...(openingCard?{cardTrigger}:{})};
   history.replaceState(saved,'',location.href);
@@ -480,7 +480,7 @@ function App(){
   ...(chapterOn?[{label:(state.stageChapter==='all'?'':stageChapterLabels[state.stageChapter]),clear:()=>navigate({stageChapter:'all',stage:null})}]:[]),
   ...(state.page==='items'&&state.showUnknown?[{label:'含取得方式未確認的裝備',clear:()=>navigate({showUnknown:false})}]:[])
  ];
- const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(),sort:'auto',minGs:'',allLaps:false,includePlus:false});};
+ const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(),raidDifficulty:'all',sort:'auto',minGs:'',allLaps:false,includePlus:false});};
 
  const [detailKind,...detailParts]=state.detail?.split(':')||[];
  const detailId=detailParts.join(':');
