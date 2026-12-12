@@ -8,7 +8,7 @@ import {canFuse,feeMultiplier,feeMultiplierPending,formatFee,fusionTier,levelCos
 import {PendingBadge} from '../PendingBadge';
 import {cardSets,cardSetEffect} from '../card-abilities';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from '../raid-difficulties';
-import {RAID_GS_RULES} from '../card-gs-rules';
+import {RAID_GS_RULES,osirisPlusEstimated} from '../card-gs-rules';
 import {RaidDifficultyFusion} from '../RaidDifficultyFusion';
 import {useFusionPrices} from '../fusion-prices';
 import {CardAbilityPanel} from '../CardAbilityPanel';
@@ -133,7 +133,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    <p>GS 依 HANS 客戶端與已核對的遊戲樣本試算，尚未與遊戲面板逐張比對。</p>
    {card.fieldProvenance.name==='candidate'&&<p>卡名暫依 HANS 的怪物譯名顯示。卡片原圖待核對。</p>}
    {baseId===4988&&<p>闇●神射手的庇護卡片的倍率與 GS 係數尚未證實，上面的 GS 只是試算；玩家截圖的 GS 是近戰職業的顯示值，遠程職業可能不同。取得方式為玩家回報掉在第四章最後一關，尚未經官方或實測確認。</p>}
-   {card.id===4144&&<><p>此卡的復活次數隨週目增加；GS 依官方特殊公式，每提升一週目增加基礎 GS 的 30%。</p><p>玩家實測：改⁵＋1 為 240 GS、＋2 為 330 GS（三系相同）；＋3～＋5 還沒有實測，不套用週目的 30% 公式。</p></>}
+   {card.id===4144&&<><p>此卡的復活次數隨週目增加；GS 依官方特殊公式，每提升一週目增加基礎 GS 的 30%。</p><p>玩家實測：改⁵＋1 為 240 GS、＋2 為 330 GS（三系相同）。＋3～＋5 依實測每級＋90 GS 推算為 420／510／600（試算），遊戲內數字不同請回報。</p></>}
    {raid&&<p>副本卡片的 GS 為效果換算分數與該卡專屬保底兩者較高值，不受一般週目選擇影響。</p>}
    {raid&&maxPlus>0&&<p>副本卡＋N 的倍率取自公開客戶端的副本合成預設值。普通副本卡的 GS 為試算，目前只和遊戲核對過一例（闇答萊屍卡片・副本＋2，433 GS）。高難度卡能否合成＋N、倍率是否直接相乘，都沒有遊戲內佐證，不顯示 GS。</p>}
    {(overflow||upgradeLevels.some(level=>level>0&&hpPenaltyOverflow(card,cardPlusMultiplier(card,rules,level))))&&<p>負面效果和正面一樣會被放大（遊戲實測：闇●騎士領主 賽依連卡片 改⁵＋1 的最大 HP −34.6%）。放大後最大 HP 減幅超過 100%，遊戲怎麼顯示、怎麼算 GS 沒有實測，這裡的數字與 GS 僅供參考。</p>}
@@ -170,7 +170,7 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
      const label=level?'＋'+level:raid?'副本':'改⁵';
      return <tr key={level} className={'plus-row'+(plus===level?' is-active':'')}>
       <th scope="row">{preview?<button type="button" className="chip" aria-pressed={plus===level} onClick={()=>onLevel(level)}>{label}</button>:label}</th>
-      <td>{preview?cardEffects(card,rules,rules.max,mult).join(' · '):'—'}{preview&&(hpPenaltyOverflow(card,mult)||gs===null)&&pending()}</td><td>{scoreText(gs)}</td>
+      <td>{preview?cardEffects(card,rules,rules.max,mult).join(' · '):'—'}{preview&&(hpPenaltyOverflow(card,mult)||gs===null)&&pending()}</td><td>{scoreText(gs)}{card.id===4144&&preview&&osirisPlusEstimated(level)&&<PendingBadge/>}</td>
       {costs&&<><td>{cost?.cards??'—'}</td><td>{cost?formatFee(cost.fee):'—'}</td>{price>0&&<td>{cost?formatFee(cost.cards*price+cost.fee):'—'}</td>}</>}
      </tr>;
     })}</tbody>

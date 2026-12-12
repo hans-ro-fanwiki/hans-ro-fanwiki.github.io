@@ -1,7 +1,7 @@
 import {abilityGsEffects,cardCombatScore} from './card-combat-score.ts';
 import type {Card,LapRules,Stage} from './types';
 import {RAID_FUSION_PREVIEW} from './raid-fusion-preview.ts';
-import {RAID_GS_RULES,RAID_GS_MIN_COEFFICIENT,RAID_GS_EXTRA_MULTIPLIER,OSIRIS_PLUS_GS,CARD_PER_LAP_IDS,PER_LAP_GS_INCREMENT,PLUS_LEVELS,plusLimit,plusMultiplier} from './card-gs-rules.ts';
+import {RAID_GS_RULES,RAID_GS_MIN_COEFFICIENT,RAID_GS_EXTRA_MULTIPLIER,osirisPlusGs,CARD_PER_LAP_IDS,PER_LAP_GS_INCREMENT,PLUS_LEVELS,plusLimit,plusMultiplier} from './card-gs-rules.ts';
 
 import {RAID_DIFFICULTIES,cardAbilityLevel} from './raid-difficulties.ts';
 import {chapter4CardMultiplier} from './chapter4-live.ts';
@@ -69,7 +69,7 @@ export function gsRepresentativeJob(rules:LapRules,scaling:string):string|null{
 export function plusCardScore(card:Card,rules:LapRules,plus:number,jobId:string):number|null{
  if(card.raidVariant)return raidPlusScore(card,rules,plus,jobId);
  if(!Number.isInteger(plus)||plus<1||plus>PLUS_LEVELS||plus>plusLimit(card.id))return null;
- if(card.id===4144)return OSIRIS_PLUS_GS[plus]??null;
+ if(card.id===4144)return osirisPlusGs(plus);
  if(isRaidOnlyCard(card)||rules.noScaleCardIds.includes(card.id))return null;
  const score=cardScore(card,rules,rules.max,jobId,plusMultiplier(card.id,plus),plus);
  if(score===null)return null;
@@ -162,6 +162,12 @@ function raidFusionRank(card:Card,rules:LapRules):'mvp'|'mini'|null{
  return RAID_GS_RULES[card.id%rules.cardStep]?.rank??null;
 }
 /** 該卡能查到的最高合成等級：一般卡依分級、副本卡依副本合成設定（首領 ＋5、精英 ＋3）。 */
+/** 「改⁵＋N 以下」：取這張卡能合到的最高等級（不超過 N）。GS 模式下該級分數未確認就往下取。 */
+export function cappedPlus(card:Card,rules:LapRules,plus:number,jobId:string,needScore:boolean):number{
+ let p=Math.min(plus,cardPlusLimit(card,rules));
+ if(needScore)while(p>0&&plusCardScore(card,rules,p,jobId)===null)p--;
+ return Math.max(0,p);
+}
 export function cardPlusLimit(card:Card,rules:LapRules):number{
  if(card.raidVariant){const rank=raidFusionRank(card,rules);return rank?RAID_FUSION_PREVIEW[rank].levels.length:0}
  return plusLimit(card.id);
