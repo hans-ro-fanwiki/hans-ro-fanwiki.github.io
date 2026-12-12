@@ -61,7 +61,7 @@ import {CARD_SOURCES,readCardSources,writeCardSources} from './card-sources';
 import type {CardSource} from './card-sources';
 import {CARD_QUICK_KEYS,defaultCardQuick,loadCardQuick,saveCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,highestCardVersions} from './card-quick-filters';
 import type {CardQuickFilters} from './card-quick-filters';
-import {parseCardSort,sortCardRows} from './card-sort';
+import {effectiveCardSort,parseCardSort,sortCardRows} from './card-sort';
 import type {CardSort} from './card-sort';
 
 import {CardDetail} from './cards/CardDetail';
@@ -582,7 +582,7 @@ function App(){
        </div>}{inspectedCard?renderCardDetail(inspectedCard,preview):<EmptyState>找不到這筆資料</EmptyState>}</>}
        list={state.mode==='stages'?<>
         {raidSwitch}{showRaids?renderRaid():renderStages()}
-       </>:<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'}
+       </>:<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'&&effectiveCardSort(state.sort,state.attr)==='gs'}
         active={inspectedCard?{id:inspectedCard.id,lap:preview?.lap??state.lap,plus:preview?.plus??state.plus}:undefined} onOpen={(row,trigger,keyboard)=>{
          chooseCard(row.card,row.lap,allLaps?row.plus:state.plus,trigger);
          if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));

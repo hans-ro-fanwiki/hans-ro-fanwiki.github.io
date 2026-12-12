@@ -1,6 +1,8 @@
 import {useEffect, useRef} from 'react';
 import {PendingBadge} from './PendingBadge';
-import {feeMultiplierPending,formatFee,scaleFee} from './card-fusion';
+import {FUSION_SOURCE,feeMultiplierPending,formatFee,scaleFee} from './card-fusion';
+import {RAID_FUSION_PREVIEW,RAID_FUSION_SOURCE,getRaidFusionPreview} from './raid-fusion-preview';
+import type {RaidFusionKind} from './raid-fusion-preview';
 import twoHanded from './data/hans-two-handed.json';
 
 // 卡片合成師：數字取自遊戲內公告 V0.18.2／V0.18.3／V0.18.7／V0.18.8 與伺服器合成設定 V0.18.8（2026-12-01）；打孔、個人副本取自客戶端與更新說明（V0.18.1）。公告沒寫的標待驗證。
@@ -10,6 +12,8 @@ const synthFees = [['・改', 50000], ['・改²', 100000], ['・改³', 200000]
 const plusMult = [['・改⁵', '3.5', '3.5', '3.5'], ['・改⁵+1', '7', '7', '7'], ['・改⁵+2', '9.1', '10.5', '11.9'], ['・改⁵+3', '11.2', '14', '17.85'], ['・改⁵+4', '—', '17.5（僅卡崙）', '23.205'], ['・改⁵+5', '—', '21（僅卡崙）', '27.86']] as const;
 const showMult = (value: string) => (value === '—' ? '—' : '×' + value);
 const holePrice = twoHanded.holePrice;
+const RAID_KINDS = Object.keys(RAID_FUSION_PREVIEW) as RaidFusionKind[];
+const ratio = new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 4});
 
 // 從卡片詳情或舊合成計算頁的連結（?page=combat&fusion=1#newsys）進來時，直接展開卡片合成師。
 const fusionLink = () => typeof location !== 'undefined' && new URLSearchParams(location.search).has('fusion');
@@ -58,10 +62,17 @@ export function NewSystemsGuide() {
     <thead><tr><th scope="col">等級</th><th scope="col">一般（6 張）</th><th scope="col">小王（5 張）</th><th scope="col">王卡（3 張）</th></tr></thead>
     <tbody>{plusMult.map(([lv,a,b,c])=><tr key={lv}><th scope="row">{lv}</th><td>{showMult(a)}</td><td>{showMult(b)}</td><td>{showMult(c)}</td></tr>)}</tbody>
    </table>
-   <p className="combat-note">「・改⁵＋」卡只能合成得到，不能給卡片回收員回收；俄塞里斯卡片依 12/6 公告已可合成到 ・改⁵＋，數值見卡片頁。客戶端另有「每帳號每日合成上限」欄位，預設 0，實際由伺服器設定，上限數字未公開。<PendingBadge/> 卡片 GS 頁的「同時列出所有週目」可加列 ・改⁵＋1～＋5（試算）：用上述分級倍率套進同一套算法，一般卡與小王卡只列到 ＋3；已納入王卡特殊能力和閃避卡；「・副本」與難度專屬版本不套用這條改⁵路線。試算尚未與遊戲內「分數」逐張比對。</p>
+   <p className="combat-note">「・改⁵＋」卡只能合成得到，不能給卡片回收員回收；俄塞里斯卡片依 12/6 公告已可合成到 ・改⁵＋，數值見卡片頁。客戶端另有「每帳號每日合成上限」欄位，預設 0，實際由伺服器設定，上限數字未公開。<PendingBadge/> 卡片頁週目選「改⁵＋1～＋5 以下」可列出 ・改⁵＋N（試算）：用上述分級倍率套進同一套算法，一般卡與小王卡只列到 ＋3；已納入王卡特殊能力和閃避卡；「・副本」與難度專屬版本不套用這條改⁵路線。試算尚未與遊戲內「分數」逐張比對。</p>
+   <p className="combat-note">一般卡手續費 ×0.1（改⁵→+1 為 8 萬）已與遊戲內顯示一致；小王卡 ×0.2 只在用戶端程式的註解看到，公告沒寫，尚未在遊戲視窗核對。節慶卡（聖誕節、元宵燈會與第四章冬至／新年）皆可正常合成與做到 ＋N。個別卡片若有伺服器另訂的分級例外，會與這裡不同。</p>
+   <p className="combat-note">資料：{FUSION_SOURCE.version} 伺服器合成設定（{FUSION_SOURCE.fetchedAt}），之後可能調整。第四、五章分級、倍率與特殊能力已依 V0.25.0 客戶端更新，合成資格沿用上次伺服器設定，尚待同版確認。</p>
   </details>
   <details className="combat-details"><summary>副本卡合成</summary>
    <p>一般副本卡另有「副本 +N」合成路線。可選等級、材料、手續費以遊戲內為準（V0.27.0 的手續費倍率是否同樣套用在副本卡上，尚未核對）；不用一般卡改⁵的公式。各級效果、GS 與難度升階試算在<a href="?page=cards&cv=none&rm=0">副本卡</a>的卡片詳情。</p>
+   <table className="combat-table" aria-label="副本 ＋N 效果倍率">
+    <thead><tr><th scope="col">等級</th>{RAID_KINDS.map(kind=><th key={kind} scope="col">{RAID_FUSION_PREVIEW[kind].label}（相對原卡／相對未強化副本卡）</th>)}</tr></thead>
+    <tbody>{[1,2,3,4,5].map(level=><tr key={level}><th scope="row">副本 +{level}</th>{RAID_KINDS.map(kind=>{const v=getRaidFusionPreview(kind,level);return <td key={kind}>{v?'×'+ratio.format(v.baseMultiplier)+'／×'+ratio.format(v.unenhancedRatio):'—'}</td>;})}</tr>)}</tbody>
+   </table>
+   <p className="combat-note">客戶端預設倍率，不是戰力分數。實際倍率、可合成等級、材料與費用以遊戲內為準；若個別卡片有特殊規則，遊戲數值可能不同。來源：<time dateTime={RAID_FUSION_SOURCE.verifiedAt}>{RAID_FUSION_SOURCE.verifiedAt}</time> 公開客戶端；<a href="https://ro.hans-webgametw.com/" target="_blank" rel="noreferrer">HANS 官網</a>。</p>
   </details>
   <details className="combat-details"><summary>打孔（多一個卡孔）</summary>
    <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.slice(0, 6).join('／')} 枚；一般裝備最多 {twoHanded.cardSlots.other} 孔、單手武器最多 {twoHanded.cardSlots.oneHand} 孔。<strong>V0.27.0 起雙手武器最多 {twoHanded.cardSlots.twoHand} 孔</strong>（第 7、8 孔花 {holePrice.slice(6).join('／')} 枚遠征勳章）。雙手武器指雙手劍／槍／斧、弓、手槍、步槍、霰彈槍、手裏劍、拳刃、樂器與鞭子。打出來的孔是空的，用卡片鑲嵌。</p>

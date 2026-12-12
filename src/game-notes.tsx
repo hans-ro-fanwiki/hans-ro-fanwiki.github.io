@@ -71,7 +71,7 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    <ul>
     <li><strong>轉蛋</strong>：新增最高等級「{v0270.gacha.mythic.name}」（{v0270.gacha.mythic.difficulty}，機率 {v0270.gacha.mythic.chancePercent}%，抽到全服公告，不能用保底選）；一般 T11 整件能力 ×{v0270.gacha.t11.itemMultiplier}（原為 ×{v0270.gacha.t11.previousItemMultiplier}）。新增極稀有時裝 {v0270.gacha.ultraRareCostumes.count} 件（{v0270.gacha.ultraRareCostumes.note}，抽到全服公告，不能用保底選）；精煉礦石與防爆道具也進獎池。{v0270.gacha.duplicateRule}。</li>
     <li><strong>鐵匠的祝福</strong>：精煉 +{v0270.blacksmithBlessing.minRefine} 以上（精煉到 +9、+10）勾選使用，失敗時裝備不會損壞、精煉值不變；每次精煉消耗 {v0270.blacksmithBlessing.consumedPerRefine} 個，成功也消耗；可以交易、上拍賣所、擺攤，轉蛋可抽到。鑲的卡片照舊會先退回卡冊。</li>
-    <li><strong>雙手武器</strong>：詞綴效果 ×{twoHanded.affixMultiplier}（主屬性、暴擊類、HP 類、技能詞綴都算）；最多 {twoHanded.cardSlots.twoHand} 孔（單手武器 {twoHanded.cardSlots.oneHand} 孔）；樂器、鞭子也算雙手武器，基本攻擊提高到與弓相同；戰力重新計算，不會比更新前低。<a href="?page=combat&fusion=1#newsys">看打孔價格</a></li>
+    <li><strong>雙手武器</strong>：詞綴效果 ×{twoHanded.affixMultiplier}（主屬性、暴擊類、HP 類、技能詞綴都算）；最多 {twoHanded.cardSlots.twoHand} 孔（單手武器 {twoHanded.cardSlots.oneHand} 孔）；樂器、鞭子也算雙手武器，基本攻擊提高到與弓相同；戰力重新計算，不會比更新前低。<a href="?page=combat#newsys">看打孔價格</a></li>
     <li><strong>無限之塔</strong>：改成帳號共用（同帳號的角色共用進度）；塔代幣每局結算時發放；老玩家依更新前樓層補發代幣。</li>
     <li><strong>副本</strong>：人數下限依難度——普通 {v0270.raid.minPlayers.normal} 人、惡夢 {v0270.raid.minPlayers.nightmare} 人、地獄 {v0270.raid.minPlayers.hell} 人，入場費減半。</li>
     <li><strong>卡片合成師</strong>：一般卡手續費降低（約為原價的 1/{Math.round(1/fusionRules.feeMul.normal)}，改⁵→+1 為 8 萬）。<a href="?page=combat&fusion=1#newsys">看合成手續費</a></li>
