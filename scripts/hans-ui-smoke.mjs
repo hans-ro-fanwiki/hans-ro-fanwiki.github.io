@@ -73,6 +73,8 @@ try{
  checks.push({page:'items',items:initial});
  await page.getByRole('button',{name:'更多篩選',exact:true}).click();
  await page.getByRole('checkbox',{name:'顯示取得方式未確認的裝備'}).check();
+ await page.getByRole('dialog',{name:'篩選'}).getByRole('button',{name:/^顯示 [\d,]+ 筆$/}).click();
+ assert.equal(await page.getByRole('dialog',{name:'篩選'}).count(),0,'Filter sheet closes from its footer');
  assert.equal(Number((await page.locator('.heading-count').innerText()).trim()),allEquipmentCount);
  await page.getByRole('textbox',{name:'搜尋裝備、卡片或屬性'}).fill('天使之翼');
  await page.locator('.cards-list .result-card').filter({hasText:'天使之翼'}).first().click();
