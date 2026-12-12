@@ -105,3 +105,8 @@
 
 .equipment-gs{margin:10px 0}.equipment-gs-list{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.equipment-gs-list div{flex:1 1 90px;border:1px solid #d9e0da;border-radius:10px;padding:6px 10px;background:#fbfdfb}.equipment-gs-list dt{font-size:12px;color:#79867d}.equipment-gs-list dd{margin:0;font-size:18px;font-weight:700}
 .applied-row{align-items:center}.applied-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.applied-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.stage-notes{margin:0 0 13px}
+.stage-notes>summary{min-height:44px;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;cursor:pointer;font-weight:700;font-size:.875rem}
+.stage-notes>summary small{font-weight:400;color:var(--wiki-muted)}
+.stage-notes[open]>summary{margin-bottom:6px}
+.stage-notes>.stage-lap-note:last-child,.stage-notes>div:last-child{margin-bottom:0}

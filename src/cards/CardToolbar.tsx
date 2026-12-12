@@ -65,8 +65,8 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    <button type="button" className="search-more card-fusion-entry" onClick={onFusion}>合成計算</button>
   </div>
   <div className="card-toolbar-secondary">
-   <div className="card-slot-strip" role="group" aria-label="鑲嵌部位">
-    {[['all','全部部位'],...Object.entries(CARD_SLOTS)].map(([slot,label])=><Chip key={slot} active={view.slot===slot} onClick={()=>onChange({slot})}>{label}</Chip>)}
+   <div className="segment card-slot-strip" role="group" aria-label="鑲嵌部位">
+    {[['all','全部'],...Object.entries(CARD_SLOTS)].map(([slot,label])=><button key={slot} type="button" className={view.slot===slot?'on':''} aria-pressed={view.slot===slot} onClick={()=>onChange({slot})}>{label}</button>)}
    </div>
    <div className="card-toolbar-score">
     <CatalogSelect label="週目" value={view.plus&&!locations&&!(gs&&view.allLaps)?'p'+view.plus:String(view.lap)} options={[...rules.labels.map((label,i)=>[String(i+1),label] as const),...(locations||gs&&view.allLaps?[]:[1,2,3,4,5].map(n=>['p'+n,'改⁵＋'+n+' 以下'] as const))]} onChange={value=>onChange(value.startsWith('p')?{plus:Number(value.slice(1)),lap:rules.max}:{lap:Number(value),plus:0})}/>
