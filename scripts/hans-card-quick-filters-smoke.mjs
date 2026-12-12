@@ -17,7 +17,7 @@ try{
   // 常用快篩常駐在列表上方，不需要先打開「篩選」。
   const openFilters=async()=>{await panel.waitFor()};
   const normal=panel.getByRole('checkbox',{name:'一般卡片'}),raidMax=panel.getByRole('combobox',{name:'副本卡',exact:true});
-  const hero=panel.getByRole('checkbox',{name:'英雄卡'}),unique=page.getByRole('checkbox',{name:'同卡片僅顯示最高 GS 版本'});
+  const hero=panel.getByRole('checkbox',{name:'英雄卡'}),unique=page.getByRole('checkbox',{name:/^(同卡片僅顯示最高 GS 版本|同卡只留最高 GS)$/});
   const text=async()=>(await rows.allTextContents()).join(' ');
   await rows.first().waitFor();
   await openFilters();
