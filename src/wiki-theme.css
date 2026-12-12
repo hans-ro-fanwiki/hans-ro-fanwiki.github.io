@@ -35,9 +35,6 @@
 .plus-table .plus-row em{font-style:normal;white-space:nowrap}
 
 .catalog-card-tools>.missing-panel{flex:1 1 100%}
-.card-kind-filter{display:grid;gap:.5rem;margin:0 0 .6rem;width:100%;flex:1 1 100%;min-width:0}
-.card-kind-tabs{width:100%}
-.card-kind-tabs button{flex:1}
 .missing-panel{border:1px solid var(--wiki-pending-border);border-radius:var(--wiki-radius-control);background:var(--wiki-pending-soft);padding:0 .9rem}
 .missing-panel summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:44px;cursor:pointer;font-weight:700}
 .missing-count{padding:1px 9px;border-radius:999px;background:var(--wiki-field);color:var(--wiki-pending);font-size:.78rem;font-weight:700}

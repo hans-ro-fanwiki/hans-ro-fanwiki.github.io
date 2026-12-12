@@ -7,7 +7,7 @@ export type CardRank='all'|'normal'|'mini'|'mvp';
 export type CardQuickMode='list'|'gs';
 export interface CardQuickFilters {cardVersions:readonly CardVersion[];cardRank:CardRank;cardUnique:boolean;cardNoHero:boolean;raidDifficulty:string}
 export const DEFAULT_GS_VERSIONS:readonly CardVersion[]=['normal','raid'];
-export const defaultCardQuick=(mode:CardQuickMode):CardQuickFilters=>({cardVersions:mode==='gs'?DEFAULT_GS_VERSIONS:CARD_VERSIONS,cardRank:'all',cardUnique:false,cardNoHero:false,raidDifficulty:'all'});
+export const defaultCardQuick=(mode:CardQuickMode):CardQuickFilters=>({cardVersions:mode==='gs'?DEFAULT_GS_VERSIONS:CARD_VERSIONS,cardRank:'all',cardUnique:false,cardNoHero:mode==='gs',raidDifficulty:'all'});
 export function parseVersions(raw:string|null,fallback:readonly CardVersion[]):readonly CardVersion[]{
  if(raw==='all')return CARD_VERSIONS;
  if(raw==='none')return [];
@@ -43,9 +43,12 @@ export function cardVersion(card:Card):CardVersion{
  return !card.raidVariant?'normal':(card.raidDifficulty??0)>0?'hard':'raid';
 }
 export const isHeroCard=(id:number):boolean=>/^c[45]h_/.test(chapter4CardClass(id)??'');
+/** 英雄卡自成一個開關：開著就顯示（不受「一般卡片」影響），關著就整批藏起來。 */
 export function matchesCardQuick(card:Card,filters:CardQuickFilters):boolean{
- const version=cardVersion(card);
- return !(filters.cardNoHero&&isHeroCard(card.id))&&filters.cardVersions.includes(version)&&(filters.cardRank==='all'||card.bossRank===filters.cardRank)&&
+ const version=cardVersion(card),hero=isHeroCard(card.id);
+ if(hero&&filters.cardNoHero)return false;
+ const versionOk=hero&&version==='normal'?true:filters.cardVersions.includes(version);
+ return versionOk&&(filters.cardRank==='all'||card.bossRank===filters.cardRank)&&
   (version!=='hard'||filters.raidDifficulty==='all'||String(card.raidDifficulty)===filters.raidDifficulty);
 }
 export const baseCardId=(card:Card,rules:LapRules)=>card.raidVariant?card.id%rules.cardStep:card.id;
@@ -54,9 +57,14 @@ export function highestCardVersions<T extends {card:Card}>(rows:readonly T[],rul
  const seen=new Set<number>();
  return rows.filter(row=>{const id=baseCardId(row.card,rules);if(seen.has(id))return false;seen.add(id);return true});
 }
-const storageKey=(mode:CardQuickMode)=>'hans-card-quick-v1:'+mode;
+const storageKey=(mode:CardQuickMode,version=2)=>'hans-card-quick-v'+version+':'+mode;
 export function loadCardQuick(mode:CardQuickMode):CardQuickFilters{
- try{const value=localStorage.getItem(storageKey(mode));if(value)return readCardQuick(new URLSearchParams(value),mode)}catch{}
+ try{
+  const value=localStorage.getItem(storageKey(mode));if(value)return readCardQuick(new URLSearchParams(value),mode);
+  // v1 一律存了 nh=0；英雄卡改為 GS 排行預設隱藏，舊設定只沿用其他欄位。
+  const legacy=localStorage.getItem(storageKey(mode,1));
+  if(legacy)return {...readCardQuick(new URLSearchParams(legacy),mode),cardNoHero:defaultCardQuick(mode).cardNoHero};
+ }catch{}
  return defaultCardQuick(mode);
 }
 export function writeCardQuick(q:URLSearchParams,filters:CardQuickFilters){

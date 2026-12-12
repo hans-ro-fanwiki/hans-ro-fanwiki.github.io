@@ -1,23 +1,15 @@
 import {useState} from 'react';
-import {Check,Search,SlidersHorizontal,X} from 'lucide-react';
+import {Check,ChevronDown,Search,SlidersHorizontal,X} from 'lucide-react';
 import {ATTRIBUTE_GROUPS} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
 import type {CardSource} from '../card-sources';
-import {CARD_VERSIONS,NORMAL_KIND_VERSIONS,RAID_KIND_VERSIONS,cardKind,raidChoice,raidChoicePatch,defaultCardQuick,writeVersions} from '../card-quick-filters';
+import {CARD_VERSIONS} from '../card-quick-filters';
 import type {CardQuickFilters,CardRank,CardVersion} from '../card-quick-filters';
 import {RAID_DIFFICULTIES} from '../raid-difficulties';
 import type {LapRules} from '../types';
 import {CARD_SLOTS,CatalogSelect,Chip,GsClassPicker} from './controls';
 
-function CardKindFilter({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void}){
- const kind=cardKind(filters);
- const kinds:ReadonlyArray<readonly [string,string,Partial<CardQuickFilters>]>=[['all','全部',{cardVersions:CARD_VERSIONS,raidDifficulty:'all'}],['normal','一般卡',{cardVersions:NORMAL_KIND_VERSIONS,raidDifficulty:'all'}],['raid','副本卡',{cardVersions:RAID_KIND_VERSIONS,raidDifficulty:'all'}]];
- return <div className="card-kind-filter">
-  <div className="segment card-kind-tabs" role="group" aria-label="卡片種類">{kinds.map(([id,label,patch])=><button key={id} type="button" className={kind===id?'on':''} aria-pressed={kind===id} onClick={()=>onChange(patch)}>{label}</button>)}</div>
-  {kind==='raid'&&<CatalogSelect label="副本難度" value={raidChoice(filters)} options={[['all','全部難度'],['0',RAID_DIFFICULTIES[0].name],['hard','高難度（全部）'],...RAID_DIFFICULTIES.filter(d=>d.id>0).map(d=>[String(d.id),d.name] as const)]} onChange={choice=>onChange(raidChoicePatch(choice))}/>}
- </div>;
-}
 export function MissingDataPanel({reportHref}:{reportHref:string}){
  const gaps:ReadonlyArray<readonly [string,string]>=[
   ['俄塞里斯卡片 改⁵＋3～＋5 的 GS','只有改⁵＋1（240 GS）與＋2（330 GS）有玩家實測。'],
@@ -32,27 +24,20 @@ export function MissingDataPanel({reportHref}:{reportHref:string}){
   <a className="missing-report" href={reportHref} target="_blank" rel="noopener noreferrer">回報資料</a>
  </details>;
 }
-function CardQuickPanel({filters,gs,onChange}:{filters:CardQuickFilters;gs:boolean;onChange:(patch:Partial<CardQuickFilters>)=>void}){
+/** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。 */
+function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void}){
  const labels:Record<CardVersion,string>={normal:'一般卡片',raid:'普通團本',hard:'惡夢以上'};
  const ranks:ReadonlyArray<readonly [CardRank,string]>=[['all','全部'],['normal','小怪'],['mini','小王'],['mvp','MVP']];
- const all=CARD_VERSIONS.every(v=>filters.cardVersions.includes(v));
- const versions=all?'全部版本':filters.cardVersions.map(v=>labels[v]).join('、')||'未選版本';
- const rank=ranks.find(([id])=>id===filters.cardRank)?.[1];
- const difficulty=RAID_DIFFICULTIES.find(d=>String(d.id)===filters.raidDifficulty)?.name;
- return <section className="card-quick-panel" aria-label="卡片快速篩選">
-  <details className="card-quick-disclosure" open>
-   <summary><strong>卡片版本與類型</strong><small>{versions} · {rank}{difficulty?' · '+difficulty:''}{gs&&filters.cardUnique?' · 僅最高 GS':''}{filters.cardNoHero?' · 不含英雄卡':''}</small></summary>
-   <div className="card-quick-options">
-    <div className="card-source-heading"><span className="filter-label">卡片版本</span><button className="search-more" type="button" onClick={()=>onChange({cardVersions:all?[]:CARD_VERSIONS,raidDifficulty:'all'})}>{all?'取消版本全選':'版本全選'}</button></div>
-    <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">{CARD_VERSIONS.map(v=><label key={v} className={'card-quick-choice'+(filters.cardVersions.includes(v)?' selected':'')}>
-     <input type="checkbox" checked={filters.cardVersions.includes(v)} onChange={e=>onChange({cardVersions:CARD_VERSIONS.filter(k=>k===v?e.target.checked:filters.cardVersions.includes(k)),...(v==='hard'?{raidDifficulty:'all'}:{})})}/><span>{labels[v]}</span>
-    </label>)}</div>
-    <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
-    {filters.cardVersions.includes('hard')&&<CatalogSelect label="團本卡難度" value={filters.raidDifficulty} options={[['all','所有高難度'],...RAID_DIFFICULTIES.filter(d=>d.id>0).map(d=>[String(d.id),d.name] as const)]} onChange={raidDifficulty=>onChange({raidDifficulty})}/>}
-    <label className="gs-all-laps card-quick-unique"><input type="checkbox" checked={filters.cardNoHero} onChange={e=>onChange({cardNoHero:e.target.checked})}/>隱藏英雄卡</label>
-    {gs&&<label className="gs-all-laps card-quick-unique"><input type="checkbox" checked={filters.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/>同卡片僅顯示最高 GS 版本</label>}
-   </div>
-  </details>
+ const choice=(key:string,label:string,checked:boolean,change:(checked:boolean)=>void)=><label key={key} className={'card-quick-choice'+(checked?' selected':'')}>
+  <input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/><span>{label}</span>
+ </label>;
+ return <section className="card-quick-bar" aria-label="卡片快速篩選">
+  <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">
+   {CARD_VERSIONS.map(v=>choice(v,labels[v],filters.cardVersions.includes(v),checked=>onChange({cardVersions:CARD_VERSIONS.filter(k=>k===v?checked:filters.cardVersions.includes(k)),...(v==='hard'?{raidDifficulty:'all'}:{})})))}
+   {choice('hero','英雄卡',!filters.cardNoHero,checked=>onChange({cardNoHero:!checked}))}
+  </div>
+  {filters.cardVersions.includes('hard')&&<CatalogSelect label="團本卡難度" value={filters.raidDifficulty} options={[['all','所有高難度'],...RAID_DIFFICULTIES.filter(d=>d.id>0).map(d=>[String(d.id),d.name] as const)]} onChange={raidDifficulty=>onChange({raidDifficulty})}/>}
+  <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
  </section>;
 }
 
@@ -69,8 +54,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
 }){
  const [expanded,setExpanded]=useState(false);
  const gs=view.mode==='gs', locations=view.mode==='stages';
- const defaults=defaultCardQuick(gs?'gs':'list');
- const difficulty=RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name;
  const attributeName=ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
   ??(view.attr==='special'?'有特殊能力':Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
  const applied:{label:string;patch:Partial<ToolbarState>}[]=[
@@ -78,15 +61,11 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
   ...(view.attr!=='all'?[{label:attributeName,patch:{attr:'all'}}]:[]),
   ...(view.source!=='all'?[{label:sources[view.source]??view.source,patch:{source:'all'}}]:[]),
   ...(!locations&&view.cardSources.length!==CARD_SOURCES.length?[{label:'取得方式：'+(view.cardSources.map(s=>sources[s]).join('、')||'未選取'),patch:{cardSources:CARD_SOURCES}}]:[]),
-  ...(!locations&&writeVersions(view.cardVersions)!==writeVersions(defaults.cardVersions)?[{label:'卡片版本',patch:{cardVersions:defaults.cardVersions,raidDifficulty:'all'}}]:[]),
-  ...(view.cardRank!=='all'?[{label:({normal:'小怪',mini:'小王',mvp:'MVP'})[view.cardRank],patch:{cardRank:'all' as const}}]:[]),
-  ...(difficulty?[{label:difficulty,patch:{raidDifficulty:'all'}}]:[]),
+  ...(locations&&view.raidDifficulty!=='all'?[{label:RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name??view.raidDifficulty,patch:{raidDifficulty:'all'}}]:[]),
   ...(!locations&&view.plus&&!view.allLaps?[{label:'合成＋'+view.plus,patch:{plus:0}}]:[]),
   ...(gs&&view.minGs?[{label:'最低 '+view.minGs+' GS',patch:{minGs:''}}]:[]),
   ...(gs&&view.allLaps?[{label:'全週目',patch:{allLaps:false,includePlus:false}}]:[]),
   ...(gs&&view.allLaps&&view.includePlus?[{label:'加列合成',patch:{includePlus:false}}]:[]),
-  ...(gs&&view.cardUnique?[{label:'同卡僅最高 GS',patch:{cardUnique:false}}]:[]),
-  ...(!locations&&view.cardNoHero?[{label:'不含英雄卡',patch:{cardNoHero:false}}]:[]),
  ];
  return <section className="card-toolbar" aria-label="本頁搜尋與篩選">
   <div className="card-toolbar-primary">
@@ -97,9 +76,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    </div>
    <div className="segment card-view-tabs" role="group" aria-label="瀏覽方式">{MODES.map(([mode,label])=>
     <button type="button" key={mode} aria-pressed={view.mode===mode} className={view.mode===mode?'on':''} onClick={()=>onChange({mode,...(mode==='stages'?{}:{source:'all'})})}>{label}</button>)}</div>
-   {!locations&&<CardKindFilter filters={view} onChange={onChange}/>}
    <button type="button" className="search-more card-fusion-entry" onClick={onFusion}>合成計算</button>
-   <button type="button" className="search-more filter-trigger" aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(!expanded)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選</button>
   </div>
   <div className="card-toolbar-secondary">
    <div className="card-slot-strip" role="group" aria-label="鑲嵌部位">
@@ -110,8 +87,13 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
     <GsClassPicker rules={rules} gsJob={view.gsJob} onChange={gsJob=>onChange({gsJob})}/>
    </div>
   </div>
+  {!locations&&<CardQuickBar filters={view} onChange={onChange}/>}
   <div className="card-toolbar-status">
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>
+   <div className="card-status-actions">
+    {gs&&<label className="card-quick-unique"><input type="checkbox" aria-label="同卡片僅顯示最高 GS 版本" checked={view.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/><span className="unique-long" aria-hidden="true">同卡片僅顯示最高 GS 版本</span><span className="unique-short" aria-hidden="true">同卡只留最高 GS</span></label>}
+    <button type="button" className={'search-more filter-trigger card-filter-trigger'+(applied.length?' has-active':'')} aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(!expanded)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{applied.length>0&&<span className="filter-count" aria-hidden="true">{applied.length}</span>}<ChevronDown size={15} aria-hidden="true"/></button>
+   </div>
    {applied.length>0&&<ul className="applied-chips" aria-label="已套用篩選">{applied.map(({label,patch},index)=><li key={index}><button type="button" className="chip selected applied-chip" onClick={()=>onChange(patch)} aria-label={'移除篩選：'+label}>{label}<X size={14} aria-hidden="true"/></button></li>)}</ul>}
   </div>
   <div className="filter-panel card-advanced-filters" id="card-advanced-filters" hidden={!expanded}>
@@ -119,7 +101,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    <div className="filter-block"><div className="filter-label">卡片特殊效果</div><div className="chips">{Object.values(abilityTags).map(attr=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{attr}</Chip>)}</div></div>
    {!locations&&<>
     <CatalogSelect label="特殊能力" value={view.attr==='special'||view.attr.startsWith('trigger:')?view.attr:'all'} options={[['all','全部卡片'],['special','有特殊能力'],...Object.entries(abilityTriggers).map(([id,label]):[string,string]=>['trigger:'+id,label])]} onChange={attr=>onChange({attr})}/>
-    <CardQuickPanel key={view.mode} filters={view} gs={gs} onChange={onChange}/>
     <div className="card-source-filters filter-block" role="group" aria-labelledby="card-source-label">
      <div className="card-source-heading"><span id="card-source-label" className="filter-label">取得方式</span>
       <button className="search-more" type="button" onClick={()=>onChange({cardSources:view.cardSources.length===CARD_SOURCES.length?[]:CARD_SOURCES})}>{view.cardSources.length===CARD_SOURCES.length?'取消全選':'全選'}</button>

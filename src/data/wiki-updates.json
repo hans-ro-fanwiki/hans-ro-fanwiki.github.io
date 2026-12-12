@@ -28,6 +28,10 @@
         "href": "?page=sets"
       },
       {
+        "text": "卡片頁：版本、英雄卡與小怪／小王／MVP 快篩移到列表上方，「篩選」移到結果筆數旁；GS 排行預設隱藏英雄卡",
+        "href": "?page=cards&mode=gs"
+      },
+      {
         "text": "介面調整",
         "href": "?page=cards&mode=gs"
       }
