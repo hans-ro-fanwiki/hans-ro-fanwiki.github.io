@@ -35,7 +35,7 @@ test('site lookup finds canonical function links from player vocabulary',()=>{
   '經驗':'?page=experience',
   '套裝':'?page=sets',
   '天賦':'?page=talents',
-  '卡片合成':'?page=combat#newsys',
+  '卡片合成':'?page=combat&fusion=1#newsys',
   '副本卡':'?page=cards&mode=stages&raid=all',
   '副本卡合成':'?page=cards&cv=none&rm=0',
   '手續費':'?page=combat#trading',

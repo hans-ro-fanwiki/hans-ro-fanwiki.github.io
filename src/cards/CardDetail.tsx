@@ -175,6 +175,6 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
     })}</tbody>
    </table>
   </div>
-  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見<a href="?page=combat#newsys">遊戲機制「卡片合成師」</a>）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
+  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見<a href="?page=combat&fusion=1#newsys">遊戲機制「卡片合成師」</a>）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
  </section>;
 }

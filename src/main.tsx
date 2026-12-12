@@ -313,7 +313,7 @@ function App(){
   setState(next);
   if(top)scrollTo({top:0,behavior:'instant'});
  },[state,visibleCount]);
- useEffect(()=>{if(state.page==='cards'&&state.mode!=='stages'&&!new URLSearchParams(location.search).has('cv'))history.replaceState(history.state,'',pathFor(state)+pageHash(state.page));},[state]);
+ useEffect(()=>{const q=new URLSearchParams(location.search);if(state.page==='cards'&&state.mode!=='stages'&&(!q.has('cv')||q.get('page')==='fusion'))history.replaceState(history.state,'',pathFor(state)+pageHash(state.page));},[state]);
  const stages=useMemo(()=>new Map((catalog?.stages||[]).map(x=>[x.id,x])),[catalog]);
  const monsters=useMemo(()=>new Map((catalog?.monsters||[]).map(x=>[x.id,x])),[catalog]);
  const items=useMemo(()=>new Map((catalog?.items||[]).map(x=>[x.id,x])),[catalog]);

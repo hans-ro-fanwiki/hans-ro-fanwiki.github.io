@@ -5,7 +5,7 @@
     "items": [
       {
         "text": "卡片合成手續費套用新倍率（一般卡 ×0.1；小王卡 ×0.2 待驗證），合成計算與各處費用同步",
-        "href": "?page=combat#newsys"
+        "href": "?page=combat&fusion=1#newsys"
       },
       {
         "text": "新增雙手武器規則：詞綴 ×2、最多 8 孔、戰力公式",
@@ -323,7 +323,7 @@
       },
       {
         "text": "補上改⁵＋N 的特殊效果與 GS 試算",
-        "href": "?page=combat#newsys"
+        "href": "?page=combat&fusion=1#newsys"
       },
       {
         "text": "補上目標修正和持續傷害公式",
@@ -353,7 +353,7 @@
       },
       {
         "text": "合成計算介面調整",
-        "href": "?page=combat#newsys"
+        "href": "?page=combat&fusion=1#newsys"
       }
     ]
   },
@@ -386,7 +386,7 @@
     "items": [
       {
         "text": "合成計算改用新規則",
-        "href": "?page=combat#newsys"
+        "href": "?page=combat&fusion=1#newsys"
       }
     ]
   },

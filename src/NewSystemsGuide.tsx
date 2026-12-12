@@ -1,3 +1,4 @@
+import {useEffect, useRef} from 'react';
 import {PendingBadge} from './PendingBadge';
 import {feeMultiplierPending,formatFee,scaleFee} from './card-fusion';
 import twoHanded from './data/hans-two-handed.json';
@@ -10,7 +11,12 @@ const plusMult = [['・改⁵', '3.5', '3.5', '3.5'], ['・改⁵+1', '7', '7', 
 const showMult = (value: string) => (value === '—' ? '—' : '×' + value);
 const holePrice = twoHanded.holePrice;
 
+// 從卡片詳情或舊合成計算頁的連結（?page=combat&fusion=1#newsys）進來時，直接展開卡片合成師。
+const fusionLink = () => typeof location !== 'undefined' && new URLSearchParams(location.search).has('fusion');
+
 export function NewSystemsGuide() {
+ const fusionRef = useRef<HTMLDetailsElement>(null);
+ useEffect(() => {if (fusionLink()) requestAnimationFrame(() => fusionRef.current?.scrollIntoView({block: 'start'}));}, []);
  return <div className="combat-guide">
   <h2>背包、上鎖與卡片合成</h2>
   <p className="combat-lead">V0.18.0（11/30）新增的整理與養成功能。<PendingBadge/> 標記的是公告沒寫、只能從客戶端推讀的部分。</p>
@@ -41,8 +47,8 @@ export function NewSystemsGuide() {
   <details className="combat-details"><summary>天賦頁</summary>
    <p>公告：每個角色可存多頁天賦配點，在主城一鍵切換；遠征、副本等對局中不能切換。維基的天賦模擬器是獨立配點試算，不受影響。</p>
   </details>
-  <details className="combat-details"><summary>卡片合成師</summary>
-   <p>卡冊裡「同一張卡、同一個等級」合成高一級，一次只升一級：一般卡 6 張、小王卡 5 張、MVP 卡 3 張、隱藏王卡 3 張合成 1 張（改¹～改⁵ 與 ・改⁵＋N 張數都一樣）；手續費每合成 1 張收卡普拉點數；<strong>V0.27.0（12/12）起一般卡手續費降低</strong>（下表一般卡欄，約為原價的 1/10，改⁵→+1 為 8 萬）。張數與手續費已與公告（V0.18.7／V0.18.8）及伺服器設定（V0.18.8）核對；成功率公告沒寫，遊戲內說明未提到失敗。<PendingBadge/> 想依屬性比較哪張卡最划算，用「卡片 → 合成計算」。</p>
+  <details className="combat-details" id="card-fusion-rules" open={fusionLink() || undefined} ref={fusionRef}><summary>卡片合成師</summary>
+   <p>卡冊裡「同一張卡、同一個等級」合成高一級，一次只升一級：一般卡 6 張、小王卡 5 張、MVP 卡 3 張、隱藏王卡 3 張合成 1 張（改¹～改⁵ 與 ・改⁵＋N 張數都一樣）；手續費每合成 1 張收卡普拉點數；<strong>V0.27.0（12/12）起一般卡手續費降低</strong>（下表一般卡欄，約為原價的 1/10，改⁵→+1 為 8 萬）。張數與手續費已與公告（V0.18.7／V0.18.8）及伺服器設定（V0.18.8）核對；成功率公告沒寫，遊戲內說明未提到失敗。<PendingBadge/> 想依屬性比較哪張卡最划算，在卡片頁選屬性（會依該屬性排序），再把週目切到「改⁵＋N 以下」。</p>
    <table className="combat-table" aria-label="卡片合成手續費">
     <thead><tr><th scope="col">合成後等級</th><th scope="col">王卡／隱藏王（原價）</th><th scope="col">一般卡</th><th scope="col">小王卡{feeMultiplierPending('mini')&&<PendingBadge/>}</th></tr></thead>
     <tbody>{synthFees.map(([level,fee])=><tr key={level}><th scope="row">{level}</th><td>{formatFee(fee)}</td><td>{formatFee(scaleFee(fee,'normal'))}</td><td>{formatFee(scaleFee(fee,'mini'))}</td></tr>)}</tbody>
