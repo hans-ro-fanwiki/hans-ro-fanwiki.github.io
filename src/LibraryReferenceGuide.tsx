@@ -397,7 +397,7 @@ export function LibraryTablesGuide() {
       <details className="combat-details">
         <summary>裝備強化（精煉／升星／洗鍊）與裝備商人（含 12/10 更新）</summary>
         <h3>精煉（鐵匠）</h3>
-        <p>礦石售價（礦石商人）：鈽岩石 75、鋁原石 200、鋁 1,250、神之金屬 1,750 卡普拉點數。+5 以上精煉失敗裝備與打孔消失，但鑲嵌卡片會先退回卡冊不會消失。</p>
+        <p>礦石售價（礦石商人）：鈽岩石 75、鋁原石 200、鋁 1,250、神之金屬 1,750 卡普拉點數。+5 以上精煉失敗裝備與打孔消失，但鑲嵌卡片會先退回卡冊不會消失。V0.27.0 起精煉 +8 以上（到 +9、+10）可勾選「鐵匠的祝福」：失敗時裝備不會損壞、精煉值不變，每次消耗 1 個，成功也消耗；轉蛋可抽到，也能交易。</p>
         <div className="card-upgrade-scroll" role="region" aria-label="裝備精煉表" tabIndex={0}>
           <table className="combat-table">
             <thead>

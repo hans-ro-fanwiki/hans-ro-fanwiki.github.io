@@ -26,7 +26,8 @@ import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED
 import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {GS_CLASSES,equipmentBaseGs} from './equipment-gs';
-import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,difficultyAffixOptions,equipmentSearchEffects,gearRecord,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
+import {PendingBadge} from './PendingBadge';
+import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,difficultyAffixOptions,equipmentSearchEffects,gearRecord,isTwoHandedGear,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
 import type {DifficultyAffix} from './equipment-stats';
 import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
@@ -1106,7 +1107,8 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
     <div className="card-gs-title"><h3>{extra?'基礎＋難度詞綴 GS':'基礎 GS'}（試算）</h3></div>
     <dl className="equipment-gs-list">{GS_CLASSES.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{baseGs.values[key]}</dd></div>)}</dl>
     <p className="card-gs-note">依 V0.21.0 客戶端公式換算：基礎 ATK／MATK／DEF、固定效果、所選難度詞綴與 Tier、品質加分。副本品級按 Tier+1 計固定分；整件難度倍率不重複乘固定分。不含其他隨機詞綴、精煉、升星、卡片與刻印。T8 近戰樣本曾與實物核對，高難度實物仍待驗證。{baseGs.partial&&'此裝備有未換算的特殊效果，實際分數可能略高。'}</p>
-    <p className="card-gs-note"><a href="?page=combat#gs">裝備有詞綴？用「裝備 GS 試算」輸入詞條，算出實際分數</a></p>
+    {isTwoHandedGear(item)&&<p className="card-gs-note">雙手武器（V0.27.0）：額外難度詞綴 ×2（詞綴表與下拉選單已顯示 ×2 後的數值）；樂器、鞭子的基本攻擊提高到與弓相同；戰力取「更新前 ×1.75」與「更新後 ×1.3」較大者，不會比更新前低。戰力係數取自用戶端程式，與遊戲面板尚未逐把核對。<PendingBadge/> 隨機詞綴與卡片未計，雙手武器的隨機詞綴也是 ×2。</p>}
+    <p className="card-gs-note"><a href="?page=combat#gs">{isTwoHandedGear(item)?'裝備有詞綴？用「裝備 GS 試算」輸入詞條（獨立試算器不含雙手武器加成，雙手武器請以上方試算為準）':'裝備有詞綴？用「裝備 GS 試算」輸入詞條，算出實際分數'}</a></p>
    </div>}
    {affixes&&<><h3 className="sheet-section">隨機／可洗鍊詞綴</h3>
     <AffixSlotOrder quality={quality}/>

@@ -144,9 +144,9 @@ test('Hatii Card 4324 +5 fusion exception preserves mini-boss cost & multiplier 
  assert.equal(levelMultiplier('mini',4,4324),17.5);
  assert.equal(levelMultiplier('mini',5,4324),21);
  assert.equal(levelCost(4,'mini',4324).cards,625);
- assert.equal(levelCost(4,'mini',4324).fee,132400000);
+ assert.equal(levelCost(4,'mini',4324).fee,26480000);
  assert.equal(levelCost(5,'mini',4324).cards,3125);
- assert.equal(levelCost(5,'mini',4324).fee,663500000);
+ assert.equal(levelCost(5,'mini',4324).fee,132700000);
  assert.equal(levelCost(5,'mini',4047).cards,125);
  assert.equal(plusMultiplier(4324,5),21);
  assert.equal(plusMultiplier(4324,99),21);

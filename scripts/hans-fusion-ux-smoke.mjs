@@ -37,11 +37,11 @@ try{
   const fee=plan.locator('dd').nth(2);
   // 波利一般卡每級需要 6 張同級卡；手續費以卡普拉點數計。
   assert.equal(await materials.innerText(),'6 張');
-  assert.equal(await fee.innerText(),'80萬 點');
+  assert.equal(await fee.innerText(),'8萬 點');
   const goal=poring.getByRole('combobox',{name:'目標等級',exact:true});
   await goal.selectOption('3');
   assert.equal(await materials.innerText(),'216 張');
-  assert.equal(await fee.innerText(),'3600萬 點');
+  assert.equal(await fee.innerText(),'360萬 點');
   const costSummary=poring.locator('.fx-disclosure > summary').filter({hasText:/^各級數值與成本/});
   const table=poring.getByRole('region',{name:'各級數值與成本表',exact:true,includeHidden:true});
   assert.equal(await table.isVisible(),false);
