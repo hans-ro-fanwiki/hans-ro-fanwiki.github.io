@@ -59,8 +59,10 @@ import './experience.css';
 import './wiki-layout.css';
 import {CARD_SOURCES,readCardSources,writeCardSources} from './card-sources';
 import type {CardSource} from './card-sources';
-import {defaultCardQuick,loadCardQuick,saveCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,highestCardVersions} from './card-quick-filters';
-import type {CardQuickFilters,CardQuickMode} from './card-quick-filters';
+import {CARD_QUICK_KEYS,defaultCardQuick,loadCardQuick,saveCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,highestCardVersions} from './card-quick-filters';
+import type {CardQuickFilters} from './card-quick-filters';
+import {parseCardSort,sortCardRows} from './card-sort';
+import type {CardSort} from './card-sort';
 
 import {CardDetail} from './cards/CardDetail';
 import {CardImageZoom} from './cards/CardImageZoom';
@@ -73,7 +75,7 @@ const ExperienceCalculator=lazy(()=>import('./ExperienceCalculator').then(module
 const FusionModes=lazy(()=>import('./RaidFusionPreview').then(module=>({default:module.FusionModes})));
 const FusionPlanner=lazy(()=>import('./FusionPlanner').then(module=>({default:module.FusionPlanner})));
 
-type View=CardQuickFilters&{minGs:string;allLaps:boolean;includePlus:boolean;page:Page;slot:string;job:string;tier:string;source:string;cardSources:readonly CardSource[];query:string;attr:string;mode:'list'|'stages'|'gs';stageType:StageType;stageChapter:StageChapter;lap:number;gsJob:string;showUnknown:boolean;detail:string|null;stage:string|null;raid:string|null;raidDifficulty:string;gearPreview:string;plus:number;tj:string;tb:string;t:string;skillJob:string;skillRank:number;skillId:string|null};
+type View=CardQuickFilters&{sort:CardSort;minGs:string;allLaps:boolean;includePlus:boolean;page:Page;slot:string;job:string;tier:string;source:string;cardSources:readonly CardSource[];query:string;attr:string;mode:'list'|'stages'|'gs';stageType:StageType;stageChapter:StageChapter;lap:number;gsJob:string;showUnknown:boolean;detail:string|null;stage:string|null;raid:string|null;raidDifficulty:string;gearPreview:string;plus:number;tj:string;tb:string;t:string;skillJob:string;skillRank:number;skillId:string|null};
 type GameEntry=Equipment|Card;
 const SLOTS:Record<string,string>={weapon:'武器',head_top:'頭飾（上）',head_mid:'頭飾（中）',head_low:'頭飾（下）',armor:'衣服',shield:'盾牌',garment:'披肩',shoes:'鞋子',acc:'飾品'};
 const STAGE_TYPES:[StageType,string][]=[['all','全部'],['normal','一般遠征'],['event','活動關卡'],['story','劇情關卡']];
@@ -91,7 +93,7 @@ const LABELS:Record<Page,string>={items:'裝備',cards:'卡片',stages:'關卡',
 const PUBLIC_MODE=import.meta.env.VITE_PUBLIC_MODE==='1';
 const ASSET_ROOT='https://ro.hans-webgametw.com/assets/';
 const raidDifficultyOptions:ReadonlyArray<readonly [string,string]>=[['all','不限難度'],...RAID_DIFFICULTIES.map(({id,name})=>[String(id),name] as const)];
-const EMPTY:View={...defaultCardQuick('list'),minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
+const EMPTY:View={...defaultCardQuick(),sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
 function readLocation(allowAutoJob=false):View{
  const q=new URLSearchParams(location.search);
  const page=q.get('page')||(q.has('t')?'talents':'items');
@@ -100,14 +102,13 @@ function readLocation(allowAutoJob=false):View{
  const parsedRaid=parseRaid(q.get('raid'));
  const rawRd=q.get('rd');
  const raidDifficulty=rawRd==='all'&&parsedRaid?'every':RAID_DIFFICULTIES.some(d=>String(d.id)===rawRd)?rawRd!:'all';
- const quickMode:CardQuickMode=q.get('mode')==='gs'?'gs':'list';
- const quick=page==='cards'&&q.get('mode')!=='stages'?readCardQuick(q,quickMode,loadCardQuick(quickMode)):defaultCardQuick('list');
+ const quick=page==='cards'&&q.get('mode')!=='stages'?readCardQuick(q,loadCardQuick()):defaultCardQuick();
  const legacyEffect:Record<string,string>={cooldown:'cooldown',crit:'crit',damage:'damage',defense:'armor',hp:'hp'};
  const urlJob=q.has('job')?canonicalEquipmentJob(q.get('job')!):null;
  const savedJob=allowAutoJob&&urlJob===null&&shouldAutoRestoreEquipmentJob(q,resolvedPage,parsedRaid)?loadSavedEquipmentJob():null;
  const restoredJob=savedJob?.auto?savedJob.job:'all';
- return {...quick,minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,slot:q.get('slot')||'all',job:urlJob??restoredJob,
- tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':raidDifficulty):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode:q.get('mode')==='stages'?'stages':page==='cards'&&q.get('mode')==='gs'?'gs':'list',stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter:parseStageChapter(q.get('ch')),lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?quick.raidDifficulty:raidDifficulty,gearPreview:q.get('gv')||'',plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
+ return {...quick,sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,slot:q.get('slot')||'all',job:urlJob??restoredJob,
+ tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':raidDifficulty):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode:q.get('mode')==='stages'?'stages':page==='cards'?'gs':'list',stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter:parseStageChapter(q.get('ch')),lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':raidDifficulty,gearPreview:q.get('gv')||'',plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
 }
 function pathFor(v:View){
  const q=new URLSearchParams();
@@ -125,7 +126,7 @@ function pathFor(v:View){
  if(v.query.trim())q.set('q',v.query.trim());
  if(v.attr!=='all')q.set('attr',v.attr);
  if(v.mode==='stages')q.set('mode','stages');
- if(v.page==='cards'&&v.mode==='gs')q.set('mode','gs');
+ if(v.page==='cards'&&v.mode==='gs'&&v.sort!=='auto')q.set('sort',v.sort);
  if(v.stageType!=='all')q.set('sg',v.stageType);
  if(v.stageChapter!=='all')q.set('ch',v.stageChapter);
  if(v.lap!==1)q.set('lap',String(v.lap));
@@ -287,14 +288,17 @@ function App(){
  const minGsValue=Math.max(0,Number(minGs)||0);
  const navigate=useCallback((patch:Partial<View>,top=false,replace=false)=>{
   const next={...state,...patch};
-  if(next.page==='cards'&&next.mode!=='stages'&&(state.page!==next.page||state.mode!==next.mode))Object.assign(next,loadCardQuick(next.mode));
+  // 查卡片已併入卡片列表（mode=gs）；裝備頁的 list 不受影響。
+  if(next.page==='cards'&&next.mode==='list')next.mode='gs';
+  if('attr' in patch&&!('sort' in patch))next.sort='auto';
+  if(next.page==='cards'&&next.mode!=='stages'&&(state.page!==next.page||state.mode!==next.mode))Object.assign(next,loadCardQuick());
   if(next.page==='cards'&&next.mode==='stages'&&state.mode!=='stages')next.raidDifficulty='all';
-  if(next.page==='cards'&&next.mode!=='stages'&&state.page===next.page&&state.mode===next.mode&&('cardVersions' in patch||'cardRank' in patch||'cardUnique' in patch||'cardNoHero' in patch||'raidDifficulty' in patch))saveCardQuick(next.mode,next);
+  if(next.page==='cards'&&next.mode!=='stages'&&state.page===next.page&&state.mode===next.mode&&CARD_QUICK_KEYS.some(key=>key in patch))saveCardQuick(next);
   const switchingCard=isCardDetail(state.detail)&&isCardDetail(next.detail);
   const openingCard=!state.detail&&isCardDetail(next.detail);
   const detailChange=switchingCard||openingCard;
-  const filterKeys=['page','mode','query','slot','job','tier','source','cardSources','attr','stageType','stageChapter','showUnknown','raidDifficulty','cardVersions','cardRank','cardUnique','cardNoHero','minGs','allLaps','includePlus','lap','gsJob'] as const;
-  const reset=filterKeys.some(key=>state[key]!==next[key]&&(!detailChange||(key!=='lap'&&key!=='gsJob')));
+  const filterKeys=['page','mode','query','slot','job','tier','source','cardSources','attr','stageType','stageChapter','showUnknown','raidDifficulty','cardNormal','cardRaidMax','cardRank','cardUnique','cardNoHero','sort','minGs','allLaps','includePlus','lap','plus','gsJob'] as const;
+  const reset=filterKeys.some(key=>state[key]!==next[key]&&(!detailChange||(key!=='lap'&&key!=='plus'&&key!=='gsJob')));
   const cardTrigger=openingCard?detailTriggerRef.current?.id||undefined:undefined;
   const saved={...history.state,scroll:scrollY,listScroll:listRef.current?.scrollTop||0,visibleCount,...(openingCard?{cardTrigger}:{})};
   history.replaceState(saved,'',location.href);
@@ -336,7 +340,7 @@ function App(){
   if(!state.detail)detailTriggerRef.current=trigger;
   const page=result.kind==='item'?'items':result.kind==='card'?'cards':'stages';
   // 保留已儲存的卡片篩選：同頁開啟搜尋結果時不可用預設值覆寫。
-  navigate({...EMPTY,...(page==='cards'?loadCardQuick('list'):{}),page,lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
+  navigate({...EMPTY,...(page==='cards'?loadCardQuick():{}),page,lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
   if(desktop&&result.kind==='card')requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
  };
  const openDetail=(kind:Kind,id:string|number,plus=0,gearPreview='')=>{
@@ -421,7 +425,7 @@ function App(){
  const cardList=useMemo(()=>cardVariants.filter(c=>(state.slot==='all'||c.equipSlot===state.slot)&&
   (state.cardSources.length===CARD_SOURCES.length||state.cardSources.some(source=>c.sources.some(s=>matchesSource(s,source,stages))))&&
   matchesCardQuick(c,state)&&
-  entryMatches(c,state.query,state.attr)),[cardVariants,state.slot,state.cardSources,state.query,state.attr,state.raidDifficulty,state.cardVersions,state.cardRank,state.cardNoHero,stages]);
+  entryMatches(c,state.query,state.attr)),[cardVariants,state.slot,state.cardSources,state.query,state.attr,state.cardNormal,state.cardRaidMax,state.cardRank,state.cardNoHero,stages]);
  // Score and fully sort the filtered cards before slicing into 40-card pages.
  const rankedCards=useMemo(()=>{
   if(!catalog||state.page!=='cards'||state.mode!=='gs')return [];
@@ -450,7 +454,7 @@ function App(){
  const showRaids=browseLocations&&(!!state.raid||state.source==='raid');
  const reportHref=feedbackUrl(location.href);
  const cardCount=state.mode==='gs'?(allLaps?lapRows.length:gsRows.length):cardList.length;
- const cardRows=useMemo<CardRow[]>(()=>{
+ const unsortedCardRows=useMemo<CardRow[]>(()=>{
   if(!catalog||!cardPage||state.mode==='stages')return [];
   if(state.mode==='gs'&&allLaps)return lapRows;
   const rules=catalog.lapRules;
@@ -461,6 +465,7 @@ function App(){
    return {card,lap,plus,score};
   });
  },[catalog,cardPage,state.mode,state.plus,state.lap,state.gsJob,allLaps,lapRows,gsRows,cardList]);
+ const cardRows=useMemo(()=>catalog?sortCardRows(unsortedCardRows,state.sort,state.attr,catalog.lapRules):unsortedCardRows,[catalog,unsortedCardRows,state.sort,state.attr]);
  const searchActive=Boolean(state.query.trim()||state.attr!=='all');
  const chapterOn=state.page==='items'&&state.mode==='list'&&state.stageChapter!=='all';
  const advancedCount=Number(state.attr!=='all')+Number(state.source!=='all')+Number(state.page==='items'&&state.showUnknown)+Number(chapterOn);
@@ -475,7 +480,7 @@ function App(){
   ...(chapterOn?[{label:(state.stageChapter==='all'?'':stageChapterLabels[state.stageChapter]),clear:()=>navigate({stageChapter:'all',stage:null})}]:[]),
   ...(state.page==='items'&&state.showUnknown?[{label:'含取得方式未確認的裝備',clear:()=>navigate({showUnknown:false})}]:[])
  ];
- const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(state.mode==='gs'?'gs':'list'),minGs:'',allLaps:false,includePlus:false});};
+ const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(),raidDifficulty:'all',sort:'auto',minGs:'',allLaps:false,includePlus:false});};
 
  const [detailKind,...detailParts]=state.detail?.split(':')||[];
  const detailId=detailParts.join(':');
@@ -586,7 +591,6 @@ function App(){
         artwork={card=><Artwork kind="card" entity={card}/>} onMore={()=>setVisibleCount(v=>v+40)}
         empty={<div className="search-empty-recovery"><EmptyState>{state.mode==='gs'&&cardList.length?'目前篩選沒有可計分的卡片。':'目前沒有符合篩選條件的卡片。'}</EmptyState>
          <button type="button" className="search-more" onClick={clearSearchFilters}>清除搜尋與篩選</button>
-         {state.mode==='gs'&&<button type="button" className="search-more" onClick={()=>navigate({mode:'list'})}>回查卡片</button>}
         </div>}/>}
        footer={<div className="card-list-links"><CardSetPreview cards={cards} lap={state.lap} openDetail={openDetail}/>
         <a href="?page=combat#discovery" className="search-more">尋寶率與掉落</a>
@@ -643,7 +647,7 @@ function App(){
      {state.page==='stages'&&<StageBrowser data={catalog} query={state.query} attr={state.attr} stageType={state.stageType} stageChapter={state.stageChapter} onChapterChange={stageChapter=>navigate({stageChapter,stage:null})} onStageTypeChange={stageType=>navigate({stageType,stage:null})} focusedStage={focusedStage} openDetail={openDetail} source={state.source} gsJob={state.gsJob} lap={state.lap} setLap={lap=>navigate({lap})}/>}
      </>}
      </>}
-      {state.mode==='list'&&searchActive&&otherResults.length>0&&<details className="search-extra">
+      {(state.mode==='list'||cardPage&&state.mode==='gs')&&searchActive&&otherResults.length>0&&<details className="search-extra">
        <summary className="search-subtitle">其他{state.page==='items'?'卡片':'裝備'}結果（{otherResults.length}）</summary>
        <div className="cards-list">{otherResults.slice(0,40).map(entry=><LootResult key={entry.id} entry={entry} rules={catalog.lapRules}
         lap={state.lap} onOpen={openDetail} source={sourceLine(entry)}

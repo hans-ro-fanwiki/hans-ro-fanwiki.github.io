@@ -2,24 +2,31 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalogCardVariants,rankCardsByGs} from '../src/card-ranking.ts';
-import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard,cardRankOf} from '../src/card-quick-filters.ts';
+import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard,cardRankOf,loadCardQuick} from '../src/card-quick-filters.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 const rules=catalog.lapRules,cards=catalogCardVariants(catalog.cards,rules);
-test('GS defaults hide high difficulty and Hero cards; list retains every version',()=>{
- const f=defaultCardQuick('gs');
- assert.deepEqual(f.cardVersions,['normal','raid']);
- assert.equal(cards.filter(c=>matchesCardQuick(c,f)).length,345-41);
- assert.equal(cards.filter(c=>matchesCardQuick(c,defaultCardQuick('list'))).length,cards.length);
- for(const c of cards)assert.equal(matchesCardQuick(c,f),cardVersion(c)!=='hard'&&!isHeroCard(c.id));
+const base={cardNormal:true,cardRaidMax:'0',cardRank:'all',cardUnique:false,cardNoHero:true};
+test('defaults: 一般卡片＋普通副本卡, no nightmare+ and no Hero cards',()=>{
+ assert.deepEqual(defaultCardQuick(),base);
+ assert.equal(cards.filter(c=>matchesCardQuick(c,base)).length,345-41);
+ for(const c of cards)assert.equal(matchesCardQuick(c,base),cardVersion(c)!=='hard'&&!isHeroCard(c.id));
 });
-test('versions and rank intersect independently of exact high difficulty',()=>{
- for(const rank of ['normal','mini','mvp','all'])for(const rd of ['all','1','2','3','4','5']){
-  const f={cardVersions:['normal','raid','hard'],cardRank:rank,cardUnique:false,raidDifficulty:rd};
-  const actual=cards.filter(c=>matchesCardQuick(c,f));
-  const expected=cards.filter(c=>(rank==='all'||cardRankOf(c)===rank)&&(!c.raidVariant||!c.raidDifficulty||rd==='all'||String(c.raidDifficulty)===rd));
-  assert.deepEqual(actual,expected);
+test('副本卡「以下」lists every difficulty from 普通 up to the chosen one',()=>{
+ const raid=cards.filter(c=>c.raidVariant);
+ assert.equal(raid.length,15*6,'15 raid cards × 6 difficulties');
+ for(const max of ['0','1','2','3','4','5']){
+  const shown=raid.filter(c=>matchesCardQuick(c,{...base,cardNormal:false,cardRaidMax:max}));
+  assert.equal(shown.length,15*(Number(max)+1));
+  assert.ok(shown.every(c=>(c.raidDifficulty??0)<=Number(max)));
  }
- assert.equal(cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick('gs'),cardVersions:[]})).length,0);
+ assert.equal(cards.filter(c=>matchesCardQuick(c,{...base,cardNormal:false,cardRaidMax:'none'})).length,0);
+});
+test('rank filter intersects with versions',()=>{
+ for(const rank of ['normal','mini','mvp','all'])for(const max of ['none','0','3','5']){
+  const f={...base,cardNoHero:false,cardRank:rank,cardRaidMax:max};
+  const expected=cards.filter(c=>(rank==='all'||cardRankOf(c)===rank)&&(c.raidVariant?max!=='none'&&(c.raidDifficulty??0)<=Number(max):true));
+  assert.deepEqual(cards.filter(c=>matchesCardQuick(c,f)),expected);
+ }
 });
 test('小怪／小王／MVP follow the client card-tier table (sealed = hidden king → MVP; raid boss/elite)',()=>{
  const rank=name=>[...new Set(cards.filter(c=>c.name===name).map(cardRankOf))];
@@ -34,65 +41,61 @@ test('小怪／小王／MVP follow the client card-tier table (sealed = hidden k
 });
 test('deduplicate only after filters and sorting, using base IDs across versions and laps',()=>{
  for(const job of ['swordsman','archer','mage'])for(const lap of [1,6]){
-  for(const f of [defaultCardQuick('gs'),defaultCardQuick('list'),{...defaultCardQuick('gs'),cardVersions:['hard'],raidDifficulty:'2'}]){
+  for(const f of [base,{...base,cardRaidMax:'5'},{...base,cardNormal:false,cardRaidMax:'2'}]){
    const ranked=rankCardsByGs(cards.filter(c=>matchesCardQuick(c,f)),rules,lap,job);
    const unique=highestCardVersions(ranked,rules);
    assert.equal(unique.length,new Set(ranked.map(r=>baseCardId(r.card,rules))).size);
    for(const row of unique){
     const same=ranked.filter(r=>baseCardId(r.card,rules)===baseCardId(row.card,rules));
     assert.equal(row.score,Math.max(...same.map(r=>r.score)));
-    assert.ok(matchesCardQuick(row.card,f));
    }
   }
  }
- const a=cards.find(c=>!c.raidVariant),b={...a,id:a.id+1};
- assert.equal(highestCardVersions([{card:a,score:4},{card:a,score:3},{card:b,score:2}],rules).length,2);
 });
-test('hiding Hero cards drops exactly the 41 of them and keeps links and saved settings working',()=>{
- for(const mode of ['gs','list']){
-  const all=cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick(mode),cardNoHero:false}));
-  const kept=cards.filter(c=>matchesCardQuick(c,{...defaultCardQuick(mode),cardNoHero:true}));
-  assert.equal(all.length-kept.length,41);
-  assert.ok(kept.every(c=>!/^英雄(精英)?・/.test(c.name)));
-  assert.ok(kept.some(c=>c.id===4143));
- }
- const saved={...defaultCardQuick('gs'),cardNoHero:true};
- assert.equal(readCardQuick(new URLSearchParams(),'gs',saved).cardNoHero,true);
- assert.equal(readCardQuick(new URLSearchParams('nh=0'),'gs',saved).cardNoHero,false);
- assert.equal(readCardQuick(new URLSearchParams('cv=all&cr=all&cu=0'),'gs').cardNoHero,true);
- assert.equal(defaultCardQuick('gs').cardNoHero,true,'GS ranking hides Hero cards by default, like nightmare+ raid cards');
- assert.equal(defaultCardQuick('list').cardNoHero,false);
-});
-test('legacy nh links keep their old meaning; hc is the new independent toggle',()=>{
- const count=s=>{const f=readCardQuick(new URLSearchParams(s),'gs');return cards.filter(c=>matchesCardQuick(c,f)).length};
- const raidOnly=cards.filter(c=>c.raidVariant).length;
- assert.equal(count('cv=raid,hard&cr=all&cu=0&nh=0'),raidOnly,'old 副本卡 link must not pull in Hero cards');
- assert.equal(readCardQuick(new URLSearchParams('cv=raid,hard&nh=0'),'gs').cardNoHero,true);
- assert.equal(readCardQuick(new URLSearchParams('cv=normal&nh=0'),'gs').cardNoHero,false);
- assert.equal(readCardQuick(new URLSearchParams('q=x&nh=0'),'gs').cardNoHero,false,'HeroModeGuide-style link without cv');
- assert.equal(readCardQuick(new URLSearchParams('cv=raid&hc=1'),'gs').cardNoHero,false);
- const q=new URLSearchParams();writeCardQuick(q,{...defaultCardQuick('gs'),cardNoHero:false});
- assert.equal(q.get('hc'),'1');assert.equal(q.has('nh'),false);
-});
-test('Hero cards follow their own toggle, independent of the 一般卡片 version',()=>{
+test('Hero cards follow their own toggle, independent of 一般卡片',()=>{
  const heroes=cards.filter(c=>/^英雄(精英)?・/.test(c.name));
  assert.equal(heroes.length,41);
- const onlyHero={cardVersions:[],cardRank:'all',cardUnique:false,cardNoHero:false,raidDifficulty:'all'};
+ const onlyHero={...base,cardNormal:false,cardRaidMax:'none',cardNoHero:false};
  assert.deepEqual(cards.filter(c=>matchesCardQuick(c,onlyHero)).map(c=>c.id).sort(),heroes.map(c=>c.id).sort());
- const normalNoHero={...onlyHero,cardVersions:['normal'],cardNoHero:true};
- assert.ok(cards.filter(c=>matchesCardQuick(c,normalNoHero)).every(c=>!/^英雄(精英)?・/.test(c.name)));
+ assert.ok(cards.filter(c=>matchesCardQuick(c,{...base,cardRaidMax:'5'})).every(c=>!isHeroCard(c.id)));
 });
-test('URL roundtrip and explicit settings override stored preference, including all/none and legacy rd',()=>{
- const saved={cardVersions:['hard'],cardRank:'mvp',cardUnique:true,cardNoHero:true,raidDifficulty:'5'};
- assert.deepEqual(readCardQuick(new URLSearchParams(),'gs',saved),saved);
- for(const versions of [[],['normal'],['normal','raid'],['normal','raid','hard']]){
-  const filters={cardVersions:versions,cardRank:'mini',cardUnique:true,cardNoHero:false,raidDifficulty:'4'};
+test('URL roundtrip; explicit settings override stored preference',()=>{
+ const saved={cardNormal:false,cardRaidMax:'5',cardRank:'mvp',cardUnique:true,cardNoHero:false};
+ assert.deepEqual(readCardQuick(new URLSearchParams(),saved),saved);
+ for(const cardNormal of [true,false])for(const cardRaidMax of ['none','0','1','5']){
+  const filters={cardNormal,cardRaidMax,cardRank:'mini',cardUnique:true,cardNoHero:false};
   const q=new URLSearchParams();writeCardQuick(q,filters);
-  assert.deepEqual(readCardQuick(q,'gs',saved),filters);
+  assert.deepEqual(readCardQuick(q,saved),filters);
  }
- assert.deepEqual(readCardQuick(new URLSearchParams('rd=0'),'gs').cardVersions,['raid']);
- assert.deepEqual(readCardQuick(new URLSearchParams('rd=5'),'gs').cardVersions,['hard']);
- assert.equal(readCardQuick(new URLSearchParams('rd=5'),'gs').raidDifficulty,'5');
- assert.deepEqual(readCardQuick(new URLSearchParams('rd=5&sources=all'),'gs').cardVersions,['normal','hard']);
- assert.deepEqual(readCardQuick(new URLSearchParams('rd=0&sources=monsterDrop,raid'),'gs').cardVersions,['normal','raid']);
+});
+test('legacy cv／rd／nh links map onto the merged list',()=>{
+ const read=s=>readCardQuick(new URLSearchParams(s));
+ assert.equal(read('cv=all').cardRaidMax,'5');
+ assert.equal(read('cv=normal,raid').cardRaidMax,'0');
+ assert.equal(read('cv=normal').cardRaidMax,'none');
+ assert.equal(read('cv=hard&rd=3').cardRaidMax,'3');
+ assert.equal(read('cv=hard&rd=3').cardNormal,false);
+ assert.equal(read('rd=0').cardRaidMax,'0');
+ assert.equal(read('rd=0').cardNormal,false);
+ assert.equal(read('rd=5&sources=all').cardNormal,true);
+ assert.equal(read('rd=5&sources=all').cardRaidMax,'5');
+ // nh 時期英雄卡還算「一般卡片」：舊的副本卡連結不能帶出英雄卡。
+ assert.equal(read('cv=raid,hard&nh=0').cardNoHero,true);
+ assert.equal(read('cv=normal&nh=0').cardNoHero,false);
+ assert.equal(read('q=x&nh=0').cardNoHero,false);
+ assert.equal(read('cv=raid&hc=1').cardNoHero,false);
+ const q=new URLSearchParams();writeCardQuick(q,{...base,cardNoHero:false});
+ assert.equal(q.get('hc'),'1');assert.equal(q.has('nh'),false);
+});
+test('saved settings: one key, migrated from the old GS ranking settings only',()=>{
+ const store=new Map();
+ globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))};
+ try{
+  store.set('hans-card-quick-v2:list','cv=all&cr=all&cu=0&hc=1');
+  assert.deepEqual(loadCardQuick(),base,'the old 查卡片「全部版本」 setting is not carried over');
+  store.set('hans-card-quick-v2:gs','cv=normal,raid,hard&rd=2&cr=mvp&cu=1&hc=0');
+  assert.deepEqual(loadCardQuick(),{cardNormal:true,cardRaidMax:'2',cardRank:'mvp',cardUnique:true,cardNoHero:true});
+  store.set('hans-card-quick-v3','cv=normal&rm=none&cr=all&cu=0&hc=0');
+  assert.equal(loadCardQuick().cardRaidMax,'none');
+ }finally{delete globalThis.localStorage;}
 });
