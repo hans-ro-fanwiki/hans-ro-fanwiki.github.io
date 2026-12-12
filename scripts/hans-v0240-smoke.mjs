@@ -58,6 +58,7 @@ try{
       await page.locator('#stage-heading-c4f_newyear').waitFor();
       await page.locator('#stage-heading-c4f_dongzhi').click();
       await page.locator('#stage-c4f_dongzhi').waitFor();
+      await page.locator('#stage-c4f_dongzhi > .stage-notes > summary').click();
       assert.match(await page.locator('#stage-c4f_dongzhi').innerText(),/12750[\s\S]*節慶關卡掉落 T9[\s\S]*戰力門檻由伺服器判定[\s\S]*冬至・卡崙卡片[\s\S]*冬至・冰暴騎士卡片/);
       await fits('stages-c4');
 
@@ -82,17 +83,11 @@ try{
         assert.match(await page.locator('main').innerText(),/卡崙卡片[\s\S]*\+5/);
       }
 
-      // 3b. Fusion planner detail table for Hatii #4324 must show 625 / 3125 cards for +4 / +5
-      await visit('?page=fusion');
-      const fusionSearch=page.getByLabel('搜尋卡片（所有部位）');
-      await fusionSearch.waitFor();
-      await fusionSearch.fill('卡崙');
-      const hatiiCard=page.locator('.fx-card').filter({has:page.locator('.fx-title',{hasText:/^卡崙$/})}).first();
-      await hatiiCard.waitFor();
-      await hatiiCard.locator('.fx-head').click();
-      const costDetails=hatiiCard.locator('details.fx-disclosure').first();
-      await costDetails.locator('summary').click();
-      assert.match(await costDetails.innerText(),/625[\s\S]*3125/);
+      // 3b. Card detail fusion table for Hatii #4324 must show 625 / 3125 cards for +4 / +5
+      await visit('?page=cards&detail=card:4324');
+      const costTable=page.getByRole('region',{name:'各級效果與費用'});
+      await costTable.waitFor();
+      assert.match(await costTable.innerText(),/625[\s\S]*3125/);
       await fits('fusion-hatii');
 
       // 4. Skills & Talents: Super Novice

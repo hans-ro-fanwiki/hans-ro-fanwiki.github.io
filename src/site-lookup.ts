@@ -42,8 +42,8 @@ export const LOOKUP_DIRECTORY=[
  {label:'計算與攻略',routes:[
   route('尋寶率與掉落','?page=combat#discovery','尋寶','尋寶率','掉落','掉寶','掉寶率','掉落率'),
   route('經驗計算機','?page=experience','經驗','經驗值','升級','練等'),
-  route('卡片合成','?page=fusion','合成計算','合卡','改5'),
-  route('副本卡倍率','?page=fusion#raid-fusion','副本卡合成','副本卡預覽'),
+  route('卡片合成','?page=combat&fusion=1#newsys','合成計算','合卡','改5'),
+  route('副本卡倍率','?page=cards&cv=none&rm=0','副本卡合成','副本卡預覽'),
   route('交易手續費','?page=combat#trading','手續費','交易','拍賣','擺攤'),
   route('時裝交易、招募與交易頻道','?page=combat#trading','時裝交易','時裝拍賣','招募','招募頻道','交易頻道'),
   route('裝備 GS 試算','?page=combat#gs','GS','裝備GS','戰力','裝備戰力'),

@@ -34,7 +34,7 @@ test('feature catalog: unique keys, labels and groups, every wiki page present, 
  for(const f of features){assert.match(f.key,/^[a-z]+:[A-Za-z]+$/);assert.ok(f.label&&f.group);}
  const labels=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8').match(/const LABELS:Record<Page,string>=\{([^}]*)\}/)[1];
  const pages=[...labels.matchAll(/(\w+):'/g)].map(m=>m[1]);
- assert.ok(pages.length>=12,'found the wiki page list');
+ assert.ok(pages.length>=11,'found the wiki page list');
  for(const p of pages)assert.ok(keys.has('page:'+p),'usage-features.json is missing page:'+p);
 });
 
