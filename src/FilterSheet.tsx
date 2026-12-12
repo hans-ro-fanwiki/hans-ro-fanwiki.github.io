@@ -13,29 +13,33 @@ export function lockPageScroll():()=>void{
 const focusable='button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])';
 
 /** 篩選彈出視窗：電腦置中、手機從下方滑出；點 X、點外面或按 Esc 關閉，關閉後焦點回到觸發按鈕。 */
-export function FilterSheet({id,open,title='篩選',count,onClose,onClear,children}:{
- id:string;open:boolean;title?:string;count?:number;onClose:()=>void;onClear:()=>void;children:ReactNode;
+export function FilterSheet({id,triggerId,open,title='篩選',count,onClose,onClear,children}:{
+ id:string;triggerId:string;open:boolean;title?:string;count?:number;onClose:()=>void;onClear:()=>void;children:ReactNode;
 }){
  const panelRef=useRef<HTMLElement>(null);
  const closeRef=useRef(onClose);
  closeRef.current=onClose;
  useEffect(()=>{
   if(!open)return;
-  const trigger=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const release=lockPageScroll();
   panelRef.current?.querySelector<HTMLElement>('.filter-sheet-close')?.focus();
   const onKey=(event:KeyboardEvent)=>{
+   // 全站搜尋等原生 dialog 疊在上面時，鍵盤交給它處理。
+   if(document.querySelector('dialog[open]'))return;
    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRef.current();return;}
    if(event.key!=='Tab'||!panelRef.current)return;
    const items=[...panelRef.current.querySelectorAll<HTMLElement>(focusable)].filter(el=>el.offsetParent!==null);
    if(!items.length)return;
    const first=items[0],last=items[items.length-1];
+   if(!panelRef.current.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus();return;}
    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   };
-  window.addEventListener('keydown',onKey,true);
-  return ()=>{window.removeEventListener('keydown',onKey,true);release();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
- },[open]);
+  // 瀏覽器上一頁／下一頁時關閉，避免視窗留在換掉的內容上。
+  const onPop=()=>closeRef.current();
+  window.addEventListener('keydown',onKey,true);window.addEventListener('popstate',onPop);
+  return ()=>{window.removeEventListener('keydown',onKey,true);window.removeEventListener('popstate',onPop);release();document.getElementById(triggerId)?.focus({preventScroll:true});};
+ },[open,triggerId]);
  if(!open)return null;
  return <div className="filter-sheet-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
   <section ref={panelRef} id={id} className="filter-sheet" role="dialog" aria-modal="true" aria-labelledby={id+'-title'}>
