@@ -1,3 +1,4 @@
+import {FilterSheet,lockPageScroll} from './FilterSheet';
 import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowLeft,BookOpen,ChevronDown,ChevronRight,Gem,Map as MapIcon,MessageSquarePlus,Search,Shield,SlidersHorizontal,Swords,Target,WandSparkles,X} from 'lucide-react';
@@ -278,7 +279,7 @@ function App(){
   };
   window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);
  },[]);
- useEffect(()=>{document.body.style.overflow=modalDetail?'hidden':'';return ()=>{document.body.style.overflow='';};},[modalDetail]);
+ useEffect(()=>modalDetail?lockPageScroll():undefined,[modalDetail]);
  const usagePrev=useRef<View|null>(null);
  useEffect(()=>{trackUsage(usageEvents(usagePrev.current,state));usagePrev.current=state;},[state]);
  useEffect(()=>setShowFilters(false),[state.page]);
@@ -611,18 +612,17 @@ function App(){
         <button type="button" aria-pressed={state.mode==='stages'} className={state.mode==='stages'?'on':''} onClick={()=>navigate({mode:'stages'})}>依關卡看</button>
        </div>}
        <div className="search-filter-row">
-        <button className="search-more filter-trigger" type="button" aria-expanded={showFilters} aria-controls="advanced-filters" onClick={()=>setShowFilters(value=>!value)}><SlidersHorizontal size={16} aria-hidden="true"/>更多篩選{advancedCount>0?'（'+advancedCount+'）':''}<ChevronDown size={15} aria-hidden="true"/></button>
+        <button id="advanced-filter-trigger" className="search-more filter-trigger" type="button" aria-haspopup="dialog" aria-expanded={showFilters} aria-controls="advanced-filters" onClick={()=>setShowFilters(true)}><SlidersHorizontal size={16} aria-hidden="true"/>更多篩選{advancedCount>0?'（'+advancedCount+'）':''}</button>
         {state.page==='items'&&state.mode!=='stages'&&<button type="button" className="search-more" onClick={()=>navigate({mode:'stages',raid:'all',stage:null},true)}>查團隊副本</button>}
        </div>
       </div>
       {advancedCount>0&&<div className="search-filter-row applied-row"><span className="applied-filters" id="applied-label">已套用：</span><ul className="applied-chips" aria-labelledby="applied-label">{appliedChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul><button className="search-more clear-extra" type="button" onClick={()=>navigate({attr:'all',source:'all',cardSources:CARD_SOURCES,showUnknown:false,stageChapter:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})}>清除進階條件</button></div>}
-      <div className="filter-panel" id="advanced-filters" hidden={!showFilters}>
+      <FilterSheet id="advanced-filters" triggerId="advanced-filter-trigger" open={showFilters} count={state.page==='items'&&state.mode!=='stages'?equip.length:undefined} onClose={()=>setShowFilters(false)} onClear={clearSearchFilters}>
        {state.page==='items'&&state.mode==='list'&&<div className="filter-block"><div className="filter-label">裝備章節</div><div className="chips"><Chip active={state.stageChapter==='all'} onClick={()=>navigate({stageChapter:'all',stage:null})}>全部章節</Chip>{Object.entries(stageChapterLabels).map(([value,label])=><Chip key={value} active={state.stageChapter===value} onClick={()=>navigate({stageChapter:parseStageChapter(value),stage:null,raidDifficulty:'all',source:state.source==='raid'?'all':state.source})}>{label}</Chip>)}</div></div>}
        {ATTRIBUTE_GROUPS.map(group=><div key={group.label} className="filter-block"><div className="filter-label">{group.label}</div><div className="chips">{group.options.map(([key,label])=><Chip key={key} active={state.attr===key} onClick={()=>navigate({attr:state.attr===key?'all':key})}>{label}</Chip>)}</div></div>)}
        <div className="filter-block"><div className="filter-label">取得方式</div><div className="chips"><Chip active={state.source==='all'} onClick={()=>navigate({source:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})}>全部</Chip>{Object.entries(SOURCES).filter(([v])=>state.page==='items'||['monsterDrop','bossDrop','event','raid'].includes(v)).map(([v,name])=><Chip key={v} active={state.source===v} onClick={()=>navigate({source:v,...(state.page==='items'&&v!=='raid'?{raidDifficulty:'all'}:{})})}>{name}</Chip>)}</div></div>
        {state.page==='items'&&<div className="source-visibility"><label className="toggle"><input type="checkbox" checked={state.showUnknown} onChange={event=>navigate({showUnknown:event.target.checked})}/>顯示取得方式未確認的裝備</label>{!state.showUnknown&&hiddenEquipCount>0&&<small>已隱藏 {hiddenEquipCount} 件未核實裝備</small>}</div>}
-       <button className="search-more" type="button" onClick={()=>{clearSearchFilters();setShowFilters(false)}}>清除所有篩選</button>
-      </div>
+      </FilterSheet>
      </section>
      {state.page==='items'&&(state.mode!=='stages'?<div className="cards-list">
        {equip.slice(0,visibleCount).map(entry=>{
@@ -935,6 +935,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      <ChevronDown size={20} style={{transform:opened?'rotate(180deg)':undefined}}/>
     </button>
     {opened&&<div id={'stage-'+stage.id} className="stage-body">
+     <details className="stage-notes"><summary>關卡說明<small>{stageLapInfo(stage,lap)?['掉落與門檻',stage.lapHp&&'怪物倍率',stage.runLengthSeconds!==undefined&&'時間',stage.unlockAfterStageId&&'前置條件',(isChapter4FestivalStage(stage.id)||isChapter5Festival(stage.id))&&'活動流程'].filter(Boolean).join('・'):'此週目無遠征設定'}</small></summary>
      <p className="stage-lap-note">{stageLapInfo(stage,lap)?'第'+lap+'週目：'+stageTierLabel(stage,lap)+(stage.chapter===1?data.lapRules.suffix[lap-1]:'')+' 裝備'+(isChapter4FestivalStage(stage.id)||isChapter5Festival(stage.id)?'；MVP 與闖入 Boss 掉落'+data.lapRules.suffix[lap-1]+'專屬節慶卡（伺服器擲骰寄信箱），通關另累積節慶點數至節慶司儀抽獎':'、'+data.lapRules.suffix[lap-1]+'卡片')+'。GS '+stageLapInfo(stage,lap)!.gs+' 為入場門檻；實際裝備品質、詞綴與精煉仍為隨機。':'此關卡沒有該週目的遠征設定，不能將下列掉落當作該週目可取得。'}</p>
      {stage.lapHp&&stage.lapDamage&&<p className="stage-lap-note">怪物 HP ×{stage.lapHp[lap-1]} · 傷害 ×{stage.lapDamage[lap-1]}</p>}
      {stage.chapter===4&&<p className="stage-lap-note">{chapter4LapLootText(lap,stage.id)}{!isChapter4FestivalStage(stage.id)&&lap>=5?' '+CHAPTER4_ENHANCED_TEXT:''} 客戶端未登錄固定通關裝備。</p>}
@@ -943,6 +944,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{stage.id==='c5_sograt'&&lap>1?'通過第五章上一週目的「次元裂縫・魔王甦醒」（組隊時每位隊員皆須解鎖）':stage.id==='c5_sograt'?'通過第四章六週目「'+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+'」且戰力達 13,000 以上（組隊時每位隊員皆須解鎖第五章）':isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':isChapter5Festival(stage.id)?'可打的週目與第五章最後一關相同（兩個節慶關卡不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
      {stage.duoBossIds&&<p className="stage-lap-note"><strong>雙頭目・{stage.duoName}</strong>：{stage.duoBossIds.map(id=>monsterMap.get(id)?.name??id).join(' ＋ ')} 同時登場。</p>}
      <FestivalNotes id={stage.id}/>
+     </details>
      <div className="stage-encounters">
       {([['一般怪物',stage.normalMonsterIds],['Boss',stage.bossMonsterIds]] as const).map(([label,ids])=><div className="stage-encounter-group" key={label}>
        <strong>{label}（{ids.length}）</strong>

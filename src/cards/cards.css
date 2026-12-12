@@ -9,8 +9,8 @@
 .card-toolbar .card-view-tabs button {flex:auto}
 .card-toolbar .filter-trigger {flex:none}
 .card-toolbar-secondary {justify-content:space-between}
-.card-slot-strip {display:flex;min-width:0;gap:.3rem;overflow-x:auto;padding:3px;scrollbar-width:thin}
-.card-slot-strip .chip {flex:none}
+.card-slot-strip {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));min-width:0}
+.card-slot-strip button {padding-inline:.2rem;white-space:nowrap}
 .card-toolbar-score {flex:none}
 .card-toolbar-score .catalog-select {display:flex;align-items:center;gap:.35rem;white-space:nowrap}
 .card-toolbar-score .catalog-select select {min-width:5.3rem}
@@ -108,7 +108,6 @@
  .card-workbench-detail {position:sticky;top:76px;padding:.8rem}
  .card-toolbar :is(.chip,.search-more,select,.segment button,.gs-class-choice,.card-quick-choice),.card-inspector :is(button,summary,input,.card-upgrades a) {min-height:36px}
  .card-toolbar .search-field,.card-toolbar .search-field input {min-height:40px}
- .card-slot-strip .chip {padding:5px 11px}
 }
 @media (max-width:1023px) {
  .card-toolbar-primary {flex-wrap:wrap;gap:.35rem}
@@ -131,8 +130,6 @@
  .card-quick-bar .card-quick-ranks button {flex:1}
  .card-toolbar-status .card-status-actions {flex-wrap:wrap;justify-content:flex-end}
  .card-toolbar-secondary {display:grid;justify-content:stretch;gap:.25rem}
- .card-slot-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
- .card-slot-strip .chip {padding-inline:.3rem;text-align:center}
  .card-toolbar-score {justify-content:space-between;gap:.35rem}
  .card-toolbar-score :is(select,.gs-class-choice) {padding-inline:.4rem}
  .card-toolbar-score .catalog-select svg {display:none}

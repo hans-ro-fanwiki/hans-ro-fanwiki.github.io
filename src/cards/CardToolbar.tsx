@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {Check,ChevronDown,Search,SlidersHorizontal,X} from 'lucide-react';
+import {Check,Search,SlidersHorizontal,X} from 'lucide-react';
+import {FilterSheet} from '../FilterSheet';
 import {ATTRIBUTE_GROUPS} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
@@ -65,8 +66,8 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    <button type="button" className="search-more card-fusion-entry" onClick={onFusion}>合成計算</button>
   </div>
   <div className="card-toolbar-secondary">
-   <div className="card-slot-strip" role="group" aria-label="鑲嵌部位">
-    {[['all','全部部位'],...Object.entries(CARD_SLOTS)].map(([slot,label])=><Chip key={slot} active={view.slot===slot} onClick={()=>onChange({slot})}>{label}</Chip>)}
+   <div className="segment card-slot-strip" role="group" aria-label="鑲嵌部位">
+    {[['all','全部'],...Object.entries(CARD_SLOTS)].map(([slot,label])=><button key={slot} type="button" className={view.slot===slot?'on':''} aria-pressed={view.slot===slot} onClick={()=>onChange({slot})}>{label}</button>)}
    </div>
    <div className="card-toolbar-score">
     <CatalogSelect label="週目" value={view.plus&&!locations&&!(gs&&view.allLaps)?'p'+view.plus:String(view.lap)} options={[...rules.labels.map((label,i)=>[String(i+1),label] as const),...(locations||gs&&view.allLaps?[]:[1,2,3,4,5].map(n=>['p'+n,'改⁵＋'+n+' 以下'] as const))]} onChange={value=>onChange(value.startsWith('p')?{plus:Number(value.slice(1)),lap:rules.max}:{lap:Number(value),plus:0})}/>
@@ -79,11 +80,11 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>
    <div className="card-status-actions">
     {gs&&<label className="card-quick-unique"><input type="checkbox" aria-label="同卡片僅顯示最高 GS 版本" checked={view.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/><span className="unique-long" aria-hidden="true">同卡片僅顯示最高 GS 版本</span><span className="unique-short" aria-hidden="true">同卡只留最高 GS</span></label>}
-    <button type="button" className={'search-more filter-trigger card-filter-trigger'+(applied.length?' has-active':'')} aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(!expanded)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{applied.length>0&&<span className="filter-count" aria-hidden="true">{applied.length}</span>}<ChevronDown size={15} aria-hidden="true"/></button>
+    <button type="button" id="card-filter-trigger" className={'search-more filter-trigger card-filter-trigger'+(applied.length?' has-active':'')} aria-haspopup="dialog" aria-expanded={expanded} aria-controls="card-advanced-filters" onClick={()=>setExpanded(true)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{applied.length>0&&<span className="filter-count" aria-hidden="true">{applied.length}</span>}</button>
    </div>
    {applied.length>0&&<ul className="applied-chips" aria-label="已套用篩選">{applied.map(({label,patch},index)=><li key={index}><button type="button" className="chip selected applied-chip" onClick={()=>onChange(patch)} aria-label={'移除篩選：'+label}>{label}<X size={14} aria-hidden="true"/></button></li>)}</ul>}
   </div>
-  <div className="filter-panel card-advanced-filters" id="card-advanced-filters" hidden={!expanded}>
+  <FilterSheet id="card-advanced-filters" triggerId="card-filter-trigger" open={expanded} count={count} onClose={()=>setExpanded(false)} onClear={onClear}>
    {ATTRIBUTE_GROUPS.map(group=><div key={group.label} className="filter-block"><div className="filter-label">{group.label}</div><div className="chips">{group.options.map(([attr,label])=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{label}</Chip>)}</div></div>)}
    <div className="filter-block"><div className="filter-label">卡片特殊效果</div><div className="chips">{Object.values(abilityTags).map(attr=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{attr}</Chip>)}</div></div>
    {!locations&&<>
@@ -110,7 +111,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
     <CatalogSelect label="團本卡難度" value={view.raidDifficulty} options={[['all','不限難度'],...RAID_DIFFICULTIES.map(d=>[String(d.id),d.name] as const)]} onChange={raidDifficulty=>onChange({raidDifficulty})}/>
     <div className="filter-block"><div className="filter-label">取得方式</div><div className="chips">{['all','monsterDrop','bossDrop','event','raid'].map(source=><Chip key={source} active={view.source===source} onClick={()=>onChange({source})}>{sources[source]??'全部'}</Chip>)}</div></div>
    </>}
-   <button className="search-more" type="button" onClick={()=>{onClear();setExpanded(false)}}>清除所有篩選</button>
-  </div>
+  </FilterSheet>
  </section>;
 }

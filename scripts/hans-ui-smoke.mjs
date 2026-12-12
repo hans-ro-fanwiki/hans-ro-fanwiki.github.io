@@ -73,6 +73,8 @@ try{
  checks.push({page:'items',items:initial});
  await page.getByRole('button',{name:'更多篩選',exact:true}).click();
  await page.getByRole('checkbox',{name:'顯示取得方式未確認的裝備'}).check();
+ await page.getByRole('dialog',{name:'篩選'}).getByRole('button',{name:/^顯示 [\d,]+ 筆$/}).click();
+ assert.equal(await page.getByRole('dialog',{name:'篩選'}).count(),0,'Filter sheet closes from its footer');
  assert.equal(Number((await page.locator('.heading-count').innerText()).trim()),allEquipmentCount);
  await page.getByRole('textbox',{name:'搜尋裝備、卡片或屬性'}).fill('天使之翼');
  await page.locator('.cards-list .result-card').filter({hasText:'天使之翼'}).first().click();
@@ -152,7 +154,7 @@ try{
  const slots=page.getByRole('group',{name:'鑲嵌部位'});
  await slots.getByRole('button',{name:'飾品'}).click();
  assert.equal(await readCardCount(),cards.filter(card=>card.equipSlot==='accessory').length,'Socket filter narrows cards');
- await slots.getByRole('button',{name:'全部部位',exact:true}).click();
+ await slots.getByRole('button',{name:'全部',exact:true}).click();
  await page.getByRole('button',{name:'篩選',exact:true}).click();
  assert.equal(await page.getByText('卡片效果').count(),0,'No duplicate card effect category');
  assert.ok(await page.getByText('攻擊與戰鬥').isVisible());
@@ -184,7 +186,9 @@ try{
  assert.equal(new URL(page.url()).searchParams.get('ch'),'2','Chapter selection has a shareable URL');
  await page.screenshot({path:path.join(folder,'hans-chapter2-list-390.png')});
  await page.locator('#stage-heading-c2_abyss').click();
- assert.match(await page.locator('#stage-c2_abyss > .stage-lap-note').first().innerText(),/二章 T6.*GS 2460/);
+ assert.equal(await page.locator('#stage-c2_abyss > .stage-notes').getAttribute('open'),null,'Stage notes start collapsed');
+ await page.locator('#stage-c2_abyss > .stage-notes > summary').click();
+ assert.match(await page.locator('#stage-c2_abyss .stage-notes .stage-lap-note').first().innerText(),/二章 T6.*GS 2460/);
  assert.equal(await page.locator('#stage-c2_abyss .loot-result').count(),abyssLootCount,'Chapter 2 shows verified equipment and card drops');
  assert.equal(await page.locator('#stage-c2_abyss .stage-monster-chips button').count(),abyssMonsterCount,'HANS Chapter 2 monster and boss pools are present');
  await page.locator('#stage-c2_abyss').getByRole('button',{name:'水晶龍 · '+intruderLabel(abyss.id),exact:true}).click();
@@ -206,7 +210,8 @@ try{
  assert.match(await page.locator('#stage-heading-c2_gef').innerText(),/二章 T7 · GS 2650/);
  assert.match(await page.locator('#stage-heading-prt_castle').innerText(),/此關不適用該週目/);
  await page.locator('#stage-heading-prontera').click();
- assert.match(await page.locator('#stage-prontera .stage-lap-note').innerText(),/第2週目/);
+ await page.locator('#stage-prontera > .stage-notes > summary').click();
+ assert.match(await page.locator('#stage-prontera .stage-notes .stage-lap-note').first().innerText(),/第2週目/);
  assert.ok((await page.locator('#stage-prontera').innerText()).includes('改卡片'),'Stage card variants follow selected lap');
  await page.reload({waitUntil:'networkidle'});
  await page.locator('.stage-secondary > summary').click();
