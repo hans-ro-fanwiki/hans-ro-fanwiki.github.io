@@ -72,8 +72,6 @@ import type {CardRow} from './cards/CardWorkbench';
 import {CatalogSelect,Chip,cardSlot,GsClassPicker,CARD_SLOTS} from './cards/controls';
 
 const ExperienceCalculator=lazy(()=>import('./ExperienceCalculator').then(module=>({default:module.ExperienceCalculator})));
-const FusionModes=lazy(()=>import('./RaidFusionPreview').then(module=>({default:module.FusionModes})));
-const FusionPlanner=lazy(()=>import('./FusionPlanner').then(module=>({default:module.FusionPlanner})));
 
 type View=CardQuickFilters&{sort:CardSort;minGs:string;allLaps:boolean;includePlus:boolean;page:Page;slot:string;job:string;tier:string;source:string;cardSources:readonly CardSource[];query:string;attr:string;mode:'list'|'stages'|'gs';stageType:StageType;stageChapter:StageChapter;lap:number;gsJob:string;showUnknown:boolean;detail:string|null;stage:string|null;raid:string|null;raidDifficulty:string;gearPreview:string;plus:number;tj:string;tb:string;t:string;skillJob:string;skillRank:number;skillId:string|null};
 type GameEntry=Equipment|Card;
@@ -85,9 +83,9 @@ function autoJobFor(page:Page,raid:string|null):string{
  return saved?.auto?saved.job:'all';
 }
 const SOURCES:Record<string,string>={monsterDrop:'怪物掉落',bossDrop:'Boss 掉落',story:'劇情',event:'活動',reward:'獎勵',starter:'初始裝備',raid:'團隊遠征副本'};
-const NAV_GROUP:Partial<Record<Page,Page>>={sets:'items',events:'stages',talents:'skills',balance:'skills',experience:'stages',fusion:'cards'};
-const SUB_TABS:Partial<Record<Page,[Page,string][]>>={items:[['items','裝備'],['sets','套裝']],stages:[['stages','關卡'],['experience','經驗計算機'],['events','活動與玩法']],skills:[['skills','技能'],['talents','天賦'],['balance','職業平衡']],cards:[['cards','卡片'],['fusion','合成計算']]};
-const LABELS:Record<Page,string>={items:'裝備',cards:'卡片',stages:'關卡',skills:'技能',talents:'天賦',balance:'職業平衡',sets:'裝備套裝',events:'活動與玩法',notes:'遊戲公告',experience:'經驗計算機',combat:'遊戲機制',fusion:'合成計算'};
+const NAV_GROUP:Partial<Record<Page,Page>>={sets:'items',events:'stages',talents:'skills',balance:'skills',experience:'stages'};
+const SUB_TABS:Partial<Record<Page,[Page,string][]>>={items:[['items','裝備'],['sets','套裝']],stages:[['stages','關卡'],['experience','經驗計算機'],['events','活動與玩法']],skills:[['skills','技能'],['talents','天賦'],['balance','職業平衡']]};
+const LABELS:Record<Page,string>={items:'裝備',cards:'卡片',stages:'關卡',skills:'技能',talents:'天賦',balance:'職業平衡',sets:'裝備套裝',events:'活動與玩法',notes:'遊戲公告',experience:'經驗計算機',combat:'遊戲機制'};
 // HANS-only. All artwork is loaded by reference from the HANS image host;
 // the public repository and Pages artifact never contain game image files.
 const PUBLIC_MODE=import.meta.env.VITE_PUBLIC_MODE==='1';
@@ -96,6 +94,8 @@ const raidDifficultyOptions:ReadonlyArray<readonly [string,string]>=[['all','不
 const EMPTY:View={...defaultCardQuick(),sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
 function readLocation(allowAutoJob=false):View{
  const q=new URLSearchParams(location.search);
+ // 合成計算頁已併入卡片頁（屬性排序與卡片詳情的合成表）；副本卡倍率連結改開副本卡列表。
+ if(q.get('page')==='fusion'){q.set('page','cards');if(location.hash==='#raid-fusion'){q.set('cv','none');q.set('rm','0');}}
  const page=q.get('page')||(q.has('t')?'talents':'items');
  const resolvedPage=(Object.prototype.hasOwnProperty.call(LABELS,page)?page:'items') as Page;
  const source=q.get('source')||'all';
@@ -229,7 +229,7 @@ const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
 const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield'];
 const pageHash=(page:Page)=>{
  const hash=location.hash;
- return (page==='cards'&&hash==='#card-sets')||(page==='fusion'&&hash==='#raid-fusion')||(page==='events'&&EVENT_ANCHORS.includes(hash))?hash:'';
+ return (page==='cards'&&hash==='#card-sets')||(page==='events'&&EVENT_ANCHORS.includes(hash))?hash:'';
 };
 
 function App(){
@@ -564,18 +564,17 @@ function App(){
   {categoryNav('bottom-nav-mobile')}
   <main className="container" id="wiki-main" tabIndex={-1}>
    <section className={cardPage?'content-section card-page':'content-section'}>
-    <div className="section-heading"><div className="section-title"><h1>{LABELS[state.page]}</h1>{!cardPage&&state.page!=='talents'&&state.page!=='skills'&&state.page!=='balance'&&state.page!=='sets'&&state.page!=='events'&&state.page!=='notes'&&state.page!=='experience'&&state.page!=='combat'&&state.page!=='fusion'&&!(state.page==='stages'&&state.query.trim())&&<span className="heading-count">
+    <div className="section-heading"><div className="section-title"><h1>{LABELS[state.page]}</h1>{!cardPage&&state.page!=='talents'&&state.page!=='skills'&&state.page!=='balance'&&state.page!=='sets'&&state.page!=='events'&&state.page!=='notes'&&state.page!=='experience'&&state.page!=='combat'&&!(state.page==='stages'&&state.query.trim())&&<span className="heading-count">
       {state.page==='items'?equip.length:showRaids?raids.length:catalog?.stages.filter(stage=>matchesStageType(stage,state.stageType)&&(state.stageChapter==='all'||String(stage.chapter)===state.stageChapter)).length||0}
      </span>}</div>{state.page==='items'&&<div className="section-actions"><a href="?page=combat#discovery" className="search-more calculator-entry combat-guide-section-link">尋寶率與掉落</a></div>}</div>
     {!cardPage&&(()=>{const group=NAV_GROUP[state.page]??state.page,tabs=SUB_TABS[group];return tabs&&<div className="segment sub-tabs" role="group" aria-label={LABELS[group]+'分頁'}>{tabs.map(([page,label])=><button type="button" key={page} className={state.page===page?'on':''} aria-pressed={state.page===page} onClick={()=>{if(page!==state.page)navigate({...EMPTY,page,job:autoJobFor(page,null),lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown},true)}}>{label}</button>)}</div>;})()}
-    {state.page==='combat'?<CombatGuide/>:state.page==='fusion'?(catalog?<Suspense fallback={<p role="status">讀取中…</p>}><FusionModes><FusionPlanner cards={catalog.cards} rules={catalog.lapRules} attr={state.attr} onAttr={attr=>navigate({attr},false,true)}/></FusionModes></Suspense>:<p role="status">讀取中…</p>):state.page==='sets'?<GearSetGuide standalone/>:state.page==='events'?<GameNotes standalone/>:state.page==='notes'?<GameAnnouncements/>:state.page==='experience'?<Suspense fallback={<p role="status">讀取中…</p>}><ExperienceCalculator onClose={()=>navigate({...EMPTY,page:'stages'},true)}/></Suspense>:state.page==='balance'?<BalanceHistory/>:state.page==='talents'?<TalentSimulator jobId={state.tj} token={state.tb} packed={state.t} onRoute={(tj,tb,t,replace=false)=>navigate({tj,tb,t,page:'talents'},false,replace)}/>:state.page==='skills'?<SkillsEncyclopedia jobId={state.skillJob} rank={state.skillRank} query={state.query} selectedId={state.skillId} onChange={(patch,replace=true)=>navigate(patch,false,replace)}/>:<>
+    {state.page==='combat'?<CombatGuide/>:state.page==='sets'?<GearSetGuide standalone/>:state.page==='events'?<GameNotes standalone/>:state.page==='notes'?<GameAnnouncements/>:state.page==='experience'?<Suspense fallback={<p role="status">讀取中…</p>}><ExperienceCalculator onClose={()=>navigate({...EMPTY,page:'stages'},true)}/></Suspense>:state.page==='balance'?<BalanceHistory/>:state.page==='talents'?<TalentSimulator jobId={state.tj} token={state.tb} packed={state.t} onRoute={(tj,tb,t,replace=false)=>navigate({tj,tb,t,page:'talents'},false,replace)}/>:state.page==='skills'?<SkillsEncyclopedia jobId={state.skillJob} rank={state.skillRank} query={state.query} selectedId={state.skillId} onChange={(patch,replace=true)=>navigate(patch,false,replace)}/>:<>
     {error&&<div className="empty-state">{error}</div>}
     {!catalog&&!error&&<div className="empty-state">讀取中…</div>}
     {catalog&&<>
      {cardPage?<>
       <CardToolbar view={state} rules={catalog.lapRules} count={cardCount} sources={SOURCES}
-       onChange={(patch,replace)=>navigate(patch,false,replace)} onClear={clearSearchFilters}
-       onFusion={()=>navigate({...EMPTY,page:'fusion',lap:state.lap,gsJob:state.gsJob},true)}/>
+       onChange={(patch,replace)=>navigate(patch,false,replace)} onClear={clearSearchFilters}/>
       <CardWorkbench listRef={listRef} detailRef={inspectorRef}
        detail={desktop&&(inspectedCard||inlineCard)&&<>{inlineCard&&<div className="card-inspector-actions">
         <FeedbackLink href={feedbackUrl(location.href,inspectedCard?.id)}>回報資料</FeedbackLink>

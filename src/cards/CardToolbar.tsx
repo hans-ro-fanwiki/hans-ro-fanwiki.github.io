@@ -38,9 +38,9 @@ type ToolbarState=CardQuickFilters&{
 };
 const MODES:ReadonlyArray<readonly [CardMode,string]>=[['gs','卡片列表'],['stages','依關卡看']];
 
-export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}:{
+export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
  view:ToolbarState;rules:LapRules;count:number;sources:Record<string,string>;
- onChange:(patch:Partial<ToolbarState>,replace?:boolean)=>void;onClear:()=>void;onFusion:()=>void;
+ onChange:(patch:Partial<ToolbarState>,replace?:boolean)=>void;onClear:()=>void;
 }){
  const [expanded,setExpanded]=useState(false);
  const locations=view.mode==='stages', gs=!locations;
@@ -67,7 +67,6 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear,onFusion}
    </div>
    <div className="segment card-view-tabs" role="group" aria-label="瀏覽方式">{MODES.map(([mode,label])=>
     <button type="button" key={mode} aria-pressed={view.mode===mode} className={view.mode===mode?'on':''} onClick={()=>onChange({mode,...(mode==='stages'?{}:{source:'all'})})}>{label}</button>)}</div>
-   <button type="button" className="search-more card-fusion-entry" onClick={onFusion}>合成計算</button>
   </div>
   <div className="card-toolbar-secondary">
    <div className="segment card-slot-strip" role="group" aria-label="鑲嵌部位">

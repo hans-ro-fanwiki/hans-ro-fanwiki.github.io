@@ -55,7 +55,7 @@ export function NewSystemsGuide() {
    <p className="combat-note">「・改⁵＋」卡只能合成得到，不能給卡片回收員回收；俄塞里斯卡片依 12/6 公告已可合成到 ・改⁵＋，數值見卡片頁。客戶端另有「每帳號每日合成上限」欄位，預設 0，實際由伺服器設定，上限數字未公開。<PendingBadge/> 卡片 GS 頁的「同時列出所有週目」可加列 ・改⁵＋1～＋5（試算）：用上述分級倍率套進同一套算法，一般卡與小王卡只列到 ＋3；已納入王卡特殊能力和閃避卡；「・副本」與難度專屬版本不套用這條改⁵路線。試算尚未與遊戲內「分數」逐張比對。</p>
   </details>
   <details className="combat-details"><summary>副本卡合成</summary>
-   <p>一般副本卡另有「副本 +N」合成路線。可選等級、材料、手續費以遊戲內為準（V0.27.0 的手續費倍率是否同樣套用在副本卡上，尚未核對）；不用一般卡改⁵的公式。<a href="?page=fusion#raid-fusion">看副本卡倍率預覽</a></p>
+   <p>一般副本卡另有「副本 +N」合成路線。可選等級、材料、手續費以遊戲內為準（V0.27.0 的手續費倍率是否同樣套用在副本卡上，尚未核對）；不用一般卡改⁵的公式。各級效果、GS 與難度升階試算在<a href="?page=cards&cv=none&rm=0">副本卡</a>的卡片詳情。</p>
   </details>
   <details className="combat-details"><summary>打孔（多一個卡孔）</summary>
    <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.slice(0, 6).join('／')} 枚；一般裝備最多 {twoHanded.cardSlots.other} 孔、單手武器最多 {twoHanded.cardSlots.oneHand} 孔。<strong>V0.27.0 起雙手武器最多 {twoHanded.cardSlots.twoHand} 孔</strong>（第 7、8 孔花 {holePrice.slice(6).join('／')} 枚遠征勳章）。雙手武器指雙手劍／槍／斧、弓、手槍、步槍、霰彈槍、手裏劍、拳刃、樂器與鞭子。打出來的孔是空的，用卡片鑲嵌。</p>

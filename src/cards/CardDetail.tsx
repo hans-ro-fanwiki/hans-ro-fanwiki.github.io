@@ -155,7 +155,6 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
  const rows=costs?Array.from({length:Math.max(levels.length,cardMaxPlus+1)},(_,index)=>index):levels;
  return <section className="card-upgrades">
   <h3 className="sheet-section">{raid?'副本合成':'合成'}</h3>
-  {raid&&<a href="?page=fusion#raid-fusion">副本倍率與難度升階試算</a>}
   {costs&&<label className="combat-field">單張改⁵價格（卡普拉點數）
    <input inputMode="numeric" placeholder="選填" value={price?String(price):''} onChange={event=>setPrice(card.id,event.target.value)}/>
   </label>}
@@ -176,6 +175,6 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
     })}</tbody>
    </table>
   </div>
-  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見合成計算頁）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
+  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見<a href="?page=combat#newsys">遊戲機制「卡片合成師」</a>）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
  </section>;
 }

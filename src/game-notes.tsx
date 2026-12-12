@@ -74,7 +74,7 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
     <li><strong>雙手武器</strong>：詞綴效果 ×{twoHanded.affixMultiplier}（主屬性、暴擊類、HP 類、技能詞綴都算）；最多 {twoHanded.cardSlots.twoHand} 孔（單手武器 {twoHanded.cardSlots.oneHand} 孔）；樂器、鞭子也算雙手武器，基本攻擊提高到與弓相同；戰力重新計算，不會比更新前低。<a href="?page=combat#newsys">看打孔價格</a></li>
     <li><strong>無限之塔</strong>：改成帳號共用（同帳號的角色共用進度）；塔代幣每局結算時發放；老玩家依更新前樓層補發代幣。</li>
     <li><strong>副本</strong>：人數下限依難度——普通 {v0270.raid.minPlayers.normal} 人、惡夢 {v0270.raid.minPlayers.nightmare} 人、地獄 {v0270.raid.minPlayers.hell} 人，入場費減半。</li>
-    <li><strong>卡片合成師</strong>：一般卡手續費降低（約為原價的 1/{Math.round(1/fusionRules.feeMul.normal)}，改⁵→+1 為 8 萬）。<a href="?page=fusion">看合成費用計算</a></li>
+    <li><strong>卡片合成師</strong>：一般卡手續費降低（約為原價的 1/{Math.round(1/fusionRules.feeMul.normal)}，改⁵→+1 為 8 萬）。<a href="?page=combat#newsys">看合成手續費</a></li>
     <li><strong>交易安全</strong>：交易視窗改顯示伺服器上的真實資料；雙方鎖定後任一方內容被改動，這次交易自動取消；交易時可以看對方的外觀。</li>
     <li><strong>修正</strong>：部分遠征副本取得的 T9／T10 裝備無法上架或交易（重新登入後生效）；轉蛋獎池的武器預覽位置、拍賣所時裝武器圖示顯示「?」、轉蛋機率顯示 0%；卡片回收「全部選取」、面對面交易無法放入轉蛋代幣；世界王時裝。</li>
    </ul>
