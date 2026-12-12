@@ -3,6 +3,9 @@ import {AdvancedThirdGuide} from './AdvancedThirdGuide';
 import {HeroModeGuide} from './HeroModeGuide';
 import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
 import v0260 from './data/hans-v0260.json';
+import v0270 from './data/hans-v0270.json';
+import twoHanded from './data/hans-two-handed.json';
+import fusionRules from './data/hans-card-fusion.json';
 import {PendingBadge} from './PendingBadge';
 
 export const gameSite='https://ro.hans-webgametw.com/';
@@ -57,11 +60,25 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    <p>廣場的轉蛋機，用「轉蛋代幣」抽獎。單抽 {v0260.gacha.single} 枚、十連抽 {v0260.gacha.ten.toLocaleString('en-US')} 枚，機率相同。</p>
    <ul>
     <li><strong>代幣來源</strong>：{v0260.gacha.tokenSources.join('、')}；全部合計每週最多 {v0260.gacha.tokenWeeklyCap.toLocaleString('en-US')} 枚。</li>
-    <li><strong>獎池</strong>：{v0260.gacha.pool.join('、')}。機率表和獎池一覽在轉蛋機裡。</li>
+    <li><strong>獎池</strong>：{v0260.gacha.pool.join('、')}；V0.27.0 起另有神話 T11、極稀有時裝與精煉礦石、防爆道具。機率表和獎池一覽在轉蛋機裡。</li>
     <li><strong>保底</strong>：累積 {v0260.gacha.pity} 點可以自選獎品。抽到 {v0260.gacha.announceFrom} 會全服公告。</li>
-    <li><strong>交易</strong>：代幣可以交易、拍賣、擺攤；拍賣、擺攤只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣。</li>
+    <li><strong>交易</strong>：代幣可以交易、拍賣、擺攤。V0.26.0 原本規定只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起用戶端文字已拿掉 24 小時說明（錯誤訊息改為「暫時不能上架或轉出」），詳細規則以遊戲內為準。<PendingBadge reason="announcement"/></li>
    </ul>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
+  </section>
+  <section aria-labelledby="v0270">
+   <h3 id="v0270">V0.27.0／V0.27.1 更新（12/12）</h3>
+   <ul>
+    <li><strong>轉蛋</strong>：新增最高等級「{v0270.gacha.mythic.name}」（{v0270.gacha.mythic.difficulty}，機率 {v0270.gacha.mythic.chancePercent}%，抽到全服公告，不能用保底選）；一般 T11 整件能力 ×{v0270.gacha.t11.itemMultiplier}（原為 ×{v0270.gacha.t11.previousItemMultiplier}）。新增極稀有時裝 {v0270.gacha.ultraRareCostumes.count} 件（{v0270.gacha.ultraRareCostumes.note}，抽到全服公告，不能用保底選）；精煉礦石與防爆道具也進獎池。{v0270.gacha.duplicateRule}。</li>
+    <li><strong>鐵匠的祝福</strong>：精煉 +{v0270.blacksmithBlessing.minRefine} 以上（精煉到 +9、+10）勾選使用，失敗時裝備不會損壞、精煉值不變；每次精煉消耗 {v0270.blacksmithBlessing.consumedPerRefine} 個，成功也消耗；可以交易、上拍賣所、擺攤，轉蛋可抽到。鑲的卡片照舊會先退回卡冊。</li>
+    <li><strong>雙手武器</strong>：詞綴效果 ×{twoHanded.affixMultiplier}（主屬性、暴擊類、HP 類、技能詞綴都算）；最多 {twoHanded.cardSlots.twoHand} 孔（單手武器 {twoHanded.cardSlots.oneHand} 孔）；樂器、鞭子也算雙手武器，基本攻擊提高到與弓相同；戰力重新計算，不會比更新前低。<a href="?page=combat#newsys">看打孔價格</a></li>
+    <li><strong>無限之塔</strong>：改成帳號共用（同帳號的角色共用進度）；塔代幣每局結算時發放；老玩家依更新前樓層補發代幣。</li>
+    <li><strong>副本</strong>：人數下限依難度——普通 {v0270.raid.minPlayers.normal} 人、惡夢 {v0270.raid.minPlayers.nightmare} 人、地獄 {v0270.raid.minPlayers.hell} 人，入場費減半。</li>
+    <li><strong>卡片合成師</strong>：一般卡手續費降低（約為原價的 1/{Math.round(1/fusionRules.feeMul.normal)}，改⁵→+1 為 8 萬）。<a href="?page=fusion">看合成費用計算</a></li>
+    <li><strong>交易安全</strong>：交易視窗改顯示伺服器上的真實資料；雙方鎖定後任一方內容被改動，這次交易自動取消；交易時可以看對方的外觀。</li>
+    <li><strong>修正</strong>：部分遠征副本取得的 T9／T10 裝備無法上架或交易（重新登入後生效）；轉蛋獎池的武器預覽位置、拍賣所時裝武器圖示顯示「?」、轉蛋機率顯示 0%；卡片回收「全部選取」、面對面交易無法放入轉蛋代幣；世界王時裝。</li>
+   </ul>
+   <p className="combat-note"><PendingBadge reason="announcement"/> 轉蛋各獎品機率（除公告的神話 0.01%）、神話 T11 詞綴 ×2.7 與整件 ×1.25（來自用戶端程式）、入場費減半後的金額、小王卡合成費倍率，都還沒在遊戲內核對。<a href="?page=notes">查看遊戲公告原文整理</a></p>
   </section>
   <section aria-labelledby="chapter-4">
    <h3 id="chapter-4">第四章・禁忌的實驗</h3>

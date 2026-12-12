@@ -22,7 +22,7 @@ export function TradingGuide(){
     <li>不能交易的時裝會反灰，點一下會說明原因，例如綁定帳號、從背包頭飾收進收藏、已經在拍賣所／攤位／交易視窗裡；買方已經擁有的時裝也不能再買。</li>
     <li>聊天新增「招募」頻道：團長在副本的團視窗按「📣 分享到招募」，其他人點貼文就能直接加入；團滿、出發或解散時貼文會自動變灰。</li>
     <li>聊天新增「交易」頻道：每則要附 1 件物品，每則 {v0260.tradeChannelCost.toLocaleString('en-US')} 卡普拉點數，別人點物品名就能看到詳細說明。</li>
-    <li>轉蛋代幣也能交易；拍賣、擺攤只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣。<a href="?page=events#gacha">轉蛋機說明</a></li>
+    <li>轉蛋代幣也能交易。V0.26.0 規定拍賣、擺攤只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起用戶端已拿掉 24 小時的說明，錯誤訊息改為「暫時不能上架或轉出」，實際規則以遊戲內為準。<a href="?page=events#gacha">轉蛋機說明</a></li>
    </ul>
    <p className="combat-note">來源：12/11 V{v0260.version} 官方公告；實際操作未逐項實測。</p>
   </details>
