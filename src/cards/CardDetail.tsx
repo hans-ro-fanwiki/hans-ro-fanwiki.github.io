@@ -4,7 +4,8 @@ import type {Card,LapRules} from '../types';
 import {cardEffects,cardId,cardMultiplier,cardName,cardPlusLimit,cardPlusMultiplier,gsRepresentativeJob,gsScalingForJob,GS_SCALING_LABELS,hpPenaltyOverflow,plusCardScore} from '../laps';
 import {cardGsContribution,rankCardsByGs} from '../card-ranking';
 import {baseCardId,highestCardVersions} from '../card-quick-filters';
-import {canFuse,formatFee,fusionTier,levelCost,plusMax,TIER_LABELS} from '../card-fusion';
+import {canFuse,feeMultiplier,feeMultiplierPending,formatFee,fusionTier,levelCost,plusMax,TIER_LABELS} from '../card-fusion';
+import {PendingBadge} from '../PendingBadge';
 import {cardSets,cardSetEffect} from '../card-abilities';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from '../raid-difficulties';
 import {RAID_GS_RULES} from '../card-gs-rules';
@@ -175,5 +176,6 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
     })}</tbody>
    </table>
   </div>
+  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見合成計算頁）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
  </section>;
 }

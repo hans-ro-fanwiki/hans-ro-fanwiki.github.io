@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
-import {FUSION_LEVELS,FUSION_RULES,FUSION_SOURCE,TIER_LABELS,bestRow,catchUpLevel,formatFee,formatValue,fusionCardName,fusionRow,fusionRows,fusionStats,levelCost,otherEffects,statLabel,topValue} from './card-fusion';
+import {PendingBadge} from './PendingBadge';
+import {FUSION_LEVELS,FUSION_RULES,FUSION_SOURCE,TIER_LABELS,bestRow,catchUpLevel,formatFee,formatValue,fusionCardName,fusionRow,fusionRows,fusionStats,levelCost,otherEffects,scaleFee,feeMultiplierPending,statLabel,topValue} from './card-fusion';
 import type {FusionRow,FusionTier} from './card-fusion';
 import {cardAbilityText} from './card-abilities';
 import {cardAbilityLevel} from './raid-difficulties';
@@ -127,10 +128,10 @@ export function FusionPlanner({cards,rules,attr,onAttr}:{cards:Card[];rules:LapR
     <details className="fx-rules">
       <summary>合成規則</summary>
       <table>
-        <thead><tr><th>階段</th><th>手續費（每合成 1 張）</th></tr></thead>
+        <thead><tr><th>階段</th><th>王卡／隱藏王（原價）</th><th>一般卡</th><th>小王卡{feeMultiplierPending('mini')&&<PendingBadge/>}</th></tr></thead>
         <tbody>
-          {FUSION_RULES.fees.map((fee,index)=><tr key={index}><td>{['原卡→改','改→改²','改²→改³','改³→改⁴','改⁴→改⁵'][index]}</td><td>{formatFee(fee)}</td></tr>)}
-          {FUSION_RULES.plus.fees.map((fee,index)=><tr key={'p'+index}><td>{index===0?'改⁵→+1':`+${index}→+${index+1}`}</td><td>{formatFee(fee)}</td></tr>)}
+          {FUSION_RULES.fees.map((fee,index)=><tr key={index}><td>{['原卡→改','改→改²','改²→改³','改³→改⁴','改⁴→改⁵'][index]}</td><td>{formatFee(fee)}</td><td>{formatFee(scaleFee(fee,'normal'))}</td><td>{formatFee(scaleFee(fee,'mini'))}</td></tr>)}
+          {FUSION_RULES.plus.fees.map((fee,index)=><tr key={'p'+index}><td>{index===0?'改⁵→+1':`+${index}→+${index+1}`}</td><td>{formatFee(fee)}</td><td>{formatFee(scaleFee(fee,'normal'))}</td><td>{formatFee(scaleFee(fee,'mini'))}</td></tr>)}
         </tbody>
       </table>
       <table>
@@ -140,9 +141,10 @@ export function FusionPlanner({cards,rules,attr,onAttr}:{cards:Card[];rules:LapR
         </tbody>
       </table>
       <p>每一級都用同一等級的卡合成，張數不分改¹～改⁵ 與 +N。</p>
+      <p>「手續費」欄是王卡、隱藏王卡的價格（原價）。V0.27.0 起卡片合成師對一般卡收較低的手續費（上表一般卡欄＝原價 ×0.1，改⁵→+1 為 8 萬，已與遊戲內顯示一致）。小王卡 ×0.2 只在用戶端程式的註解看到，公告沒寫，尚未在遊戲視窗核對；個別卡片若有伺服器另訂的分級例外，會與這裡不同。各卡的「手續費」「總成本」已依分級套用倍率。</p>
       <p><strong>2026-12-10 規則補充</strong>：卡崙卡片（4324）雖屬小王卡（每次 5 張、倍率走小王欄），但上限特例可合成至 <strong>・改⁵+5</strong>；節慶卡（聖誕節、元宵燈會與第四章冬至／新年）皆可正常合成與做到 ＋N。</p>
     </details>
-    <p className="fx-source">資料：{FUSION_SOURCE.version} 伺服器合成設定（{FUSION_SOURCE.fetchedAt}），之後可能調整。第四、五章分級、倍率與特殊能力已依 V0.25.0 客戶端更新，費用及合成資格沿用上次伺服器設定，尚待同版確認。</p>
+    <p className="fx-source">資料：{FUSION_SOURCE.version} 伺服器合成設定（{FUSION_SOURCE.fetchedAt}），之後可能調整。第四、五章分級、倍率與特殊能力已依 V0.25.0 客戶端更新，合成資格沿用上次伺服器設定，尚待同版確認；手續費倍率見「合成規則」。</p>
   <p className="pending-note"><strong>待驗證</strong>俄塞里斯卡片 改⁵＋N 的戰力（GS）算法，公告只給復活次數（每級多 2 次），沒有 GS 公式。玩家實測改⁵＋1 為 240 GS、＋2 為 330 GS（三系相同）；＋3 以上沒有實測，這裡不顯示。</p>
     <p className="fx-updated">最後更新 <time dateTime={updatedAt}>{updatedLabel}</time>（台灣時間）</p>
   </div>;

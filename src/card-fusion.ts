@@ -55,6 +55,23 @@ export function levelMultiplier(tier:FusionTier,level:number,cardId?:number):num
   return c4??(level<=0?fusion.multipliers.base:fusion.multipliers[tier][Math.min(level,fusion.plus.max)-1]);
 }
 
+/** 伺服器手續費倍率（一般 ×0.1；小王 ×0.2 待驗證）。沒有列的分級（隱藏王）或倍率不在 0～1 之間照原價。 */
+export function feeMultiplier(tier:FusionTier):number{
+  const multiplier=(fusion.feeMul as Record<string,unknown>)[tier];
+  return typeof multiplier==='number'&&multiplier>=0&&multiplier<=1?multiplier:1;
+}
+
+/** 同伺服器 feeOf：原價 × 倍率，四捨五入、至少 1；原價為 0 維持 0。 */
+export function scaleFee(fee:number,tier:FusionTier):number{
+  const multiplier=feeMultiplier(tier);
+  return fee>0&&multiplier!==1?Math.max(1,Math.round(fee*multiplier)):fee;
+}
+
+/** 這個分級的手續費倍率是否尚未經遊戲視窗核對。 */
+export function feeMultiplierPending(tier:FusionTier):boolean{
+  return (fusion.feeMul.pending as string[]).includes(tier)&&feeMultiplier(tier)!==1;
+}
+
 /** Cards of 改⁵ and fee points needed to reach one card at the given level; every step takes `need[tier]` cards. */
 export function levelCost(level:number,tier:FusionTier,cardId?:number):{cards:number;fee:number}{
   const need=fusion.need[tier];
@@ -62,7 +79,7 @@ export function levelCost(level:number,tier:FusionTier,cardId?:number):{cards:nu
   let fee=0;
   for(let step=1;step<=Math.min(level,plusMax(tier,cardId));step++){
     cards*=need;
-    fee=fee*need+fusion.plus.fees[step-1];
+    fee=fee*need+scaleFee(fusion.plus.fees[step-1],tier);
   }
   return {cards,fee};
 }
