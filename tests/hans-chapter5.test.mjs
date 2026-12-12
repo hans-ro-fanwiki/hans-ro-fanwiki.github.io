@@ -124,6 +124,6 @@ test('Chapter 5 17 cards, c5_* multipliers, 7 MVP abilities, Demon Body set, pet
  }
 
  // V0.25.0 announcement follows the V0.26.0 and V0.25.1 notices
- assert.equal(balance.releases[4].version,'0.25.0');
+ assert.equal(balance.releases.find(r=>r.version==='0.25.0')?.version,'0.25.0');
  assert.equal(catalog.official.chapter5.main.sha256,c5Source.main.sha256);
 });

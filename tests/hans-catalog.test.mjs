@@ -8,6 +8,7 @@ const chapter4=JSON.parse(readFileSync(new URL('../docs/HANS_CHAPTER4_SOURCE.jso
 const chapter5=JSON.parse(readFileSync(new URL('../docs/HANS_CHAPTER5_SOURCE.json',import.meta.url),'utf8'));
 const v20261210=JSON.parse(readFileSync(new URL('../docs/HANS_V20261210_SOURCE.json',import.meta.url),'utf8'));
 const v0260=JSON.parse(readFileSync(new URL('../docs/HANS_V0260_SOURCE.json',import.meta.url),'utf8'));
+const v0280=JSON.parse(readFileSync(new URL('../docs/HANS_V0280_SOURCE.json',import.meta.url),'utf8'));
 
 test('wiki cannot silently serve Coffee or any non-HANS catalog',()=>{
  assert.equal(catalog.server,'hans');
@@ -80,7 +81,8 @@ test('equipment drop refs derive only from HANS monster pools',()=>{
   const isChapter5=src.stageRefs.some(ref=>ref.stageId.startsWith('c5_'));
   const isV0260=src.stageRefs.some(ref=>ref.stageId.startsWith('c5f_'));
   const is20261210=item.id===1187||src.stageRefs.some(ref=>ref.stageId.startsWith('c4f_'));
-  if(src.sourceType==='monsterDrop')assert.equal(src.evidence?.hash,isV0260?v0260.soul.sha256:isChapter5?chapter5.soul.sha256:is20261210?v20261210.soul.sha256:src.stageRefs.some(ref=>ref.stageId.startsWith('c4_'))?chapter4.soul.sha256:moved?sourceAudit.dropFix.soul.sha256:audit.soul.sha256);
+  const isV0280=v0280.dropMonsters.includes(src.monsterId)&&src.evidence?.key?.startsWith('UA:');
+  if(src.sourceType==='monsterDrop')assert.equal(src.evidence?.hash,isV0280?v0280.soul.sha256:isV0260?v0260.soul.sha256:isChapter5?chapter5.soul.sha256:is20261210?v20261210.soul.sha256:src.stageRefs.some(ref=>ref.stageId.startsWith('c4_'))?chapter4.soul.sha256:moved?sourceAudit.dropFix.soul.sha256:audit.soul.sha256);
   for(const ref of src.stageRefs){
    const stage=stages.get(ref.stageId);
    assert.ok(stage,'orphan stage '+ref.stageId);

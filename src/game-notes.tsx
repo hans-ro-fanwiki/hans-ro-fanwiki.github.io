@@ -5,6 +5,7 @@ import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
 import v0260 from './data/hans-v0260.json';
 import v0270 from './data/hans-v0270.json';
 import twoHanded from './data/hans-two-handed.json';
+import shieldRules from './data/hans-shield-onehand.json';
 import fusionRules from './data/hans-card-fusion.json';
 import {PendingBadge} from './PendingBadge';
 
@@ -65,6 +66,19 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
     <li><strong>交易</strong>：代幣可以交易、拍賣、擺攤。V0.26.0 原本規定只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起用戶端文字已拿掉 24 小時說明（錯誤訊息改為「暫時不能上架或轉出」），詳細規則以遊戲內為準。<PendingBadge reason="announcement"/></li>
    </ul>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
+  </section>
+  <section aria-labelledby="v0280">
+   <h3 id="v0280">V0.28.0 更新（12/12）</h3>
+   <ul>
+    <li><strong>盾牌與單手武器</strong>：拿盾牌時，盾牌的詞綴（含技能詞綴）和卡片效果 ×{shieldRules.shield.cardMultiplier}；單手武器的卡片效果 ×{shieldRules.oneHandWithShield.cardMultiplier}（拿不拿盾牌都算）；單手武器不拿盾牌時，武器詞綴 ×{shieldRules.oneHandWithoutShield.affixMultiplier}。盾牌最多 {shieldRules.shieldCardSlots} 孔（第 5 孔 {shieldRules.shieldFifthHolePrice} 枚遠征勳章）。戰力重新計算，只升不降；用戶端程式另把盾牌與拿盾牌的單手武器戰力 ×{shieldRules.shield.gsMultiplier}。<PendingBadge/> <a href="?page=items&amp;slot=shield">查看盾牌</a></li>
+    <li><strong>掉落</strong>：公告寫「第四～六章的小怪，全部部位的裝備都會掉」（目前開放到第五章）。用戶端掉落表同時調整了第四章 4 關、第五章 4 關與第五章節慶 2 關的首領與小怪裝備掉落，維基已依新表更新。<a href="?page=stages&amp;ch=5">查看關卡掉落</a></li>
+    <li><strong>幸運商人</strong>：普隆德拉南邊大路、轉生師右邊。猜拳每天一場，押 1 萬～10 萬卡普拉點，贏了彩金翻倍，最多連勝 10 場（最高 1,024 倍），平手重猜，每局結束可驗證商人的出拳。樂透從 1～52 選 6 個號碼，一張 1,000 卡普拉點，每人每天最多 50 張，20:30 停售、21:00 開獎；彩池是當天銷售額的 90%，頭獎每天另有起始獎金 1,000 萬，沒開出就累積，獎金寄到信箱。參加資格：角色 Base Lv 30 以上、帳號建立滿 3 天，交易鎖定中不能參加。</li>
+    <li><strong>公會</strong>：會長、副會長可以設定置頂公告（最多 5 行、200 字）；團長可以把副本招募卡「分享到公會」，公會成員一鍵加入。</li>
+    <li><strong>英雄模式</strong>：每日獎勵保底傳說品質。</li>
+    <li><strong>遠征副本</strong>：這一場沒有造成傷害的人不能參加擲骰。</li>
+    <li><strong>排行</strong>：財富排行超過 1 億時顯示「1 億 up」。</li>
+    <li><strong>介面與交易</strong>：黑暗模式（設定 → 畫面 → 外觀）；聊天頻道開關（聊天列的 👁 按鈕，密語和系統公告不能關）；不能交易的物品直接標示原因。</li>
+   </ul>
   </section>
   <section aria-labelledby="v0270">
    <h3 id="v0270">V0.27.0／V0.27.1 更新（12/12）</h3>

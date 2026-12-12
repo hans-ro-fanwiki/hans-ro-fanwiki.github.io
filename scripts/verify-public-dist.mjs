@@ -14,6 +14,7 @@ const audited=JSON.parse(readFileSync('docs/HANS_SOURCE_AUDIT.json','utf8'));
 const chapter4=JSON.parse(readFileSync('docs/HANS_CHAPTER4_SOURCE.json','utf8'));
 const chapter5=JSON.parse(readFileSync('docs/HANS_CHAPTER5_SOURCE.json','utf8'));
 const v0260=JSON.parse(readFileSync('docs/HANS_V0260_SOURCE.json','utf8'));
+const v0280=JSON.parse(readFileSync('docs/HANS_V0280_SOURCE.json','utf8'));
 assert.equal(deployed.server,'hans','Refuse publishing any non-HANS catalog');
 assert.equal(deployed.official.baseUrl,audited.hans.baseUrl);
 for(const source of ['main','soul','manifest'])
@@ -49,7 +50,7 @@ assert.equal(skills.jobs.reduce((n,j)=>n+j.skills.length,0),246);
 const balance=JSON.parse(readFileSync(path.join(root,'data/balance.json'),'utf8'));
 assert.equal(balance.checkedAt,skills.reviewedAt,'Balance and skill verification dates differ');
 const latestBalance=balance.releases[0];
-assert.equal(latestBalance.version,'0.27.1');
+assert.equal(latestBalance.version,'0.28.0');
 assert.equal(balance.releases.find(r=>r.version==='0.22.1').families.flatMap(family=>family.jobs).filter(job=>job.expeditionBalance).length,25);
 assert.ok(skills.skills.every(s=>s.description),'Missing HANS Chinese skill descriptions');
 const skillById=new Map(skills.skills.map(s=>[s.id,s]));
@@ -76,7 +77,9 @@ for(const entry of [...deployed.items,...deployed.cards]){
    const cardFix=deployed.cards.includes(entry)&&audited.cardFix.cardIds.includes(entry.id)?[audited.cardFix.soul]:[];
   // 2026-12-12: Chapter 5 festival drops, festival cards and Hero cards cite the v0260 snapshot.
   const newFest=(deployed.cards.includes(entry)&&[...v0260.cardIds,...v0260.heroCardIds].includes(entry.id))||source.stageRefs?.some(ref=>ref.stageId.startsWith('c5f_'))||(deployed.items.includes(entry)&&v0260.itemIds.includes(entry.id))?[v0260.soul]:[];
-  const registered=[...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
+  // 2026-12-12 V0.28.0: Chapter 4/5 UA drops of the re-imported monsters cite the v0280 snapshot.
+  const v0280Drop=deployed.items.includes(entry)&&source.sourceType==='monsterDrop'&&v0280.dropMonsters.includes(source.monsterId)?[v0280.soul]:[];
+  const registered=[...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
   assert.ok(registered&&registered.sha256===source.evidence?.hash,'Unreviewed source evidence present');
   for(const ref of source.stageRefs||[])assert.ok(stages.has(ref.stageId),'Non-HANS stage referenced: '+ref.stageId);
  }

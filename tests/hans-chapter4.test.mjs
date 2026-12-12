@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../public/data/catalog.json' with {type:'json'};
+import v0280 from '../docs/HANS_V0280_SOURCE.json' with {type:'json'};
 import {cardAbilities} from '../src/card-combat-score.ts';
 import {cardAbilityText,cardSets} from '../src/card-abilities.ts';
 import {experienceData,defaultExperienceOptions,rankExperience} from '../src/experience.ts';
@@ -43,6 +44,7 @@ test('Chapter 4 card registrations and equipment drop relationships retain sourc
  for(const entry of [...cards,...catalog.items.filter(fromChapter4)]){
   assert.ok(entry.image);
   for(const source of entry.sources.filter(source=>source.stageRefs.some(ref=>stageIds.has(ref.stageId)))){
+   if(v0280.dropMonsters.includes(source.monsterId)&&source.evidence.key?.startsWith('UA:')){assert.equal(source.evidence.hash,v0280.soul.sha256);continue;}
    assert.equal(source.evidence.hash,entry.id===1187?'6460d329dfa7b5c3007ea62ae7b5618b138a8c734175a6a291cad3626cd2cf08':'ecb9f54664575e28940a0b7d8a9da7c8fb245eba7ff275a46d092d9ef058be24');
   }
  }

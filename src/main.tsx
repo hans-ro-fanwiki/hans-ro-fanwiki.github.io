@@ -27,7 +27,7 @@ import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {GS_CLASSES,equipmentBaseGs} from './equipment-gs';
 import {PendingBadge} from './PendingBadge';
-import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,difficultyAffixOptions,equipmentSearchEffects,gearRecord,isTwoHandedGear,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
+import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,difficultyAffixOptions,equipmentSearchEffects,gearRecord,isTwoHandedGear,isOneHandedGear,isShieldGear,shieldBonus,type OneHandGrip,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
 import type {DifficultyAffix} from './equipment-stats';
 import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
@@ -226,7 +226,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0280'];
 const pageHash=(page:Page)=>{
  const hash=location.hash;
  return (page==='cards'&&hash==='#card-sets')||(page==='events'&&EVENT_ANCHORS.includes(hash))?hash:'';
@@ -1071,16 +1071,18 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const [quality,setQuality]=useState(0);
  const [extraKey,setExtraKey]=useState('');
  const [manualExtra,setManualExtra]=useState('');
+ const [grip,setGrip]=useState<OneHandGrip>('shield');
  const option=previews.find(x=>gearVersionKey(x)===gearPreview)??first;
  const difficulty=option?.raid?raidGearDifficulty(option.difficulty):undefined;
- const extraChoices=difficultyAffixOptions(item,option);
+ const extraChoices=difficultyAffixOptions(item,option,grip);
  const extraChoice=extraChoices.find(x=>x.key===extraKey);
  const rawValue=extraChoice?.rawValue??(extraChoice?.key==='critDmg'&&Number(manualExtra)>0?Number(manualExtra)/100:undefined);
  const extra=extraChoice&&rawValue!==undefined?{stat:extraChoice.stat,value:rawValue}:undefined;
  const fixed=fixedEquipmentEffects(item,option);
  const base=option?equipmentBaseStats(item,option,quality):[];
- const affixes=equipmentAffixPools(item,option);
- const baseGs=option&&record&&!record.starter?equipmentBaseGs(item,option,quality,extra):null;
+ const affixes=equipmentAffixPools(item,option,grip);
+ const baseGs=option&&record&&!record.starter?equipmentBaseGs(item,option,quality,extra,grip):null;
+ const oneHand=isOneHandedGear(item),shield=isShieldGear(item),bonus=shieldBonus(item,grip);
  return <><DetailHero kind="item" entry={item} title={item.name+(option?.raid||option?.enhanced?gearVersionSuffix(option):'')} sub={(weaponLabel(item)||SLOTS[item.slot]||item.slot)+' · '+tier.text}/>
   {item.slot==='weapon'&&weaponLabel(item)==='短劍'&&/拳刃/.test(item.name)&&<p className="card-gs-note">此武器名稱為拳刃，但遊戲內歸類為短劍，所以篩選請選「短劍」，拳刃分類裡找不到。</p>}
   <section className="equipment-preview">
@@ -1088,6 +1090,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
    {options.length>0&&!record?.starter&&<div className="stage-controls equipment-preview-controls">
     <CatalogSelect label="裝備版本" value={option?gearVersionKey(option):''} options={previews.map(x=>[gearVersionKey(x),gearVersionLabel(x)])} onChange={key=>{onGearPreview(key);setExtraKey('');setManualExtra('')}}/>
     <CatalogSelect label="裝備品質" value={String(quality)} options={EQUIPMENT_QUALITIES.map((label,index)=>[String(index),label])} onChange={v=>setQuality(Number(v))}/>
+    {oneHand&&<CatalogSelect label="左手" value={grip} options={[['shield','拿盾牌'],['bare','空著（不拿盾牌也不拿武器）']]} onChange={v=>setGrip(v==='bare'?'bare':'shield')}/>}
    </div>}
    <p className="tier-note">HANS 裝備等級：按已核實的掉落來源及週目提供預覽。數值未計精煉、升星、卡片與刻印；固定效果與隨機詞綴分開。</p>
    <h3 className="sheet-section">基礎能力</h3>
@@ -1110,8 +1113,9 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
     <div className="card-gs-title"><h3>{extra?'基礎＋難度詞綴 GS':'基礎 GS'}（試算）</h3></div>
     <dl className="equipment-gs-list">{GS_CLASSES.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{baseGs.values[key]}</dd></div>)}</dl>
     <p className="card-gs-note">依 V0.21.0 客戶端公式換算：基礎 ATK／MATK／DEF、固定效果、所選難度詞綴與 Tier、品質加分。副本品級按 Tier+1 計固定分；整件難度倍率不重複乘固定分。不含其他隨機詞綴、精煉、升星、卡片與刻印。T8 近戰樣本曾與實物核對，高難度實物仍待驗證。{baseGs.partial&&'此裝備有未換算的特殊效果，實際分數可能略高。'}</p>
+    {bonus&&<p className="card-gs-note">{shield?'盾牌':grip==='bare'?'單手武器・左手空著':'單手武器・拿盾牌'}（V0.28.0）：{bonus.affixMultiplier!==1?`詞綴 ×${bonus.affixMultiplier}（技能詞綴也算；一般詞綴表與難度詞綴下拉選單已顯示加成後的數值，技能詞綴表仍是基礎值）、`:'詞綴不加成、'}鑲在上面的卡片效果 ×{bonus.cardMultiplier}{bonus.gsMultiplier!==1?`、戰力 ×${bonus.gsMultiplier}`:''}；戰力取更新前與更新後較大者，不會比更新前低。{shield?'雙手武器時盾牌不加成。':oneHand?'左手拿武器（雙刀）不算拿盾牌，也沒有這項加成。':''}係數取自用戶端程式，與遊戲面板尚未逐件核對。<PendingBadge/> 隨機詞綴與卡片未計。</p>}
     {isTwoHandedGear(item)&&<p className="card-gs-note">雙手武器（V0.27.0）：額外難度詞綴 ×2（詞綴表與下拉選單已顯示 ×2 後的數值）；樂器、鞭子的基本攻擊提高到與弓相同；戰力取「更新前 ×1.75」與「更新後 ×1.3」較大者，不會比更新前低。戰力係數取自用戶端程式，與遊戲面板尚未逐把核對。<PendingBadge/> 隨機詞綴與卡片未計，雙手武器的隨機詞綴也是 ×2。</p>}
-    <p className="card-gs-note"><a href="?page=combat#gs">{isTwoHandedGear(item)?'裝備有詞綴？用「裝備 GS 試算」輸入詞條（獨立試算器不含雙手武器加成，雙手武器請以上方試算為準）':'裝備有詞綴？用「裝備 GS 試算」輸入詞條，算出實際分數'}</a></p>
+    <p className="card-gs-note"><a href="?page=combat#gs">{isTwoHandedGear(item)||bonus?'裝備有詞綴？用「裝備 GS 試算」輸入詞條（獨立試算器不含雙手武器、盾牌與單手武器加成，請以上方試算為準）':'裝備有詞綴？用「裝備 GS 試算」輸入詞條，算出實際分數'}</a></p>
    </div>}
    {affixes&&<><h3 className="sheet-section">隨機／可洗鍊詞綴</h3>
     <AffixSlotOrder quality={quality}/>

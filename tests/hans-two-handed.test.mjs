@@ -38,8 +38,9 @@ test('two-handed weapon GS = max(round(legacy×1.75), round(next×1.3)); one-han
     for(const cls of CLASSES)assert.equal(final.values[cls],Math.max(Math.round(legacy.values[cls]*1.75),Math.round(next.values[cls]*1.3)),id+' '+cls);
     for(const cls of CLASSES)assert.ok(final.values[cls]>=Math.round(legacy.values[cls]*1.75),'never below pre-update power');
   }
+  // 單手武器不受雙手規則影響（V0.28.0 的盾牌／單手加成另見 hans-v0280.test.mjs；不拿盾牌且無詞綴時等於更新前）
   for(const id of [1104,1107]){
-    const final=equipmentBaseGs(item(id),opt,0),legacy=equipmentBaseGsWith(item(id),opt,0,undefined,true);
+    const final=equipmentBaseGs(item(id),opt,0,undefined,'bare'),legacy=equipmentBaseGsWith(item(id),opt,0,undefined,true);
     assert.deepEqual(final.values,legacy.values);
   }
   // 手算：小提琴 T5 近戰 GS 由更新前 ×1.75 與更新後 ×1.3 取大者

@@ -4,6 +4,7 @@ import {FUSION_SOURCE,feeMultiplierPending,formatFee,scaleFee} from './card-fusi
 import {RAID_FUSION_PREVIEW,RAID_FUSION_SOURCE,getRaidFusionPreview} from './raid-fusion-preview';
 import type {RaidFusionKind} from './raid-fusion-preview';
 import twoHanded from './data/hans-two-handed.json';
+import shieldRules from './data/hans-shield-onehand.json';
 
 // 卡片合成師：數字取自遊戲內公告 V0.18.2／V0.18.3／V0.18.7／V0.18.8 與伺服器合成設定 V0.18.8（2026-12-01）；打孔、個人副本取自客戶端與更新說明（V0.18.1）。公告沒寫的標待驗證。
 // 原價（王卡／隱藏王）；V0.27.0 起一般卡 ×0.1、小王卡 ×0.2（待驗證），倍率來自 hans-card-fusion.json 的 feeMul。
@@ -75,7 +76,7 @@ export function NewSystemsGuide() {
    <p className="combat-note">客戶端預設倍率，不是戰力分數。實際倍率、可合成等級、材料與費用以遊戲內為準；若個別卡片有特殊規則，遊戲數值可能不同。來源：<time dateTime={RAID_FUSION_SOURCE.verifiedAt}>{RAID_FUSION_SOURCE.verifiedAt}</time> 公開客戶端；<a href="https://ro.hans-webgametw.com/" target="_blank" rel="noreferrer">HANS 官網</a>。</p>
   </details>
   <details className="combat-details"><summary>打孔（多一個卡孔）</summary>
-   <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.slice(0, 6).join('／')} 枚；一般裝備最多 {twoHanded.cardSlots.other} 孔、單手武器最多 {twoHanded.cardSlots.oneHand} 孔。<strong>V0.27.0 起雙手武器最多 {twoHanded.cardSlots.twoHand} 孔</strong>（第 7、8 孔花 {holePrice.slice(6).join('／')} 枚遠征勳章）。雙手武器指雙手劍／槍／斧、弓、手槍、步槍、霰彈槍、手裏劍、拳刃、樂器與鞭子。打出來的孔是空的，用卡片鑲嵌。</p>
+   <p>在背包點裝備的詳細資料按「打孔」，用遠征勳章付費，一定成功。第 1～6 孔依序花 {holePrice.slice(0, 6).join('／')} 枚；一般裝備最多 {twoHanded.cardSlots.other} 孔、單手武器最多 {twoHanded.cardSlots.oneHand} 孔。<strong>V0.28.0 起盾牌最多 {shieldRules.shieldCardSlots} 孔</strong>（第 5 孔花 {shieldRules.shieldFifthHolePrice} 枚遠征勳章）。<strong>V0.27.0 起雙手武器最多 {twoHanded.cardSlots.twoHand} 孔</strong>（第 7、8 孔花 {holePrice.slice(6).join('／')} 枚遠征勳章）。雙手武器指雙手劍／槍／斧、弓、手槍、步槍、霰彈槍、手裏劍、拳刃、樂器與鞭子。打出來的孔是空的，用卡片鑲嵌。</p>
    <p>V0.18.7 起打孔不再綁定帳號，可以交易、拍賣、擺攤、存公會倉庫，孔和鑲著的卡跟著裝備走；精煉失敗裝備消失時，打的孔一起消失；初始裝備不能打孔。遊戲內更新說明與客戶端數字一致；遠征副本關閉時不能打孔。</p>
   </details>
   <details className="combat-details"><summary>個人副本「試煉洞窟」</summary>

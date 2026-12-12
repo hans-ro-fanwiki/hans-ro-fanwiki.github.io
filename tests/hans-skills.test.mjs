@@ -109,14 +109,10 @@ test('HANS balance releases distinguish announcements from verified snapshot del
  assert.deepEqual(changes(newest,'call_spirits').baseDamage,[16,54]);
  assert.equal(newest.changes.length,93);
  const hotfix=history.releases.find(r=>r.version==='0.15.2');
- assert.equal(history.releases[0].version,'0.27.1');
- assert.equal(history.releases[1].version,'0.27.0');
- assert.equal(history.releases[2].version,'0.26.0');
- assert.equal(history.releases[3].version,'0.25.1');
- assert.equal(history.releases[4].version,'0.25.0');
- assert.equal(history.releases[5].version,'0.24.0');
- assert.equal(history.releases[6].version,'0.23.1');
- assert.equal(history.releases[7].version,'0.22.1');
+ assert.deepEqual(history.releases.slice(0,6).map(r=>r.version),['0.28.0','0.27.1','0.27.0','0.26.0','0.25.1','0.25.0']);
+ assert.equal(history.releases[6].version,'0.24.0');
+ assert.equal(history.releases[7].version,'0.23.1');
+ assert.equal(history.releases[8].version,'0.22.1');
  assert.ok(history.releases.some(release=>release.version==='0.16.0'));
  assert.equal(hotfix.version,'0.15.2');
  assert.equal(hotfix.date,'2026-11-25');

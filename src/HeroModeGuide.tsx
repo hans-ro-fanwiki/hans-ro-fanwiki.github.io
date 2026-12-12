@@ -13,7 +13,7 @@ export function HeroModeGuide(){
    <li><strong>解鎖</strong>：「{hero.tiers[0].name}」需打倒該關第 {hero.unlockLap} 週目（・改⁵）MVP；「{hero.tiers[1].name}」「{hero.tiers[2].name}」需先通關同一關的前一級。帳號內任一角色達成即可。</li>
    <li><strong>組隊</strong>：2～4 人，每位隊員都要解鎖該級且戰力達標。難度滑桿固定。</li>
    <li><strong>復活</strong>：每人每場有次數上限，帶歐西里斯卡再多 {hero.osirisBonusRevives} 次（帶多張不疊加）。</li>
-   <li><strong>保底</strong>：每個帳號每天 1 件「T10・英雄」裝備（公告稱 T11 級），三級、四關共用，可交易，級別越高品質越好。當天拿過後，通關仍有一般掉落。</li>
+   <li><strong>保底</strong>：每個帳號每天 1 件「T10・英雄」裝備（公告稱 T11 級），三級、四關共用，可交易，級別越高品質越好。當天拿過後，通關仍有一般掉落。V0.28.0 起每日獎勵保底傳說品質（遊戲內關卡說明會多一行「每日獎勵保底傳說」）。</li>
    <li><strong>通關獎勵</strong>：同一級四關全通，取得該級時裝與稱號。伺服器開啟排行時，另有通關時間排行榜（單人／組隊）。</li>
   </ul>
 
@@ -62,7 +62,7 @@ export function HeroModeGuide(){
   </table>
   <ul>
    <li><strong>英雄限定招式</strong>：每關多一招，公告依序列出{v0260.heroChapter5.heroMoves.map(m=>'「'+m+'」').join('、')}。</li>
-   <li><strong>保底</strong>：每天保底一件「T10・英雄」裝備，帶「英雄詞綴」，而且算進<a href="?page=sets">沙之王朝套裝</a>。</li>
+   <li><strong>保底</strong>：每天保底一件「T10・英雄」裝備，帶「英雄詞綴」，而且算進<a href="?page=sets">沙之王朝套裝</a>。V0.28.0 起保底傳說品質。</li>
    <li><strong>通關獎勵</strong>：同一級四關全通送稱號和上表時裝，並有通關時間排行榜。</li>
   </ul>
   <p className="combat-note"><PendingBadge reason="announcement"/> 各關戰力門檻（公告只給最低值）、強度倍率、復活次數與英雄詞綴內容待用戶端核對。</p>
