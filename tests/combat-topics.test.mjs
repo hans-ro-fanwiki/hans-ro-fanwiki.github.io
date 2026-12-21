@@ -8,8 +8,8 @@ test('主要分類、主題順序與更多主題的搜尋連結',()=>{
   ['戰鬥',['timing','cast','formula','overflow','terms']],
   ['掉落與養成',['discovery','run-items','pets','abilities','reforge','refine','worldboss']],
  ]);
- assert.equal(moreTopics.length,10);
- assert.deepEqual(moreTopics.at(-1),['experience','經驗值計算']);
+ assert.equal(moreTopics.length,9);
+ assert.ok(!moreTopics.some(([id])=>id==='experience'));
  assert.ok(!mainTopics.some(([,topics])=>topics.some(([id])=>id==='experience')));
  for(const [id,label] of moreTopics){
   assert.equal(findLookupResults([],label,'route')[0]?.href,'?page=combat#'+id,label);
@@ -17,7 +17,8 @@ test('主要分類、主題順序與更多主題的搜尋連結',()=>{
 });
 
 test('舊網址導向經驗值計算、卡片 GS 與套裝',()=>{
- assert.equal(legacyDestination('experience',''),'?page=combat#experience');
+ assert.equal(legacyDestination('experience',''),null);
+ assert.equal(legacyDestination('combat','#experience'),'?page=experience');
  assert.equal(legacyDestination('combat','#gs'),'?page=cards&mode=gs');
  assert.equal(legacyDestination('combat','#sets'),'?page=sets');
  assert.equal(legacyDestination('combat','#merge'),null);

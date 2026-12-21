@@ -4,6 +4,10 @@
     "title": "地獄Ⅴ與智能傭兵",
     "items": [
       {
+        "text": "關卡分頁恢復經驗計算並精簡介面說明",
+        "href": "?page=experience"
+      },
+      {
         "text": "裝備詳情恢復精簡版基礎 GS 試算",
         "href": "?page=items"
       },
@@ -67,7 +71,7 @@
       },
       {
         "text": "經驗值計算回到「遊戲機制 → 更多主題」",
-        "href": "?page=combat#experience"
+        "href": "?page=experience"
       },
       {
         "text": "精煉與升星表標出每級數值倍率",

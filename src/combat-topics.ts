@@ -27,11 +27,10 @@ export const moreTopics = [
   ['newsys', '背包、傭兵與新系統'],
   ['cosmetics', '外觀與成就'],
   ['library', '圖書館速查'],
-  ['experience', '經驗值計算'],
 ] as const;
 
 export function legacyDestination(page: string | null, hash: string) {
-  if (page === 'experience') return '?page=combat#experience';
+  if (page === 'combat' && hash === '#experience') return '?page=experience';
   if (page === 'combat' && hash === '#gs') return '?page=cards&mode=gs';
   if (page === 'combat' && hash === '#sets') return '?page=sets';
   return null;
