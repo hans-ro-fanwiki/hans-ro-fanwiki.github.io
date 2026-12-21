@@ -138,7 +138,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  await page.goto(base+'?page=cards',{waitUntil:'networkidle'});
  const defaultCardCount=await readCardCount();
  assert.ok(defaultCardCount<cards.length,'Default list hides nightmare+ raid and Hero cards');
- await page.goto(base+'?page=cards&cv=all&rm=5&hc=1',{waitUntil:'networkidle'});
+ await page.goto(base+'?page=cards&cv=all&rm=6&hc=1',{waitUntil:'networkidle'});
  assert.equal(await readCardCount(),cards.length);
  await page.getByRole('textbox',{name:'搜尋卡片或屬性'}).fill('波利');
  const poringRow=page.locator('.card-result').filter({has:page.locator('.result-main > strong').filter({hasText:/^波利(?:・改²)?卡片$/})});

@@ -38,6 +38,8 @@ import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPi
 import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
+import {raidRollDifficulty} from './equipment-difficulty';
+import raidRules from './data/hans-raids.json';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
 import {FestivalNotes,GameNotes} from './game-notes';
@@ -639,10 +641,11 @@ function App(){
      {state.page==='items'&&(state.mode!=='stages'?<div className="cards-list">
        {equip.slice(0,visibleCount).map(entry=>{
         const versions='slot'in entry?listGearOptions(entry):[],chosen=versions[0],filteredVersion=state.raidDifficulty!=='all'||state.tier!=='all'||state.stageChapter!=='all';
-        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(versions.length===1?gearVersionSuffix(chosen):'・'+(raidGearDifficulty(chosen.difficulty)?.name??'普通副本')):state.stageChapter==='5'&&versions.length===1?'・五章T'+chosen.tier:state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
+        const raidTag=state.raidDifficulty==='6'?'地獄Ⅴ（沿用Ⅳ裝）':(raidGearDifficulty(chosen?.difficulty)?.name??'普通');
+        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(state.raidDifficulty==='6'?'・地獄Ⅴ（沿用Ⅳ裝）':versions.length===1?gearVersionSuffix(chosen):'・'+(raidGearDifficulty(chosen.difficulty)?.name??'普通副本')):state.stageChapter==='5'&&versions.length===1?'・五章T'+chosen.tier:state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
         return <LootResult key={entry.id} entry={entry} rules={catalog.lapRules} lap={state.lap}
          onOpen={openDetail} gearPreview={filteredVersion&&chosen?gearVersionKey(chosen):undefined} source={sourceLine(entry)}
-         tier={'slot'in entry?(filteredVersion&&versions.length?formatEquipmentTiers(versions)+(state.raidDifficulty!=='all'?'・'+(raidGearDifficulty(chosen?.difficulty)?.name??'普通'):''):equipmentTier(entry,stages).text):undefined}
+         tier={'slot'in entry?(filteredVersion&&versions.length?formatEquipmentTiers(versions)+(state.raidDifficulty!=='all'?'・'+raidTag:''):equipmentTier(entry,stages).text):undefined}
          nameSuffix={suffix}
          affixOptions={'slot'in entry?(state.raidDifficulty!=='all'?versions:versions.filter(v=>!v.raid)):undefined}
          effect={'slot'in entry?(state.raidDifficulty!=='all'&&chosen&&versions.length===1?[...equipmentBaseStats(entry,chosen),...fixedEquipmentEffects(entry,chosen).slice(0,entry.bonuses.length)].slice(0,3).join(' · '):matchedEffect(entry,state.query,state.attr)||undefined):undefined}/>;
@@ -730,7 +733,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
   onChange({slot:'all',...(value==='card'?{job:'all'}:{})});
  };
  const terms=view.query.trim().toLocaleLowerCase();
- const searchMentionsHard=/惡夢|地獄|Ⅱ|Ⅲ|Ⅳ/.test(view.query);
+ const searchMentionsHard=/惡夢|地獄|Ⅱ|Ⅲ|Ⅳ|Ⅴ/.test(view.query);
  const effectiveDiff=view.raidDifficulty==='every'?'all':view.raidDifficulty!=='all'?view.raidDifficulty:searchMentionsHard?'all':'0';
  const chooseDiff=(next:string)=>{
   if(next==='all')onChange({raidDifficulty:'every'});
@@ -752,7 +755,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
  const result=results.find(entry=>entry.raid.id===selected)||results[0];
  const {raid,baseGear,gear,lootCards}=result??{raid:raids[0],baseGear:[],gear:[],lootCards:[]};
  const activeDiffNum=effectiveDiff==='all'?0:Number(effectiveDiff);
- const gearOption:GearTierOption={tier:raid.tier,raid:true,...(activeDiffNum>0?{difficulty:activeDiffNum}:{})};
+ const gearOption:GearTierOption={tier:raid.tier,raid:true,...(activeDiffNum>0?{difficulty:Number(raidRollDifficulty(effectiveDiff))}:{})};
  const gearNarrowed=!!terms||view.slot!=='all'||view.job!=='all'||view.tier!=='all'||view.attr!=='all';
  const explicitGearFilter=!!terms||view.slot!=='all'||view.tier!=='all'||view.attr!=='all';
  const filtered=view.raidDifficulty!=='all'||gearNarrowed;
@@ -783,7 +786,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
    <span className="raid-gear-summary-hint">{gearOpen?'收合':'展開篩選'}<ChevronDown size={16} aria-hidden="true"/></span>
   </button>
   {gearOpen&&<div id={'raid-gear-'+raid.id} className="raid-gear-body">
-   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看其他五種裝備版本。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
+   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
    <div className="raid-gear-local-filters">
     {kind!=='item'&&<EquipmentJobPicker label="副本職業" value={view.job} compact onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
     <EquipmentSlotPills items={baseGear} value={selectedSlot} onChange={slot=>onChange({slot})} label="副本裝備部位快篩"/>
@@ -855,6 +858,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
      <p className="raid-detail-meta">首領 {raid.boss} · T{raid.tier} · GS {raid.gs.toLocaleString('zh-TW')} · 入場費 {raidFeeText(raid.entryFee.announced)} · <span className="raid-nowrap">{raid.minutes} 分</span></p>
      <TraitChips traits={raid.traits}/>
     </div>
+     {(activeDiffNum===6||effectiveDiff==='all')&&<p className="raid-detail-meta"><strong>地獄Ⅴ新增{raid.hell5Extra}</strong>。{raidRules.difficultyRules.hell5}</p>}
     {!raid.entryFee.verified&&<RaidEntryFee fee={raid.entryFee}/>}
     {kind==='item'?<>{gearSection}{cardsSection}</>:<>{cardsSection}{gearSection}</>}
     <div className="raid-secondary-group">
@@ -1051,7 +1055,7 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
   {raidSources.map((s,i)=><a key={(s.raidId??'')+'-'+i} className="raid-route" href={raidUrl(s.raidId!)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>
    {raids.find(raid=>raid.id===s.raidId)?.name??s.raidId}{Number.isInteger(s.sourceTier)?' · T'+s.sourceTier:''}<ChevronRight size={14}/>
   </a>)}
-  <p className="source-detail">擲骰池掉落（普通～地獄Ⅳ），首通與兌換不帶難度。</p>
+  <p className="source-detail">擲骰池掉落（普通～地獄Ⅴ，地獄Ⅴ沿用地獄Ⅳ裝備，王掉落每件有 5% 升為 T11・地獄Ⅴ），首通與兌換不帶難度。</p>
  </div>}
  </div>;
 }
@@ -1081,7 +1085,7 @@ function DifficultyAffixGuide({options}:{options:DifficultyAffix[]}){
    </section>)}
   </div>}
   <details className="combat-details difficulty-affix-reference">
-   <summary>地獄至地獄Ⅳ · T8～T10 數值對照</summary>
+   <summary>地獄至地獄Ⅴ · T8～T10 數值對照（地獄Ⅴ沿用地獄Ⅳ）</summary>
    <p>區間從副本 T8 到 T10。穿透率只適用於可出該詞綴的部位。</p>
    <div className="difficulty-affix-ranges">
     {HELL_AFFIX_RANGES.map(({name,stats})=><section className="difficulty-affix-group" key={name} aria-label={name+'數值範圍'}>
@@ -1101,7 +1105,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const hasChapter4=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER4_LOOT.stages.includes(r.stageId)));
  const hasChapter5=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&(CHAPTER5_LOOT.stages.includes(r.stageId)||isChapter5Festival(r.stageId))));
  const previews=[...options,...(hasChapter4?[CHAPTER4_ENHANCED_PREVIEW]:[]),...(hasChapter5?[CHAPTER5_ENHANCED_PREVIEW]:[])];
- const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||x.raid&&String(x.difficulty??0)===raidDifficulty));
+ const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||x.raid&&String(x.difficulty??0)===raidRollDifficulty(raidDifficulty)));
  const first=(tierFilter!=='all'||raidDifficulty!=='all'?matching[0]:undefined)??equipmentVersionOptions(item,stages,lap)[0]??options[0];
  const [quality,setQuality]=useState(4);
  const [grip,setGrip]=useState<OneHandGrip>('shield');
@@ -1127,10 +1131,10 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
    {fixed.length?<div className="bonus-list">{fixed.map((t,i)=><span key={i}>{t}</span>)}</div>:<p className="tier-note">{record?'無固定專屬詞條。':'尚未核實固定專屬詞條。'}</p>}
    {record?.fixed.length&& !option?<p className="tier-note">已確認詞條種類；數值依實際 Tier 而定。</p>:null}
    {option?.enhanced&&<p className="stage-lap-note">依有效 Tier 11、整件 ×1.08 估算，額外詞綴隨機。{option.enhancedChapter===4&&'第四章強化版實際取得待確認。'}</p>}
-   <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?option.difficulty??0:undefined}/>
+   <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?raidDifficulty==='6'&&option.difficulty===5?6:option.difficulty??0:undefined}/>
    {difficulty&&<section className="stage-lap-note difficulty-affix-preview" aria-label="額外難度詞綴">
     <h3>額外難度詞綴</h3>
-    <p className="difficulty-affix-version">{difficulty.name} · 整件 ×{difficulty.multiplier} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
+    <p className="difficulty-affix-version">{raidDifficulty==='6'&&option?.difficulty===5?'地獄Ⅴ（沿用地獄Ⅳ難度裝；王掉落每件 5% 升為 T11・地獄Ⅴ）':difficulty.name} · 整件 ×{difficulty.multiplier} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
     <p>隨機附帶 1 條（固定不可洗鍊），已套用難度倍率。</p>
     <DifficultyAffixGuide options={extraChoices}/>
    </section>}

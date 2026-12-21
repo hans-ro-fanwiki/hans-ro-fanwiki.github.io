@@ -75,7 +75,8 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    <h3 id="v02831">V0.28.28～V0.28.31 新規則與圖鑑（12/19～12/20）</h3>
    <ul>
     <li><a href="?page=cards&mode=sets">卡片套裝</a>與<a href="?page=items">第四、五章裝備</a>。變異的闇●劍士、電漿兩張卡只改名稱，效果不變。</li>
-    <li><a href="#hero-pressure">英雄壓力與大招</a>、<a href="?page=combat&merc=1#newsys">傭兵技能與配點</a>、<a href="?page=combat#reforge">洗鍊礦石</a>。</li>
+    <li><a href="#newsys">積分賽雕像與稱號</a>、<a href="#overflow">溢出加成顯示與傷害上限</a>。</li>
+    <li><a href="#hero-pressure">英雄壓力與大招</a>、<a href="?page=combat&merc=1#newsys">智能傭兵升級、插卡與外觀</a>、<a href="?page=combat#reforge">洗鍊礦石</a>。</li>
     <li><a href="?page=stages&raid=all&rules=1">團隊副本規則</a>、<a href="?page=combat&guild=1#newsys">公會戰與公會王</a>、<a href="?page=combat#trading">主城與回購</a>。</li>
    </ul>
   </section>
@@ -84,7 +85,7 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    <ul>
     <li><strong>V0.28.27 公開頻道</strong>　{rulesUpdate.chat}</li>
     <li><strong>V0.28.26 卡片掉落</strong>　{rulesUpdate.cards}</li>
-    <li><a href="?page=combat&merc=1#newsys">傭兵插卡</a>　{mercenary.cardPath}。</li>
+    <li><a href="?page=combat&merc=1#newsys">傭兵插卡</a>　{mercenary.cardPath}。防禦卡保護玩家，瘋●卡代價由玩家承擔。</li>
     <li><a href="?page=combat&guild=1#newsys">公會</a>　{guildUpgrades.lastOnline}。{guildUpgrades.cleanup}{guildUpgrades.flag}</li>
     <li><strong>V0.28.25 對戰隱身</strong>　{rulesUpdate.stealth}</li>
    </ul>

@@ -14,7 +14,7 @@ export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;
  const level=cardAbilityLevel(card.raidVariant?7:lap,card.raidDifficulty,plus,!!card.raidVariant);
  const effects=cardAbilityText(baseId,level)?.match(/[^。]+。?/g)??[];
  return <div className="card-gs-section">
-  <h3>特殊能力 · {levelLabel(level)}</h3>
+  <h3>特殊能力 · {card.raidDifficulty===6?'地獄Ⅴ（同地獄Ⅳ）':levelLabel(level)}</h3>
   <p><strong>觸發</strong> · {abilityTriggers[details.trigger]}</p>
   <ul className="combat-key-points">{effects.map(effect=><li key={effect}>{effect}</li>)}</ul>
   {baseId===4144&&<details className="combat-details" aria-label="俄塞里斯卡疊加規則">

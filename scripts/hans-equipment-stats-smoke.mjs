@@ -13,7 +13,7 @@ await withPreview({live,webKit:useWebKit},async (browser,base)=>{
   await row.waitFor();
   const filter=page.getByRole('combobox',{name:'裝備等級',exact:true});
   const drop=page.getByRole('combobox',{name:'掉落來源',exact:true});
-  assert.deepEqual(await menuOptions(drop),['all','ch:1','ch:2','ch:3','ch:4','ch:5','rd:0','rd:1','rd:2','rd:3','rd:4','rd:5']);
+  assert.deepEqual(await menuOptions(drop),['all','ch:1','ch:2','ch:3','ch:4','ch:5','rd:0','rd:1','rd:2','rd:3','rd:4','rd:5','rd:6']);
   await choose(drop,'ch:2');
   assert.equal(new URL(page.url()).searchParams.get('ch'),'2');
   assert.equal(await page.locator('.applied-row').count(),0);
@@ -62,7 +62,7 @@ await withPreview({live,webKit:useWebKit},async (browser,base)=>{
   assert.match(await attack.innerText(),/暴擊傷害[\s\S]*未公開/);
   assert.doesNotMatch(await attack.innerText(),/穿透|急速/);
   assert.match(await defense.innerText(),/25%[\s\S]*HP[\s\S]*\+117\.52/);
-  const comparison=affixes.getByText('地獄至地獄Ⅳ · T8～T10 數值對照',{exact:true});
+  const comparison=affixes.getByText('地獄至地獄Ⅴ · T8～T10 數值對照（地獄Ⅴ沿用地獄Ⅳ）',{exact:true});
   const hell4=affixes.getByRole('region',{name:'地獄Ⅳ數值範圍'});
   assert.equal(await hell4.isVisible(),false);
   await comparison.click();

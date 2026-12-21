@@ -72185,7 +72185,7 @@
       "equipSlot": "armor",
       "bonuses": [
         "護甲 +3",
-        "HP +60"
+        "急速 +6"
       ],
       "effects": [
         {
@@ -72193,8 +72193,8 @@
           "value": 3
         },
         {
-          "stat": "maxHp",
-          "value": 60
+          "stat": "haste",
+          "value": 0.06
         }
       ],
       "bossRank": "mini",
@@ -72241,7 +72241,7 @@
       "equipSlot": "weapon",
       "bonuses": [
         "傷害 +4%",
-        "最大 HP +3%"
+        "範圍 +5.5%"
       ],
       "effects": [
         {
@@ -72249,8 +72249,8 @@
           "value": 0.04
         },
         {
-          "stat": "maxHpPct",
-          "value": 0.03
+          "stat": "areaMult",
+          "value": 0.055
         }
       ],
       "bossRank": "normal",
@@ -72622,17 +72622,17 @@
       "monsterId": "remover",
       "equipSlot": "armor",
       "bonuses": [
-        "最大 HP +6%",
-        "HP 回復 +0.5 HP/s"
+        "急速 +4",
+        "穿透率 +10%"
       ],
       "effects": [
         {
-          "stat": "maxHpPct",
-          "value": 0.06
+          "stat": "haste",
+          "value": 0.04
         },
         {
-          "stat": "regen",
-          "value": 0.5
+          "stat": "pierceChance",
+          "value": 0.1
         }
       ],
       "bossRank": "normal",
@@ -74520,7 +74520,7 @@
       "equipSlot": "armor",
       "bonuses": [
         "傷害減免 +5%",
-        "最大 HP +3.5%"
+        "暴擊率 +4.2%"
       ],
       "effects": [
         {
@@ -74528,8 +74528,8 @@
           "value": 0.05
         },
         {
-          "stat": "maxHpPct",
-          "value": 0.035
+          "stat": "critChance",
+          "value": 0.042
         }
       ],
       "bossRank": "mini",
@@ -75082,13 +75082,13 @@
       "monsterId": "aliot",
       "equipSlot": "garment",
       "bonuses": [
-        "最大 HP +5%",
+        "閃避 +4%",
         "急速 +3"
       ],
       "effects": [
         {
-          "stat": "maxHpPct",
-          "value": 0.05
+          "stat": "flee",
+          "value": 0.04
         },
         {
           "stat": "haste",
@@ -77206,7 +77206,7 @@
       "bonuses": [
         "DEX +5",
         "傷害減免 +5%",
-        "最大 HP +3.5%"
+        "暴擊率 +4.5%"
       ],
       "effects": [
         {
@@ -77218,8 +77218,8 @@
           "value": 0.05
         },
         {
-          "stat": "maxHpPct",
-          "value": 0.035
+          "stat": "critChance",
+          "value": 0.045
         }
       ],
       "bossRank": "mini",
@@ -77424,7 +77424,7 @@
       "equipSlot": "armor",
       "bonuses": [
         "護甲 +4",
-        "HP +88"
+        "急速 +8.8"
       ],
       "effects": [
         {
@@ -77432,8 +77432,8 @@
           "value": 4
         },
         {
-          "stat": "maxHp",
-          "value": 88
+          "stat": "haste",
+          "value": 0.088
         }
       ],
       "bossRank": "mini",
@@ -77525,17 +77525,17 @@
       "monsterId": "herox_aliot_guardian",
       "equipSlot": "garment",
       "bonuses": [
-        "急速 +7",
-        "最大 HP +6%"
+        "閃避 +5%",
+        "急速 +7"
       ],
       "effects": [
         {
-          "stat": "haste",
-          "value": 0.07
+          "stat": "flee",
+          "value": 0.05
         },
         {
-          "stat": "maxHpPct",
-          "value": 0.06
+          "stat": "haste",
+          "value": 0.07
         }
       ],
       "bossRank": "mini",
@@ -78947,13 +78947,13 @@
       "monsterId": "aliot_guardian",
       "equipSlot": "garment",
       "bonuses": [
-        "最大 HP +7%",
+        "閃避 +5.5%",
         "傷害 +3%"
       ],
       "effects": [
         {
-          "stat": "maxHpPct",
-          "value": 0.07
+          "stat": "flee",
+          "value": 0.055
         },
         {
           "stat": "damageMult",
@@ -79732,7 +79732,7 @@
       "equipSlot": "shoes",
       "bonuses": [
         "移動速度 +5%",
-        "HP +60"
+        "閃避 +7%"
       ],
       "effects": [
         {
@@ -79740,8 +79740,8 @@
           "value": 0.05
         },
         {
-          "stat": "maxHp",
-          "value": 60
+          "stat": "flee",
+          "value": 0.07
         }
       ],
       "bossRank": "normal",
@@ -79843,17 +79843,17 @@
       "monsterId": "c5_verit",
       "equipSlot": "shoes",
       "bonuses": [
-        "HP +60",
-        "傷害 +4%"
+        "移動速度 +8%",
+        "傷害 +6%"
       ],
       "effects": [
         {
-          "stat": "maxHp",
-          "value": 60
+          "stat": "speedMult",
+          "value": 0.08
         },
         {
           "stat": "damageMult",
-          "value": 0.04
+          "value": 0.06
         }
       ],
       "bossRank": "normal",
