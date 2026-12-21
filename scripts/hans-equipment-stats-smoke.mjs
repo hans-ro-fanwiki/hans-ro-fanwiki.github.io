@@ -69,8 +69,14 @@ await withPreview({live,webKit:useWebKit},async (browser,base)=>{
   assert.match(await hell4.innerText(),/\+24～\+28[\s\S]*\+23\.39%～\+28\.59%[\s\S]*\+117\.52～\+142\.38/);
   assert.ok(await affixes.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Affix preview must fit the detail sheet');
   await comparison.click();
-  assert.equal(await dialog.locator('.equipment-gs,.difficulty-affix-calculator').count(),0);
-  assert.match(await dialog.innerText(),/固定專屬效果[\s\S]*取得方式[\s\S]*額外難度詞綴[\s\S]*隨機／可洗鍊詞綴/);
+  const gs=dialog.locator('.equipment-gs');
+  assert.equal(await gs.locator('.card-gs-title h3').innerText(),'基礎 GS（試算）');
+  assert.deepEqual(await gs.locator('.equipment-gs-list dt').allInnerTexts(),['近戰物理','遠距物理','魔法']);
+  const values=await gs.locator('.equipment-gs-list dd').allInnerTexts();
+  assert.equal(values.length,3);
+  for(const value of values)assert.match(value,/^\d+$/);
+  assert.equal(await dialog.locator('.difficulty-affix-calculator').count(),0);
+  assert.match(await dialog.innerText(),/固定專屬效果[\s\S]*基礎 GS（試算）[\s\S]*取得方式[\s\S]*額外難度詞綴[\s\S]*隨機／可洗鍊詞綴/);
   for(let d=1;d<=5;d++){
    await choose(version,'raid:8:'+d);
    assert.equal(new URL(page.url()).searchParams.get('gv'),'raid:8:'+d);

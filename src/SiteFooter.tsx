@@ -1,6 +1,7 @@
 import {useEffect,useRef} from 'react';
 import {ChevronDown,Coffee,ExternalLink} from 'lucide-react';
 import './site-footer.css';
+import {trackUsage} from './usage-tracker';
 import updates from './data/wiki-updates.json';
 
 const updatedAt=import.meta.env.VITE_WIKI_UPDATED_AT as string;
@@ -67,7 +68,7 @@ export function SiteTopLinks({feedbackHref}:{feedbackHref:string}){
   <div className="site-top-links-inner">
    <WikiUpdates/>
    <a href={feedbackHref} target="_blank" rel="noopener noreferrer">問題回報／功能許願</a>
-   {SUPPORT_URL&&<a className="site-support-link" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer"><Coffee size={13} aria-hidden="true"/>贊助維基</a>}
+   {SUPPORT_URL&&<a className="site-support-link" href={SUPPORT_URL} onClick={()=>trackUsage(['link:support'])} target="_blank" rel="noopener noreferrer"><Coffee size={13} aria-hidden="true"/>贊助維基</a>}
    <a href={HANS_URL} target="_blank" rel="noopener noreferrer">HANS 漢斯服 <ExternalLink size={13} aria-hidden="true"/></a>
   </div>
  </nav>;
@@ -89,7 +90,7 @@ export function SiteFooter({publicMode}:{publicMode:boolean}){
     </div>
    </details>
    <nav className="site-footer-links" aria-label="相關資訊">
-    {SUPPORT_URL&&<a className="site-support-footer-link" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer"><Coffee size={13} aria-hidden="true"/>贊助維基 <ExternalLink size={13} aria-hidden="true"/></a>}
+    {SUPPORT_URL&&<a className="site-support-footer-link" href={SUPPORT_URL} onClick={()=>trackUsage(['link:support'])} target="_blank" rel="noopener noreferrer"><Coffee size={13} aria-hidden="true"/>贊助維基 <ExternalLink size={13} aria-hidden="true"/></a>}
     <a href={REPORT_URL} target="_blank" rel="noopener noreferrer">內容疑慮／下架聯絡 <ExternalLink size={13} aria-hidden="true"/></a>
     <a href="https://github.com/hans-ro-fanwiki/hans-ro-fanwiki.github.io" target="_blank" rel="noopener noreferrer">資料站原始碼 <ExternalLink size={13} aria-hidden="true"/></a>
    </nav>

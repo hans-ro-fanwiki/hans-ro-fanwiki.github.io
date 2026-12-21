@@ -30,6 +30,10 @@
 .lap-meta{font-size:12px;margin-top:8px;color:#71877d}
 .stage-lap-note{margin:0 0 13px;padding:10px 12px;background:#e9f5ee;border:1px solid #d1e7d7;border-radius:10px;font-size:12px;line-height:1.55;color:#356b52}
 .card-gs-section{border:1px solid #dce9e2;border-radius:13px;background:#f5f8f6;padding:14px;margin-top:18px;display:grid;gap:11px}
+.equipment-gs{gap:8px}
+.equipment-gs-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;text-align:center;font-size:13px}
+.equipment-gs-list>div+div{border-left:1px solid var(--wiki-border,#dce9e2)}
+.equipment-gs-list dd{margin:3px 0 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .card-gs-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .card-gs-title h3{font-size:15px;margin:0}
 .card-gs-title strong{font-size:20px;color:#27654f;font-variant-numeric:tabular-nums}

@@ -4,6 +4,10 @@
     "title": "地獄Ⅴ與智能傭兵",
     "items": [
       {
+        "text": "裝備詳情恢復精簡版基礎 GS 試算",
+        "href": "?page=items"
+      },
+      {
         "text": "更新卡片屬性、戰力與特效聯動說明",
         "href": "?page=cards"
       },

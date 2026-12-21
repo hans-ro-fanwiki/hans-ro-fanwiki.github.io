@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import features from '../src/data/usage-features.json' with {type:'json'};
+import {mainTopics,moreTopics} from '../src/combat-topics.ts';
 import {usageEvents} from '../src/usage-events.ts';
 import {referrerClass} from '../src/usage-referrer.ts';
 import worker,{record,stats,summarize} from '../workers/usage/src/index.js';
 
-const base={page:'items',slot:'all',job:'all',tier:'all',source:'all',query:'',attr:'all',mode:'list',stageType:'all',detail:null,stage:null,skillId:null,t:''};
+const base={page:'items',slot:'all',job:'all',tier:'all',source:'all',query:'',attr:'all',mode:'list',stageType:'all',detail:null,stage:null,raid:null,skillId:null,t:''};
 const keys=new Set(features.map(f=>f.key));
 const bit=k=>1<<features.findIndex(f=>f.key===k);
 
@@ -30,10 +31,14 @@ test('usage events: first view, navigation, detail, search and filters map to kn
  for(const ev of all)assert.doesNotMatch(ev,/\d{2,}/,'no ids in keys');
 });
 
-test('feature catalog: unique keys, labels and groups, every wiki page present, fits a 30-bit mask',()=>{
+test('feature catalog: unique keys, labels and groups, every wiki page present, fits two 30-bit masks',()=>{
  assert.equal(keys.size,features.length);
- assert.ok(features.length<=30,'bitmask must stay below 2^30');
- for(const f of features){assert.match(f.key,/^[a-z]+:[A-Za-z]+$/);assert.ok(f.label&&f.group);}
+ assert.ok(features.length<=60);
+ const topics=[...mainTopics.flatMap(([,items])=>items),...moreTopics];
+ assert.equal(topics.length,22);
+ assert.deepEqual(features.slice(30,52).map(f=>f.key),topics.map(([id])=>'combat:'+id));
+ assert.deepEqual(features.slice(52,56).map(f=>f.key),['mode:sets','equip:preview','raid:open','link:support']);
+ for(const f of features){assert.match(f.key,/^[a-z]+:[A-Za-z-]+$/);assert.ok(f.label&&f.group);}
  const labels=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8').match(/const LABELS:Record<Page,string>=\{([^}]*)\}/)[1];
  const pages=[...labels.matchAll(/(\w+):'/g)].map(m=>m[1]);
  assert.equal(pages.length,10);
@@ -53,9 +58,24 @@ test('referrer class is coarse and never keeps a URL',()=>{
  assert.equal(referrerClass('not a url','hans-ro-fanwiki.github.io'),'other');
 });
 
-function fakeDb(){
+test('card sets and raids count direct entries and transitions only',()=>{
+ const sets={...base,page:'cards',mode:'sets'};
+ assert.deepEqual(usageEvents(null,sets),['page:cards','mode:sets']);
+ assert.deepEqual(usageEvents({...sets,mode:'gs'},sets),['mode:sets']);
+ assert.deepEqual(usageEvents(base,sets),['page:cards','mode:sets']);
+ assert.deepEqual(usageEvents(sets,sets),[]);
+ assert.deepEqual(usageEvents(base,{...base,mode:'sets'}),[]);
+ const raid={...base,page:'stages',raid:'one'};
+ assert.deepEqual(usageEvents(null,raid),['page:stages','raid:open']);
+ assert.deepEqual(usageEvents(raid,{...raid,raid:'two'}),['raid:open']);
+ assert.deepEqual(usageEvents(raid,raid),[]);
+ assert.deepEqual(usageEvents(raid,{...raid,raid:null}),[]);
+});
+
+const usageSql=file=>readFileSync(new URL('../workers/usage/'+file,import.meta.url),'utf8');
+function fakeDb(schema=usageSql('schema.sql')){
  const db=new DatabaseSync(':memory:');
- db.exec(readFileSync(new URL('../workers/usage/schema.sql',import.meta.url),'utf8'));
+ db.exec(schema);
  const stmt=(sql,args=[])=>({bind:(...a)=>stmt(sql,a),first:async()=>db.prepare(sql).get(...args)??null,all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>db.prepare(sql).run(...args)});
  return {raw:db,prepare:sql=>stmt(sql),batch:async list=>{db.exec('BEGIN');try{for(const s of list)await s.run();db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}return [];}};
 }
@@ -87,6 +107,36 @@ test('repeat beacons write nothing; a new feature costs one update and merges wi
  const [row]=rowsOf(env);
  assert.equal(row.f,bit('page:items')|bit('search:items'));
  assert.deepEqual({dv:row.dv,rf:row.rf,en:row.en},{dv:'d',rf:'direct',en:'items'});
+});
+
+test('f2 inserts, merges alone or with f in one write, and ignores repeats and invalid masks',async()=>{
+ const env={DB:fakeDb(),HASH_SALT:'s'},s=sid(1);
+ await record(env,{s,f:1,f2:1},T);
+ assert.equal(rowsOf(env)[0].f2,1);
+ const before=changes(env);
+ await record(env,{s,f2:2},T);
+ assert.equal(changes(env),before+1);
+ await record(env,{s,f:2**29,f2:2**25},T);
+ await record(env,{s,f:1,f2:3},T);
+ await record(env,{s,f:1},T);
+ for(const f2 of [-1,1.5,2**26,2**30,2**40,'4',true,null])await record(env,{s,f:2**30,f2},T);
+ assert.equal(changes(env),before+2);
+ const [row]=rowsOf(env);
+ assert.equal(row.f,1+2**29);
+ assert.equal(row.f2,3+2**25);
+ assert.deepEqual(summarize([row,{f:1}]).fu,{'page:items':2,'page:fusion':1,'combat:timing':1,'combat:cast':1,'link:support':1});
+});
+
+test('0003 keeps old visits and defaults f2 to zero for old rows and inserts',async()=>{
+ const db=fakeDb('CREATE TABLE budget(day TEXT NOT NULL,h TEXT NOT NULL,n INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,h));');
+ db.raw.exec(usageSql('migrations/0002_visit_details.sql'));
+ db.raw.exec("INSERT INTO budget(day,h,n,f) VALUES('2026-12-02','old',1,1)");
+ db.raw.exec(usageSql('migrations/0003_usage_subfeatures.sql'));
+ db.raw.exec("INSERT INTO budget(day,h,n,f) VALUES('2026-12-02','other',1,2)");
+ const env={DB:db,HASH_SALT:'s'};
+ assert.deepEqual(rowsOf(env).map(r=>[r.f,r.f2]),[[1,0],[2,0]]);
+ await record(env,{s:sid(1),f2:1},T);
+ assert.deepEqual((await stats(env,7,T)).daily.at(-1).fu,{'page:items':1,'page:cards':1,'combat:timing':1});
 });
 
 test('collector rejects malformed ids and sanitizes every other field',async()=>{
@@ -123,11 +173,13 @@ test('summarize buckets hours, devices, referrers, entry pages and features; unk
 test('stats: finished days are summarised once and stored, today is always live, empty days are skipped',async()=>{
  const env={DB:fakeDb(),HASH_SALT:'s'};
  const D1=T-86400e3,D2=T;
- for(let i=1;i<=3;i++)await record(env,{s:sid(i),d:'m',r:'google',e:'items',f:bit('page:items')},D1);
- await record(env,{s:sid(9),d:'d',r:'direct',e:'fusion',f:bit('page:fusion')},D2);
+ for(let i=1;i<=3;i++)await record(env,{s:sid(i),d:'m',r:'google',e:'items',f:bit('page:items'),f2:1},D1);
+ await record(env,{s:sid(9),d:'d',r:'direct',e:'fusion',f:bit('page:fusion'),f2:2**25},D2);
  const first=await stats(env,7,D2);
  assert.deepEqual(first.daily.map(x=>[x.day,x.v]),[['2026-12-01',3],['2026-12-02',1]]);
  assert.equal(first.daily[0].fu['page:items'],3);
+ assert.equal(first.daily[0].fu['combat:timing'],3);
+ assert.deepEqual(first.daily[1].fu,{'page:fusion':1,'link:support':1});
  assert.equal(first.today,'2026-12-02');
  assert.equal(Number(env.DB.raw.prepare('SELECT COUNT(*) c FROM daily').get().c),1,'only the finished day is stored');
  const before=changes(env);

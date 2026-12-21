@@ -4,6 +4,7 @@ import {CosmeticsGuide,LibraryTablesGuide,RefineGuide,WorldBossGuide} from './Li
 import {ReforgeAffixGuide} from './SkillAffixGuide';
 import {OverflowDamageGuide} from './OverflowDamageGuide';
 import {mainTopics,moreTopics} from './combat-topics';
+import {trackUsage} from './usage-tracker';
 import {lazy, Suspense, useEffect, useId, useRef, useState} from 'react';
 import compatibility from './combat-compatibility.json';
 import './combat.css';
@@ -153,6 +154,7 @@ function readCombatSection(): CombatSection {
 
 export function CombatGuide() {
   const [active, setActive] = useState<CombatSection>(readCombatSection);
+  useEffect(()=>{trackUsage(['combat:'+active]);},[active]);
   const catalogRef=useRef<HTMLDetailsElement>(null);
   const quick=['timing','discovery','run-items'] as const;
   const currentLabel=combatSections.find(([id])=>id===active)?.[1];

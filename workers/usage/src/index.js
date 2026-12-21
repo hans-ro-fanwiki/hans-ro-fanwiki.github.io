@@ -1,13 +1,14 @@
 // Anonymous visit collector. One row per (Taipei day, salted session hash) in `budget`:
-//   hour of first visit, device class, referrer class, entry page, and a bitmask of the features the visit used.
-// Cost per visit: 2 D1 row writes for the insert (+1 each time the visit uses a feature it had not used yet, at most 30).
+//   hour of first visit, device class, referrer class, entry page, and two bitmasks of the features the visit used.
+// Cost per visit: 2 D1 row writes for the insert (+1 each time the visit uses a feature it had not used yet, at most 60).
 // A repeat beacon with nothing new is answered from one indexed read and writes nothing.
 // Stats are read from `daily` (one summary row per finished day, written once) plus today's rows computed live.
-// Feature bit i = features[i] in src/data/usage-features.json (append only, at most 30 entries).
+// Bit i of f and f2 maps to features[i] and features[30+i] respectively in src/data/usage-features.json (append only, at most 60 entries).
 import features from '../../../src/data/usage-features.json' with {type:'json'};
 
 const KEYS=features.map(f=>f.key);
-const MASK_LIMIT=2**KEYS.length;
+const MASK1_LIMIT=2**Math.min(KEYS.length,30);
+const MASK2_LIMIT=2**Math.max(0,KEYS.length-30);
 const DEVICES=new Set(['m','d']);
 const REFERRERS=new Set(['direct','self','discord','google','bing','facebook','line','youtube','baha','ptt','telegram','instagram','x','reddit','github','other']);
 const PAGE=/^[a-z]{2,16}$/;
@@ -24,24 +25,24 @@ function cors(env,req){
  const ok=allowed.includes(origin);
  return {ok,headers:{...(ok?{'access-control-allow-origin':origin,'vary':'origin'}:{}),'access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'content-type','access-control-max-age':'86400'}};
 }
-const cleanMask=v=>Number.isInteger(v)&&v>0&&v<MASK_LIMIT?v:0;
+const cleanMask=(v,limit)=>Number.isInteger(v)&&v>0&&v<limit?v:0;
 
 export async function record(env,body,now=Date.now()){
  if(!body||typeof body.s!=='string'||!/^[0-9a-f]{16,40}$/.test(body.s))return {status:400,counted:0};
  const day=taipeiDay(now);
  // Session hash is salted per day with a server secret, so it cannot be linked across days or back to a browser.
  const h=await sha((env.HASH_SALT||'dev-salt')+'|'+day+'|'+body.s);
- const f=cleanMask(body.f);
- const row=await env.DB.prepare('SELECT f FROM budget WHERE day=? AND h=?').bind(day,h).first();
+ const f=cleanMask(body.f,MASK1_LIMIT),f2=cleanMask(body.f2,MASK2_LIMIT);
+ const row=await env.DB.prepare('SELECT f, f2 FROM budget WHERE day=? AND h=?').bind(day,h).first();
  if(row){
-  const had=Number(row.f)||0;
-  if(f&&(f|had)!==had)await env.DB.prepare('UPDATE budget SET f=f|? WHERE day=? AND h=?').bind(f,day,h).run();
+  const had=Number(row.f)||0,had2=Number(row.f2)||0;
+  if((f|had)!==had||(f2|had2)!==had2)await env.DB.prepare('UPDATE budget SET f=f|?, f2=f2|? WHERE day=? AND h=?').bind(f,f2,day,h).run();
   return {status:204,counted:0};
  }
  const dv=DEVICES.has(body.d)?body.d:'';
  const rf=REFERRERS.has(body.r)?body.r:'';
  const en=typeof body.e==='string'&&PAGE.test(body.e)?body.e:'';
- await env.DB.prepare('INSERT OR IGNORE INTO budget(day,h,n,hr,dv,rf,en,f) VALUES(?,?,1,?,?,?,?,?)').bind(day,h,taipeiHour(now),dv,rf,en,f).run();
+ await env.DB.prepare('INSERT OR IGNORE INTO budget(day,h,n,hr,dv,rf,en,f,f2) VALUES(?,?,1,?,?,?,?,?,?)').bind(day,h,taipeiHour(now),dv,rf,en,f,f2).run();
  return {status:204,counted:1};
 }
 
@@ -52,13 +53,14 @@ export function summarize(rows){
   const hr=Number(r.hr);
   if(hr>=0&&hr<24)s.hr[hr]++;else s.hu++;
   bump(s.dv,r.dv||'?');bump(s.rf,r.rf||'?');bump(s.en,r.en||'?');
-  const f=Number(r.f)||0;
-  if(f)for(let i=0;i<KEYS.length;i++)if(f&(1<<i))bump(s.fu,KEYS[i]);
+  const f=Number(r.f)||0,f2=Number(r.f2)||0;
+  if(f)for(let i=0;i<30;i++)if(f&(1<<i))bump(s.fu,KEYS[i]);
+  if(f2)for(let i=30;i<KEYS.length;i++)if(f2&(1<<(i-30)))bump(s.fu,KEYS[i]);
  }
  return s;
 }
 async function daySummary(env,day){
- const rows=(await env.DB.prepare('SELECT hr,dv,rf,en,f FROM budget WHERE day=?').bind(day).all()).results||[];
+ const rows=(await env.DB.prepare('SELECT hr,dv,rf,en,f,f2 FROM budget WHERE day=?').bind(day).all()).results||[];
  if(!rows.length)return summarize([]);
  return summarize(rows);
 }
