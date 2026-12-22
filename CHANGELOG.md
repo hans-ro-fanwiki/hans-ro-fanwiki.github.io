@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-22
+
+- 同步 HANS V0.28.41～V0.28.42 繁中公告與來源雜湊（mechanicsLatest 升至 0.28.42，0.28.40 移入 previous 鏈）。
+  - main-BNOcv2PN.hz3fa67be8.js  f3c81a3b31a8193f0798c2e49b846de422976b50be5fb7efd363bd53613b85b6
+  - soul_linker-DllBVIRO.hz3e3256ea.js  c0dc5eba05f903df637ee44435261de34d6a1d12e7c16eda3c62584af0a3920d
+  - manifest.json  22ac636682196ffc6688231657c82e705f95e65a7032db364df1f71b36187fd0
+- 卡片特殊能力表（101 張）依 main 數值表全量比對，34 張有差異者同步 22 階數值：第四、五章卡片副本欄（改造 index 6）與難度／副本＋N 欄（index 12～21），以及英雄卡 4969～4979 的改 0～改 5；卡片戰力表 MX／MV2 同步 34 張卡的副本欄，RF／MC／CHM 不變。MVP 卡片說明依同版 soul_linker 的 RO_CMB 表更新。
+- 關卡資料新增 `bossSchedule`（33 關），由 soul_linker 關卡設定（yW）的 bosses 與 intruder 靜態解析，並補齊原缺的 `runLengthSeconds`；關卡展開後依出現時間列出 Boss，同秒出現者各自標示。
+- 承傷說明區分團隊副本一般預警王招（上限 95%、無敵可擋；世界樹的詛咒不套用王招倍率；冥界之鐘為致死判定、顯示 999）、光環扣血（每秒比例扣血、無無敵判斷與倍率上限）與世界王預警技（最大 HP 60%、無敵可擋），一般關卡與副本雜兵仍適用承傷公式；團隊副本規則補上承傷與 V0.28.41 傷害顯示說明。
+- 傭兵說明補上 V0.28.41 起使用主人部分護甲，比例由伺服器設定（merc.cfg.armorShare）。
+- 驗證方式為 npm run typecheck、npm test、VITE_PUBLIC_MODE=1 npm run build、node scripts/verify-public-dist.mjs。
+
 ## 2026-12-21
 
 - [關卡分頁恢復經驗計算並精簡介面說明](?page=experience)。

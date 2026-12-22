@@ -42,7 +42,7 @@ export function NewSystemsGuide() {
  return <div className="combat-guide">
   <h2>傭兵、掛網場與帳號養成</h2>
   <h3>積分賽雕像與稱號</h3>{latest.ranked.map(line=><p key={line}>{line}</p>)}
-  <details className="combat-details" {...linked('merc')}><summary>傭兵系統與養成（V0.28.40）</summary>
+  <details className="combat-details" {...linked('merc')}><summary>傭兵系統與養成（V0.28.41）</summary>
    <p>到廣場找「{merc.npc}」雇用，可隨你進入{merc.modes.join('、')}。客戶端預設雇用 {ratio.format(merc.defaultHireCost)}、更換 {ratio.format(merc.defaultSwapCost)} 卡普拉點數，實際費用以遊戲內伺服器設定為準。</p>
    <ul className="combat-key-points">
     <li><strong>等級與經驗</strong>　最高 Lv {growth.levelCap}。跟隊遠征取得經驗，不分走角色經驗。每日上限於台灣時間 {growth.resetHour} 點重置，額度以遊戲內為準。改版時原傭兵從 Lv 1 開始，保留四格裝備，仍不會受傷。</li>

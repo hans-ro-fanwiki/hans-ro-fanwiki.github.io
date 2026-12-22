@@ -173,6 +173,11 @@ function LapPicker({rules,lap,setLap}:{rules:LapRules;lap:number;setLap:(lap:num
   <div className="chips">{rules.labels.map((label,index)=><Chip key={index} active={lap===index+1} onClick={()=>setLap(index+1)}>{label}</Chip>)}</div>
  </div>;
 }
+/** In-run time as MM:SS (e.g. 150 → 02:30). */
+function clockText(seconds:number):string{
+ const s=Math.max(0,Math.round(seconds));
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
 function safeImageUrl(x:ImageEvidence|null|undefined):string|null{
  if(!x || !/^(items|cards)\/[a-zA-Z0-9_-]+(?:_art)?\.png$/.test(x.officialPath))return null;
  return ASSET_ROOT+x.officialPath;
@@ -974,12 +979,22 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      <FestivalNotes id={stage.id}/>
      </details>
      <div className="stage-encounters">
-      {([['一般怪物',stage.normalMonsterIds],['Boss',stage.bossMonsterIds]] as const).map(([label,ids])=><div className="stage-encounter-group" key={label}>
-       <strong>{label}（{ids.length}）</strong>
-       <div className="stage-monster-chips">{ids.map(id=><button key={id} type="button" onClick={()=>openDetail('monster',id)}>
-        {monsterMap.get(id)?.name||id}{stage.intruderBossId===id?' · '+intruderLabel(stage.id):''}
+      <div className="stage-encounter-group">
+       <strong>一般怪物（{stage.normalMonsterIds.length}）</strong>
+       <div className="stage-monster-chips">{stage.normalMonsterIds.map(id=><button key={id} type="button" onClick={()=>openDetail('monster',id)}>
+        {monsterMap.get(id)?.name||id}
        </button>)}</div>
-      </div>)}
+      </div>
+      <div className="stage-encounter-group">
+       <strong>Boss（{stage.bossSchedule?.length||stage.bossMonsterIds.length}）{stage.runLengthSeconds!==undefined&&<small className="stage-run-length"> · 局內 {clockText(stage.runLengthSeconds)}</small>}</strong>
+       {stage.bossSchedule?.length
+        ?<div className="stage-monster-chips stage-boss-schedule">{stage.bossSchedule.map((boss,idx)=><button key={boss.id+'-'+boss.seconds+'-'+idx} type="button" onClick={()=>openDetail('monster',boss.id)}>
+          <span className="stage-boss-time">{clockText(boss.seconds)}</span>{' '}{monsterMap.get(boss.id)?.name||boss.id}{boss.intruder?' · 闖入':''}
+         </button>)}</div>
+        :<div className="stage-monster-chips">{stage.bossMonsterIds.map(id=><button key={id} type="button" onClick={()=>openDetail('monster',id)}>
+          {monsterMap.get(id)?.name||id}{stage.intruderBossId===id?' · '+intruderLabel(stage.id):''}
+         </button>)}</div>}
+      </div>
      </div>
      <div className="search-filter-row">
       {([['all','全部'],['item','裝備'],['card','卡片']] as const).map(([value,label])=><Chip key={value} active={kind===value} onClick={()=>setKind(value)}>{label}</Chip>)}

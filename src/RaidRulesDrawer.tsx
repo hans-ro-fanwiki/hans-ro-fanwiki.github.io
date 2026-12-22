@@ -23,6 +23,8 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
    <p><strong>擲骰結算</strong>　每件物品列出全員選擇與點數，包含放棄者，並標出得主。打倒首領且擲骰結束後，{R.roll.autoSeconds} 秒自動結算。<a href="?page=combat#reforge">地獄Ⅲ～Ⅴ洗鍊礦石</a></p>
    <p>補師（服事、祭司、大主教）有 ×1.3 加成。</p>
    <p>一般怪裝備拾取上限為 {V0221.gearPickupCap.raid} 件 × 隊伍人數，首領裝備與卡片另計。{V0221.raidDamageHint}</p>
+   <p><strong>承傷</strong>　一般預警王招依最大 HP 比例乘上傷害倍率直接扣血（上限 95%；「世界樹的詛咒」不套用王招倍率；「冥界之鐘」為致死判定，顯示 999），不吃護甲、減傷、DEF、閃避與護盾，只有無敵擋得住。光環每秒依最大 HP 比例直接扣血，且無上述無敵判斷、倍率與 95% 上限。BOSS 本體接觸傷害為 0；副本雜兵仍適用護甲與減傷。<a href="?page=combat#defense">承傷與減傷說明</a></p>
+   <p><strong>傷害顯示（V0.28.41）</strong>　結算畫面與排名上的個人傷害改依實際扣血量顯示；只改變顯示方式，不影響實際傷害。</p>
    <p><strong>入場費（V0.18.0）</strong>　{raidFeeNote.announcement}各副本費用見副本列表。<strong>V0.27.0 公告入場費減半</strong>：{rulesData.v0270.entryFeeNote}<PendingBadge/></p>
    <p><strong>地獄與惡夢（V0.19.1）</strong>　已開放：通關普通後可挑戰惡夢，之後每通關一級解鎖下一級。每個副本、每個難度都有隊長戰力門檻（7,050 起，越難越高），以開團畫面為準。</p>
    <details className="raid-rules-sub">

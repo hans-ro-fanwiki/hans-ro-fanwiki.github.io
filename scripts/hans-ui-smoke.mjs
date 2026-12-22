@@ -9,7 +9,7 @@ import {catalogCardVariants} from '../src/card-ranking.ts';
 import {attributeMatches,queryMatches} from '../src/search.ts';
 import {matchesStageType} from '../src/stage-type.ts';
 import {stageChapterGroups,stageChapterLabels} from '../src/stage-chapter.ts';
-import {intruderLabel} from '../src/stage-intruder.ts';
+import {INTRUDER_AT} from '../src/stage-intruder.ts';
 import {careerRoutes,routeForJob} from '../src/skills.ts';
 
 const readJson=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'));
@@ -32,7 +32,9 @@ const countStages=type=>catalog.stages.filter(stage=>matchesStageType(stage,type
 const abyss=catalog.stages.find(stage=>stage.id==='c2_abyss');
 const abyssLootCount=[...confirmedItems,...catalog.cards].flatMap(entry=>entry.sources.filter(source=>
  source.sourceType==='monsterDrop'&&source.verificationState==='official'&&source.stageRefs.some(ref=>ref.stageId===abyss.id))).length;
-const abyssMonsterCount=abyss.normalMonsterIds.length+abyss.bossMonsterIds.length;
+const abyssMonsterCount=abyss.normalMonsterIds.length+abyss.bossSchedule.length;
+// Boss chips read "MM:SS name · 闖入"; the intruder time must match the scheduled spawn.
+const abyssIntruderClock=(seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'))(INTRUDER_AT[abyss.id]);
 const skills=readJson('../public/data/skills.json');
 const firstJobs=skills.jobs.filter(job=>job.rank===1);
 const skillRoutes=careerRoutes(skills.jobs);
@@ -195,7 +197,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  assert.match(await page.locator('#stage-c2_abyss .stage-notes .stage-lap-note').first().innerText(),/二章 T6.*GS 2460/);
  assert.equal(await page.locator('#stage-c2_abyss .loot-result').count(),abyssLootCount,'Chapter 2 shows verified equipment and card drops');
  assert.equal(await page.locator('#stage-c2_abyss .stage-monster-chips button').count(),abyssMonsterCount,'HANS Chapter 2 monster and boss pools are present');
- await page.locator('#stage-c2_abyss').getByRole('button',{name:'水晶龍 · '+intruderLabel(abyss.id),exact:true}).click();
+ await page.locator('#stage-c2_abyss').getByRole('button',{name:abyssIntruderClock+' 水晶龍 · 闖入',exact:true}).click();
  assert.match(await page.getByRole('dialog').innerText(),/水晶龍/);
  await page.getByRole('dialog').getByRole('button',{name:'返回',exact:true}).click();
  await page.locator('.stage-secondary:not([open]) > summary').click();
@@ -246,6 +248,10 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  await stageTypes.getByRole('button',{name:'全部',exact:true}).click();
  await page.getByRole('button',{name:'全部展開'}).click();
  assert.equal(await page.locator('.stage-body').count(),stageCount);
+ await page.setViewportSize({width:320,height:844});
+ const expandedDims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+ assert.ok(expandedDims.scroll<=expandedDims.width+2,'Expanded stages overflow 320px: '+JSON.stringify(expandedDims));
+ await page.setViewportSize({width:390,height:844});
  await page.goto(base+'?page=stages&open=1',{waitUntil:'networkidle'});
  assert.equal(await page.locator('.stage-heading').count(),countStages('normal'),'Legacy stage open filter is supported');
  await page.goto(base+'?page=stages',{waitUntil:'networkidle'});

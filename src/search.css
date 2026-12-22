@@ -61,6 +61,9 @@
 .stage-monster-chips button{min-height:36px;text-align:left;padding:7px 10px;background:#fff;border:1px solid #dce9e2;border-radius:8px;color:#365f4d;font-size:12px;line-height:1.4}
 .stage-monster-chips button:hover{border-color:#63ab8d}
 .stage-monster-chips button:focus-visible{outline:2px solid #70bf9c;outline-offset:1px}
+.stage-run-length{font-weight:400;color:#6b8478}
+.stage-boss-schedule button{max-width:100%;overflow-wrap:anywhere}
+.stage-boss-time{display:inline-block;margin-right:2px;font-variant-numeric:tabular-nums;font-weight:600;color:#5f8a76}
 .stage-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 .stage-controls :is(label,.catalog-select){display:grid;gap:4px;color:#71877d;font-size:12px}
 .stage-controls :is(select,.select-trigger){min-width:0;width:100%;border:1px solid #dde8df;background:white;color:#2c4940;border-radius:10px;padding:9px 6px;font-size:13px;min-height:42px}
