@@ -62,7 +62,7 @@ import {buildLookupIndex} from './site-lookup';
 import type {LookupResult} from './site-lookup';
 import './raids.css';
 import './wiki-layout.css';
-import {BoundlessChapterNote,BoundlessSummary,WeaponElementForgeNote} from './BoundlessSummary';
+import {BoundlessChapterNote,BoundlessStageElementNote,BoundlessSummary,WeaponElementForgeNote} from './BoundlessSummary';
 import {CARD_SOURCES,readCardSources,writeCardSources} from './card-sources';
 import type {CardSource} from './card-sources';
 import {CARD_QUICK_KEYS,defaultCardQuick,loadCardQuick,saveCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,highestCardVersions} from './card-quick-filters';
@@ -247,7 +247,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
 const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
-const STAGE_ANCHORS=['#boundless-summary','#element-chart','#element-forge'];
+const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
  // 舊連結 ?page=cards#card-sets 由 readLocation 轉成 mode=sets，不保留 hash，以免切回卡片列表後又跳回套裝。
@@ -991,6 +991,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      {stage.duoBossIds&&<p className="stage-lap-note"><strong>雙頭目・{stage.duoName}</strong>：{stage.duoBossIds.map(id=>monsterMap.get(id)?.name??id).join(' ＋ ')} 同時登場。</p>}
      <FestivalNotes id={stage.id}/>
      </details>
+     {stage.chapter===60&&<BoundlessStageElementNote stageId={stage.id}/>}
      <div className="stage-encounters">
       <div className="stage-encounter-group">
        <strong>一般怪物（{stage.normalMonsterIds.length}）</strong>

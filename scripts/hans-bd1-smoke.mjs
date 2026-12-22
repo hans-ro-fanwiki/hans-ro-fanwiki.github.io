@@ -67,22 +67,21 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.match(text,/屬性轉換器/);
    await fits('stages');
 
-   // 1b. Element chart: level toggle and representative multipliers.
-   const chart=page.locator('#element-chart');
-   assert.ok(await chart.isVisible(),'element chart must be visible');
-   const levels=chart.getByRole('group');
-   const cell=(atk,def)=>chart.locator('td[data-atk="'+atk+'"][data-def="'+def+'"]');
-   assert.equal(await levels.getByRole('button',{name:'Lv 1',exact:true}).getAttribute('aria-pressed'),'true');
-   assert.equal((await cell('fire','earth').innerText()).trim(),'150%');
-   await press(levels.getByRole('button',{name:'Lv 4',exact:true}));
-   assert.equal(await levels.getByRole('button',{name:'Lv 4',exact:true}).getAttribute('aria-pressed'),'true');
-   assert.equal((await cell('holy','shadow').innerText()).trim(),'200%');
-   assert.equal((await cell('neutral','ghost').innerText()).trim(),'0%');
-   await fits('element chart');
-   await go('?page=stages&ch=60#element-chart');
-   await page.locator('#element-chart').waitFor({state:'visible'});
-   assert.notEqual(await page.locator('#boundless-summary').getAttribute('open'),null);
-   await fits('element chart deep link');
+   // 1b. Removed global element chart; verify per-stage element notes.
+   assert.equal(await page.locator('#element-chart').count(),0,'element chart must be removed');
+   const checkStageEle=async(stageId,patterns)=>{
+    const btn=page.locator('#stage-heading-'+stageId);
+    await btn.scrollIntoViewIfNeeded();
+    if(await btn.getAttribute('aria-expanded')!=='true')await press(btn);
+    const note=page.locator('.boundless-stage-ele[data-stage="'+stageId+'"]');
+    await note.waitFor({state:'visible'});
+    const noteText=await note.innerText();
+    for(const pat of patterns)assert.match(noteText,pat,stageId+' '+pat);
+    await fits('stage ele '+stageId);
+   };
+   await checkStageEle('bd1_lava_b',[/水（100%～200%）/,/打王 0%：地、火、風/,/波伊塔塔/,/10%/]);
+   await checkStageEle('bd1_relic_b',[/僅「無」全場 100%/,/打王 0%：/,/小怪 0%：暗、不死/,/墮落女武神/]);
+   await checkStageEle('bd1_ma_lake',[/其餘 9 屬性皆 100%/,/念（25%）/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');

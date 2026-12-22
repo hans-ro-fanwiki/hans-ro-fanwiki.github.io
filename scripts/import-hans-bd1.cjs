@@ -748,6 +748,77 @@ const keys = Object.entries(bd1.keys).map(([id, k]) => ({
   cardEffects: Object.entries(bspCfg.keyfx).filter(([, fx]) => fx.key === id).map(([card, fx]) => ({ cardId: Number(card), ...fx })),
 }));
 assert.equal(keys.length, 5);
+const eleIndex = Object.fromEntries(eleCfg.E.map((e, i) => [e, i]));
+const chartRate = (a, d, lv) => eleCfg.F[(a * eleCfg.E.length + d) * 4 + lv - 1];
+const hiddenIdSet = new Set(hiddenBosses.map((h) => h.id));
+const stageElements = Object.fromEntries(stages.map((stage) => {
+  const allIds = [...new Set([...stage.normalMonsterIds, ...stage.bossMonsterIds])];
+  const bossSet = new Set(stage.bossMonsterIds);
+  const levelsByEle = new Map();
+  let missingHidden = false;
+  let missingNonHidden = false;
+  let hasExplicit = false;
+  const mobs = allIds.map((id) => {
+    const def = monsterDefs.get(id);
+    const hasEle = Array.isArray(def?.ele);
+    if (hasEle) {
+      hasExplicit = true;
+      const [el, lv = 1] = def.ele;
+      assert.ok(eleIndex[el] !== undefined && lv >= 1 && lv <= 4, 'Invalid mob element ' + id + ': ' + JSON.stringify(def.ele));
+      if (!levelsByEle.has(el)) levelsByEle.set(el, new Set());
+      levelsByEle.get(el).add(lv);
+      return { id, d: eleIndex[el], lv, isBoss: bossSet.has(id) };
+    }
+    if (hiddenIdSet.has(id)) missingHidden = true;
+    else missingNonHidden = true;
+    return { id, d: eleIndex.neutral, lv: 1, isBoss: bossSet.has(id) };
+  });
+  const monsterElements = [];
+  if (!hasExplicit) {
+    monsterElements.push('無 Lv1（未標示，依遊戲預設）');
+  } else {
+    for (const [el, lvSet] of levelsByEle) {
+      const sorted = [...lvSet].sort(byNum);
+      const min = sorted[0], max = sorted.at(-1);
+      const range = min === max ? String(min) : (max - min + 1 === sorted.length ? min + '～' + max : sorted.join('/'));
+      monsterElements.push(eleCfg.NZ[eleIndex[el]] + ' Lv' + range);
+    }
+    if (missingHidden) monsterElements.push('無 Lv1（隱藏王）');
+    if (missingNonHidden) monsterElements.push('無 Lv1（未標示，依遊戲預設）');
+  }
+  const avoidZero = [], weak = [], recommended = [], safe = [];
+  for (let a = 0; a < eleCfg.E.length; a++) {
+    let minR = Infinity, maxR = -Infinity, bossZero = false;
+    for (const mob of mobs) {
+      const r = chartRate(a, mob.d, mob.lv);
+      if (r < minR) minR = r;
+      if (r > maxR) maxR = r;
+      if (r === 0 && mob.isBoss) bossZero = true;
+    }
+    if (minR === 0) avoidZero.push({ id: eleCfg.E[a], name: eleCfg.NZ[a], scope: bossZero ? 'boss' : 'mob' });
+    else if (minR <= 0.5) weak.push({ id: eleCfg.E[a], name: eleCfg.NZ[a], min: minR, max: maxR });
+    if (minR >= 1 && maxR > 1) recommended.push({ id: eleCfg.E[a], name: eleCfg.NZ[a], min: minR, max: maxR });
+    else if (minR === 1 && maxR === 1) safe.push(eleCfg.NZ[a]);
+  }
+  recommended.sort((a, b) => b.max - a.max || b.min - a.min);
+  const bs = bossCfg.stages[stage.id];
+  const specialNotes = [];
+  const boitata = bs?.bm?.boitata;
+  if (boitata?.k === 'magmaShell') {
+    assert.ok(Number.isFinite(boitata.at) && Number.isFinite(boitata.nonWater), 'Invalid magmaShell config');
+    specialNotes.push('波伊塔塔血量 ' + Math.round(boitata.at * 100) + '% 以上時有【熔岩甲殼】，非水屬性攻擊只剩 ' + Math.round(boitata.nonWater * 100) + '% 傷害；破殼後恢復正常。');
+  }
+  const bradium = bs?.bm?.bradium_king;
+  if (bradium?.k === 'rockShell') {
+    assert.ok(Number.isFinite(bradium.quakeX) && bradium.absorbBelow === 0.5, 'Invalid rockShell config');
+    specialNotes.push('鈽鐳巨人王有【岩殼】，低於平均單下傷害一半的小傷害幾乎無效（地震術、天崩地裂 ×' + bradium.quakeX + '）。');
+  }
+  if (bs?.mech?.k === 'fall') {
+    assert.ok(Number.isFinite(bs.mech.at) && bs.mech.to === 'undead', 'Invalid fall config');
+    specialNotes.push('墮落女武神血量 ' + Math.round(bs.mech.at * 100) + '% 以下【墮落】改用不死屬性技能。');
+  }
+  return [stage.id, { monsterElements, avoidZero, weak, recommended, safe, specialNotes }];
+}));
 const bd1Data = {
   version: source.version,
   date: source.date,
@@ -785,7 +856,7 @@ const bd1Data = {
     resistances: eleCfg.RES,
     elements: eleCfg.E.map((e, i) => ({ id: e, name: eleCfg.NZ[i] })),
   },
-  eleChart: { elements: eleCfg.E, names: eleCfg.NZ, table: eleCfg.F, cap: eleCfg.CAP },
+  stageElements,
   worldBossLostDragon: {
     id: 'giant_lost_dragon',
     name: wbInfo.zh,

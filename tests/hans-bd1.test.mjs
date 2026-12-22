@@ -86,17 +86,30 @@ test('BD1 element forge exposes 10 stones and 23 fixed-element weapons', () => {
   assert.equal(bd1.worldBossLostDragon.headgear.id, 19295);
 });
 
-test('BD1 element chart exports the full 10×10×4 table', () => {
-  const chart = bd1.eleChart;
-  assert.equal(chart.elements.length, 10);
-  assert.equal(chart.names.length, 10);
-  assert.equal(chart.table.length, 400);
-  assert.ok(chart.table.every((v) => Number.isFinite(v) && v >= 0));
-  assert.deepEqual(chart.elements, bd1.eleForge.elements.map((e) => e.id));
-  const rate = (atk, def, lv) => chart.table[(chart.names.indexOf(atk) * 10 + chart.names.indexOf(def)) * 4 + lv - 1];
-  assert.equal(rate('火', '地', 1), 1.5);
-  assert.equal(rate('聖', '暗', 4), 2);
-  assert.equal(rate('無', '念', 3), 0);
+test('BD1 stageElements covers all 13 stages and replaces eleChart', () => {
+  assert.equal('eleChart' in bd1, false);
+  assert.deepEqual(Object.keys(bd1.stageElements).sort(), [...bd1.stageIds].sort());
+  const maLake = bd1.stageElements.bd1_ma_lake;
+  assert.equal(maLake.avoidZero.length, 0);
+  assert.deepEqual(maLake.weak.map((e) => [e.name, e.min]), [['念', 0.25]]);
+  assert.equal(maLake.safe.length, 9);
+  assert.deepEqual(maLake.monsterElements, ['無 Lv1（未標示，依遊戲預設）']);
+  const lavaF1 = bd1.stageElements.bd1_lava_f1;
+  assert.ok(lavaF1.specialNotes.some((n) => n.includes('鈽鐳巨人王') && n.includes('×3')));
+  const lavaB = bd1.stageElements.bd1_lava_b;
+  assert.deepEqual(lavaB.recommended.map((e) => [e.name, e.min, e.max]), [['水', 1, 2]]);
+  assert.deepEqual(lavaB.avoidZero.map((e) => e.name), ['地', '火', '風']);
+  assert.ok(lavaB.specialNotes.some((n) => n.includes('波伊塔塔') && n.includes('10%')));
+  const marshB = bd1.stageElements.bd1_marsh_b;
+  assert.deepEqual(marshB.recommended.map((e) => [e.name, e.min, e.max]), [['地', 1, 2]]);
+  assert.deepEqual(marshB.avoidZero.map((e) => e.name), ['水', '風', '毒', '暗', '不死']);
+  const relicB = bd1.stageElements.bd1_relic_b;
+  assert.deepEqual(relicB.safe, ['無']);
+  assert.equal(relicB.avoidZero.length, 9);
+  assert.ok(relicB.specialNotes.some((n) => n.includes('墮落女武神') && n.includes('墮落')));
+  const phantB = bd1.stageElements.bd1_phant_b;
+  assert.deepEqual(phantB.avoidZero.map((e) => e.name), ['無', '念']);
+  assert.equal(phantB.safe.length, 7);
 });
 
 test('BD1 card sets, gear sets, abilities, and GS calculations stay consistent', () => {
@@ -162,7 +175,11 @@ test('BD1 enhanced preview, gear set eligibility, labels, and lookup shortcuts',
   for (const region of bd1.regions) assert.ok(hrefs(region.name).includes('?page=stages&ch=60#boundless-summary'), region.name);
   assert.ok(hrefs('屬性鍛造').includes('?page=stages&ch=60#element-forge'));
   assert.ok(hrefs('屬性石').includes('?page=stages&ch=60#element-forge'));
-  for (const q of ['屬性剋制', '屬性相剋', '屬性表']) assert.ok(hrefs(q).includes('?page=stages&ch=60#element-chart'), q);
+  for (const q of ['屬性剋制', '屬性相剋', '屬性表', '無際屬性', '波伊塔塔']) {
+    const list = hrefs(q);
+    assert.ok(list.includes('?page=stages&ch=60#boundless-summary'), q);
+    assert.ok(!list.includes('?page=stages&ch=60#element-chart'), q + ' must not link removed chart');
+  }
   for (const q of ['轉屬', '屬性轉換器', '忽克連']) assert.ok(hrefs(q).includes('?page=stages&ch=60#element-forge'), q);
   assert.ok(hrefs('失落之龍').includes('?page=events#world-boss-lost-dragon'));
   assert.ok(hrefs('黃龍天翼').includes('?page=events#world-boss-lost-dragon'));

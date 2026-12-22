@@ -1,9 +1,9 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef} from 'react';
 import type {Stage} from './types';
 import bd1 from './data/hans-bd1.json';
 import './boundless.css';
 
-const ANCHORS=['#boundless-summary','#element-chart','#element-forge'];
+const ANCHORS=['#boundless-summary','#element-forge'];
 const fmt=(value:number)=>value.toLocaleString('en-US');
 const clock=(seconds:number)=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 const pct=(value:number)=>Math.round(value*100)+'%';
@@ -28,7 +28,7 @@ export function BoundlessSummary(){
   return ()=>window.removeEventListener('hashchange',open);
  },[]);
  return <details className="boundless-summary" id="boundless-summary" ref={ref}>
-  <summary>五區循環速查、屬性剋制與屬性鍛造（{bd1.stageIds.length} 關・建議戰力 {fmt(bd1.recommendedGs)}+）</summary>
+  <summary>五區循環速查與屬性鍛造（{bd1.stageIds.length} 關・建議戰力 {fmt(bd1.recommendedGs)}+）</summary>
   <div className="boundless-body">
    <p className="boundless-note">1～{bd1.lapGS.length} 週目入場 GS 門檻 {gsRange}，官方公告建議實戰戰力 {fmt(bd1.recommendedGs)}+；首領／小王有機會升級「・T10・無際」（有效 Tier 11）。</p>
    <p className="boundless-note boundless-hidden-rule">隱藏王規則：{hiddenRuleText()}</p>
@@ -45,7 +45,7 @@ export function BoundlessSummary(){
      </tr>;
     })}</tbody>
    </table>
-   <ElementChart/>
+   <p className="boundless-note boundless-ele-hint">各關推薦屬性、別用屬性（0% 無效）與王特殊規則，請直接展開下方各關卡查看。</p>
    <section className="boundless-forge" id="element-forge" aria-label="屬性鍛造">
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>
     <ul>
@@ -60,33 +60,55 @@ export function BoundlessSummary(){
  </details>;
 }
 
-const ELE_LEVELS=[1,2,3,4] as const;
-const eleRate=(atk:number,def:number,lv:number)=>bd1.eleChart.table[(atk*bd1.eleChart.elements.length+def)*4+lv-1];
-const eleTone=(rate:number)=>rate>1?'strong':rate<1?'weak':'normal';
+type StageElementInfo={
+ monsterElements:string[];
+ avoidZero:Array<{id:string;name:string;scope:string}>;
+ weak:Array<{id:string;name:string;min:number;max:number}>;
+ recommended:Array<{id:string;name:string;min:number;max:number}>;
+ safe:string[];
+ specialNotes:string[];
+};
+const stageElementsById=bd1.stageElements as Record<string,StageElementInfo|undefined>;
 
-/** Attack element (rows) × defense element (columns) damage multipliers by element level. */
-function ElementChart(){
- const [lv,setLv]=useState<number>(1);
- const {elements,names}=bd1.eleChart;
- return <section className="boundless-ele-chart" id="element-chart" aria-label="屬性剋制表">
-  <h3>屬性剋制表</h3>
-  <p className="boundless-note">列＝攻擊屬性、欄＝怪物／防禦屬性；依遊戲內屬性相剋規則整理。</p>
-  <div className="ele-chart-levels" role="group" aria-label="防禦屬性等級">
-   {ELE_LEVELS.map(level=><button type="button" key={level} aria-pressed={lv===level} onClick={()=>setLv(level)}>Lv {level}</button>)}
-  </div>
-  <div className="ele-chart-wrap">
-   <table className="ele-chart" data-level={lv} aria-label={'攻擊屬性對防禦屬性 Lv '+lv+' 的傷害倍率'}>
-    <thead><tr><th scope="col">攻＼防</th>{names.map((name,i)=><th scope="col" key={elements[i]}>{name}</th>)}</tr></thead>
-    <tbody>{elements.map((atk,a)=><tr key={atk}>
-     <th scope="row">{names[a]}</th>
-     {elements.map((def,d)=>{
-      const rate=eleRate(a,d,lv);
-      return <td key={def} data-atk={atk} data-def={def} data-tone={eleTone(rate)}>{pct(rate)}</td>;
-     })}
-    </tr>)}</tbody>
-   </table>
-  </div>
- </section>;
+function formatRecommended(info:StageElementInfo){
+ if(info.recommended.length){
+  const main=info.recommended.map(entry=>entry.name+'（'+pct(entry.min)+'～'+pct(entry.max)+'）').join('、');
+  return info.safe.length?main+'；穩定 100%：'+info.safe.join('、'):main;
+ }
+ if(info.safe.length===1&&info.avoidZero.length===9){
+  return '僅「'+info.safe[0]+'」全場 100%（其他 9 屬性皆會對部分怪物 0% 無效）';
+ }
+ if(info.safe.length===9&&info.weak.length===1){
+  return '除'+info.weak[0].name+'（'+pct(info.weak[0].min)+'）外，其餘 9 屬性皆 100%';
+ }
+ return info.safe.length?'全場 100%：'+info.safe.join('、'):'—';
+}
+
+function formatAvoid(info:StageElementInfo){
+ const parts:string[]=[];
+ const boss=info.avoidZero.filter(entry=>entry.scope==='boss').map(entry=>entry.name);
+ const mob=info.avoidZero.filter(entry=>entry.scope==='mob').map(entry=>entry.name);
+ if(boss.length)parts.push('打王 0%：'+boss.join('、'));
+ if(mob.length)parts.push('小怪 0%：'+mob.join('、'));
+ if(!parts.length)parts.push('無 0% 免疫');
+ return parts.join('；');
+}
+
+function formatWeak(info:StageElementInfo){
+ return info.weak.map(entry=>entry.name+'（'+pct(entry.min)+(entry.min===entry.max?'':'～'+pct(entry.max))+'）').join('、');
+}
+
+/** Per-stage element recommendations, 0% immunities, and boss rules for Boundless stages. */
+export function BoundlessStageElementNote({stageId}:{stageId:string}){
+ const info=stageElementsById[stageId];
+ if(!info)return null;
+ return <div className="boundless-stage-ele" role="group" data-stage={stageId} aria-label="本關屬性提示">
+  <p className="boundless-stage-ele-row" data-tone="good"><strong>推薦／可用</strong>：{formatRecommended(info)}</p>
+  <p className="boundless-stage-ele-row" data-tone={info.avoidZero.length?'avoid':'muted'}><strong>別用（0% 無效）</strong>：{formatAvoid(info)}</p>
+  {info.weak.length>0&&<p className="boundless-stage-ele-row" data-tone="muted"><strong>部分低傷（≤50%）</strong>：{formatWeak(info)}</p>}
+  {info.specialNotes.map((note,index)=><p className="boundless-stage-ele-row" data-tone="special" key={index}><strong>特殊規則</strong>：{note}</p>)}
+  <p className="boundless-stage-ele-meta">關內怪物屬性：{info.monsterElements.join('、')}</p>
+ </div>;
 }
 
 const fixedWeaponById=new Map(bd1.eleForge.fixedWeapons.map(weapon=>[weapon.id,weapon]));
