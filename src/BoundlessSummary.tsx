@@ -1,6 +1,7 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {Stage} from './types';
 import bd1 from './data/hans-bd1.json';
+import {STAGE_NOTE_DETAILS} from './boundless-notes';
 import './boundless.css';
 
 const ANCHORS=['#boundless-summary','#element-forge'];
@@ -45,7 +46,7 @@ export function BoundlessSummary(){
      </tr>;
     })}</tbody>
    </table>
-   <p className="boundless-note boundless-ele-hint">各關推薦屬性、別用屬性（0% 無效）與王特殊規則，請直接展開下方各關卡查看。</p>
+   <p className="boundless-note boundless-ele-hint">各關推薦屬性、別用屬性（0% 無效）與王戰機制，可直接點下方各關標題列的「⚠ 注意」膠囊或展開關卡查看。</p>
    <section className="boundless-forge" id="element-forge" aria-label="屬性鍛造">
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>
     <ul>
@@ -53,7 +54,7 @@ export function BoundlessSummary(){
      <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，<strong>僅在無際篇章生效</strong>。</li>
      <li>初始武器、卡普拉倉庫內的武器、本身固定屬性的武器（{bd1.eleForge.fixedWeapons.length} 把）不可鍛造。</li>
      <li>與目前屬性相同時不扣石；遠征中不可使用。</li>
-     <li><strong>限時轉屬（屬性轉換器／券）</strong>：<strong>角色面板 → 戰力（Gearscore）旁「屬性轉換器」按鈕</strong>；以點數購買，或使用各區區域王首通送的轉換器券（每張 {bd1.eleForge.voucher.hours} 小時），<strong>僅在無際篇章生效</strong>；遠征中不可使用。</li>
+     <li><strong>限時轉屬（屬性轉換器／券）</strong>：<strong>角色面板 → 戰力（Gearscore）旁「屬性轉換器」按鈕</strong>；以點數購買，或使用各區區域王首通送的轉換器券（每張 {bd1.eleForge.voucher.hours} 小時），<strong>僅在無際篇章生效</strong>；遠征中不可使用；注意念屬性打無屬性怪物僅 0～25%（無屬性 Lv2～4 為 0%）。</li>
     </ul>
    </section>
   </div>
@@ -70,24 +71,9 @@ type StageElementInfo={
 };
 const stageElementsById=bd1.stageElements as Record<string,StageElementInfo|undefined>;
 
-const STAGE_NOTES:Record<string,string>={
- bd1_ma_fild:'【迷途】每 30 秒起霧（12 秒），霧內降速 35% 且視野縮小，走出霧區',
- bd1_ma_buwaya:'【暗流】水流會推人推怪；巨鱷每 25 秒放假鱷魚，10 秒未清會撲咬',
- bd1_ma_turtle:'【龜甲陣】3 隻以上烏龜擠一起減傷 30%；烏龜將軍 75%/50%/25% 血反傷 30%（6 秒）',
- bd1_ma_hosp:'【夢魘】睡意滿會睡著 1.5 秒，擊殺可降睡意（蜂后王漿可減緩）；噩夢死神半血召怪',
- bd1_ma_lake:'【月蝕／漲潮】每 35 秒水流推人；巴科納瓦 66%/33% 血變身並放扇形吐息',
- bd1_lava_f1:'【熔岩池】站池內扣血（潮汐護符縮小）；鈽鐳巨人王【岩殼】吸小傷（地震術、天崩地裂 ×3）',
- bd1_lava_b:'波伊塔塔 50% 血前【熔岩甲殼】非水只剩 10% 傷；【熔岩池】站池內扣血（潮汐護符縮小）',
- bd1_marsh_f1:'【毒瘴】挨打疊層扣血降回血（時之沙漏消更快）；溫古力安特每 12 秒吐網降速 35%',
- bd1_marsh_b:'【毒瘴】挨打疊層扣血降回血；蜂后每 20 秒召 6 隻蜂（10 秒未清撲咬）並放雷雲暈眩',
- bd1_relic_f1:'【詛咒】離開光圈疊層降攻降速（熔岩之核降上限）；死者之王每 8 秒亡者復甦',
- bd1_relic_b:'墮落女武神每 30 秒【審判】真實傷害（最大 HP 需高於參考血量 5%+）；50% 血以下改用不死技能',
- bd1_phant_f1:'【時間停滯】每 30 秒放 3 停滯圈（6 秒），圈內技能 CD 停住；墨蛇君每 20 秒召 4 隻構造體',
- bd1_phant_b:'夜勝魔每 25 秒【幻影分身】16 秒只吃 25% 傷（聖遺物碎片標真身 3 秒）、30% 血倒回 10 秒前；【時間停滯】圈內停 CD',
-};
-
-/** Per-stage element recommendations, 0% immunities, and boss rules for Boundless stages. */
-export function BoundlessStageElementNote({stageId}:{stageId:string}){
+/** Per-stage element recommendations, 0% immunities, and expandable boss mechanics for Boundless stages. */
+export function BoundlessStageElementNote({stageId,detailOpen,onToggleDetail}:{stageId:string;detailOpen?:boolean;onToggleDetail?:()=>void}){
+ const [localOpen,setLocalOpen]=useState(false);
  const info=stageElementsById[stageId];
  if(!info)return null;
  let goodLabel='可用';
@@ -111,7 +97,9 @@ export function BoundlessStageElementNote({stageId}:{stageId:string}){
  }
  const bossAvoid=info.avoidZero.filter(entry=>entry.scope==='boss');
  const mobAvoid=info.avoidZero.filter(entry=>entry.scope==='mob');
- const stageNote=STAGE_NOTES[stageId];
+ const stageNote=STAGE_NOTE_DETAILS[stageId];
+ const isOpen=detailOpen??localOpen;
+ const toggle=onToggleDetail??(()=>setLocalOpen(prev=>!prev));
  return <div className="boundless-stage-ele" role="group" data-stage={stageId} aria-label="本關屬性提示">
   <div className="ele-row">
    <span className="ele-row-label" data-tone="good">{goodLabel}</span>
@@ -126,7 +114,30 @@ export function BoundlessStageElementNote({stageId}:{stageId:string}){
   </div>}
   {stageNote&&<div className="ele-row ele-row-note">
    <span className="ele-row-label" data-tone="special">注意</span>
-   <div className="ele-notes"><span className="ele-note">{stageNote}</span></div>
+   <div className="ele-notes">
+    <button type="button" className="ele-note ele-note-toggle" aria-expanded={isOpen} aria-controls={isOpen?'ele-note-detail-'+stageId:undefined} onClick={toggle}>
+     <span className="ele-note-text">{stageNote.summary}</span>
+     <span className="ele-note-caret" aria-hidden="true">{isOpen?'收合 ▴':'詳情 ▾'}</span>
+    </button>
+    {isOpen&&<ul id={'ele-note-detail-'+stageId} className="ele-note-details">{stageNote.details.map((line,i)=><li key={i}>{line}</li>)}</ul>}
+   </div>
+  </div>}
+ </div>;
+}
+
+/** Compact warning pill under a collapsed Boundless stage heading that toggles its element and mechanic panel. */
+export function BoundlessStageQuickNote({stageId,stageOpen,panelOpen,detailOpen,onTogglePanel,onToggleDetail}:{stageId:string;stageOpen:boolean;panelOpen:boolean;detailOpen:boolean;onTogglePanel:()=>void;onToggleDetail:()=>void}){
+ if(stageOpen)return null;
+ const stageNote=STAGE_NOTE_DETAILS[stageId];
+ if(!stageNote)return null;
+ return <div className="boundless-quick-wrap">
+  <button type="button" className="boundless-note-pill" data-stage={stageId} aria-expanded={panelOpen} aria-controls={panelOpen?'boundless-quick-ele-'+stageId:undefined} onClick={onTogglePanel}>
+   <span className="boundless-note-badge">⚠ 注意</span>
+   <span className="boundless-note-short">{stageNote.short}</span>
+   <span className="boundless-note-caret" aria-hidden="true">{panelOpen?'收合 ▴':'詳情 ▾'}</span>
+  </button>
+  {panelOpen&&<div id={'boundless-quick-ele-'+stageId} className="boundless-quick-panel">
+   <BoundlessStageElementNote stageId={stageId} detailOpen={detailOpen} onToggleDetail={onToggleDetail}/>
   </div>}
  </div>;
 }

@@ -5,12 +5,12 @@
   "title": "無際篇章 · 其一",
   "note": "官方公告「無際篇章 · 其一」正式開放（建議戰力 30,000+）；用戶端版本標題仍為 0.28.42。本檔記錄同版用戶端靜態解析的關卡、怪物、卡片與裝備 ID，供匯入與驗證比對。",
   "main": {
-    "file": "main-BNOcv2PN.hz471496ad.js",
-    "sha256": "47cfaa90fa67baeb7ca3e4631cbc2da7361ab132b3106b90f876d66388f3ad91"
+    "file": "main-BNOcv2PN.hz1a6d8150.js",
+    "sha256": "16c40d6b47d43095eb09433636e375302258514043bf571859372ace9d88ea25"
   },
   "soul": {
-    "file": "soul_linker-DllBVIRO.hz3c862a37.js",
-    "sha256": "de1f771edd59c1b9ccfd208ebc72666cc289228e29d0194eee743ba7a0088583"
+    "file": "soul_linker-DllBVIRO.hz2cda0d53.js",
+    "sha256": "6662f3c2a23a646d54a97f271de166ba6d030d2c473a7543c294a0cc548df0a2"
   },
   "manifest": {
     "file": "manifest.json",

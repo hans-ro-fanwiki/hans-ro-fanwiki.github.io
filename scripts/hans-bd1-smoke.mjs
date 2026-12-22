@@ -21,7 +21,7 @@ const iconItem=catalog.items.find(item=>item.id===15378);
 assert.ok(iconItem?.icon,'missing 15378 icon fixture');
 
 await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
- for(const width of [390,1280]){
+ for(const width of [320,390,1280]){
   const mobile=width<500;
   const context=await browser.newContext({viewport:{width,height:844},isMobile:mobile,hasTouch:mobile,locale:'zh-TW'});
   const page=await context.newPage(),errors=[];
@@ -65,11 +65,43 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.ok(await page.locator('#element-forge').isVisible());
    assert.match(text,/鐵匠（忽克連）/);
    assert.match(text,/屬性轉換器/);
+   assert.match(text,/念屬性/);
+   assert.match(text,/0～25%/);
    await fits('stages');
 
-   // 1b. Removed global element chart; verify per-stage element notes.
+   // 1b. Removed global element chart; verify collapsed quick-note pills and per-stage element notes.
    assert.equal(await page.locator('#element-chart').count(),0,'element chart must be removed');
-   const checkStageEle=async(stageId,patterns,absent=[])=>{
+   assert.equal(await region.locator('.boundless-note-pill').count(),bd1.stageIds.length,'each collapsed stage must show a quick note pill');
+   const quickPill=region.locator('.boundless-note-pill[data-stage="bd1_lava_b"]');
+   await quickPill.scrollIntoViewIfNeeded();
+   const pillBox=await quickPill.boundingBox();
+   assert.ok(pillBox&&pillBox.height>=44,'quick note pill height must be >=44px at '+width+'px, got '+pillBox?.height);
+   await press(quickPill);
+   assert.equal(await page.locator('#stage-heading-bd1_lava_b').getAttribute('aria-expanded'),'false','quick note pill must not expand stage drops');
+   assert.equal(await page.locator('#stage-heading-bd1_lava_b').getAttribute('aria-controls'),null,'collapsed stage heading must not set aria-controls');
+   const quickPanel=page.locator('.boundless-stage-ele[data-stage="bd1_lava_b"]');
+   await quickPanel.waitFor({state:'visible'});
+   const quickText=await quickPanel.innerText();
+   for(const pat of [/水 100–200%/,/波伊塔塔/,/10%/])assert.match(quickText,pat,'quick note lava_b '+pat);
+   assert.equal(await quickPanel.locator('.ele-note-details').count(),0,'details list must start collapsed inside quick panel');
+   const quickDetailToggle=quickPanel.locator('.ele-note-toggle');
+   const toggleBox=await quickDetailToggle.boundingBox();
+   assert.ok(toggleBox&&toggleBox.height>=44,'ele-note-toggle height must be >=44px at '+width+'px, got '+toggleBox?.height);
+   await press(quickDetailToggle);
+   const quickList=quickPanel.locator('.ele-note-details');
+   await quickList.waitFor({state:'visible'});
+   const quickListText=await quickList.innerText();
+   for(const pat of [/潮汐護符/,/地脈/,/失落之龍/])assert.match(quickListText,pat,'quick detail lava_b '+pat);
+   await fits('quick note lava_b open');
+   // Collapsing detail list keeps the quick element panel open.
+   await press(quickDetailToggle);
+   assert.equal(await quickPanel.locator('.ele-note-details').count(),0,'detail list must collapse independently');
+   assert.ok(await quickPanel.isVisible(),'element panel must remain visible after collapsing details');
+   // Collapsing the quick pill closes the entire quick panel.
+   await press(quickPill);
+   assert.equal(await page.locator('.boundless-stage-ele[data-stage="bd1_lava_b"]').count(),0,'quick note panel must collapse on second click');
+
+   const checkStageEle=async(stageId,patterns,absent=[],detailPatterns=[])=>{
     const btn=page.locator('#stage-heading-'+stageId);
     await btn.scrollIntoViewIfNeeded();
     if(await btn.getAttribute('aria-expanded')!=='true')await press(btn);
@@ -79,11 +111,21 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
     for(const pat of patterns)assert.match(noteText,pat,stageId+' '+pat);
     for(const pat of absent)assert.doesNotMatch(noteText,pat,stageId+' unexpected '+pat);
     await fits('stage ele '+stageId);
+    if(detailPatterns.length){
+     const toggle=note.locator('.ele-note-toggle');
+     await press(toggle);
+     assert.equal(await toggle.getAttribute('aria-expanded'),'true',stageId+' detail toggle must expand');
+     const list=note.locator('.ele-note-details');
+     await list.waitFor({state:'visible'});
+     const listText=await list.innerText();
+     for(const pat of detailPatterns)assert.match(listText,pat,stageId+' detail '+pat);
+     await fits('expanded detail '+stageId);
+    }
    };
    await checkStageEle('bd1_lava_b',[/水 100–200%/,/別用 0%/,/地/,/火/,/風/,/波伊塔塔/,/10%/]);
-   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/墮落女武神/,/審判/]);
+   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/墮落女武神/,/審判/,/84%/],[],[/暗 200%/,/不死 175%/]);
    await checkStageEle('bd1_ma_lake',[/全屬性 100%/,/僅念 25%/,/巴科納瓦/],[/別用/]);
-   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念/,/幻影分身/,/25%/,/聖遺物碎片/]);
+   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念/,/幻影分身/,/25%/,/聖遺物碎片/],[],[/虛無斬/,/折磨救贖者/,/時間超越套裝/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');

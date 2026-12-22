@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {cardScore} from '../src/laps.ts';
 import {setBonusLines,summarizeSetBonuses} from '../src/gear-sets.ts';
 import {hasConfirmedAcquisition} from '../src/acquisition.ts';
+import {STAGE_NOTE_DETAILS} from '../src/boundless-notes.ts';
 
 const readJson = (rel) => JSON.parse(readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
 const catalog = readJson('public/data/catalog.json');
@@ -184,4 +185,30 @@ test('BD1 enhanced preview, gear set eligibility, labels, and lookup shortcuts',
   assert.ok(hrefs('失落之龍').includes('?page=events#world-boss-lost-dragon'));
   assert.ok(hrefs('黃龍天翼').includes('?page=events#world-boss-lost-dragon'));
   assert.ok(hrefs('南海秘境套裝').includes('?page=sets'));
+});
+
+test('BD1 stage note details cover all 13 stages with concise labels and expandable items', () => {
+  assert.deepEqual(Object.keys(STAGE_NOTE_DETAILS).sort(), [...bd1.stageIds].sort());
+  const stageById = new Map(catalog.stages.map((s) => [s.id, s]));
+  const clock = (sec) => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  for (const id of bd1.stageIds) {
+    const note = STAGE_NOTE_DETAILS[id];
+    assert.ok(note && note.short.trim().length > 0, 'missing short label for ' + id);
+    assert.ok(note.summary.trim().length > 0, 'missing summary for ' + id);
+    assert.ok(Array.isArray(note.details) && note.details.length >= 2, 'missing details for ' + id);
+    assert.ok(note.details.every((line) => typeof line === 'string' && line.trim().length > 0), 'empty detail line for ' + id);
+    const stage = stageById.get(id);
+    const finalBoss = stage.bossSchedule?.filter((b) => !b.intruder).at(-1);
+    if (finalBoss) {
+      const joined = note.details.join('\n');
+      assert.ok(joined.includes(clock(finalBoss.seconds)), `${id} boss time mismatch, expected ${clock(finalBoss.seconds)}`);
+    }
+  }
+  assert.match(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /暗 200%.*不死 175%/);
+  assert.doesNotMatch(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /其餘 9 屬性 0%/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /1\.05×0\.8（84%）/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_marsh_b.details.join('\n'), /每秒最多 1 次/);
+  assert.doesNotMatch(STAGE_NOTE_DETAILS.bd1_relic_f1.short + STAGE_NOTE_DETAILS.bd1_relic_f1.summary, /攻速|降攻降速/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_phant_f1.details.join('\n'), /時間超越套裝/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_phant_b.details.join('\n'), /時間超越套裝/);
 });
