@@ -30,8 +30,14 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
   const go=path=>page.goto(new URL(path,base).href,{waitUntil:'domcontentloaded'});
   const press=locator=>mobile?locator.tap():locator.click();
   const fits=async label=>{
-   const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,inner:innerWidth}));
-   assert.ok(m.scroll<=m.inner+1,label+' overflow at '+width+'px: '+m.scroll+'>'+m.inner);
+   const m=await page.evaluate(()=>{
+    const sum=document.querySelector('#boundless-summary');
+    const sumRight=sum?sum.getBoundingClientRect().right:0;
+    return {scroll:document.documentElement.scrollWidth,inner:innerWidth,sumRight};
+   });
+   assert.ok(m.inner<=width+1,label+' innerWidth expanded at '+width+'px: '+m.inner+'>'+width);
+   assert.ok(m.scroll<=width+1,label+' overflow at '+width+'px: '+m.scroll+'>'+width);
+   assert.ok(m.sumRight<=width+1,label+' boundless-summary right overflow at '+width+'px: '+m.sumRight+'>'+width);
   };
   try{
    // 1. Chapter chip switch and collapsed summary.

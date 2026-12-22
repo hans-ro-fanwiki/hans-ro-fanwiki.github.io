@@ -1,7 +1,7 @@
-.boundless-summary{margin:0 0 14px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-panel);background:var(--wiki-surface);color:var(--wiki-text);max-width:100%;scroll-margin-top:72px}
+.boundless-summary{margin:0 0 14px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-panel);background:var(--wiki-surface);color:var(--wiki-text);min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden;scroll-margin-top:72px}
 .boundless-summary>summary{min-height:44px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--wiki-accent);display:list-item;overflow-wrap:anywhere}
 .boundless-summary[open]>summary{border-bottom:1px solid var(--wiki-border)}
-.boundless-body{padding:10px 14px 14px;font-size:.875rem;line-height:1.55}
+.boundless-body{padding:10px 14px 14px;font-size:.875rem;line-height:1.55;min-width:0;box-sizing:border-box}
 .boundless-body h3{margin:12px 0 6px;font-size:.95rem;color:var(--wiki-accent)}
 .boundless-note{margin:0;color:var(--wiki-muted)}
 .boundless-table{width:100%;border-collapse:collapse}
@@ -14,7 +14,7 @@
 .ele-chart-levels button{min-height:36px;padding:4px 12px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-field);color:var(--wiki-muted);font:inherit;font-weight:700;cursor:pointer}
 .ele-chart-levels button[aria-pressed="true"]{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent)}
 .ele-chart-levels button:focus-visible{outline:2px solid var(--wiki-focus);outline-offset:2px}
-.ele-chart-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control)}
+.ele-chart-wrap{width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control)}
 .ele-chart{border-collapse:separate;border-spacing:0;min-width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
 .ele-chart th,.ele-chart td{padding:5px 7px;border-bottom:1px solid var(--wiki-border);text-align:center;white-space:nowrap}
 .ele-chart thead th{background:var(--wiki-raised);color:var(--wiki-muted);font-weight:700}
@@ -23,8 +23,8 @@
 .ele-chart td[data-tone="normal"]{color:var(--wiki-text)}
 .ele-chart td[data-tone="strong"]{background:var(--wiki-accent-soft);color:var(--wiki-accent);font-weight:700}
 .ele-chart td[data-tone="weak"]{background:var(--wiki-field);color:var(--wiki-subtle)}
-.boundless-forge{scroll-margin-top:72px}
-.boundless-forge ul{margin:0;padding-left:1.2em}
+.boundless-forge{scroll-margin-top:72px;min-width:0;box-sizing:border-box}
+.boundless-forge ul{margin:0;padding-left:1.2em;overflow-wrap:anywhere}
 .boundless-forge strong{color:var(--wiki-accent)}
 .boundless-region-list{margin:6px 0 0;padding-left:1.2em}
 .boundless-region-list li{margin:2px 0;overflow-wrap:anywhere}
