@@ -3949,8 +3949,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "1167",
+        "officialPath": "items/1167.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1167",
+        "officialPath": "items/1167.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -7381,8 +7391,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "1239",
+        "officialPath": "items/1239.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1239",
+        "officialPath": "items/1239.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -12469,8 +12489,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "1341",
+        "officialPath": "items/1341.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1341",
+        "officialPath": "items/1341.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -12610,8 +12640,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "1357",
+        "officialPath": "items/1357.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1357",
+        "officialPath": "items/1357.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -30587,8 +30627,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "1800",
+        "officialPath": "items/1800.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "1800",
+        "officialPath": "items/1800.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -43366,8 +43416,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2145",
+        "officialPath": "items/2145.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2145",
+        "officialPath": "items/2145.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -43463,8 +43523,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2159",
+        "officialPath": "items/2159.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2159",
+        "officialPath": "items/2159.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -43507,8 +43577,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2169",
+        "officialPath": "items/2169.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2169",
+        "officialPath": "items/2169.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -43551,8 +43631,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2193",
+        "officialPath": "items/2193.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2193",
+        "officialPath": "items/2193.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -53896,8 +53986,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2491",
+        "officialPath": "items/2491.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2491",
+        "officialPath": "items/2491.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -56732,8 +56832,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2590",
+        "officialPath": "items/2590.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2590",
+        "officialPath": "items/2590.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -61448,8 +61558,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2907",
+        "officialPath": "items/2907.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2907",
+        "officialPath": "items/2907.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -61702,8 +61822,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2910",
+        "officialPath": "items/2910.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2910",
+        "officialPath": "items/2910.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -61956,8 +62086,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2911",
+        "officialPath": "items/2911.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2911",
+        "officialPath": "items/2911.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -62105,8 +62245,18 @@
           "detail": "「熔岩獸皮套裝」部件：無際篇章・熔岩谷 區域王波伊塔塔 25%、副王鈽鐳巨人王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "2957",
+        "officialPath": "items/2957.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2957",
+        "officialPath": "items/2957.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -69726,8 +69876,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "5263",
+        "officialPath": "items/5263.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "5263",
+        "officialPath": "items/5263.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -74426,8 +74586,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "13078",
+        "officialPath": "items/13078.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "13078",
+        "officialPath": "items/13078.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -83488,8 +83658,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "13469",
+        "officialPath": "items/13469.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "13469",
+        "officialPath": "items/13469.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -83904,8 +84084,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "15051",
+        "officialPath": "items/15051.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15051",
+        "officialPath": "items/15051.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -84023,8 +84213,18 @@
           "detail": "「改良型天使套裝」部件：無際篇章・聖骸遺跡 區域王墮落女武神 25%、副王死者之王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "15068",
+        "officialPath": "items/15068.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15068",
+        "officialPath": "items/15068.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -84172,8 +84372,18 @@
           "detail": "「熔岩獸皮套裝」部件：無際篇章・熔岩谷 區域王波伊塔塔 25%、副王鈽鐳巨人王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "15378",
+        "officialPath": "items/15378.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15378",
+        "officialPath": "items/15378.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -84291,8 +84501,18 @@
           "detail": "「時間超越套裝」部件：無際篇章・幽冥幻境 區域王夜勝魔 25%、副王墨蛇君 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "15383",
+        "officialPath": "items/15383.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15383",
+        "officialPath": "items/15383.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -84440,8 +84660,18 @@
           "detail": "「雷吉亞狩獵套裝」部件：無際篇章・風暴沼澤 區域王蜂后 25%、副王溫古力安特 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "15390",
+        "officialPath": "items/15390.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15390",
+        "officialPath": "items/15390.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85184,8 +85414,18 @@
           "detail": "「南海秘境套裝」部件：無際篇章・馬來亞 區域王巴科納瓦 25%、野外王（獨眼怪王、巨鱷、烏龜將軍、噩夢死神）各 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "18537",
+        "officialPath": "items/18537.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "18537",
+        "officialPath": "items/18537.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85465,8 +85705,18 @@
           "detail": "「改良型天使套裝」部件：無際篇章・聖骸遺跡 區域王墮落女武神 25%、副王死者之王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "18776",
+        "officialPath": "items/18776.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "18776",
+        "officialPath": "items/18776.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85614,8 +85864,18 @@
           "detail": "「雷吉亞狩獵套裝」部件：無際篇章・風暴沼澤 區域王蜂后 25%、副王溫古力安特 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "18941",
+        "officialPath": "items/18941.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "18941",
+        "officialPath": "items/18941.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85651,8 +85911,18 @@
           "detail": "世界王「巨大失落之龍」頭飾（外觀：黃龍天翼）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "19295",
+        "officialPath": "items/19295.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "19295",
+        "officialPath": "items/19295.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85770,8 +86040,18 @@
           "detail": "「改良型天使套裝」部件：無際篇章・聖骸遺跡 區域王墮落女武神 25%、副王死者之王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "20710",
+        "officialPath": "items/20710.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "20710",
+        "officialPath": "items/20710.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -85919,8 +86199,18 @@
           "detail": "「熔岩獸皮套裝」部件：無際篇章・熔岩谷 區域王波伊塔塔 25%、副王鈽鐳巨人王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "20935",
+        "officialPath": "items/20935.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "20935",
+        "officialPath": "items/20935.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86038,8 +86328,18 @@
           "detail": "「時間超越套裝」部件：無際篇章・幽冥幻境 區域王夜勝魔 25%、副王墨蛇君 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "20939",
+        "officialPath": "items/20939.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "20939",
+        "officialPath": "items/20939.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86187,8 +86487,18 @@
           "detail": "「雷吉亞狩獵套裝」部件：無際篇章・風暴沼澤 區域王蜂后 25%、副王溫古力安特 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "20945",
+        "officialPath": "items/20945.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "20945",
+        "officialPath": "items/20945.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86233,8 +86543,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "21055",
+        "officialPath": "items/21055.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "21055",
+        "officialPath": "items/21055.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86354,8 +86674,18 @@
           "detail": "「改良型天使套裝」部件：無際篇章・聖骸遺跡 區域王墮落女武神 25%、副王死者之王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "22015",
+        "officialPath": "items/22015.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "22015",
+        "officialPath": "items/22015.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86503,8 +86833,18 @@
           "detail": "「熔岩獸皮套裝」部件：無際篇章・熔岩谷 區域王波伊塔塔 25%、副王鈽鐳巨人王 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "22199",
+        "officialPath": "items/22199.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "22199",
+        "officialPath": "items/22199.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86622,8 +86962,18 @@
           "detail": "「時間超越套裝」部件：無際篇章・幽冥幻境 區域王夜勝魔 25%、副王墨蛇君 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "22204",
+        "officialPath": "items/22204.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "22204",
+        "officialPath": "items/22204.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86771,8 +87121,18 @@
           "detail": "「雷吉亞狩獵套裝」部件：無際篇章・風暴沼澤 區域王蜂后 25%、副王溫古力安特 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "22206",
+        "officialPath": "items/22206.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "22206",
+        "officialPath": "items/22206.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86849,8 +87209,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "26007",
+        "officialPath": "items/26007.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "26007",
+        "officialPath": "items/26007.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86898,8 +87268,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "26138",
+        "officialPath": "items/26138.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "26138",
+        "officialPath": "items/26138.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86946,8 +87326,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "28023",
+        "officialPath": "items/28023.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "28023",
+        "officialPath": "items/28023.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -86994,8 +87384,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "28223",
+        "officialPath": "items/28223.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "28223",
+        "officialPath": "items/28223.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87042,8 +87442,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "28224",
+        "officialPath": "items/28224.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "28224",
+        "officialPath": "items/28224.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87088,8 +87498,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "28907",
+        "officialPath": "items/28907.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "28907",
+        "officialPath": "items/28907.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87134,8 +87554,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "32027",
+        "officialPath": "items/32027.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "32027",
+        "officialPath": "items/32027.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87255,8 +87685,18 @@
           "detail": "「時間超越套裝」部件：無際篇章・幽冥幻境 區域王夜勝魔 25%、副王墨蛇君 15%、每隻小王 3%（每場最多 1 件、部位隨機）；伺服器升級成「・T10・無際」的才算這一套（一般 T10 不算）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "32221",
+        "officialPath": "items/32221.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "32221",
+        "officialPath": "items/32221.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87359,8 +87799,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "560072",
+        "officialPath": "items/560072.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "560072",
+        "officialPath": "items/560072.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87407,8 +87857,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "570002",
+        "officialPath": "items/570002.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "570002",
+        "officialPath": "items/570002.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87455,8 +87915,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "650047",
+        "officialPath": "items/650047.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "650047",
+        "officialPath": "items/650047.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"
@@ -87503,8 +87973,18 @@
           "detail": "無際篇章六個周目皆掉落 T10；撿取後經伺服器認領有小機率升級為「・T10・無際」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定）。"
         }
       ],
-      "image": null,
-      "icon": null,
+      "image": {
+        "assetId": "800042",
+        "officialPath": "items/800042.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "800042",
+        "officialPath": "items/800042.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
       "fieldProvenance": {
         "registration": "official",
         "name": "official"

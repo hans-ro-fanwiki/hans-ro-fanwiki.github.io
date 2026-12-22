@@ -469,8 +469,9 @@ const newItems = source.itemIds.map((itemId) => {
     gender: meta?.gender ?? null,
     bonuses: [],
     sources,
-    image: imageRef(itemId, asset?.art),
-    icon: imageRef(itemId, asset?.icon),
+    // 清單未收錄的新裝沿用原站 items/<id>.png 慣例路徑；原站缺檔時前端會退回佔位圖。
+    image: imageRef(itemId, asset?.art || 'items/' + itemId + '.png'),
+    icon: imageRef(itemId, asset?.icon || 'items/' + itemId + '.png'),
     fieldProvenance: { registration: 'official', name: 'official' },
     baseStats,
     chapterThree: false,
@@ -496,6 +497,16 @@ for (const [id, ele] of Object.entries(fixedElement)) {
   assert.ok(gearByWeaponType.has(Number(id)), 'Fixed element item is not a BD1 weapon: ' + id);
   assert.ok(eleCfg.E.includes(ele));
 }
+
+// 屬性剋制表（eleRuntime：F[(攻擊 * 10 + 防禦) * 4 + (Lv - 1)]）
+assert.equal(eleCfg.E.length, 10);
+assert.equal(eleCfg.NZ.length, 10);
+assert.equal(eleCfg.F.length, 400);
+assert.ok(eleCfg.F.every(Number.isFinite), 'Element chart has non-numeric entries');
+const eleRate = (atk, def, lv) => eleCfg.F[(eleCfg.NZ.indexOf(atk) * 10 + eleCfg.NZ.indexOf(def)) * 4 + lv - 1];
+assert.equal(eleRate('火', '地', 1), 1.5);
+assert.equal(eleRate('聖', '暗', 4), 2);
+assert.equal(eleRate('無', '念', 3), 0);
 
 // =========================================================================
 // 6. 卡片數值資料、合成、特殊能力與敘述
@@ -748,6 +759,7 @@ const bd1Data = {
   lapTiers: bd1.tiers,
   lapLabels: bd1.labels,
   stageIds: source.stageIds,
+  itemIds: source.itemIds,
   regions,
   keys,
   hiddenBosses,
@@ -773,6 +785,7 @@ const bd1Data = {
     resistances: eleCfg.RES,
     elements: eleCfg.E.map((e, i) => ({ id: e, name: eleCfg.NZ[i] })),
   },
+  eleChart: { elements: eleCfg.E, names: eleCfg.NZ, table: eleCfg.F, cap: eleCfg.CAP },
   worldBossLostDragon: {
     id: 'giant_lost_dragon',
     name: wbInfo.zh,

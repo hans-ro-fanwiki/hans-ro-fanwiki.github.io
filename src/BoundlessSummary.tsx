@@ -1,9 +1,9 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {Stage} from './types';
 import bd1 from './data/hans-bd1.json';
 import './boundless.css';
 
-const ANCHORS=['#boundless-summary','#element-forge'];
+const ANCHORS=['#boundless-summary','#element-chart','#element-forge'];
 const fmt=(value:number)=>value.toLocaleString('en-US');
 const clock=(seconds:number)=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 const pct=(value:number)=>Math.round(value*100)+'%';
@@ -28,7 +28,7 @@ export function BoundlessSummary(){
   return ()=>window.removeEventListener('hashchange',open);
  },[]);
  return <details className="boundless-summary" id="boundless-summary" ref={ref}>
-  <summary>五區循環速查與屬性鍛造（{bd1.stageIds.length} 關・建議戰力 {fmt(bd1.recommendedGs)}+）</summary>
+  <summary>五區循環速查、屬性剋制與屬性鍛造（{bd1.stageIds.length} 關・建議戰力 {fmt(bd1.recommendedGs)}+）</summary>
   <div className="boundless-body">
    <p className="boundless-note">1～{bd1.lapGS.length} 週目入場 GS 門檻 {gsRange}，官方公告建議實戰戰力 {fmt(bd1.recommendedGs)}+；首領／小王有機會升級「・T10・無際」（有效 Tier 11）。</p>
    <p className="boundless-note boundless-hidden-rule">隱藏王規則：{hiddenRuleText()}</p>
@@ -45,17 +45,48 @@ export function BoundlessSummary(){
      </tr>;
     })}</tbody>
    </table>
+   <ElementChart/>
    <section className="boundless-forge" id="element-forge" aria-label="屬性鍛造">
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>
     <ul>
-     <li>解鎖無際篇章後可用，需連線中操作。</li>
+     <li><strong>永久武器轉屬（屬性鍛造）</strong>：主城<strong>鐵匠（忽克連）</strong>→ 第 4 分頁「屬性鍛造」；解鎖無際篇章後可用，需連線中操作。</li>
      <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，<strong>僅在無際篇章生效</strong>。</li>
      <li>初始武器、卡普拉倉庫內的武器、本身固定屬性的武器（{bd1.eleForge.fixedWeapons.length} 把）不可鍛造。</li>
      <li>與目前屬性相同時不扣石；遠征中不可使用。</li>
+     <li><strong>限時轉屬（屬性轉換器／券）</strong>：<strong>角色面板 → 戰力（Gearscore）旁「屬性轉換器」按鈕</strong>；以點數購買，或使用各區區域王首通送的轉換器券（每張 {bd1.eleForge.voucher.hours} 小時），<strong>僅在無際篇章生效</strong>；遠征中不可使用。</li>
     </ul>
    </section>
   </div>
  </details>;
+}
+
+const ELE_LEVELS=[1,2,3,4] as const;
+const eleRate=(atk:number,def:number,lv:number)=>bd1.eleChart.table[(atk*bd1.eleChart.elements.length+def)*4+lv-1];
+const eleTone=(rate:number)=>rate>1?'strong':rate<1?'weak':'normal';
+
+/** Attack element (rows) × defense element (columns) damage multipliers by element level. */
+function ElementChart(){
+ const [lv,setLv]=useState<number>(1);
+ const {elements,names}=bd1.eleChart;
+ return <section className="boundless-ele-chart" id="element-chart" aria-label="屬性剋制表">
+  <h3>屬性剋制表</h3>
+  <p className="boundless-note">列＝攻擊屬性、欄＝怪物／防禦屬性；依遊戲內屬性相剋規則整理。</p>
+  <div className="ele-chart-levels" role="group" aria-label="防禦屬性等級">
+   {ELE_LEVELS.map(level=><button type="button" key={level} aria-pressed={lv===level} onClick={()=>setLv(level)}>Lv {level}</button>)}
+  </div>
+  <div className="ele-chart-wrap">
+   <table className="ele-chart" data-level={lv} aria-label={'攻擊屬性對防禦屬性 Lv '+lv+' 的傷害倍率'}>
+    <thead><tr><th scope="col">攻＼防</th>{names.map((name,i)=><th scope="col" key={elements[i]}>{name}</th>)}</tr></thead>
+    <tbody>{elements.map((atk,a)=><tr key={atk}>
+     <th scope="row">{names[a]}</th>
+     {elements.map((def,d)=>{
+      const rate=eleRate(a,d,lv);
+      return <td key={def} data-atk={atk} data-def={def} data-tone={eleTone(rate)}>{pct(rate)}</td>;
+     })}
+    </tr>)}</tbody>
+   </table>
+  </div>
+ </section>;
 }
 
 const fixedWeaponById=new Map(bd1.eleForge.fixedWeapons.map(weapon=>[weapon.id,weapon]));
@@ -73,7 +104,7 @@ export function weaponElementForgeStatus(item:{id:number;sources:Array<{sourceTy
 export function WeaponElementForgeNote({item}:{item:{id:number;sources:Array<{sourceType:string}>}}){
  const status=weaponElementForgeStatus(item);
  return <div className="stage-lap-note weapon-forge-note" data-forgeable={status.forgeable}>
-  <p><strong>無際屬性鍛造</strong> · {status.text}</p>
+  <p><strong>無際屬性鍛造</strong> · {status.text}{status.forgeable?'（主城鐵匠第 4 分頁；限時可另用角色面板屬性轉換器）':'（限時可另用角色面板屬性轉換器，僅無際有效）'}</p>
   <details className="weapon-forge-stones">
    <summary>{bd1.eleForge.stones.length} 種屬性石與掉落區</summary>
    <ul>{bd1.eleForge.stones.map(stone=><li key={stone.id}>

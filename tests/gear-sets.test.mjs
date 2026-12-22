@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {filterSets,parseSetId,slotLabels,summarizeSetBonuses} from '../src/gear-sets.ts';
+import {filterSets,parseSetId,slotLabels,summarizeSetBonuses,tiers} from '../src/gear-sets.ts';
 
 const expected={
  sand_dynasty:'傷害 +22%・頭目 +16%・暴率 +5%・暴傷 +15%',
@@ -31,6 +31,14 @@ test('24 套依階級排序，同階保留原序，沙之王朝優先',()=>{
  assert.deepEqual(['10','9','8','old'].map(t=>filterSets('',t).length),[10,2,7,5]);
  assert.deepEqual(filterSets(' 人面獅身帽 ','10').map(s=>s.id),['sand_dynasty']);
  assert.equal(filterSets('沙之王朝','old').length,0);
+});
+test('無際晶片只列出五套無際區域套裝',()=>{
+ assert.deepEqual(tiers.map(([value])=>value),['all','bd1','10','9','8','old']);
+ assert.ok(tiers.some(([value,label])=>value==='bd1'&&label==='無際'));
+ const sets=filterSets('','bd1');
+ assert.deepEqual(sets.map(s=>s.id),BOUNDLESS);
+ assert.ok(sets.every(s=>s.boundless));
+ assert.equal(filterSets('沙之王朝','bd1').length,0);
 });
 test('滿件累加所有階段及六屬性',()=>{
  for(const set of filterSets().filter(s=>!s.boundless))assert.equal(summarizeSetBonuses(set.bonuses),expected[set.id],set.name);

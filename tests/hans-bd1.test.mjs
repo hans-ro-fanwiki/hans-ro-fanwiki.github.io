@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cardScore} from '../src/laps.ts';
 import {setBonusLines,summarizeSetBonuses} from '../src/gear-sets.ts';
+import {hasConfirmedAcquisition} from '../src/acquisition.ts';
 
 const readJson = (rel) => JSON.parse(readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
 const catalog = readJson('public/data/catalog.json');
@@ -50,6 +51,26 @@ test('BD1 monsters, cards, and items are registered with verified evidence hashe
   for (const id of bd1Source.itemIds) assert.ok(itemIds.has(id), 'missing item ' + id);
 });
 
+test('BD1 exclusive items expose ids and official image references', () => {
+  assert.equal(bd1.itemIds.length, 54);
+  assert.deepEqual(bd1.itemIds, bd1Source.itemIds);
+  assert.ok(bd1.itemIds.includes(19295), 'world boss headgear must be listed');
+  const itemById = new Map(catalog.items.map((i) => [i.id, i]));
+  for (const id of bd1.itemIds) {
+    const item = itemById.get(id);
+    assert.ok(item, 'missing item ' + id);
+    assert.ok(hasConfirmedAcquisition(item), 'unconfirmed acquisition ' + id);
+    for (const field of ['image', 'icon']) {
+      const ref = item[field];
+      assert.ok(ref, 'missing ' + field + ' ' + id);
+      assert.equal(ref.assetId, String(id));
+      assert.match(ref.officialPath, /^items\/\d+(?:_art)?\.png$/, field + ' ' + id);
+      assert.equal(ref.rights, 'not-cleared');
+      assert.equal(ref.renderAllowed, false);
+    }
+  }
+});
+
 test('BD1 element forge exposes 10 stones and 23 fixed-element weapons', () => {
   assert.equal(bd1.eleForge.stones.length, 10);
   const regionIds = new Set(bd1.regions.map((r) => r.id));
@@ -63,6 +84,19 @@ test('BD1 element forge exposes 10 stones and 23 fixed-element weapons', () => {
   }
   assert.equal(bd1.worldBossLostDragon.id, 'giant_lost_dragon');
   assert.equal(bd1.worldBossLostDragon.headgear.id, 19295);
+});
+
+test('BD1 element chart exports the full 10×10×4 table', () => {
+  const chart = bd1.eleChart;
+  assert.equal(chart.elements.length, 10);
+  assert.equal(chart.names.length, 10);
+  assert.equal(chart.table.length, 400);
+  assert.ok(chart.table.every((v) => Number.isFinite(v) && v >= 0));
+  assert.deepEqual(chart.elements, bd1.eleForge.elements.map((e) => e.id));
+  const rate = (atk, def, lv) => chart.table[(chart.names.indexOf(atk) * 10 + chart.names.indexOf(def)) * 4 + lv - 1];
+  assert.equal(rate('火', '地', 1), 1.5);
+  assert.equal(rate('聖', '暗', 4), 2);
+  assert.equal(rate('無', '念', 3), 0);
 });
 
 test('BD1 card sets, gear sets, abilities, and GS calculations stay consistent', () => {
@@ -128,6 +162,8 @@ test('BD1 enhanced preview, gear set eligibility, labels, and lookup shortcuts',
   for (const region of bd1.regions) assert.ok(hrefs(region.name).includes('?page=stages&ch=60#boundless-summary'), region.name);
   assert.ok(hrefs('屬性鍛造').includes('?page=stages&ch=60#element-forge'));
   assert.ok(hrefs('屬性石').includes('?page=stages&ch=60#element-forge'));
+  for (const q of ['屬性剋制', '屬性相剋', '屬性表']) assert.ok(hrefs(q).includes('?page=stages&ch=60#element-chart'), q);
+  for (const q of ['轉屬', '屬性轉換器', '忽克連']) assert.ok(hrefs(q).includes('?page=stages&ch=60#element-forge'), q);
   assert.ok(hrefs('失落之龍').includes('?page=events#world-boss-lost-dragon'));
   assert.ok(hrefs('黃龍天翼').includes('?page=events#world-boss-lost-dragon'));
   assert.ok(hrefs('南海秘境套裝').includes('?page=sets'));

@@ -1,4 +1,5 @@
-import {dropOptions,dropValueFor,dropPatch,gearDropRules,gearDropKeys} from './equipment-drops';
+import {BD1_NEW_SOURCE,dropOptions,dropValueFor,dropPatch,gearDropRules,gearDropKeys} from './equipment-drops';
+import bd1Data from './data/hans-bd1.json';
 import {FilterSheet,lockPageScroll} from './FilterSheet';
 import {legacyDestination} from './combat-topics';
 import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
@@ -86,7 +87,10 @@ function autoJobFor(page:Page,raid:string|null):string{
  const saved=loadSavedEquipmentJob();
  return saved?.auto?saved.job:'all';
 }
-const SOURCES:Record<string,string>={monsterDrop:'怪物掉落',bossDrop:'Boss 掉落',story:'劇情',event:'活動',reward:'獎勵',starter:'初始裝備',raid:'團隊遠征副本'};
+const SOURCES:Record<string,string>={monsterDrop:'怪物掉落',bossDrop:'Boss 掉落',story:'劇情',event:'活動',reward:'獎勵',starter:'初始裝備',raid:'團隊遠征副本',bd1new:'無際專屬新裝'};
+/** 無際篇章新增的裝備 ID；「無際專屬新裝」以清單精準篩選，不混入沿用的舊裝。 */
+const BD1_NEW_ITEMS=new Set<number>(bd1Data.itemIds);
+const matchesBd1New=(filter:string,kind:string,id:number)=>filter!==BD1_NEW_SOURCE||kind==='item'&&BD1_NEW_ITEMS.has(id);
 const ExperienceCalculator = lazy(() => import('./ExperienceCalculator').then(module => ({default: module.ExperienceCalculator})));
 const NAV_GROUP:Partial<Record<Page,Page>>={sets:'items',events:'stages',experience:'stages',talents:'skills',balance:'skills'};
 const SUB_TABS:Partial<Record<Page,[Page,string][]>>={items:[['items','裝備'],['sets','套裝']],stages:[['stages','關卡'],['events','活動與玩法'],['experience','經驗計算']],skills:[['skills','技能'],['talents','天賦'],['balance','職業平衡']]};
@@ -117,9 +121,11 @@ function readLocation(allowAutoJob=false):View{
  const savedJob=allowAutoJob&&urlJob===null&&shouldAutoRestoreEquipmentJob(q,resolvedPage,parsedRaid)?loadSavedEquipmentJob():null;
  const restoredJob=savedJob?.auto?savedJob.job:'all';
  const mode=q.get('mode')==='stages'?'stages':page==='cards'?(q.get('mode')==='sets'||location.hash==='#card-sets'?'sets':'gs'):'list';
- const stageChapter=resolvedPage==='items'&&mode==='list'&&raidDifficulty!=='all'?'all':parseStageChapter(q.get('ch'));
+ const isBd1New=resolvedPage==='items'&&source==='bd1new';
+ const normalizedRd=isBd1New?'all':raidDifficulty;
+ const stageChapter=isBd1New||(resolvedPage==='items'&&mode==='list'&&normalizedRd!=='all')?'all':parseStageChapter(q.get('ch'));
  return {...quick,sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,setId:resolvedPage==='sets'?parseSetId(q):null,slot:q.get('slot')||'all',job:urlJob??restoredJob,
- tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':raidDifficulty):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':raidDifficulty,gearPreview:q.get('gv')||'',plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
+ tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:q.get('gv')||'',plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
 }
 function pathFor(v:View){
  const q=new URLSearchParams();
@@ -231,7 +237,8 @@ function sourceChapterMatches(source:Source,chapter:StageChapter,stages:Map<stri
  return chapter==='all'||source.stageRefs.some(ref=>ref.verified&&String(stages.get(ref.stageId)?.chapter)===chapter);
 }
 function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:string){
- if(filter==='all')return true;
+ // 「無際專屬新裝」依裝備 ID 判斷（見 matchesBd1New），來源本身不再限制。
+ if(filter==='all'||filter===BD1_NEW_SOURCE)return true;
  if(s.verificationState!=='official')return false;
  if(s.sourceType!=='monsterDrop')return s.sourceType===filter;
  return s.stageRefs.some(ref=>ref.verified&&(!stageId||ref.stageId===stageId)&&
@@ -240,7 +247,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
 const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
-const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
+const STAGE_ANCHORS=['#boundless-summary','#element-chart','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
  // 舊連結 ?page=cards#card-sets 由 readLocation 轉成 mode=sets，不保留 hash，以免切回卡片列表後又跳回套裝。
@@ -426,6 +433,7 @@ function App(){
  const selectedEquipmentSlot=useMemo(()=>catalog?normalizeEquipmentSlot(state.slot,state.job,catalog.items):state.slot,[catalog,state.slot,state.job]);
  useEffect(()=>{if(catalog&&state.page==='items'&&state.slot!==selectedEquipmentSlot)navigate({slot:selectedEquipmentSlot},false,true)},[catalog,state.page,state.slot,selectedEquipmentSlot,navigate]);
  const matchingEquip=useMemo(()=>catalog?.items.filter(i=>
+  matchesBd1New(state.source,'item',i.id)&&
   equipmentMatchesSlot(i,selectedEquipmentSlot)&&
   equipmentUsableBy(i,state.job)&&
   (i.sources.some(s=>matchesSource(s,state.source,stages)&&sourceChapterMatches(s,state.stageChapter,stages))||state.source==='all'&&state.stageChapter==='all')&&
@@ -482,7 +490,8 @@ function App(){
  const itemList=state.page==='items'&&state.mode==='list';
  const dropValue=dropValueFor(state);
  const raidSelected=itemList&&dropValue.startsWith('rd:');
- const advancedSource=state.source!=='all'&&!(raidSelected&&state.source==='raid');
+ const bd1NewSelected=itemList&&dropValue===BD1_NEW_SOURCE;
+ const advancedSource=state.source!=='all'&&!(raidSelected&&state.source==='raid')&&!bd1NewSelected;
  const advancedCount=Number(state.attr!=='all')+Number(advancedSource)+Number(state.page==='items'&&state.showUnknown);
  const attributeName=ATTRIBUTE_GROUPS.reduce<string|undefined>((found,group)=>{
   if(found)return found;
@@ -640,10 +649,10 @@ function App(){
         {state.page==='items'&&state.mode!=='stages'&&<button type="button" className="search-more" onClick={()=>navigate({mode:'stages',raid:'all',stage:null},true)}>查團隊副本</button>}
        </div>
       </div>
-      {advancedCount>0&&<div className="search-filter-row applied-row"><span className="applied-filters" id="applied-label">已套用：</span><ul className="applied-chips" aria-labelledby="applied-label">{appliedChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul><button className="search-more clear-extra" type="button" onClick={()=>navigate({attr:'all',source:raidSelected?'raid':'all',cardSources:CARD_SOURCES,showUnknown:false,...(itemList?{}:{stageChapter:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})})}>清除進階條件</button></div>}
+      {advancedCount>0&&<div className="search-filter-row applied-row"><span className="applied-filters" id="applied-label">已套用：</span><ul className="applied-chips" aria-labelledby="applied-label">{appliedChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul><button className="search-more clear-extra" type="button" onClick={()=>navigate({attr:'all',source:raidSelected?'raid':bd1NewSelected?BD1_NEW_SOURCE:'all',cardSources:CARD_SOURCES,showUnknown:false,...(itemList?{}:{stageChapter:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})})}>清除進階條件</button></div>}
       <FilterSheet id="advanced-filters" triggerId="advanced-filter-trigger" open={showFilters} count={state.page==='items'&&state.mode!=='stages'?equip.length:undefined} onClose={()=>setShowFilters(false)} onClear={clearSearchFilters}>
        {ATTRIBUTE_GROUPS.map(group=><div key={group.label} className="filter-block"><div className="filter-label">{group.label}</div><div className="chips">{group.options.map(([key,label])=><Chip key={key} active={state.attr===key} onClick={()=>navigate({attr:toggleAttribute(state.attr,key)})}>{label}</Chip>)}</div></div>)}
-       <div className="filter-block"><div className="filter-label">取得方式</div><div className="chips"><Chip active={state.source==='all'} onClick={()=>navigate({source:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})}>全部</Chip>{Object.entries(SOURCES).filter(([v])=>state.page==='items'||['monsterDrop','bossDrop','event','raid'].includes(v)).map(([v,name])=><Chip key={v} active={state.source===v} onClick={()=>navigate({source:v,...(itemList&&v==='raid'?{stageChapter:'all'}:{}),...(state.page==='items'&&v!=='raid'?{raidDifficulty:'all'}:{})})}>{name}</Chip>)}</div></div>
+       <div className="filter-block"><div className="filter-label">取得方式</div><div className="chips"><Chip active={state.source==='all'} onClick={()=>navigate({source:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})}>全部</Chip>{Object.entries(SOURCES).filter(([v])=>v!==BD1_NEW_SOURCE&&(state.page==='items'||['monsterDrop','bossDrop','event','raid'].includes(v))).map(([v,name])=><Chip key={v} active={state.source===v} onClick={()=>navigate({source:v,...(itemList&&v==='raid'?{stageChapter:'all'}:{}),...(state.page==='items'&&v!=='raid'?{raidDifficulty:'all'}:{})})}>{name}</Chip>)}</div></div>
        {state.page==='items'&&<div className="source-visibility"><label className="toggle"><input type="checkbox" checked={state.showUnknown} onChange={event=>navigate({showUnknown:event.target.checked})}/>顯示取得方式未確認的裝備</label>{!state.showUnknown&&hiddenEquipCount>0&&<small>已隱藏 {hiddenEquipCount} 件未核實裝備</small>}</div>}
       </FilterSheet>
      </section>
@@ -910,6 +919,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
  useEffect(()=>{if(initialKind==='card')setLocalCardSlot(slot);else{setLocalSlot(slot);setLocalJob(job)}},[slot,job,initialKind]);
  const eligible=(row:ReturnType<typeof stageRows>[number],stageId:string,dropQuery:string)=>{
    if(kind!=='all'&&row.kind!==kind)return false;
+   if(!matchesBd1New(source,row.kind,row.item.id))return false;
    if(row.source.verificationState!=='official'&&!showUnknown)return false;
    if(!matchesSource(row.source,source,stageMap,stageId))return false;
    if(!entryMatches(row.item,dropQuery,attr)||!entryMatches(row.item,'',localAttr))return false;
@@ -1013,6 +1023,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
       const dropQuery=terms.length>0&&stageNames.some(name=>terms.every(term=>name.toLocaleLowerCase().includes(term)))?'':query;
       const stageBaseGear=stageRows(data,stage.id).filter(row=>{
        if(row.kind!=='item')return false;
+       if(!matchesBd1New(source,row.kind,row.item.id))return false;
        if(row.source.verificationState!=='official'&&!showUnknown)return false;
        if(!matchesSource(row.source,source,stageMap,stage.id))return false;
        if(!entryMatches(row.item,dropQuery,attr)||!entryMatches(row.item,'',localAttr))return false;

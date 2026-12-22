@@ -14,6 +14,11 @@ const forgeableWeapon=catalog.items.find(item=>item.slot==='weapon'&&!fixedIds.h
  item.sources.some(source=>source.sourceType==='monsterDrop'&&source.verificationState==='official'&&source.stageRefs.some(ref=>ref.verified&&bd1.stageIds.includes(ref.stageId))));
 const boundlessCardSets=cardSets.sets.filter(set=>Number(set.id.slice(1))>=9);
 assert.ok(starterWeapon&&forgeableWeapon,'missing starter or forgeable weapon fixture');
+const boundlessGearSets=readJson('src/data/hans-gear-sets.json').sets.filter(set=>set.boundless);
+assert.equal(boundlessGearSets.length,5);
+assert.equal(bd1.itemIds.length,54);
+const iconItem=catalog.items.find(item=>item.id===15378);
+assert.ok(iconItem?.icon,'missing 15378 icon fixture');
 
 await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
  for(const width of [390,1280]){
@@ -52,7 +57,26 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.match(text,/屬性鍛造/);
    assert.match(text,/僅在無際篇章生效/);
    assert.ok(await page.locator('#element-forge').isVisible());
+   assert.match(text,/鐵匠（忽克連）/);
+   assert.match(text,/屬性轉換器/);
    await fits('stages');
+
+   // 1b. Element chart: level toggle and representative multipliers.
+   const chart=page.locator('#element-chart');
+   assert.ok(await chart.isVisible(),'element chart must be visible');
+   const levels=chart.getByRole('group');
+   const cell=(atk,def)=>chart.locator('td[data-atk="'+atk+'"][data-def="'+def+'"]');
+   assert.equal(await levels.getByRole('button',{name:'Lv 1',exact:true}).getAttribute('aria-pressed'),'true');
+   assert.equal((await cell('fire','earth').innerText()).trim(),'150%');
+   await press(levels.getByRole('button',{name:'Lv 4',exact:true}));
+   assert.equal(await levels.getByRole('button',{name:'Lv 4',exact:true}).getAttribute('aria-pressed'),'true');
+   assert.equal((await cell('holy','shadow').innerText()).trim(),'200%');
+   assert.equal((await cell('neutral','ghost').innerText()).trim(),'0%');
+   await fits('element chart');
+   await go('?page=stages&ch=60#element-chart');
+   await page.locator('#element-chart').waitFor({state:'visible'});
+   assert.notEqual(await page.locator('#boundless-summary').getAttribute('open'),null);
+   await fits('element chart deep link');
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');
@@ -113,6 +137,28 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.match(phantomText,/技能冷卻 −5%/);
    assert.match(phantomText,/時間超越/);
    await fits('gear sets');
+   const tierGroup=page.getByRole('group',{name:'套裝 Tier'});
+   await press(tierGroup.getByRole('button',{name:'無際',exact:true}));
+   await page.locator('.gear-set-count',{hasText:'共 '+boundlessGearSets.length+' 套'}).waitFor();
+   assert.deepEqual(await page.locator('.gear-set-list > details.gear-set').evaluateAll(xs=>xs.map(x=>x.id.replace('gear-set-',''))).then(ids=>ids.sort()),
+    boundlessGearSets.map(set=>set.id).sort());
+   await fits('boundless gear sets');
+
+   // 5b. Boundless-exclusive items in the drop source menu.
+   await go('?page=items');
+   const drop=page.getByRole('combobox',{name:'掉落來源',exact:true});
+   await drop.waitFor();
+   await choose(drop,'bd1new');
+   assert.equal(new URL(page.url()).searchParams.get('source'),'bd1new');
+   await page.locator('.heading-count',{hasText:new RegExp('^\\s*'+bd1.itemIds.length+'\\s*$')}).waitFor();
+   assert.equal(await page.locator('.applied-row').count(),0);
+   await go('?page=items&source=bd1new&q='+encodeURIComponent(iconItem.name));
+   const iconRow=page.locator('.result-card').filter({hasText:iconItem.name}).first();
+   await iconRow.waitFor();
+   const icon=iconRow.locator('img').first();
+   await icon.scrollIntoViewIfNeeded();
+   await page.waitForFunction(img=>img.complete&&img.naturalWidth>0,await icon.elementHandle(),{timeout:15000});
+   await fits('boundless items');
 
    // 6. World boss note.
    await go('?page=events#world-boss-lost-dragon');
