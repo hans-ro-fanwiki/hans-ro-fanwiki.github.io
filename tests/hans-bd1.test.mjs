@@ -204,11 +204,32 @@ test('BD1 stage note details cover all 13 stages with concise labels and expanda
       assert.ok(joined.includes(clock(finalBoss.seconds)), `${id} boss time mismatch, expected ${clock(finalBoss.seconds)}`);
     }
   }
-  assert.match(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /暗 200%.*不死 175%/);
-  assert.doesNotMatch(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /其餘 9 屬性 0%/);
-  assert.match(STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n'), /1\.05×0\.8（84%）/);
-  assert.match(STAGE_NOTE_DETAILS.bd1_marsh_b.details.join('\n'), /每秒最多 1 次/);
+  const banned = /客戶端|用戶端|伺服器|預設|參數|圖書館記載|參考血量|S12|S13|S14|S15|卡套|熔岩獸皮|雷吉亞狩獵|時間超越套裝|卡片）|×1\.05|×0\.8|1\.05×0\.8/;
+  for (const id of bd1.stageIds) {
+    const note = STAGE_NOTE_DETAILS[id];
+    const all = [note.short, note.summary, ...note.details].join('\n');
+    assert.doesNotMatch(all, banned, id + ' contains non-gameplay wording');
+    assert.ok(note.details.length <= 3, id + ' should keep at most 3 detail lines');
+    assert.ok(note.short.length <= 24, id + ' short label too long: ' + note.short);
+    assert.ok(note.summary.length <= 30, id + ' summary too long: ' + note.summary);
+    for (const line of note.details) assert.ok(line.length <= 110, id + ' detail line too long: ' + line);
+  }
+  const regionBossStages = new Set(bd1.regions.map((r) => r.bossStage));
+  for (const hb of bd1.hiddenBosses) {
+    const region = bd1.regions.find((r) => r.id === hb.region);
+    const joined = STAGE_NOTE_DETAILS[region.bossStage].details.join('\n');
+    assert.ok(joined.includes('8:00 隱藏王「' + hb.name + '」（10% 闖入，60 殺保底卡）'), region.bossStage + ' hidden boss line');
+  }
+  for (const id of bd1.stageIds) {
+    if (!regionBossStages.has(id)) assert.doesNotMatch(STAGE_NOTE_DETAILS[id].details.join('\n'), /隱藏王/, id);
+  }
+  const relicB = STAGE_NOTE_DETAILS.bd1_relic_b.details.join('\n');
+  assert.match(relicB, /暗 200%.*不死 175%/);
+  assert.doesNotMatch(relicB, /其餘 \d+ 屬性 0%/);
+  assert.match(relicB, /審判.*真實傷害/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_relic_b.short, /審判真傷.*半血轉不死/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_lava_b.short, /非水僅 10%.*地脈/);
+  assert.match(STAGE_NOTE_DETAILS.bd1_phant_b.details.join('\n'), /虛無斬.*25%.*聖遺物碎片.*10 秒前/);
+  assert.doesNotMatch(STAGE_NOTE_DETAILS.bd1_phant_f1.details.join('\n'), /隱藏王/);
   assert.doesNotMatch(STAGE_NOTE_DETAILS.bd1_relic_f1.short + STAGE_NOTE_DETAILS.bd1_relic_f1.summary, /攻速|降攻降速/);
-  assert.match(STAGE_NOTE_DETAILS.bd1_phant_f1.details.join('\n'), /時間超越套裝/);
-  assert.match(STAGE_NOTE_DETAILS.bd1_phant_b.details.join('\n'), /時間超越套裝/);
 });

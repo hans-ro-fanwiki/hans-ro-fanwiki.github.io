@@ -32,6 +32,7 @@
 .ele-note-caret,.boundless-note-caret{flex:none;color:#ffd98e;font-size:.76rem;font-weight:700;white-space:nowrap}
 .ele-note-details{margin:2px 0 0;padding:8px 10px 8px 24px;border-radius:6px;background:#222017;border:1px solid #574c2c;color:#efe3c2;font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
 .ele-note-details li+li{margin-top:4px}
+.ele-notes>.ele-note-details:first-child{margin-top:0}
 .boundless-quick-wrap{padding:0 12px 10px;background:var(--wiki-raised);min-width:0;box-sizing:border-box}
 .boundless-note-pill{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 11px;border-radius:8px;border:1px solid #6b5e36;background:#29261a;color:#f2e2b6;font-family:inherit;font-size:.82rem;line-height:1.4;text-align:left;cursor:pointer;box-sizing:border-box;min-width:0}
 .boundless-note-pill:hover,.boundless-note-pill:focus-visible{border-color:#c9a959;background:#342f1f}

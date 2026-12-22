@@ -71,8 +71,8 @@ type StageElementInfo={
 };
 const stageElementsById=bd1.stageElements as Record<string,StageElementInfo|undefined>;
 
-/** Per-stage element recommendations, 0% immunities, and expandable boss mechanics for Boundless stages. */
-export function BoundlessStageElementNote({stageId,detailOpen,onToggleDetail}:{stageId:string;detailOpen?:boolean;onToggleDetail?:()=>void}){
+/** Per-stage element recommendations, 0% immunities, and boss mechanics; `inline` lists mechanics without a toggle. */
+export function BoundlessStageElementNote({stageId,inline=false,detailOpen,onToggleDetail}:{stageId:string;inline?:boolean;detailOpen?:boolean;onToggleDetail?:()=>void}){
  const [localOpen,setLocalOpen]=useState(false);
  const info=stageElementsById[stageId];
  if(!info)return null;
@@ -115,18 +115,20 @@ export function BoundlessStageElementNote({stageId,detailOpen,onToggleDetail}:{s
   {stageNote&&<div className="ele-row ele-row-note">
    <span className="ele-row-label" data-tone="special">注意</span>
    <div className="ele-notes">
-    <button type="button" className="ele-note ele-note-toggle" aria-expanded={isOpen} aria-controls={isOpen?'ele-note-detail-'+stageId:undefined} onClick={toggle}>
-     <span className="ele-note-text">{stageNote.summary}</span>
-     <span className="ele-note-caret" aria-hidden="true">{isOpen?'收合 ▴':'詳情 ▾'}</span>
-    </button>
-    {isOpen&&<ul id={'ele-note-detail-'+stageId} className="ele-note-details">{stageNote.details.map((line,i)=><li key={i}>{line}</li>)}</ul>}
+    {inline?<ul className="ele-note-details">{stageNote.details.map((line,i)=><li key={i}>{line}</li>)}</ul>:<>
+     <button type="button" className="ele-note ele-note-toggle" aria-expanded={isOpen} aria-controls={isOpen?'ele-note-detail-'+stageId:undefined} onClick={toggle}>
+      <span className="ele-note-text">{stageNote.summary}</span>
+      <span className="ele-note-caret" aria-hidden="true">{isOpen?'收合 ▴':'詳情 ▾'}</span>
+     </button>
+     {isOpen&&<ul id={'ele-note-detail-'+stageId} className="ele-note-details">{stageNote.details.map((line,i)=><li key={i}>{line}</li>)}</ul>}
+    </>}
    </div>
   </div>}
  </div>;
 }
 
 /** Compact warning pill under a collapsed Boundless stage heading that toggles its element and mechanic panel. */
-export function BoundlessStageQuickNote({stageId,stageOpen,panelOpen,detailOpen,onTogglePanel,onToggleDetail}:{stageId:string;stageOpen:boolean;panelOpen:boolean;detailOpen:boolean;onTogglePanel:()=>void;onToggleDetail:()=>void}){
+export function BoundlessStageQuickNote({stageId,stageOpen,panelOpen,onTogglePanel}:{stageId:string;stageOpen:boolean;panelOpen:boolean;onTogglePanel:()=>void}){
  if(stageOpen)return null;
  const stageNote=STAGE_NOTE_DETAILS[stageId];
  if(!stageNote)return null;
@@ -137,7 +139,7 @@ export function BoundlessStageQuickNote({stageId,stageOpen,panelOpen,detailOpen,
    <span className="boundless-note-caret" aria-hidden="true">{panelOpen?'收合 ▴':'詳情 ▾'}</span>
   </button>
   {panelOpen&&<div id={'boundless-quick-ele-'+stageId} className="boundless-quick-panel">
-   <BoundlessStageElementNote stageId={stageId} detailOpen={detailOpen} onToggleDetail={onToggleDetail}/>
+   <BoundlessStageElementNote stageId={stageId} inline/>
   </div>}
  </div>;
 }
