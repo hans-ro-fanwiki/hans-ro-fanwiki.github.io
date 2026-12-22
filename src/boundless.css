@@ -1,0 +1,29 @@
+.boundless-summary{margin:0 0 14px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-panel);background:var(--wiki-surface);color:var(--wiki-text);max-width:100%;scroll-margin-top:72px}
+.boundless-summary>summary{min-height:44px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--wiki-accent);display:list-item;overflow-wrap:anywhere}
+.boundless-summary[open]>summary{border-bottom:1px solid var(--wiki-border)}
+.boundless-body{padding:10px 14px 14px;font-size:.875rem;line-height:1.55}
+.boundless-body h3{margin:12px 0 6px;font-size:.95rem;color:var(--wiki-accent)}
+.boundless-note{margin:0;color:var(--wiki-muted)}
+.boundless-table{width:100%;border-collapse:collapse}
+.boundless-table th,.boundless-table td{padding:6px 8px;border-bottom:1px solid var(--wiki-border);text-align:left;vertical-align:top}
+.boundless-table thead th{font-size:.8rem;color:var(--wiki-muted);font-weight:700}
+.boundless-table tbody th strong{color:var(--wiki-text)}
+.boundless-ele{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.75rem;font-weight:700}
+.boundless-forge{scroll-margin-top:72px}
+.boundless-forge ul{margin:0;padding-left:1.2em}
+.boundless-forge strong{color:var(--wiki-accent)}
+.boundless-region-list{margin:6px 0 0;padding-left:1.2em}
+.boundless-region-list li{margin:2px 0;overflow-wrap:anywhere}
+.weapon-forge-note p{margin:0;overflow-wrap:anywhere}
+.weapon-forge-note[data-forgeable="true"] strong{color:var(--wiki-accent)}
+.weapon-forge-stones{margin-top:4px}
+.weapon-forge-stones>summary{cursor:pointer;color:var(--wiki-muted);font-size:.85rem;min-height:32px;display:list-item}
+.weapon-forge-stones ul{margin:4px 0 0;padding-left:1.2em;font-size:.85rem}
+.weapon-forge-stones li{overflow-wrap:anywhere}
+@media (max-width:640px){
+ .boundless-table thead{display:none}
+ .boundless-table,.boundless-table tbody,.boundless-table tr,.boundless-table th,.boundless-table td{display:block;width:auto}
+ .boundless-table tr{margin:0 0 8px;padding:8px 10px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-field)}
+ .boundless-table th,.boundless-table td{padding:2px 0;border:0;overflow-wrap:anywhere}
+ .boundless-table td::before{content:attr(data-label)'：';color:var(--wiki-muted);font-weight:700}
+}

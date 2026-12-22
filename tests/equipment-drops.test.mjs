@@ -4,7 +4,7 @@ import catalog from '../public/data/catalog.json' with {type:'json'};
 import {dropOptions,dropValueFor,dropPatch,gearDropKeys} from '../src/equipment-drops.ts';
 
 test('掉落來源可還原五章與七種副本難度，切換時清除關卡與副本',()=>{
- assert.equal(dropOptions.length,13);
+ assert.equal(dropOptions.length,14);
  for(const [value] of dropOptions){
   const patch=dropPatch(value,'raid');
   assert.equal(dropValueFor(patch),value);
