@@ -70,12 +70,21 @@ type StageElementInfo={
 };
 const stageElementsById=bd1.stageElements as Record<string,StageElementInfo|undefined>;
 
-function compactSpecialNote(note:string){
- if(note.includes('波伊塔塔')&&note.includes('熔岩甲殼'))return '波伊塔塔 50% 血前非水只剩 10%';
- if(note.includes('鈽鐳巨人王')&&note.includes('岩殼'))return '鈽鐳巨人王岩殼吸小傷（地震術、天崩地裂 ×3）';
- if(note.includes('墮落女武神')&&note.includes('墮落'))return '墮落女武神 50% 血以下改用不死技能';
- return note;
-}
+const STAGE_NOTES:Record<string,string>={
+ bd1_ma_fild:'【迷途】每 30 秒起霧（12 秒），霧內降速 35% 且視野縮小，走出霧區',
+ bd1_ma_buwaya:'【暗流】水流會推人推怪；巨鱷每 25 秒放假鱷魚，10 秒未清會撲咬',
+ bd1_ma_turtle:'【龜甲陣】3 隻以上烏龜擠一起減傷 30%；烏龜將軍 75%/50%/25% 血反傷 30%（6 秒）',
+ bd1_ma_hosp:'【夢魘】睡意滿會睡著 1.5 秒，擊殺可降睡意（蜂后王漿可減緩）；噩夢死神半血召怪',
+ bd1_ma_lake:'【月蝕／漲潮】每 35 秒水流推人；巴科納瓦 66%/33% 血變身並放扇形吐息',
+ bd1_lava_f1:'【熔岩池】站池內扣血（潮汐護符縮小）；鈽鐳巨人王【岩殼】吸小傷（地震術、天崩地裂 ×3）',
+ bd1_lava_b:'波伊塔塔 50% 血前【熔岩甲殼】非水只剩 10% 傷；【熔岩池】站池內扣血（潮汐護符縮小）',
+ bd1_marsh_f1:'【毒瘴】挨打疊層扣血降回血（時之沙漏消更快）；溫古力安特每 12 秒吐網降速 35%',
+ bd1_marsh_b:'【毒瘴】挨打疊層扣血降回血；蜂后每 20 秒召 6 隻蜂（10 秒未清撲咬）並放雷雲暈眩',
+ bd1_relic_f1:'【詛咒】離開光圈疊層降攻降速（熔岩之核降上限）；死者之王每 8 秒亡者復甦',
+ bd1_relic_b:'墮落女武神每 30 秒【審判】真實傷害（最大 HP 需高於參考血量 5%+）；50% 血以下改用不死技能',
+ bd1_phant_f1:'【時間停滯】每 30 秒放 3 停滯圈（6 秒），圈內技能 CD 停住；墨蛇君每 20 秒召 4 隻構造體',
+ bd1_phant_b:'夜勝魔每 25 秒【幻影分身】16 秒只吃 25% 傷（聖遺物碎片標真身 3 秒）、30% 血倒回 10 秒前；【時間停滯】圈內停 CD',
+};
 
 /** Per-stage element recommendations, 0% immunities, and boss rules for Boundless stages. */
 export function BoundlessStageElementNote({stageId}:{stageId:string}){
@@ -102,6 +111,7 @@ export function BoundlessStageElementNote({stageId}:{stageId:string}){
  }
  const bossAvoid=info.avoidZero.filter(entry=>entry.scope==='boss');
  const mobAvoid=info.avoidZero.filter(entry=>entry.scope==='mob');
+ const stageNote=STAGE_NOTES[stageId];
  return <div className="boundless-stage-ele" role="group" data-stage={stageId} aria-label="本關屬性提示">
   <div className="ele-row">
    <span className="ele-row-label" data-tone="good">{goodLabel}</span>
@@ -114,9 +124,9 @@ export function BoundlessStageElementNote({stageId}:{stageId:string}){
     {mobAvoid.map(entry=><span className="ele-pill" data-kind="avoid-mob" key={entry.id}>{entry.name}·小怪</span>)}
    </div>
   </div>}
-  {info.specialNotes.length>0&&<div className="ele-row ele-row-note">
+  {stageNote&&<div className="ele-row ele-row-note">
    <span className="ele-row-label" data-tone="special">注意</span>
-   <div className="ele-notes">{info.specialNotes.map((note,index)=><span className="ele-note" key={index}>{compactSpecialNote(note)}</span>)}</div>
+   <div className="ele-notes"><span className="ele-note">{stageNote}</span></div>
   </div>}
  </div>;
 }

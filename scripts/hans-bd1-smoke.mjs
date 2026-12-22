@@ -81,8 +81,9 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
     await fits('stage ele '+stageId);
    };
    await checkStageEle('bd1_lava_b',[/水 100–200%/,/別用 0%/,/地/,/火/,/風/,/波伊塔塔/,/10%/]);
-   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/墮落女武神/]);
-   await checkStageEle('bd1_ma_lake',[/全屬性 100%/,/僅念 25%/],[/別用/]);
+   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/墮落女武神/,/審判/]);
+   await checkStageEle('bd1_ma_lake',[/全屬性 100%/,/僅念 25%/,/巴科納瓦/],[/別用/]);
+   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念/,/幻影分身/,/25%/,/聖遺物碎片/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');
