@@ -70,44 +70,54 @@ type StageElementInfo={
 };
 const stageElementsById=bd1.stageElements as Record<string,StageElementInfo|undefined>;
 
-function formatRecommended(info:StageElementInfo){
- if(info.recommended.length){
-  const main=info.recommended.map(entry=>entry.name+'（'+pct(entry.min)+'～'+pct(entry.max)+'）').join('、');
-  return info.safe.length?main+'；穩定 100%：'+info.safe.join('、'):main;
- }
- if(info.safe.length===1&&info.avoidZero.length===9){
-  return '僅「'+info.safe[0]+'」全場 100%（其他 9 屬性皆會對部分怪物 0% 無效）';
- }
- if(info.safe.length===9&&info.weak.length===1){
-  return '除'+info.weak[0].name+'（'+pct(info.weak[0].min)+'）外，其餘 9 屬性皆 100%';
- }
- return info.safe.length?'全場 100%：'+info.safe.join('、'):'—';
-}
-
-function formatAvoid(info:StageElementInfo){
- const parts:string[]=[];
- const boss=info.avoidZero.filter(entry=>entry.scope==='boss').map(entry=>entry.name);
- const mob=info.avoidZero.filter(entry=>entry.scope==='mob').map(entry=>entry.name);
- if(boss.length)parts.push('打王 0%：'+boss.join('、'));
- if(mob.length)parts.push('小怪 0%：'+mob.join('、'));
- if(!parts.length)parts.push('無 0% 免疫');
- return parts.join('；');
-}
-
-function formatWeak(info:StageElementInfo){
- return info.weak.map(entry=>entry.name+'（'+pct(entry.min)+(entry.min===entry.max?'':'～'+pct(entry.max))+'）').join('、');
+function compactSpecialNote(note:string){
+ if(note.includes('波伊塔塔')&&note.includes('熔岩甲殼'))return '波伊塔塔 50% 血前非水只剩 10%';
+ if(note.includes('鈽鐳巨人王')&&note.includes('岩殼'))return '鈽鐳巨人王岩殼吸小傷（地震術、天崩地裂 ×3）';
+ if(note.includes('墮落女武神')&&note.includes('墮落'))return '墮落女武神 50% 血以下改用不死技能';
+ return note;
 }
 
 /** Per-stage element recommendations, 0% immunities, and boss rules for Boundless stages. */
 export function BoundlessStageElementNote({stageId}:{stageId:string}){
  const info=stageElementsById[stageId];
  if(!info)return null;
+ let goodLabel='可用';
+ const goodPills:Array<{text:string;kind:'best'|'ok'|'muted'}>=[];
+ if(info.recommended.length){
+  goodLabel='推薦';
+  for(const entry of info.recommended){
+   goodPills.push({text:entry.name+' '+Math.round(entry.min*100)+'–'+Math.round(entry.max*100)+'%',kind:'best'});
+  }
+  for(const name of info.safe)goodPills.push({text:name,kind:'ok'});
+ }else if(info.safe.length===1&&info.avoidZero.length===9){
+  goodLabel='推薦';
+  goodPills.push({text:info.safe[0]+' 100%',kind:'best'});
+ }else if(info.safe.length===9&&info.weak.length===1){
+  goodLabel='可用';
+  goodPills.push({text:'全屬性 100%',kind:'ok'});
+  goodPills.push({text:'僅'+info.weak[0].name+' '+pct(info.weak[0].min),kind:'muted'});
+ }else{
+  goodLabel='可用';
+  for(const name of info.safe)goodPills.push({text:name,kind:'ok'});
+ }
+ const bossAvoid=info.avoidZero.filter(entry=>entry.scope==='boss');
+ const mobAvoid=info.avoidZero.filter(entry=>entry.scope==='mob');
  return <div className="boundless-stage-ele" role="group" data-stage={stageId} aria-label="本關屬性提示">
-  <p className="boundless-stage-ele-row" data-tone="good"><strong>推薦／可用</strong>：{formatRecommended(info)}</p>
-  <p className="boundless-stage-ele-row" data-tone={info.avoidZero.length?'avoid':'muted'}><strong>別用（0% 無效）</strong>：{formatAvoid(info)}</p>
-  {info.weak.length>0&&<p className="boundless-stage-ele-row" data-tone="muted"><strong>部分低傷（≤50%）</strong>：{formatWeak(info)}</p>}
-  {info.specialNotes.map((note,index)=><p className="boundless-stage-ele-row" data-tone="special" key={index}><strong>特殊規則</strong>：{note}</p>)}
-  <p className="boundless-stage-ele-meta">關內怪物屬性：{info.monsterElements.join('、')}</p>
+  <div className="ele-row">
+   <span className="ele-row-label" data-tone="good">{goodLabel}</span>
+   <div className="ele-pills">{goodPills.map(pill=><span className="ele-pill" data-kind={pill.kind} key={pill.text}>{pill.text}</span>)}</div>
+  </div>
+  {info.avoidZero.length>0&&<div className="ele-row">
+   <span className="ele-row-label" data-tone="avoid">別用 0%</span>
+   <div className="ele-pills">
+    {bossAvoid.map(entry=><span className="ele-pill" data-kind="avoid" key={entry.id}>{entry.name}</span>)}
+    {mobAvoid.map(entry=><span className="ele-pill" data-kind="avoid-mob" key={entry.id}>{entry.name}·小怪</span>)}
+   </div>
+  </div>}
+  {info.specialNotes.length>0&&<div className="ele-row ele-row-note">
+   <span className="ele-row-label" data-tone="special">注意</span>
+   <div className="ele-notes">{info.specialNotes.map((note,index)=><span className="ele-note" key={index}>{compactSpecialNote(note)}</span>)}</div>
+  </div>}
  </div>;
 }
 

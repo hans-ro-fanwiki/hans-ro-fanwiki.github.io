@@ -69,7 +69,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
 
    // 1b. Removed global element chart; verify per-stage element notes.
    assert.equal(await page.locator('#element-chart').count(),0,'element chart must be removed');
-   const checkStageEle=async(stageId,patterns)=>{
+   const checkStageEle=async(stageId,patterns,absent=[])=>{
     const btn=page.locator('#stage-heading-'+stageId);
     await btn.scrollIntoViewIfNeeded();
     if(await btn.getAttribute('aria-expanded')!=='true')await press(btn);
@@ -77,11 +77,12 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
     await note.waitFor({state:'visible'});
     const noteText=await note.innerText();
     for(const pat of patterns)assert.match(noteText,pat,stageId+' '+pat);
+    for(const pat of absent)assert.doesNotMatch(noteText,pat,stageId+' unexpected '+pat);
     await fits('stage ele '+stageId);
    };
-   await checkStageEle('bd1_lava_b',[/水（100%～200%）/,/打王 0%：地、火、風/,/波伊塔塔/,/10%/]);
-   await checkStageEle('bd1_relic_b',[/僅「無」全場 100%/,/打王 0%：/,/小怪 0%：暗、不死/,/墮落女武神/]);
-   await checkStageEle('bd1_ma_lake',[/其餘 9 屬性皆 100%/,/念（25%）/]);
+   await checkStageEle('bd1_lava_b',[/水 100–200%/,/別用 0%/,/地/,/火/,/風/,/波伊塔塔/,/10%/]);
+   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/墮落女武神/]);
+   await checkStageEle('bd1_ma_lake',[/全屬性 100%/,/僅念 25%/],[/別用/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');

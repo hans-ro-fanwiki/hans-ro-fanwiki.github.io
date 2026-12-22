@@ -10,15 +10,22 @@
 .boundless-table tbody th strong{color:var(--wiki-text)}
 .boundless-ele{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.75rem;font-weight:700}
 .boundless-ele-hint{margin-top:8px}
-.boundless-stage-ele{margin:8px 0 10px;padding:10px 12px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-field);color:var(--wiki-text);font-size:.875rem;line-height:1.55;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
-.boundless-stage-ele-row{margin:0 0 4px}
-.boundless-stage-ele-row:last-of-type{margin-bottom:0}
-.boundless-stage-ele-row strong{color:var(--wiki-text)}
-.boundless-stage-ele-row[data-tone="good"] strong{color:var(--wiki-accent)}
-.boundless-stage-ele-row[data-tone="avoid"] strong{color:#f0a399}
-.boundless-stage-ele-row[data-tone="special"]{margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--wiki-accent-soft);color:var(--wiki-text)}
-.boundless-stage-ele-row[data-tone="special"] strong{color:var(--wiki-accent)}
-.boundless-stage-ele-meta{margin:6px 0 0;font-size:.8rem;color:var(--wiki-muted)}
+.boundless-stage-ele{display:flex;flex-direction:column;gap:7px;margin:8px 0 10px;padding:10px 12px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-field);color:var(--wiki-text);min-width:0;max-width:100%;box-sizing:border-box}
+.ele-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.ele-row-note{align-items:flex-start}
+.ele-row-label{font-size:.8rem;font-weight:700;min-width:3.8em;flex:none}
+.ele-row-label[data-tone="good"]{color:var(--wiki-accent)}
+.ele-row-label[data-tone="avoid"]{color:#f0a399}
+.ele-row-label[data-tone="special"]{color:#ebc58c;padding-top:4px}
+.ele-pills{display:flex;flex-wrap:wrap;gap:5px;min-width:0;flex:1 1 12em}
+.ele-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.35;white-space:nowrap;border:1px solid transparent}
+.ele-pill[data-kind="best"]{background:#234d3e;border-color:#5ca88a;color:#dcf9ea}
+.ele-pill[data-kind="ok"]{background:var(--wiki-raised);border-color:var(--wiki-border);color:var(--wiki-text)}
+.ele-pill[data-kind="muted"]{background:transparent;border-color:var(--wiki-border);color:var(--wiki-muted);font-weight:600}
+.ele-pill[data-kind="avoid"]{background:#442326;border-color:#b85d63;color:#ffd4d0}
+.ele-pill[data-kind="avoid-mob"]{background:#332326;border-color:#8a5156;color:#f0b7b2;font-weight:600}
+.ele-notes{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 12em}
+.ele-note{padding:5px 9px;border-radius:6px;background:#2c2a1d;border:1px solid #6b5e36;color:#f2e2b6;font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
 .boundless-forge{scroll-margin-top:72px;min-width:0;box-sizing:border-box}
 .boundless-forge ul{margin:0;padding-left:1.2em;overflow-wrap:anywhere}
 .boundless-forge strong{color:var(--wiki-accent)}
