@@ -246,7 +246,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
 const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;

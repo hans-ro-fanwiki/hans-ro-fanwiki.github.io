@@ -61,6 +61,9 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.match(text,/10%/);
    assert.match(text,/60 次/);
    assert.match(text,/屬性鍛造/);
+   assert.match(text,/\+10/);
+   assert.match(text,/\+105%/);
+   assert.match(text,/第一～五章/);
    assert.match(text,/僅在無際篇章生效/);
    assert.ok(await page.locator('#element-forge').isVisible());
    assert.match(text,/鐵匠（忽克連）/);
@@ -132,9 +135,9 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
     }
    };
    await checkStageEle('bd1_lava_b',[/水 100–200%/,/別用 0%/,/地/,/火/,/風/,/半血前用水打/]);
-   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗·小怪/,/不死·小怪/,/審判/],[/84%/,/伺服器/],[/墮落女武神/,/真實傷害/,/暗 200%/,/不死 175%/,/皮影魔/]);
-   await checkStageEle('bd1_ma_lake',[/全屬性 100%/,/僅念 25%/],[/別用/],[/巴科納瓦/,/讓特/]);
-   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念/,/虛無斬/],[/時間超越套裝/],[/虛無斬/,/幻影分身/,/25%/,/聖遺物碎片/,/折磨救贖者/]);
+   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗（對不死屬）·小怪/,/不死·小怪/,/審判/],[/84%/,/伺服器/],[/墮落女武神/,/真實傷害/,/暗 200%/,/不死 175%/,/皮影魔/]);
+   await checkStageEle('bd1_ma_lake',[/剋制/,/風 打水屬怪/,/聖 打暗屬怪/,/地 75–200%/,/別用 0%/,/讓特 暗 Lv2：聖 150%/],[/全屬性 100%/],[/巴科納瓦/,/讓特/]);
+   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念（對無屬）/,/虛無斬/],[/時間超越套裝/],[/虛無斬/,/幻影分身/,/25%/,/聖遺物碎片/,/折磨救贖者/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');
@@ -162,7 +165,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await page.locator('.weapon-forge-note').waitFor();
    await fits('fixed weapon');
    await forgeNote(starterWeapon.id,/初始武器，不可鍛造/);
-   await forgeNote(forgeableWeapon.id,/可鍛造（僅無際有效）/);
+   await forgeNote(forgeableWeapon.id,/可鍛造（無際篇章與第一～五章有效）/);
    const version=page.getByRole('dialog').getByRole('combobox',{name:'裝備版本',exact:true});
    await choose(version,'bd1:10:6');
    assert.match(await page.getByRole('dialog').innerText(),/・T10・無際/);

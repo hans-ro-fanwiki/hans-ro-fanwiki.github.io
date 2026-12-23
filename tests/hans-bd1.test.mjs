@@ -83,6 +83,7 @@ test('BD1 element forge exposes 10 stones and 23 fixed-element weapons', () => {
   for (const weapon of bd1.eleForge.fixedWeapons) {
     assert.ok(Number.isInteger(weapon.id) && weapon.element && weapon.elementName, JSON.stringify(weapon));
   }
+  assert.deepEqual(bd1.eleForge.upgrade, { maxLevel: 10, maxBonus: 0.6, handMultiplier: 1.75, exchangeRate: 3, chapterElements: ['火', '水', '風', '地', '聖', '暗', '念'] });
   assert.equal(bd1.worldBossLostDragon.id, 'giant_lost_dragon');
   assert.equal(bd1.worldBossLostDragon.headgear.id, 19295);
 });
@@ -91,10 +92,18 @@ test('BD1 stageElements covers all 13 stages and replaces eleChart', () => {
   assert.equal('eleChart' in bd1, false);
   assert.deepEqual(Object.keys(bd1.stageElements).sort(), [...bd1.stageIds].sort());
   const maLake = bd1.stageElements.bd1_ma_lake;
-  assert.equal(maLake.avoidZero.length, 0);
-  assert.deepEqual(maLake.weak.map((e) => [e.name, e.min]), [['念', 0.25]]);
-  assert.equal(maLake.safe.length, 9);
-  assert.deepEqual(maLake.monsterElements, ['無 Lv1（未標示，依遊戲預設）']);
+  assert.deepEqual(maLake.monsterElements, ['暗 Lv2', '風 Lv3', '無 Lv2', '水 Lv1/4']);
+  assert.deepEqual(maLake.official.map((o) => [o.target, o.attack]), [['水', ['風']], ['風', ['地']], ['暗', ['聖']]]);
+  assert.deepEqual(maLake.safe, ['無']);
+  assert.deepEqual(maLake.usable.map((e) => [e.name, e.min, e.max]), [['地', 0.75, 2], ['聖', 0.75, 1.5]]);
+  assert.deepEqual(maLake.hidden, { id: 'leak', name: '讓特', element: '暗', level: 2, attack: ['聖'], rate: 1.5 });
+  // 官方公告：馬來亞區地屬性每隻都打得動；沒有任何怪物缺少屬性標示。
+  for (const [id, info] of Object.entries(bd1.stageElements)) {
+    assert.ok(info.official.length && info.official.every((o) => o.min > 1), id);
+    assert.ok(info.monsterElements.every((e) => !e.includes('未標示')), id);
+    if (id.startsWith('bd1_ma_')) assert.ok(!info.avoidZero.some((e) => e.name === '地'), id);
+    assert.equal(!!info.hidden, bd1.regions.some((r) => r.bossStage === id), id);
+  }
   const lavaF1 = bd1.stageElements.bd1_lava_f1;
   assert.ok(lavaF1.specialNotes.some((n) => n.includes('鈽鐳巨人王') && n.includes('×3')));
   const lavaB = bd1.stageElements.bd1_lava_b;

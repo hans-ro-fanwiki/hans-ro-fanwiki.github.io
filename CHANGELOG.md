@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-23
+
+- 同步 HANS V0.29.0～V0.33.2 公告與來源雜湊（mechanicsLatest 升至 0.33.2；用戶端畫面仍標示 0.28.42）。來源清單見 `docs/HANS_V0332_SOURCE.json`。
+  - main-BNOcv2PN.hzd8c55239.js  43d29c3a7ff233eebd273e802b67d981cfd8dfa809e072e5d42d6639073de770
+  - soul_linker-DllBVIRO.hzf2e49e6f.js  27aa7566704aeff20275b122a2f9d0717e7362f79e9f7bb942c927b4bc036196
+  - manifest.json  f22f5aeec6dc2cb6146c06b010b258bf9009137a86509e6f89c211b1ba017762
+- 卡片特殊能力 140 張依用戶端 22 階數值表全量比對，更新 14 張：6 張暴擊系核心卡（4147、4430、4485、4487、4993、4997），以及 8 張小王／英雄卡（4352、4392、4640、4651、4675、4677、4679、4682）。監視者 4392、4640 的戰力係數同步更新。
+- 無際篇章補上馬來亞區怪物與 5 隻隱藏王的屬性。逐關列出官方剋制建議，並與屬性表交叉核對；隱藏王不列入逐關倍率，另行顯示。
+- 屬性鍛造補上 +10、手別倍率、生效範圍、屬性石兌換與轉換器「無屬性」。各級成功率、費用與加成由伺服器設定，未列數值。
+- 補充世界王每週輪替、卡片回收員無際卡池、轉移卡片、材料分頁、停用神格切換與 3 倍速。
+- V0.28.42 公告只保留官方四條，無際篇章內容改列於 V0.29.0。
+- 新增 `scripts/import-hans-v0332.cjs`；先執行 `scripts/import-hans-bd1.cjs` 再執行此檔。
+- 驗證方式為 npm run typecheck、npm test、VITE_PUBLIC_MODE=1 npm run build、npm run smoke、node scripts/verify-public-dist.mjs。
+
 ## 2026-12-22
 
 - 同步 HANS V0.28.41～V0.28.42 繁中公告與來源雜湊（mechanicsLatest 升至 0.28.42，0.28.40 移入 previous 鏈）。
