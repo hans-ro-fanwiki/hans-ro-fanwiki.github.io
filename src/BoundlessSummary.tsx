@@ -52,7 +52,7 @@ export function BoundlessSummary(){
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>
     <ul>
      <li><strong>永久武器轉屬（屬性鍛造）</strong>：主城<strong>鐵匠（忽克連）</strong>→ 第 4 分頁「屬性鍛造」；解鎖無際篇章後可用，需連線中操作。</li>
-     <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，可升到 <strong>+{upgrade.maxLevel}</strong>，同屬性傷害最高 <strong>+{pct(upgrade.maxBonus)}</strong>，也會提升戰力。失敗只扣材料，不降級、不損壞。</li>
+     <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，可升到 <strong>+{upgrade.maxLevel}</strong>，同屬性傷害最高 <strong>+{pct(upgrade.maxBonus)}</strong>，也會提升戰力。失敗只扣屬性石和卡普拉點數，不降級、不損壞。</li>
      <li><strong>手別倍率 ×{upgrade.handMultiplier}</strong>：雙手武器（含弓、拳刃、樂器、鞭子），以及副手空著或拿盾牌的單手武器，+{upgrade.maxLevel} 為 +{pct(upgrade.maxBonus*upgrade.handMultiplier)}。雙刀兩把屬性相同時相加，+{upgrade.maxLevel} 兩把為 +{pct(upgrade.maxBonus*2)}。</li>
      <li><strong>生效範圍</strong>：無際篇章，以及第一～五章一般關、英雄關、每日個人王與試煉洞窟（{upgrade.chapterElements.join('、')} {upgrade.chapterElements.length} 種）。副本、世界王、公會戰、主戰場、PVP、無限之塔不算。</li>
      <li>攻擊屬性要和鍛造屬性相同才有加成。在無際篇章開了別種屬性的轉換器，就沒有鍛造加成；第一～五章不受轉換器與屬性相剋影響。</li>

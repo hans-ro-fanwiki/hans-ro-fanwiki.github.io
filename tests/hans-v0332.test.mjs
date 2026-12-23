@@ -34,10 +34,11 @@ test('暴擊系核心卡 6 張：22 階參數完整，說明列出暴擊加成�
    assert.doesNotMatch(text,/undefined|NaN|Infinity/);
   }
  }
- assert.match(cardAbilityText(4147,1),/30% ×（1＋暴擊率 × 95\.1%）.*不到 2 隻.*每份為 40%/);
+ assert.match(cardAbilityText(4147,1),/30% ×（1＋暴擊率 × 95\.1%）.*沒有其他敵人時，目標自己受到單隻傷害的 40%.*不到 2 隻時，依缺少的比例/);
  assert.match(cardAbilityText(4993,1),/開場強度 80%，晝長 5 層以上為 100%.*81\.08%/);
- assert.match(cardAbilityText(4997,1),/不到 3 隻.*每份為 66\.7%/);
+ assert.match(cardAbilityText(4997,1),/單隻傷害的 66\.7%.*不到 3 隻.*各自間隔 0\.6 秒/);
  assert.match(cardAbilityText(4997,6),/不到 4 隻/);
+ for(const id of [4485,4487,4993,4997])assert.match(cardAbilityText(id,1),/併進下一次（只保留 2 秒）/);
  assert.match(cardSetEffect(4487,1),/25%（同樣再乘暴擊加成）/);
 });
 

@@ -17,9 +17,9 @@ interface Details {trigger:AbilityTrigger;tags?:AbilityTag[];describe:Descriptio
 const pct = (value:number)=>Number((value*100).toFixed(3))+'%';
 const num = (value:number)=>Number(value.toFixed(2));
 
-/** 暴擊系核心卡共用說明（V0.30.1）：缺少旁邊敵人時打回目標、冷卻中的暴擊併入下一次、對戰類限制。 */
-const soloText=(p:Params,bounce=Infinity)=>`旁邊其他敵人不到 ${Math.min(p.soloN,bounce)} 隻時，缺幾隻就有幾份打回目標（完全沒有其他敵人時，每份為 ${pct(p.solo)}）。`;
-const overflowText=(p:Params)=>`冷卻中的暴擊有 ${pct(p.ov)} 併進下一次。`;
+/** 暴擊系核心卡共用說明（V0.30.1）。打回目標的總量為 solo ×（K − 其他敵人數）÷ K，K 取 soloN 與彈跳數較小者；冷卻中的暴擊只保留 2 秒。 */
+const soloText=(p:Params,bounce=Infinity)=>`旁邊沒有其他敵人時，目標自己受到單隻傷害的 ${pct(p.solo)}；其他敵人不到 ${Math.min(p.soloN,bounce)} 隻時，依缺少的比例打回目標。`;
+const overflowText=(p:Params)=>`冷卻中的暴擊有 ${pct(p.ov)} 併進下一次（只保留 2 秒）。`;
 const CRIT_LIMIT='PVP、公會戰、主戰場暴擊加成減半（不低於原本）；世界王沒有新加成。';
 
 export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
@@ -81,7 +81,7 @@ export const cardAbilityDetails:Readonly<Partial<Record<number,Details>>> = {
  4376:{trigger:'kill',tags:['conditional'],describe:p=>`豐收供品：擊倒菁英或頭目時掉下供品（${p.life} 秒內撿起），撿到後 ${p.secs} 秒傷害 +${pct(p.dmg)}（最多 ${p.stacks} 層；PVP、公會戰、主戰場、世界王減半）。`},
  4462:{trigger:'hit',describe:p=>`冰原踐踏：每 ${p.n} 次主攻擊命中踩地，${p.r} 公尺內敵人受到平均單次傷害 ${num(p.mult)} 倍（再乘 1＋最大 HP 加成 × ${num(p.hpMul)}），非頭目移速減半 ${p.secs} 秒（PVP、公會戰、主戰場、世界王傷害減半）。`},
  4996:{trigger:'hurt',tags:['conditional'],describe:p=>`不死之心：HP 高於 1 時受到致命傷害會保留 1 HP，放出冰霜新星，${p.r} 公尺內受到平均單次傷害 ${num(p.mult)} 倍，非頭目凍結 ${p.secs} 秒（冷卻 ${p.cd} 秒；PVP、公會戰、主戰場、世界王傷害減半）。`},
- 4997:{trigger:'critical',describe:p=>`火山爆竹：暴擊時點燃爆竹（每 ${p.cd} 秒最多一次），彈跳到 ${p.range} 公尺內 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍 ×（1＋暴擊率 × ${pct(p.xK)}）。${overflowText(p)}${soloText(p,p.bounce)}PVP、公會戰、主戰場、世界王爆竹傷害減半；世界王沒有暴擊加成、併發與打回目標。`},
+ 4997:{trigger:'critical',describe:p=>`火山爆竹：暴擊時點燃爆竹，彈跳到 ${p.range} 公尺內 ${p.bounce} 隻敵人，每隻受到該次傷害 ${num(p.mult)} 倍 ×（1＋暴擊率 × ${pct(p.xK)}）。${overflowText(p)}${soloText(p,p.bounce)}彈跳與單獨打回目標各自間隔 ${p.cd} 秒。PVP、公會戰、主戰場、世界王爆竹傷害減半；世界王沒有暴擊加成、併發與打回目標。`},
 };
 export const chapterSets=expansion.sets;
 export const HERO_BASE_CARD:Readonly<Record<number,number>>=expansion.hero;
