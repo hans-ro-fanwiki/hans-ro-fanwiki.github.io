@@ -83,7 +83,7 @@ test('說明文字：轉換器取較痛的、魔法鍛造、地獄Ⅴ不再寫�
 test('站內搜尋找得到新內容',()=>{
  const hrefs=query=>findLookupResults([],query).map(r=>r.href);
  assert.ok(hrefs('修煉場').includes('?page=events#v0340'));
- assert.ok(hrefs('赤焰煉獄').some(href=>href.includes('page=sets')));
+ for(const [name,id] of [['赤焰煉獄','hell_crimson'],['墮天深淵','hell_abyss'],['黑龍冥騎','hell_dragon']])assert.equal(hrefs(name)[0],'?page=sets&set='+id);
  assert.ok(hrefs('移除鍛造').includes('?page=stages&ch=60#element-forge'));
  assert.ok(hrefs('技能增幅').includes('?page=balance'));
 });
