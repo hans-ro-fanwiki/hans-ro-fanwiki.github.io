@@ -2,6 +2,16 @@
 
 ## 2026-12-24
 
+- 同步 HANS V0.35.0 與「職業平衡：各職業技能改動」公告，並更新 V0.34.0 公告新增的 3 條修正（mechanicsLatest 升至 0.35.0）。來源清單見 `docs/HANS_V0350_SOURCE.json`。
+  - main-BNOcv2PN.hz41170d2f.js  66982769ca35bb7943e45d3e1b06b6d83a8486b7a348d29577982a62136ccf89
+  - soul_linker-DllBVIRO.hz5a0a2c91.js  d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0
+  - manifest.json  b8f4d8d9fd27a745c4a73c52d936c07f6760332eef4904b80a911a59f41d0114
+- 新增 15 張異●卡片（467 → 482 張），含素質、特殊能力、戰力與合成分級；掉落怪物依公告，機率未公開。
+- 15 張前面章節卡片補上「指定卡片 25% 效果」的說明與戰力。其他卡片、裝備、技能與怪物登錄逐項比對，沒有變動。
+- 職業增幅逐條對照「職業平衡」公告 30 條與用戶端程式：倍率相符；更正驟雨箭箭數（1 級 12 → 16）與閃光踢（增加的是星之印記目標數，不是段數），並補上觸發條件、冷卻與疊層上限。超級初心者公告寫最多 6 層 +60%，用戶端疊滿 6 層即退回 3 層，頁面維持實際可達的 +50%。
+- 活動與玩法新增 V0.35.0：外觀欄、坐騎外觀、鍛造發光與活動禮物條件。
+- 特殊能力篩選新增「常駐」。
+- 新增 `scripts/import-hans-v0350.cjs`。
 - 同步 HANS V0.34.0 公告、12/23 屬性說明公告與來源雜湊（mechanicsLatest 升至 0.34.0）。來源清單見 `docs/HANS_V0340_SOURCE.json`。
   - main-BNOcv2PN.hza8263724.js  b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8
   - soul_linker-DllBVIRO.hz792c7ac4.js  eac854b247c4e64fcd2451407d19fd17f20019a6d8658c81b0c3d617c01d553a

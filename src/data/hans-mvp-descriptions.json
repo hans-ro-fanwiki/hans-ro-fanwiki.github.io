@@ -1,7 +1,7 @@
 {
   "reviewedAt": "2026-12-24",
-  "version": "0.34.0",
-  "soulSha256": "eac854b247c4e64fcd2451407d19fd17f20019a6d8658c81b0c3d617c01d553a",
+  "version": "0.35.0",
+  "soulSha256": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
   "descriptions": {
     "4121": [
       "【鑽地突刺】每 6 擊放出穿透突刺，造成 4.08 倍傷害；尋寶率 +3%",

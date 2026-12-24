@@ -113205,6 +113205,299 @@
       }
     },
     {
+      "id": 4693,
+      "name": "異●波利卡片",
+      "originalName": "Aberrant Poring Card",
+      "monsterId": "poring",
+      "equipSlot": "armor",
+      "bonuses": [
+        "閃避 +3%",
+        "暴擊率 +2%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.03
+        },
+        {
+          "stat": "critChance",
+          "value": 0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "poring",
+          "stageRefs": [
+            {
+              "stageId": "prontera",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4693"
+          },
+          "detail": "一般關卡的波利有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4693",
+        "officialPath": "cards/4693.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4694,
+      "name": "異●瘋兔卡片",
+      "originalName": "Aberrant Lunatic Card",
+      "monsterId": "lunatic",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "暴擊率 +3%",
+        "閃避 +2%"
+      ],
+      "effects": [
+        {
+          "stat": "critChance",
+          "value": 0.03
+        },
+        {
+          "stat": "flee",
+          "value": 0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "lunatic",
+          "stageRefs": [
+            {
+              "stageId": "prontera",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4694"
+          },
+          "detail": "一般關卡的瘋兔有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4694",
+        "officialPath": "cards/4694.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4695,
+      "name": "異●邪骸戰士卡片",
+      "originalName": "Aberrant Skeleton Card",
+      "monsterId": "skeleton",
+      "equipSlot": "garment",
+      "bonuses": [
+        "傷害 +4%",
+        "暈眩機率 +2%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.04
+        },
+        {
+          "stat": "stunChance",
+          "value": 0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "skeleton",
+          "stageRefs": [
+            {
+              "stageId": "payon_cave",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            },
+            {
+              "stageId": "pyramid",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4695"
+          },
+          "detail": "一般關卡的邪骸戰士有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4695",
+        "officialPath": "cards/4695.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4696,
+      "name": "異●腐屍卡片",
+      "originalName": "Aberrant Zombie Card",
+      "monsterId": "zombie",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "HP 回復 +1 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "regen",
+          "value": 1
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "zombie",
+          "stageRefs": [
+            {
+              "stageId": "payon_cave",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            },
+            {
+              "stageId": "pyramid",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4696"
+          },
+          "detail": "一般關卡的腐屍有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4696",
+        "officialPath": "cards/4696.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4697,
+      "name": "異●紅蝙蝠卡片",
+      "originalName": "Aberrant Drainliar Card",
+      "monsterId": "drainliar",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "傷害 +5%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.05
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "drainliar",
+          "stageRefs": [
+            {
+              "stageId": "sewer",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            },
+            {
+              "stageId": "c2_gef",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4697"
+          },
+          "detail": "一般關卡的紅蝙蝠有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4697",
+        "officialPath": "cards/4697.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
       "id": 4698,
       "name": "變異晶片卡片",
       "originalName": "Step Card",
@@ -113258,6 +113551,588 @@
       "image": {
         "assetId": "4698",
         "officialPath": "cards/4698.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4699,
+      "name": "異●裘卡卡片",
+      "originalName": "Aberrant Joker Card",
+      "monsterId": "joker",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "Zeny 獲得 +12%",
+        "移動速度 +2%"
+      ],
+      "effects": [
+        {
+          "stat": "zenyMult",
+          "value": 0.12
+        },
+        {
+          "stat": "speedMult",
+          "value": 0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "joker",
+          "stageRefs": [
+            {
+              "stageId": "c2_clock",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4699"
+          },
+          "detail": "一般關卡的裘卡有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4699",
+        "officialPath": "cards/4699.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4700,
+      "name": "異●幽靈劍士卡片",
+      "originalName": "Aberrant Raydric Card",
+      "monsterId": "raydric",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害減免 +6%",
+        "閃避 +1%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.06
+        },
+        {
+          "stat": "flee",
+          "value": 0.01
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "raydric",
+          "stageRefs": [
+            {
+              "stageId": "c2_glast",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4700"
+          },
+          "detail": "一般關卡的幽靈劍士有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4700",
+        "officialPath": "cards/4700.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4701,
+      "name": "異●夢魘卡片",
+      "originalName": "Aberrant Nightmare Card",
+      "monsterId": "nightmare",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "護甲 +2",
+        "閃避 +3%"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 2
+        },
+        {
+          "stat": "flee",
+          "value": 0.03
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "nightmare",
+          "stageRefs": [
+            {
+              "stageId": "c2_gef",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4701"
+          },
+          "detail": "一般關卡的夢魘有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4701",
+        "officialPath": "cards/4701.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4702,
+      "name": "異●闇神官卡片",
+      "originalName": "Aberrant Evil Druid Card",
+      "monsterId": "evil_druid",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "傷害減免 +4%",
+        "HP 回復 +0.6 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.04
+        },
+        {
+          "stat": "regen",
+          "value": 0.6
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "evil_druid",
+          "stageRefs": [
+            {
+              "stageId": "c2_glast",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4702"
+          },
+          "detail": "一般關卡的闇神官有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4702",
+        "officialPath": "cards/4702.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4703,
+      "name": "異●白幽靈卡片",
+      "originalName": "Aberrant Whisper Card",
+      "monsterId": "whisper",
+      "equipSlot": "garment",
+      "bonuses": [
+        "閃避 +8%",
+        "傷害減免 -4%"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.08
+        },
+        {
+          "stat": "damageReduction",
+          "value": -0.04
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "whisper",
+          "stageRefs": [
+            {
+              "stageId": "sunken",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            },
+            {
+              "stageId": "c2_gef",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            },
+            {
+              "stageId": "c2_nif",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4703"
+          },
+          "detail": "一般關卡的白幽靈有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4703",
+        "officialPath": "cards/4703.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4704,
+      "name": "異●米雅畢卡片",
+      "originalName": "Aberrant Miyabi Doll Card",
+      "monsterId": "miyabi_doll",
+      "equipSlot": "shield",
+      "bonuses": [
+        "急速 +5",
+        "INT +3"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.05
+        },
+        {
+          "stat": "int",
+          "value": 3
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "miyabi_doll",
+          "stageRefs": [
+            {
+              "stageId": "c3_amatsu",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4704"
+          },
+          "detail": "一般關卡的米雅畢有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4704",
+        "officialPath": "cards/4704.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4705,
+      "name": "異●卡浩卡片",
+      "originalName": "Aberrant Kaho Card",
+      "monsterId": "kaho",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +5%",
+        "持續傷害 +6%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.05
+        },
+        {
+          "stat": "dotDmg",
+          "value": 0.06
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "kaho",
+          "stageRefs": [
+            {
+              "stageId": "c3_thor",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4705"
+          },
+          "detail": "一般關卡的卡浩有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4705",
+        "officialPath": "cards/4705.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4706,
+      "name": "異●惡魔女僕卡片",
+      "originalName": "Aberrant Succubus Card",
+      "monsterId": "succubus",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "HP 回復 +0.8 HP/s",
+        "傷害 +3.5%"
+      ],
+      "effects": [
+        {
+          "stat": "regen",
+          "value": 0.8
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.035
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "succubus",
+          "stageRefs": [
+            {
+              "stageId": "c3_gefenia",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4706"
+          },
+          "detail": "一般關卡的惡魔女僕有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4706",
+        "officialPath": "cards/4706.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4707,
+      "name": "異●武士火槍兵卡片",
+      "originalName": "Aberrant Firelock Soldier Card",
+      "monsterId": "firelock_soldier",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "穿透率 +12%",
+        "暴擊傷害 +12%"
+      ],
+      "effects": [
+        {
+          "stat": "pierceChance",
+          "value": 0.12
+        },
+        {
+          "stat": "critMult",
+          "value": 0.12
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "firelock_soldier",
+          "stageRefs": [
+            {
+              "stageId": "c3_amatsu",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4707"
+          },
+          "detail": "一般關卡的武士火槍兵有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4707",
+        "officialPath": "cards/4707.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4708,
+      "name": "異●狂暴小惡魔卡片",
+      "originalName": "Aberrant Mini Demon Card",
+      "monsterId": "mini_demon",
+      "equipSlot": "shield",
+      "bonuses": [
+        "EXP 獲得 +6%",
+        "傷害減免 -2%"
+      ],
+      "effects": [
+        {
+          "stat": "expMult",
+          "value": 0.06
+        },
+        {
+          "stat": "damageReduction",
+          "value": -0.02
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "monsterDrop",
+          "monsterId": "mini_demon",
+          "stageRefs": [
+            {
+              "stageId": "c3_gefenia",
+              "boss": false,
+              "verified": true,
+              "verificationState": "official"
+            }
+          ],
+          "verificationState": "official",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hz5a0a2c91.js",
+            "hash": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0",
+            "kind": "hans-static-registration",
+            "key": "Me:4708"
+          },
+          "detail": "一般關卡的狂暴小惡魔有機會掉落；機率未公開"
+        }
+      ],
+      "image": {
+        "assetId": "4708",
+        "officialPath": "cards/4708.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },

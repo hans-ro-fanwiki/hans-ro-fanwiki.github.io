@@ -8,8 +8,8 @@ const rules=catalog.lapRules,cards=catalogCardVariants(catalog.cards,rules);
 const base={cardNormal:true,cardRaidMax:'0',cardRank:'all',cardUnique:false,cardNoHero:true};
 test('defaults: 一般卡片＋普通副本卡, no nightmare+ and no Hero cards',()=>{
  assert.deepEqual(defaultCardQuick(),base);
- // 393 張既有變體＋無際篇章 75 張，扣除 41 張英雄卡。
- assert.equal(cards.filter(c=>matchesCardQuick(c,base)).length,393+75-41);
+ // 393 張既有變體＋無際篇章 75 張＋異●卡片 15 張，扣除 41 張英雄卡。
+ assert.equal(cards.filter(c=>matchesCardQuick(c,base)).length,393+75+15-41);
  for(const c of cards)assert.equal(matchesCardQuick(c,base),cardVersion(c)!=='hard'&&!isHeroCard(c.id));
 });
 test('副本卡「以下」lists every difficulty from 普通 up to the chosen one',()=>{

@@ -23,7 +23,7 @@ const HEROES=['4969','4970','4971','4972','4973','4974','4975','4976','4977','49
 const LOWER_IS_BETTER=new Set(['cd','every','n']);
 
 test('V0.28.42 source chain keeps the 12/22 snapshot as previous under BD1',()=>{
- const cur=audit.mechanicsLatest.previous.previous;
+ const cur=audit.mechanicsLatest.previous.previous.previous;
  assert.deepEqual([cur.version,cur.date,cur.directory],['0.28.42','2026-12-22','hans-20261222b']);
  const m=cur.previous;
  assert.deepEqual([m.version,m.date,m.directory],['0.28.42','2026-12-22','hans-20261222']);
@@ -52,7 +52,7 @@ test('Wounded Morocc Hero card 4979 keeps +60% damage and 3% heal from 改 0 to 
 });
 
 test('V0.28.41 cards match the audited 12/22 ability and GS tables',()=>{
- assert.equal(Object.keys(abilities).length,140);
+ assert.equal(Object.keys(abilities).length,140+30);
  assert.equal(sha(CHANGED.map(id=>abilities[id].levels)),'fdf55f75ad86efe2e430c33739be05ab9640afd1899f9343b10f69072ca996a5');
  assert.equal(sha(CHANGED.map(id=>[model.MX[id],model.MV2[id]])),'c8cf14379ca3d38f198f29fe91e5ccec217a3b4e8e07be1d14dd5f5151cb9ed3');
  // Spot values from the raid column and Hero 改 0.

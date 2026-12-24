@@ -22,7 +22,7 @@ assert.equal(deployed.official.baseUrl,audited.hans.baseUrl);
 for(const source of ['main','soul','manifest'])
  assert.equal(deployed.official[source].sha256,latest[source].sha256,'HANS source hash drift: '+source);
 assert.ok(deployed.items.length===878,'Unexpectedly incomplete HANS equipment');
-assert.ok(deployed.cards.length===467,'Unexpectedly incomplete HANS cards');
+assert.ok(deployed.cards.length===482,'Unexpectedly incomplete HANS cards');
 assert.ok(deployed.stages.length===46,'Unexpectedly incomplete HANS stage list');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter4[source].sha256,chapter4[source].sha256,'Chapter 4 source hash drift');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter5[source].sha256,chapter5[source].sha256,'Chapter 5 source hash drift');
@@ -53,14 +53,19 @@ assert.equal(skills.skills.length,246,'Incomplete HANS skill registry');
 assert.equal(skills.jobs.reduce((n,j)=>n+j.skills.length,0),246);
 const balance=JSON.parse(readFileSync(path.join(root,'data/balance.json'),'utf8'));
 assert.equal(balance.checkedAt,audited.mechanicsLatest.date,'Balance and mechanics verification dates differ');
-const latestBalance=balance.releases[0];
+const latestBalance=balance.releases.find(r=>r.families.some(f=>f.jobs.some(j=>j.boost)));
+const v0350=JSON.parse(readFileSync('docs/HANS_V0350_SOURCE.json','utf8'));
+assert.equal(audited.mechanicsLatest.version,'0.35.0');
+for(const source of ['main','soul','manifest'])assert.deepEqual(audited.mechanicsLatest[source],v0350[source],'V0.35.0 source hash drift');
+assert.equal(balance.releases[0].version,v0350.version);
+const prior=audited.mechanicsLatest.previous;
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
-assert.equal(audited.mechanicsLatest.version,'0.34.0');
-for(const source of ['main','soul'])assert.deepEqual(audited.mechanicsLatest[source],v0340[source],'V0.34.0 source hash drift');
-assert.deepEqual(audited.mechanicsLatest.manifest,{file:v0340.manifest.file,sha256:v0340.manifestFollowUp.sha256},'V0.34.0 manifest hash drift');
+assert.equal(prior.version,'0.34.0');
+for(const source of ['main','soul'])assert.deepEqual(prior[source],v0340[source],'V0.34.0 source hash drift');
+assert.deepEqual(prior.manifest,{file:v0340.manifest.file,sha256:v0340.manifestFollowUp.sha256},'V0.34.0 manifest hash drift');
 assert.equal(latestBalance.version,v0340.version);
 assert.equal(latestBalance.families.flatMap(f=>f.jobs).filter(j=>j.boost).length,v0340.jobCount);
-const expansion=audited.mechanicsLatest.previous;
+const expansion=prior.previous;
 assert.equal(expansion.version,'0.33.2');
 assert.equal(expansion.main.sha256,bd1.main.sha256);
 assert.equal(expansion.soul.sha256,bd1.soul.sha256);
@@ -122,7 +127,9 @@ for(const entry of [...deployed.items,...deployed.cards]){
   const added=(deployed.cards.includes(entry)?skillSnap.cardIds:skillSnap.itemIds).includes(entry.id)?[skillSnap.soul]:[];
   // 2026-12-24 V0.34.0：地獄套裝部件引用該版 main。
   const hellSet=deployed.items.includes(entry)&&v0340.itemIds.includes(entry.id)&&source.hell5?[v0340.main]:[];
-  const registered=[...hellSet,...bd1Src,...added,...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
+  // 2026-12-24 V0.35.0：異●卡片引用該版 soul。
+  const aberrant=deployed.cards.includes(entry)&&v0350.aberrantCards[entry.id]?[v0350.soul]:[];
+  const registered=[...aberrant,...hellSet,...bd1Src,...added,...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
   assert.ok(registered&&registered.sha256===source.evidence?.hash,'Unreviewed source evidence present');
   for(const ref of source.stageRefs||[])assert.ok(stages.has(ref.stageId),'Non-HANS stage referenced: '+ref.stageId);
  }

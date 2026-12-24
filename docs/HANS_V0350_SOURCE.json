@@ -1,0 +1,29 @@
+{
+  "version": "0.35.0",
+  "date": "2026-12-24",
+  "directory": "hans-20261224b",
+  "note": "官方即時公告檔已到 V0.35.0；版本號以公告為準，資料以同時下載的用戶端檔為準。",
+  "main": { "file": "main-BNOcv2PN.hz41170d2f.js", "sha256": "66982769ca35bb7943e45d3e1b06b6d83a8486b7a348d29577982a62136ccf89" },
+  "soul": { "file": "soul_linker-DllBVIRO.hz5a0a2c91.js", "sha256": "d01f9aaa5e9c49eb019fb25f38dd7b9312f3f04994d86d4a29848bc3067adef0" },
+  "manifest": { "file": "manifest.json", "sha256": "b8f4d8d9fd27a745c4a73c52d936c07f6760332eef4904b80a911a59f41d0114" },
+  "news": { "file": "hans-news.json", "sha256": "cae46406e108ea3628b018add0cf2b673378ea8156ef180947e8f4dfc87850f3" },
+  "releases": [
+    { "version": "0.35.0", "ver": "V0.35.0", "title": "異●卡片・外觀欄・坐騎外觀・鍛造發光", "notes": 8 },
+    { "version": "0.34.0", "ver": "V0.34.0", "title": "聖誕主城・修煉場・全職業增幅・地獄套裝", "notes": 22 },
+    { "version": "2026-12-24", "ver": "V0.34.0", "title": "職業平衡：各職業技能改動", "notes": 30 }
+  ],
+  "aberrantCards": {
+    "4693": "poring", "4694": "lunatic", "4695": "skeleton", "4696": "zombie", "4697": "drainliar",
+    "4699": "joker", "4700": "raydric", "4701": "nightmare", "4702": "evil_druid", "4703": "whisper",
+    "4704": "miyabi_doll", "4705": "kaho", "4706": "succubus", "4707": "firelock_soldier", "4708": "mini_demon"
+  },
+  "quarterCards": {
+    "4019": 4146, "4023": 4677, "4072": 4673, "4074": 4462, "4089": 4121, "4106": 4236, "4113": 4980, "4122": 4989,
+    "4124": 4148, "4136": 4357, "4229": 4403, "4230": 4359, "4299": 4374, "4316": 4363, "4438": 4985
+  },
+  "limitReplacesText": [4696, 4701],
+  "serverOnly": [
+    "異●卡片的掉落機率與掉落條件",
+    "活動禮物的領取資格判定"
+  ]
+}

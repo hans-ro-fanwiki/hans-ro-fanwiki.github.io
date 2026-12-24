@@ -5,12 +5,13 @@ import {createHash} from 'node:crypto';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 // 無際篇章 · 其一（2026-12-22）新增的 75 張卡片晚於釘選的快照，基準比對時排除。
 const BD1=new Set(JSON.parse(readFileSync(new URL('../docs/HANS_BD1_SOURCE.json',import.meta.url),'utf8')).cardIds);
+const V0350=JSON.parse(readFileSync(new URL('../docs/HANS_V0350_SOURCE.json',import.meta.url),'utf8'));
 
-test('all 453 ordinary scoreable cards sort before paging and match detail GS across three classes and six laps',async()=>{
+test('all 468 ordinary scoreable cards sort before paging and match detail GS across three classes and six laps',async()=>{
  const {rankCardsByGs,cardGsContribution}=await import('../src/card-ranking.ts');
  const {gsRepresentativeJob,isRaidOnlyCard}=await import('../src/laps.ts');
  const included=catalog.cards.filter(c=>!isRaidOnlyCard(c));
- assert.equal(included.length,378+75);
+ assert.equal(included.length,378+75+15);
  for(const type of ['melee','ranged','magic'])for(let lap=1;lap<=6;lap++){
   const job=gsRepresentativeJob(catalog.lapRules,type);
   const rows=rankCardsByGs(catalog.cards,catalog.lapRules,lap,job);
@@ -72,7 +73,7 @@ test('zero GS stays, ties sort by zh-Hant card name then numeric ID; pure raid c
 });
 
 test('the audited V0.16.0 registry keeps all 258 card modifiers and socket identities intact',()=>{
- const baseline=catalog.cards.filter(c=>!BD1.has(c.id)&&c.id!==4988&&c.id!==4463&&c.id!==4998&&!(c.id>=4640&&c.id<=4668)&&!(c.id>=4968&&c.id<=4979)&&!c.sources.some(s=>s.stageRefs.some(ref=>ref.stageId.startsWith('c4_')||ref.stageId.startsWith('c4f_')||ref.stageId.startsWith('c5_')||ref.stageId.startsWith('c5f_'))));// 4988, Hero cards, c4f_*, c5_* and c5f_* post-date the pinned V0.18.0 snapshot
+ const baseline=catalog.cards.filter(c=>!BD1.has(c.id)&&!V0350.aberrantCards[c.id]&&c.id!==4988&&c.id!==4463&&c.id!==4998&&!(c.id>=4640&&c.id<=4668)&&!(c.id>=4968&&c.id<=4979)&&!c.sources.some(s=>s.stageRefs.some(ref=>ref.stageId.startsWith('c4_')||ref.stageId.startsWith('c4f_')||ref.stageId.startsWith('c5_')||ref.stageId.startsWith('c5f_'))));// 4988, Hero cards, c4f_*, c5_* and c5f_* post-date the pinned V0.18.0 snapshot
  const rows=baseline.slice().sort((a,b)=>a.id-b.id)
   .map(c=>({id:c.id,monsterId:c.monsterId,equipSlot:c.equipSlot,effects:c.effects,bossRank:c.bossRank}));
  assert.equal(rows.length,258);
@@ -93,21 +94,22 @@ test('the audited V0.16.0 registry keeps all 258 card modifiers and socket ident
    effectsChecked++;
   }
  }
- assert.equal(effectsChecked,496+42+12+41+120+94+168);
+ assert.equal(effectsChecked,496+42+12+41+120+94+168+28);
 });
 
-test('V0.28.31 GS across 259 display variants, six weeks and three scaling profiles',async()=>{
+test('V0.28.31 GS across 244 unchanged display variants, six weeks and three scaling profiles',async()=>{
  const {catalogCardVariants}=await import('../src/card-ranking.ts');
  const {cardScore}=await import('../src/laps.ts');
  const cards=catalogCardVariants(catalog.cards,catalog.lapRules);
  const jobs=['swordsman','archer','mage'];
  const matrix=cards.filter(card=>!card.raidDifficulty).map(card=>[card.id,...jobs.flatMap(job=>[1,2,3,4,5,6].map(lap=>cardScore(card,catalog.lapRules,lap,job)))]);
- assert.equal(matrix.length,393+75);
+ assert.equal(matrix.length,393+75+15);
  assert.ok(matrix.every(([, ...scores])=>scores.every(score=>Number.isInteger(score)&&score>=0)));
  const chapter4Ids=new Set(catalog.cards.filter(c=>c.sources.some(s=>s.stageRefs.some(ref=>ref.stageId.startsWith('c4_')||ref.stageId.startsWith('c4f_')||ref.stageId.startsWith('c5_')||ref.stageId.startsWith('c5f_')))).map(c=>c.id));
- const baseline=matrix.filter(row=>!BD1.has(row[0]%1000000)&&!chapter4Ids.has(row[0])&&![4988,4463,4998].includes(row[0])&&!(row[0]%1000000>=4640&&row[0]%1000000<=4668)&&!(row[0]%1000000>=4968&&row[0]%1000000<=4979));// 4988 post-dates the pinned snapshot
- assert.equal(baseline.length,259);
- assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),'3c1e8c8a287552a96ed157e34c48fa0de2490ac4737b93cc07f351cb40778a16');
+ const baseline=matrix.filter(row=>!BD1.has(row[0]%1000000)&&!V0350.aberrantCards[row[0]]&&!V0350.quarterCards[row[0]]&&!chapter4Ids.has(row[0])&&![4988,4463,4998].includes(row[0])&&!(row[0]%1000000>=4640&&row[0]%1000000<=4668)&&!(row[0]%1000000>=4968&&row[0]%1000000<=4979));// 4988 post-dates the pinned snapshot
+ // V0.35.0 有 15 張舊卡因新效果改變戰力，另在 hans-v0350.test.mjs 核對。
+ assert.equal(baseline.length,259-15);
+ assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),'66c47fec7e6a564aabaaa2e624b4fc8df97c5600eb118777291c651be63775dc');
 });
 
 test('reference model, special ability and raid floor can each govern the score',async()=>{
@@ -170,7 +172,7 @@ test('all 15 raid variants match 11/27 source scores and rank consistently for a
  const expected={4143:252,4145:176,4456:158,4533:84,4534:189,4601:127,4603:84,
   4980:147,4981:84,4982:84,4983:126,4984:84,4985:202,4986:84,4987:84};
  const variants=cards.filter(c=>c.raidVariant&&!c.raidDifficulty);
- assert.equal(cards.length,483+75);
+ assert.equal(cards.length,483+75+15);
  assert.equal(variants.length,Object.keys(expected).length);
  for(const card of variants){
   const base=card.id-rules.max*rules.cardStep;
@@ -185,7 +187,7 @@ test('all 15 raid variants match 11/27 source scores and rank consistently for a
  }
  for(const job of rules.jobs)for(let lap=1;lap<=6;lap++){
   const ranking=rankCardsByGs(cards,rules,lap,job.id);
-  assert.equal(ranking.length,483+75);
+  assert.equal(ranking.length,483+75+15);
   for(const row of ranking)assert.equal(row.score,cardGsContribution(row.card,rules,lap,job.id));
   for(let i=1;i<ranking.length;i++)assert.ok(ranking[i-1].score>=ranking[i].score);
  }

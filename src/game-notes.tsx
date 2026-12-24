@@ -140,7 +140,19 @@ function PlayTopics(){
 
 function VersionTopics(){
  return <TopicGroup id="events-versions" title="版本更新">
-  <Topic id="v0340" icon={Sparkles} title="V0.34.0（12/24）" pills={[['good','地獄套裝'],['good','全職業技能增幅'],'修煉場']} open>
+  <Topic id="v0350" icon={Sparkles} title="V0.35.0（12/24）" pills={[['good','異●卡片'],'外觀與坐騎','鍛造發光']} open>
+   <Points>
+    <Point title="異●卡片" pills={['15 種','一般關卡怪掉落',['good','多張可疊加'],['warn','機率未公開']]} link={<a href="?page=cards&q=異●">看 15 張異●卡片</a>}>各有專屬效果，全部不適用傭兵。合成規則和小王卡相同。</Point>
+    <Point title="前面章節卡片新效果" pills={['15 張','指定卡片 25% 效果',['good','可跟原卡相加']]} link={<>{card(4019,'蜂兵')}{card(4023,'沙漠幼狼')}{card(4072,'巨石怪')}{card(4074,'大腳熊')}{card(4089,'異變魚')}{card(4106,'木乃伊')}{card(4113,'傀儡娃娃')}{card(4122,'小惡魔')}{card(4124,'米杜沙')}{card(4136,'卡利斯格')}{card(4229,'鐘塔守護者')}{card(4230,'火忍西怒畢')}{card(4299,'古鐘魔')}{card(4316,'偽天使')}{card(4438,'惡耗女妖')}</>}/>
+    <Point title="職業平衡公告" pills={['30 條','技能前後數值']} link={<><a href="?page=balance&v=0.34.0">看各職業技能的倍率</a><a href="?page=notes">看公告原文</a></>}/>
+    <Point title="外觀欄" pills={['武器','盾牌','背飾','坐騎']}>角色視窗「外觀」。新外觀有瘋狂兔寶寶（盾牌）、超大泰迪熊與瘋狂兔寶寶後背包、三款背掛盾牌、嘲弄之盾，從轉蛋與無限之塔取得。武器外觀可以選「隱藏」。</Point>
+    <Point title="坐騎外觀" pills={['600,000 卡普拉點數',['good','永久'],['warn','限定職業']]}>主城「坐騎管理員」→「坐騎外觀」。買過的可隨時切換，只有有專屬坐騎的職業看得到按鈕，例如盧恩騎士、十字軍、皇家禁衛隊、遊俠、機械工匠、叛亂者。</Point>
+    <Point title="鍛造武器發光" pills={['等級越高越亮','雙手武器各自發光']}>可在設定的特效等級調整，關閉時不顯示。</Point>
+    <Point title="活動禮物" pills={[['need','帳號有 10 級角色']]}>還沒到 10 級的，升到後打開信箱就會收到。</Point>
+    <Point title="攻略百科・最新消息" pills={['有新內容亮紅點']}/>
+   </Points>
+  </Topic>
+  <Topic id="v0340" icon={Sparkles} title="V0.34.0（12/24）" pills={[['good','地獄套裝'],['good','全職業技能增幅'],'修煉場']}>
    <Points>
     <Point title="全職業技能增幅" pills={['一到三轉都有','刺客系不變']} link={<a href="?page=balance&v=0.34.0">看各職業技能的倍率</a>}/>
     <Point title="地獄套裝" pills={['地獄Ⅴ首領掉落','3 件換 1 件指定部位']} link={<><a href="?page=sets&set=hell_crimson">赤焰煉獄（物理）</a><a href="?page=sets&set=hell_abyss">墮天深淵（魔法）</a><a href="?page=sets&set=hell_dragon">黑龍冥騎（生存）</a></>}/>

@@ -22,7 +22,7 @@ test('wiki cannot silently serve Coffee or any non-HANS catalog',()=>{
 });
 test('HANS registered equipment, cards, stages are complete at snapshot baseline',()=>{
  assert.equal(catalog.items.length,878);
- assert.equal(catalog.cards.length,467);
+ assert.equal(catalog.cards.length,482);
  assert.equal(catalog.stages.length,46);
  assert.equal(catalog.monsters.length,487);
 });
@@ -52,7 +52,7 @@ test('Chapter 2 uses five audited stages, complete monster/boss pools, lap tiers
   assert.ok(refs.every(({source,ref})=>ref.verified&&source.verificationState==='official'));
   totalDrops+=refs.length;
  }
- assert.equal(totalDrops,229);
+ assert.equal(totalDrops,229+7);
  assert.equal(catalog.stages.find(s=>s.id==='c2_abyss').intruderBossId,'ktullanux');
  assert.equal(catalog.stages.find(s=>s.id==='c2_nif').intruderBossId,'fallen_bishop_hibram');
 });
@@ -176,7 +176,7 @@ test('HANS card socket slots are known and combat/battle filters share one sourc
  assert.equal(catalog.cards.find(c=>c.id===4001).equipSlot,'armor');
  assert.deepEqual(ATTRIBUTE_GROUPS.map(g=>g.label),['角色屬性','攻擊與戰鬥','防禦與生存']);
  assert.equal(new Set(ATTRIBUTE_GROUPS.flatMap(g=>g.options.map(([id])=>id))).size,ATTRIBUTE_GROUPS.flatMap(g=>g.options).length);
- assert.equal(catalog.cards.filter(c=>attributeMatches(c,'cooldown')).length,44);
+ assert.equal(catalog.cards.filter(c=>attributeMatches(c,'cooldown')).length,44+1);
  assert.ok(attributeMatches(catalog.cards.find(c=>c.id===4001),'crit'));
 });
 test('audited HANS lap rules cover six laps, 39 professions, and all 244 card registrations',async()=>{
@@ -205,7 +205,7 @@ test('audited HANS lap rules cover six laps, 39 professions, and all 244 card re
    }
   }
  }
- assert.equal(allIds.size,453*6);
+ assert.equal(allIds.size,468*6);
  const poring=catalog.cards.find(c=>c.id===4001);
  assert.deepEqual(cardEffects(poring,rules,2),['閃避 +4.5%','暴擊率 +3%']);
  assert.equal(cardId(poring,rules,2),1004001);

@@ -6,7 +6,7 @@ import {OPENING_SKILL,PORING_ABILITY_TEXT} from './v0220.ts';
 
 export const abilityTriggers = {
  move:'移動', hit:'命中', basic:'普攻命中', critical:'暴擊', cast:'施放技能',
- hurt:'受擊', dodge:'閃避', kill:'擊殺', health:'HP 門檻', interval:'定時', revive:'復活', start:'進場',
+ hurt:'受擊', dodge:'閃避', kill:'擊殺', health:'HP 門檻', interval:'定時', revive:'復活', start:'進場', passive:'常駐',
 } as const;
 export type AbilityTrigger = keyof typeof abilityTriggers;
 export const abilityTags = {lifesteal:'吸血',burn:'燃燒',shield:'護盾',conditional:'條件增傷',openingSkill:'開場技能選擇'} as const;
@@ -90,6 +90,11 @@ const triggers:Record<number,AbilityTrigger>={
  4672:'dodge',4673:'hurt',4674:'hit',4675:'hit',4676:'hurt',4677:'interval',4678:'hit',4679:'hit',
  4681:'kill',4682:'hurt',4683:'hurt',4684:'kill',4685:'kill',4686:'kill',4687:'move',4688:'hit',
  4689:'interval',4690:'hurt',4691:'interval',4692:'hurt',
+ // V0.35.0：異●卡片，以及提供指定卡片 25% 效果的前面章節卡。
+ 4693:'hurt',4694:'basic',4695:'health',4696:'health',4697:'passive',4699:'critical',4700:'passive',4701:'health',
+ 4702:'passive',4703:'dodge',4704:'interval',4705:'hurt',4706:'cast',4707:'basic',4708:'passive',
+ 4019:'kill',4023:'interval',4072:'hurt',4074:'hit',4089:'hit',4106:'interval',4113:'basic',4122:'health',
+ 4124:'hit',4136:'hit',4229:'kill',4230:'interval',4299:'interval',4316:'hurt',4438:'health',
 };
 const detailsById=cardAbilityDetails as Record<number,Details>;
 for(const [key,lines] of Object.entries(expansion.special)){

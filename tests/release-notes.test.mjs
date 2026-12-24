@@ -30,7 +30,7 @@ test('夾有段落標題的公告維持原順序',()=>{
 
 test('分類數量與搜尋',()=>{
  const latest=releases.find(item=>item.version==='0.34.0');
- assert.deepEqual(countKinds(latest.notes).map(([,count])=>count).reduce((a,b)=>a+b),18);
+ assert.deepEqual(countKinds(latest.notes).map(([,count])=>count).reduce((a,b)=>a+b),21);
  assert.ok(matchesRelease(latest,'修煉場'));
  assert.ok(matchesRelease(latest,'v0.34 聖誕'));
  assert.ok(matchesRelease(latest,'12/24'));
