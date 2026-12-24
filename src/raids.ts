@@ -1,6 +1,6 @@
-import data from './data/hans-raids.json';
-import audit from '../docs/HANS_RAID_SOURCE_20261123.json';
-import library from '../docs/HANS_V0340_SOURCE.json';
+import data from './data/hans-raids.json' with {type:'json'};
+import audit from '../docs/HANS_RAID_SOURCE_20261123.json' with {type:'json'};
+import library from '../docs/HANS_V0340_SOURCE.json' with {type:'json'};
 import type {Catalog, Equipment, ImageEvidence, Source} from './types';
 
 /** Christmas variants drop from the Lutie event stage; UA registrations in the 2026-12-07 client. */
@@ -8,6 +8,9 @@ const XMAS_DROP_SOURCE = {file:'soul_linker-DllBVIRO.hz850be868.js',sha256:'73b3
 
 export const raids = data.raids;
 export const raidFeeNote = data.entryFeeNote;
+/** Gear listed only in the in-game library, beyond the raid preview. */
+export const libraryGear:Record<string,number[]|undefined> = data.libraryGear;
+export const isLibraryRaidSource = (source: Source) => source.evidence?.kind==='hans-raid-library';
 export type Raid = (typeof raids)[number];
 
 export function parseRaid(value: string | null): string | null {
@@ -42,9 +45,8 @@ export function addRaidSources(catalog: Catalog): Catalog {
  const evidence = (key:string):NonNullable<Source['evidence']>=>({
   file:audit.main.file,hash:audit.main.sha256,kind:'hans-raid-preview',key,
  });
- const libraryGear:Record<string,number[]> = data.libraryGear;
  for (const raid of raids) {
-  const libraryOnly=new Set(libraryGear[raid.id]);
+  const libraryOnly=new Set(libraryGear[raid.id]??[]);
   for (const id of raid.gear) {
    const item=items.get(id);
    if (!item) throw Error('Unknown HANS raid equipment: '+id);

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
+import {addRaidSources,isLibraryRaidSource} from '../src/raids.ts';
+
 const read = path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const {raids,extraItems,libraryGear}=read('../src/data/hans-raids.json');
 const catalog=read('../public/data/catalog.json');
@@ -39,13 +41,19 @@ test('toy factory gear beyond the 80-entry preview comes from the in-game librar
  assert.deepEqual(toyFactory.gear.slice(80),libraryGear.r3);
 });
 
-test('every library-only toy factory item links to the raid with its own evidence',async()=>{
- const source=read('../docs/HANS_V0340_SOURCE.json');
- const file=readFileSync(new URL('../src/raids.ts',import.meta.url),'utf8');
- assert.match(file,/kind:'hans-raid-library'/);
- assert.match(file,/library\.main\.sha256/);
- assert.equal(source.main.sha256.length,64);
- for(const id of libraryGear.r3)assert.deepEqual(raids.filter(raid=>raid.gear.includes(id)).map(raid=>raid.id),['r3'],String(id));
+test('library-only gear carries its own evidence, preview gear keeps the preview evidence',()=>{
+ const {main}=read('../docs/HANS_V0340_SOURCE.json');
+ const items=new Map(addRaidSources(catalog).items.map(item=>[item.id,item]));
+ const extra=new Set(libraryGear.r3);
+ for(const raid of raids)for(const id of raid.gear){
+  const [source,...others]=items.get(id).sources.filter(entry=>entry.raidId===raid.id);
+  assert.equal(others.length,0);
+  const fromLibrary=raid.id==='r3'&&extra.has(id);
+  assert.equal(isLibraryRaidSource(source),fromLibrary,raid.id+':'+id);
+  assert.equal(source.evidence.kind,fromLibrary?'hans-raid-library':'hans-raid-preview');
+  assert.equal(source.evidence.hash===main.sha256,fromLibrary);
+  assert.equal(source.sourceTier,raid.tier);
+ }
 });
 
 test('current raid preview has no hard healer thresholds and keeps suggested roles',()=>{

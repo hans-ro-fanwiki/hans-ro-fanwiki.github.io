@@ -47,7 +47,7 @@ import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
 import {FestivalNotes,GameNotes} from './game-notes';
 import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
-import {addRaidSources,parseRaid,raids,raidUrl} from './raids';
+import {addRaidSources,isLibraryRaidSource,libraryGear,parseRaid,raids,raidUrl} from './raids';
 import {RaidEntryFee} from './RaidEntryFee';
 import {TraitChips,raidFeeText} from './RaidTraits';
 import {RaidDifficultyRules} from './RaidDifficultyRules';
@@ -832,7 +832,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
    <span className="raid-gear-summary-hint">{gearOpen?'收合':'展開篩選'}<ChevronDown size={16} aria-hidden="true"/></span>
   </button>
   {gearOpen&&<div id={'raid-gear-'+raid.id} className="raid-gear-body">
-   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{activeDiffNum===6&&HELL5_GEAR_NOTE+'。'}{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
+   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{libraryGear[raid.id]&&'其中 '+libraryGear[raid.id]!.length+' 件只列在遊戲圖書館的副本清單，掉落對象未公開。'}{activeDiffNum===6&&HELL5_GEAR_NOTE+'。'}{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
    <div className="raid-gear-local-filters">
     {kind!=='item'&&<EquipmentJobPicker label="副本職業" value={view.job} compact onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
     <EquipmentSlotPills items={baseGear} value={selectedSlot} onChange={slot=>onChange({slot})} label="副本裝備部位快篩"/>
@@ -1121,7 +1121,8 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
   {raidSources.map((s,i)=><a key={(s.raidId??'')+'-'+i} className="raid-route" href={raidUrl(s.raidId!)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>
    {raids.find(raid=>raid.id===s.raidId)?.name??s.raidId}{Number.isInteger(s.sourceTier)?' · T'+s.sourceTier:''}<ChevronRight size={14}/>
   </a>)}
-  <p className="source-detail">{raidSources.every(s=>s.hell5)?<>只有地獄Ⅴ首領掉落的裝備有小機率換成這件，也能用任 3 件地獄套裝部件兌換（部件有限制）。<a href="?page=sets">看地獄套裝</a></>:'擲骰池掉落（普通～地獄Ⅴ），地獄Ⅴ王掉落的每件有 5% 升為 T11・地獄Ⅴ，首通與兌換不帶難度。'}</p>
+  {raidSources.some(isLibraryRaidSource)&&<p className="source-detail">來源是遊戲圖書館的副本裝備清單，副本預覽沒有列出；掉落對象與機率未公開。</p>}
+  <p className="source-detail">{raidSources.every(s=>s.hell5)?<>只有地獄Ⅴ首領掉落的裝備有小機率換成這件，也能用任 3 件地獄套裝部件兌換（部件有限制）。<a href="?page=sets">看地獄套裝</a></>:(raidSources.every(isLibraryRaidSource)?'副本裝備分普通～地獄Ⅴ，':'擲骰池掉落（普通～地獄Ⅴ），')+'地獄Ⅴ王掉落的每件有 5% 升為 T11・地獄Ⅴ，首通與兌換不帶難度。'}</p>
  </div>}
  </div>;
 }
