@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {choose} from './select-menu-helper.mjs';
+import {choose,openGearFilters} from './select-menu-helper.mjs';
 import {withPreview} from './preview-browser.mjs';
 
 const readJson=rel=>JSON.parse(readFileSync(new URL('../'+rel,import.meta.url),'utf8'));
@@ -207,6 +207,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
 
    // 5b. Boundless-exclusive items in the drop source menu.
    await go('?page=items');
+   await openGearFilters(page);
    const drop=page.getByRole('combobox',{name:'掉落來源',exact:true});
    await drop.waitFor();
    await choose(drop,'bd1new');

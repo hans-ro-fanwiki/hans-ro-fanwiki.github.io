@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {choose} from './select-menu-helper.mjs';
+import {choose,openGearFilters} from './select-menu-helper.mjs';
 import {withPreview} from './preview-browser.mjs';
 
 await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
@@ -37,6 +37,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await detail.waitFor({state:'hidden'});
 
    await go('?page=items');
+   await openGearFilters(page);
    await choose(page.getByRole('combobox',{name:'掉落來源',exact:true}),'ch:3');
    assert.match(page.url(),/ch=3/);
    await page.getByRole('textbox',{name:'搜尋裝備、卡片或屬性'}).fill('狐狸面具');

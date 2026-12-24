@@ -29,3 +29,9 @@ async function peek(combobox,read){
 export const menuOptions=combobox=>peek(combobox,list=>list.locator('[role=option]').evaluateAll(xs=>xs.map(x=>x.dataset.value)));
 /** 分組名稱（取代原生 optgroup，以 role=group 讀出）。 */
 export const menuGroups=combobox=>peek(combobox,list=>list.getByRole('group').evaluateAll(gs=>gs.map(g=>document.getElementById(g.getAttribute('aria-labelledby'))?.textContent)));
+/** 裝備頁的篩選在手機與平板預設收合；操作選單前先展開（電腦一直顯示）。 */
+export async function openGearFilters(page){
+ await page.locator('.gear-search').waitFor();
+ const toggle=page.locator('.gear-filter-toggle');
+ if(await toggle.isVisible()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+}

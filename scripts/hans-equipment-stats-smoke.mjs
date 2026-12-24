@@ -1,7 +1,7 @@
 // Local or deployed browser regression for equipment previews and tier filters.
 import {withPreview} from './preview-browser.mjs';
 import assert from 'node:assert/strict';
-import {choose,menuValue,menuOptions} from './select-menu-helper.mjs';
+import {choose,menuValue,menuOptions,openGearFilters} from './select-menu-helper.mjs';
 const useWebKit=process.argv.includes('--webkit');
 const live=process.argv.slice(2).find(arg=>arg.startsWith('http'));
 await withPreview({live,webKit:useWebKit},async (browser,base)=>{
@@ -11,6 +11,7 @@ await withPreview({live,webKit:useWebKit},async (browser,base)=>{
   await page.goto(base+'?q='+encodeURIComponent('陰暗步行長靴'),{waitUntil:'domcontentloaded'});
   const row=page.locator('.result-card').filter({hasText:'陰暗步行長靴'}).first();
   await row.waitFor();
+  await openGearFilters(page);
   const filter=page.getByRole('combobox',{name:'裝備等級',exact:true});
   const drop=page.getByRole('combobox',{name:'掉落來源',exact:true});
   assert.deepEqual(await menuOptions(drop),['all','ch:60','bd1new','ch:1','ch:2','ch:3','ch:4','ch:5','rd:0','rd:1','rd:2','rd:3','rd:4','rd:5','rd:6']);

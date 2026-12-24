@@ -3,7 +3,7 @@ import {withPreview} from './preview-browser.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {choose} from './select-menu-helper.mjs';
+import {choose,openGearFilters} from './select-menu-helper.mjs';
 import {hasConfirmedAcquisition} from '../src/acquisition.ts';
 import {catalogCardVariants} from '../src/card-ranking.ts';
 import {attributeMatches,queryMatches} from '../src/search.ts';
@@ -65,6 +65,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  const initial=Number((await page.locator('.heading-count').innerText()).trim());
  assert.equal(initial,confirmedEquipmentCount,'Only verified obtainable equipment shown');
  checks.push({page:'items',items:initial});
+ await openGearFilters(page);
  await page.getByRole('button',{name:'更多篩選',exact:true}).click();
  await page.getByRole('checkbox',{name:'顯示取得方式未確認的裝備'}).check();
  await page.getByRole('dialog',{name:'篩選'}).getByRole('button',{name:/^顯示 [\d,]+ 筆$/}).click();

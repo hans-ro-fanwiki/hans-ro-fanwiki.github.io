@@ -1,6 +1,6 @@
 import {withPreview} from './preview-browser.mjs';
 import assert from 'node:assert/strict';
-import {choose} from './select-menu-helper.mjs';
+import {choose,openGearFilters} from './select-menu-helper.mjs';
 import path from 'node:path';
 import {mkdirSync} from 'node:fs';
 import {latestAnnouncement,latestBalance} from './balance-versions.mjs';
@@ -41,6 +41,7 @@ await withPreview({live},async (browser,base)=>{
       await page.getByRole('dialog').getByRole('group',{name:'預覽洗鍊角色職業'}).getByRole('button',{name:'盧恩騎士'}).click();
       assert.match(await page.getByRole('dialog').innerText(),/龍息[\s\S]*點火爆破[\s\S]*雙手武器/);
       await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
+      await openGearFilters(page);
       await page.locator('.job-picker-trigger').first().click();
       const snBtn=page.getByRole('group',{name:'職業系'}).getByRole('button',{name:/超初/});
       await snBtn.waitFor();

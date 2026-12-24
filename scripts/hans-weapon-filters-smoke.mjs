@@ -1,6 +1,6 @@
 import {withPreview} from './preview-browser.mjs';
 import assert from 'node:assert/strict';
-import {choose,menuValue,menuOptions,menuGroups} from './select-menu-helper.mjs';
+import {choose,menuValue,menuOptions,menuGroups,openGearFilters} from './select-menu-helper.mjs';
 const live=process.argv[2];
 await withPreview({live},async (browser,base)=>{
  for(const width of [320,390,1280]){
@@ -43,9 +43,11 @@ await withPreview({live},async (browser,base)=>{
 
   // 1. Equipment page: 9-family picker + weapon normalization + favorite persistence
   await page.goto(base+'?page=items',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await check(page,page.getByRole('combobox',{name:'裝備部位',exact:true}),'職業');
   assert.equal(new URL(page.url()).searchParams.get('slot'),'weapon:knuckle');
   await page.reload({waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await page.getByRole('combobox',{name:'裝備部位',exact:true}).waitFor();
   assert.equal(await menuValue(page.getByRole('combobox',{name:'裝備部位',exact:true})),'weapon:knuckle');
   const result=page.locator('.result-card').filter({hasText:'拳套'}).first();await result.waitFor();
@@ -61,15 +63,18 @@ await withPreview({live},async (browser,base)=>{
 
   // Clean reload on ?page=items auto-restores favorite job & syncs URL
   await page.goto(base+'?page=items',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await page.locator('.job-picker-trigger').first().waitFor();
   assert.match(await page.locator('.job-picker-trigger').first().innerText(),/武道家／修羅/);
   assert.equal(new URL(page.url()).searchParams.get('job'),'monk');
 
   // Legacy deep link ?job=sura maps cleanly; invalid ?job=foo normalizes to all
   await page.goto(base+'?page=items&job=sura',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await page.locator('.job-picker-trigger').first().waitFor();
   assert.match(await page.locator('.job-picker-trigger').first().innerText(),/武道家／修羅/);
   await page.goto(base+'?page=items&job=invalid_xyz',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await page.locator('.job-picker-trigger').first().waitFor();
   assert.match(await page.locator('.job-picker-trigger').first().innerText(),/全部職業/);
   assert.equal(await page.getByRole('button',{name:'清除職業篩選',exact:true}).count(),0);
@@ -77,6 +82,7 @@ await withPreview({live},async (browser,base)=>{
   // Browser Back (popstate) from a picked job returns to 全部職業 without re-applying auto job
   await page.evaluate(()=>localStorage.clear());
   await page.goto(base+'?page=items',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await pickJob(page,'職業','劍士');
   assert.equal(new URL(page.url()).searchParams.get('job'),'swordsman');
   await page.goBack({waitUntil:'domcontentloaded'});
@@ -100,6 +106,7 @@ await withPreview({live},async (browser,base)=>{
   // 3. Raid browser (item mode)
   await page.evaluate(()=>localStorage.clear());
   await page.goto(base+'?page=items&mode=stages&raid=all',{waitUntil:'domcontentloaded'});
+  await openGearFilters(page);
   await check(page,page.getByRole('combobox',{name:'副本裝備部位',exact:true}),'副本職業');
 
   // 4. Raid browser (stages all-drops mode): difficulty switch keeps gear collapsed, local picker + slot pills + compact cards without duplicate difficulty text

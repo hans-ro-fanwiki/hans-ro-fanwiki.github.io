@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {openGearFilters} from './select-menu-helper.mjs';
 import {withPreview} from './preview-browser.mjs';
 
 // 卡片套裝分頁、卡片列表套裝標籤、裝備主屬性快篩與固定詞綴膠囊（桌機與手機）。
@@ -47,6 +48,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
 
    // 主屬性快篩與「更多篩選」同步；披肩＋INT。
    await go('?page=items&job=all&slot=garment');
+   await openGearFilters(page);
    const quick=page.getByRole('group',{name:'主屬性快篩'});
    await quick.getByRole('button',{name:'INT',exact:true}).click();
    await page.waitForURL(url=>url.searchParams.get('attr')==='int');

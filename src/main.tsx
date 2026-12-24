@@ -4,7 +4,7 @@ import {FilterSheet,lockPageScroll} from './FilterSheet';
 import {legacyDestination} from './combat-topics';
 import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowLeft,BookOpen,ChevronDown,ChevronRight,Gem,Map as MapIcon,MessageSquarePlus,Search,Shield,SlidersHorizontal,Swords,Target,WandSparkles,X} from 'lucide-react';
+import {ArrowLeft,BookOpen,ChevronDown,ChevronRight,Gem,Map as MapIcon,MapPin,MessageSquarePlus,Search,Shield,SlidersHorizontal,Swords,Target,WandSparkles,X} from 'lucide-react';
 import type {Card,Catalog,Equipment,ImageEvidence,Kind,Monster,Page,Source,Stage} from './types';
 import './styles.css';
 import './search.css';
@@ -35,7 +35,7 @@ import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
 import {thornsStageNote} from './thorns-bosses';
 import {equipmentMatchesSlot,equipmentUsableBy,normalizeEquipmentSlot,weaponOptions,weaponLabel,isWeaponSubtype} from './weapon-filters';
-import {canonicalEquipmentJob,equipmentJobLabel,loadSavedEquipmentJob,pauseAutoEquipmentJob,shouldAutoRestoreEquipmentJob} from './equipment-jobs';
+import {baseEquipmentSlot,canonicalEquipmentJob,equipmentJobLabel,loadSavedEquipmentJob,pauseAutoEquipmentJob,shouldAutoRestoreEquipmentJob} from './equipment-jobs';
 import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPicker';
 import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
@@ -61,6 +61,7 @@ import {SiteLookup} from './SiteLookup';
 import {buildLookupIndex} from './site-lookup';
 import type {LookupResult} from './site-lookup';
 import './raids.css';
+import './gear-search.css';
 import './wiki-layout.css';
 import {BoundlessChapterNote,BoundlessStageElementNote,BoundlessStageQuickNote,BoundlessSummary,WeaponElementForgeNote} from './BoundlessSummary';
 import {CARD_SOURCES,readCardSources,writeCardSources} from './card-sources';
@@ -260,6 +261,7 @@ function App(){
  const [state,setState]=useState<View>(()=>readLocation(true));
  const [visibleCount,setVisibleCount]=useState(40);
  const [showFilters,setShowFilters]=useState(false);
+ const [gearFiltersOpen,setGearFiltersOpen]=useState(false);
  const [previewStage,setPreviewStage]=useState<{key:string;lap:number;plus:number}|null>(null);
  const detailTriggerRef=useRef<HTMLElement|null>(null);
  const detailCloseRef=useRef<HTMLButtonElement|null>(null);
@@ -503,6 +505,14 @@ function App(){
   ...(advancedSource?[{label:SOURCES[state.source]||state.source,clear:()=>navigate({source:'all'})}]:[]),
   ...(state.page==='items'&&state.showUnknown?[{label:'含取得方式未確認的裝備',clear:()=>navigate({showUnknown:false})}]:[])
  ];
+ const clearGearJob=()=>{pauseAutoEquipmentJob();navigate({job:'all'});};
+ // 篩選收合時仍要看得到目前選了什麼，尤其是自動帶入的常用職業。
+ const gearChips:{label:string;clear:()=>void}[]=state.page!=='items'?[]:[
+  ...(state.job!=='all'?[{label:equipmentJobLabel(state.job),clear:clearGearJob}]:[]),
+  ...(isWeaponSubtype(state.slot)?[{label:weaponOptions(catalog?.items??[],state.job).find(([key])=>key===state.slot)?.[1]??'武器細分類',clear:()=>navigate({slot:'weapon'})}]:[]),
+  ...(state.tier!=='all'?[{label:TIER_FILTER_OPTIONS.find(([key])=>key===state.tier)?.[1]??'T'+state.tier,clear:()=>navigate({tier:'all'})}]:[]),
+  ...(itemList&&dropValue!=='all'?[{label:dropOptions.find(([key])=>key===dropValue)?.[1]??'副本・不限難度',clear:()=>navigate(dropPatch('all',state.source))}]:[])
+ ];
  const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(),raidDifficulty:'all',sort:'auto',minGs:'',allLaps:false,includePlus:false});};
 
  const [detailKind,...detailParts]=state.detail?.split(':')||[];
@@ -590,7 +600,13 @@ function App(){
     <div className="section-heading"><div className="section-title"><h1>{LABELS[state.page]}</h1>{!cardPage&&state.page!=='talents'&&state.page!=='skills'&&state.page!=='balance'&&state.page!=='sets'&&state.page!=='events'&&state.page!=='experience'&&state.page!=='notes'&&state.page!=='combat'&&!(state.page==='stages'&&state.query.trim())&&<span className="heading-count">
       {state.page==='items'?equip.length:showRaids?raids.length:catalog?.stages.filter(stage=>matchesStageType(stage,state.stageType)&&(state.stageChapter==='all'||String(stage.chapter)===state.stageChapter)).length||0}
      </span>}</div>{state.page==='items'&&<div className="section-actions"><a href="?page=combat#discovery" className="search-more calculator-entry combat-guide-section-link">尋寶率與掉落</a></div>}</div>
+    <div className="sub-tabs-row">
     {!cardPage&&(()=>{const group=NAV_GROUP[state.page]??state.page,tabs=SUB_TABS[group];return tabs&&<div className="segment sub-tabs" role="group" aria-label={LABELS[group]+'分頁'}>{tabs.map(([page,label])=><button type="button" key={page} className={state.page===page?'on':''} aria-pressed={state.page===page} onClick={()=>{if(page!==state.page)navigate({...EMPTY,page,job:autoJobFor(page,null),lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown},true)}}>{label}</button>)}</div>;})()}
+    {state.page==='items'&&!showRaids&&<div className="segment sub-tabs" role="group" aria-label="瀏覽方式">
+     <button type="button" aria-pressed={state.mode==='list'} className={state.mode==='list'?'on':''} onClick={()=>navigate({mode:'list'})}>依裝備看</button>
+     <button type="button" aria-pressed={state.mode==='stages'} className={state.mode==='stages'?'on':''} onClick={()=>navigate({mode:'stages'})}>依關卡看</button>
+    </div>}
+    </div>
     {state.page==='combat'?<CombatGuide/>:state.page==='sets'?<GearSetGuide key={state.setId} target={state.setId}/>:state.page==='events'?<GameNotes/>:state.page==='experience'?<Suspense fallback={<p role="status">讀取中…</p>}><ExperienceCalculator/></Suspense>:state.page==='notes'?<GameAnnouncements/>:state.page==='balance'?<BalanceHistory/>:state.page==='talents'?<TalentSimulator jobId={state.tj} token={state.tb} packed={state.t} onRoute={(tj,tb,t,replace=false)=>navigate({tj,tb,t,page:'talents'},false,replace)}/>:state.page==='skills'?<SkillsEncyclopedia jobId={state.skillJob} rank={state.skillRank} query={state.query} selectedId={state.skillId} onChange={(patch,replace=true)=>navigate(patch,false,replace)}/>:<>
     {error&&<div className="empty-state">{error}</div>}
     {!catalog&&!error&&<div className="empty-state">讀取中…</div>}
@@ -621,12 +637,19 @@ function App(){
      </>:<>
      {browseLocations&&raidSwitch}
      {showRaids?renderRaid():<>
-     <section className="search-panel" aria-label="本頁搜尋與篩選">
-      <div className="search-field">
+     <section className={'search-panel'+(state.page==='items'?' gear-search'+(gearFiltersOpen?' is-open':''):'')} aria-label="本頁搜尋與篩選">
+      <div className="gear-search-row"><div className="search-field">
        <Search size={20} aria-hidden="true"/>
        <input aria-label={state.page==='stages'?'搜尋關卡或掉落':'搜尋裝備、卡片或屬性'} placeholder={state.page==='stages'?'篩選關卡、怪物或掉落物':'篩選名稱或屬性'} value={state.query} onChange={event=>navigate({query:event.target.value,stage:null},false,true)}/>
        {state.query&&<button type="button" className="search-clear" aria-label="清除搜尋" onClick={()=>navigate({query:'',stage:null},false,true)}><X size={18}/></button>}
       </div>
+      {state.page==='items'&&<button type="button" className="search-more gear-filter-toggle" aria-expanded={gearFiltersOpen} aria-controls="gear-filters" onClick={()=>setGearFiltersOpen(open=>!open)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{gearChips.length+advancedCount>0&&<span className="gear-filter-count">{gearChips.length+advancedCount}</span>}</button>}</div>
+      {state.page==='items'&&<div className="gear-slots" role="group" aria-label="部位快篩">{[['all','全部'],...Object.entries(SLOTS)].map(([key,label])=>{
+       const active=baseEquipmentSlot(state.slot)===key;
+       return <button type="button" key={key} className={'chip'+(active?' selected':'')} aria-pressed={active} onClick={()=>navigate({slot:key})}>{label}</button>;
+      })}</div>}
+      {state.page==='items'&&gearChips.length>0&&<ul className="applied-chips gear-active" aria-label="已選條件">{gearChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul>}
+      <div className="gear-filters" id={state.page==='items'?'gear-filters':undefined}>
       {state.page!=='stages'&&<div className="primary-filters catalog-filters">
         <EquipmentJobPicker label="職業" value={state.job} onChange={job=>navigate({job,slot:normalizeEquipmentSlot(state.slot,job,catalog.items)})}/>
         <EquipmentSlotSelect label="裝備部位" items={catalog.items} job={state.job} value={state.slot} onChange={slot=>navigate({slot})}/>
@@ -640,14 +663,11 @@ function App(){
        <div className="segment primary-attr-strip">{PRIMARY_ATTRIBUTES.map(([key,label])=><button type="button" key={key} className={state.attr===key?'on':''} aria-pressed={state.attr===key} onClick={()=>navigate({attr:toggleAttribute(state.attr,key)})}>{label}</button>)}</div>
       </div>}
       <div className="catalog-actions">
-       {state.page==='items'&&<div className="segment" role="group" aria-label="瀏覽方式">
-        <button type="button" aria-pressed={state.mode==='list'} className={state.mode==='list'?'on':''} onClick={()=>navigate({mode:'list'})}>依裝備看</button>
-        <button type="button" aria-pressed={state.mode==='stages'} className={state.mode==='stages'?'on':''} onClick={()=>navigate({mode:'stages'})}>依關卡看</button>
-       </div>}
        <div className="search-filter-row">
         <button id="advanced-filter-trigger" className="search-more filter-trigger" type="button" aria-haspopup="dialog" aria-expanded={showFilters} aria-controls="advanced-filters" onClick={()=>setShowFilters(true)}><SlidersHorizontal size={16} aria-hidden="true"/>更多篩選{advancedCount>0?'（'+advancedCount+'）':''}</button>
         {state.page==='items'&&state.mode!=='stages'&&<button type="button" className="search-more" onClick={()=>navigate({mode:'stages',raid:'all',stage:null},true)}>查團隊副本</button>}
        </div>
+      </div>
       </div>
       {advancedCount>0&&<div className="search-filter-row applied-row"><span className="applied-filters" id="applied-label">已套用：</span><ul className="applied-chips" aria-labelledby="applied-label">{appliedChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul><button className="search-more clear-extra" type="button" onClick={()=>navigate({attr:'all',source:raidSelected?'raid':bd1NewSelected?BD1_NEW_SOURCE:'all',cardSources:CARD_SOURCES,showUnknown:false,...(itemList?{}:{stageChapter:'all',...(state.page==='items'?{raidDifficulty:'all'}:{})})})}>清除進階條件</button></div>}
       <FilterSheet id="advanced-filters" triggerId="advanced-filter-trigger" open={showFilters} count={state.page==='items'&&state.mode!=='stages'?equip.length:undefined} onClose={()=>setShowFilters(false)} onClear={clearSearchFilters}>
@@ -704,6 +724,8 @@ function App(){
   </div>}
  </>;
 }
+/** 文字裡最高的 T 等級，用來標出 T10 以上的裝備。 */
+const gearTopTier=(tier:string)=>Math.max(0,...[...tier.matchAll(/T(\d+)/g)].map(match=>Number(match[1])));
 function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,gearPreview,affixOptions,compact=false,onOpen}:{
  entry:GameEntry;rules:LapRules;lap:number;plus?:number;source?:string;tier?:string;effect?:string;score?:number|null;nameSuffix?:string;gearPreview?:string;affixOptions?:readonly GearTierOption[];compact?:boolean;
  onOpen:(kind:'item'|'card',id:number,plus?:number,gearPreview?:string)=>void;
@@ -717,10 +739,10 @@ function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,
  return <button type="button" className={'result-card loot-result'+(card?' card-with-gs':'')+(compact?' loot-result-compact':'')} onClick={()=>onOpen(item?'item':'card',entry.id,plus,gearPreview)}>
   <Artwork kind={item?'item':'card'} entity={entry}/>
   <span className="result-main"><strong>{card?cardName(card,rules,lap)+(plus?'+'+plus:''):entry.name+(nameSuffix||'')}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
-   <span className="result-sub"><span>{item?weaponLabel(item)||SLOTS[item.slot]||item.slot:cardSlot(card!)}{tier?' · '+tier:''}</span>
+   <span className="result-sub">{item?<span className="gear-pills"><span className="gear-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'gear-pill gear-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
     {card?<span>{effect||cardEffects(card,rules,lap,plus?cardPlusMultiplier(card,rules,plus):undefined).join(' · ')}</span>:itemLine&&<span>{itemLine}</span>}</span>
    {affixes.length>0&&<span className="fixed-affixes" aria-label="固定詞綴">{affixes.map(affix=><span key={affix.key} className="fixed-affix" title="固定詞綴">★ {affix.name}{affix.value&&' '+affix.value}</span>)}</span>}
-   {source&&<small className="result-place">{source}</small>}
+   {source&&<small className="result-place">{item&&<MapPin size={13} aria-hidden="true"/>}{source}</small>}
   </span>
   {card?<CardGsBadge score={score??null}/>:<ChevronRight className="list-arrow" size={18}/>}
  </button>;
