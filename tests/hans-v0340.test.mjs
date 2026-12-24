@@ -70,7 +70,7 @@ test('職業增幅：37 職業、刺客系沒有，副本與世界王套用折�
  // 鍊金術師火煙瓶：副本首領 1+(6−1)×0.65，副本內 ×3.87 一直有效；世界王封頂 2.945。
  assert.deepEqual([rowOf('alchemist','demonstration').field,rowOf('alchemist','demonstration').raid,rowOf('alchemist','demonstration').worldBoss],['×1.55','首領 ×4.25、小怪 ×6','×2.94']);
  assert.equal(rowOf('sorcerer','firebolt').raid,'首領不加成、小怪 ×1.5');
- assert.match(rowOf('mechanic','axe_boomerang').effects.join(),/段數 1 → 2（副本 1）,回程也會打/);
+ assert.match(rowOf('mechanic','axe_boomerang').effects.join(),/一次丟 1 → 2 把（副本 1）,回程也會打/);
 });
 
 test('職業增幅：動態倍率只在實際觸發的模式出現',()=>{
@@ -84,7 +84,7 @@ test('職業增幅：動態倍率只在實際觸發的模式出現',()=>{
  assert.deepEqual(row('wizard','jupitel_thunder'),['×6','首領 ×8.04、小怪 ×6','首領 ×4.65、小怪 ×6','×6']);
  for(const [job,skill,text] of [['warlock','tetra_vortex',/最多追加 25% 傷害/],['gunslinger','triple_action',/多打一發/],['gunslinger','desperado',/打中的目標裡最近 8 個/],['taekwon','tornado_kick',/自動踢/],['star_gladiator','heel_drop',/自動踢/],['star_emperor','roundhouse',/自動踢/],['soul_reaper','estin',/附近 3 隻怪/]])assert.match(rowOf(job,skill).effects.join(),text);
  // 追加攻擊的折減逐機制不同，說明只寫第一～五章，不概括各模式百分比。
- const plain=/^(段數|範圍|冷卻 −|持續|暈眩機率|凍結機率|光束數量|回程也會打|自身扣血|副本最多|每次施放多)/;
+ const plain=/^(段數|目標 1|每個目標的連數|波數|一次丟|發數|瓶數|箭數|範圍|冷卻 −|持續|暈眩機率|凍結機率|光束數量|回程也會打|自身扣血|副本最多|每次施放多)/;
  for(const job of jobs.values()){
   const noted=job.boost.rows.some(r=>r.effects.some(e=>!plain.test(e)));
   assert.equal(Boolean(job.boost.extra),noted,job.id);
