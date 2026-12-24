@@ -106,7 +106,6 @@ await withPreview({live},async (browser,base)=>{
   // 3. Raid browser (item mode)
   await page.evaluate(()=>localStorage.clear());
   await page.goto(base+'?page=items&mode=stages&raid=all',{waitUntil:'domcontentloaded'});
-  await openGearFilters(page);
   await check(page,page.getByRole('combobox',{name:'副本裝備部位',exact:true}),'副本職業');
 
   // 4. Raid browser (stages all-drops mode): difficulty switch keeps gear collapsed, local picker + slot pills + compact cards without duplicate difficulty text

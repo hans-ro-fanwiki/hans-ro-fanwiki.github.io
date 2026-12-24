@@ -1,7 +1,7 @@
 /* 裝備頁：手機先看到裝備，篩選收在按鈕裡；電腦把選單排成一行。 */
 .gear-search-row{display:flex;gap:8px;min-width:0}
 .gear-search-row>.search-field{flex:1;min-width:0}
-.gear-filters{display:grid;gap:11px;min-width:0}
+.item-filters{display:grid;gap:11px;min-width:0}
 .sub-tabs-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:16px}
 .sub-tabs-row:empty{display:none}
 .sub-tabs-row>.sub-tabs{margin:0}
@@ -11,13 +11,13 @@
 .gear-slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .gear-slots .chip{flex:none;min-height:44px}
 .gear-search.is-open .gear-active{display:none}
-.gear-pills{display:flex;flex-wrap:wrap;gap:4px}
-.gear-pill{padding:0 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-text);font-size:.78rem;line-height:1.6}
-.gear-pill-tier.is-top{border-color:var(--wiki-pending-border);background:var(--wiki-pending-soft);color:var(--wiki-pending)}
+.loot-pills{display:flex;flex-wrap:wrap;gap:4px}
+.loot-pill{padding:0 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-text);font-size:.78rem;line-height:1.6}
+.loot-pill-tier.is-top{border-color:var(--wiki-pending-border);background:var(--wiki-pending-soft);color:var(--wiki-pending)}
 .sr-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .result-place>svg{margin-inline-end:3px;vertical-align:-2px}
 @media(max-width:1023px){
- .gear-search:not(.is-open)>.gear-filters{display:none}
+ .gear-search:not(.is-open)>.item-filters{display:none}
  .search-panel.gear-search{border:0;padding:0;background:none}
 }
 @media(max-width:760px){.sub-tabs-row{margin-bottom:12px}.sub-tabs-row .sub-tabs button{padding-inline:10px}}
@@ -27,7 +27,7 @@
  .gear-search .catalog-filters{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
  .gear-search .job-picker:not(:has(.job-picker-panel)){grid-column:auto}
  .gear-search .job-picker-trigger{flex:1 1 auto}
- .gear-search .gear-filters{grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .gear-search .item-filters{grid-template-columns:auto minmax(0,1fr);align-items:center}
  .gear-search .catalog-filters{grid-column:1/-1}
  .gear-search .catalog-actions{justify-content:flex-end}
 }

@@ -643,13 +643,13 @@ function App(){
        <input aria-label={state.page==='stages'?'搜尋關卡或掉落':'搜尋裝備、卡片或屬性'} placeholder={state.page==='stages'?'篩選關卡、怪物或掉落物':'篩選名稱或屬性'} value={state.query} onChange={event=>navigate({query:event.target.value,stage:null},false,true)}/>
        {state.query&&<button type="button" className="search-clear" aria-label="清除搜尋" onClick={()=>navigate({query:'',stage:null},false,true)}><X size={18}/></button>}
       </div>
-      {state.page==='items'&&<button type="button" className="search-more gear-filter-toggle" aria-expanded={gearFiltersOpen} aria-controls="gear-filters" onClick={()=>setGearFiltersOpen(open=>!open)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{gearChips.length+advancedCount>0&&<span className="gear-filter-count">{gearChips.length+advancedCount}</span>}</button>}</div>
+      {state.page==='items'&&<button type="button" className="search-more gear-filter-toggle" aria-expanded={gearFiltersOpen} aria-controls="item-filters" onClick={()=>setGearFiltersOpen(open=>!open)}><SlidersHorizontal size={16} aria-hidden="true"/>篩選{gearChips.length+advancedCount>0&&<span className="gear-filter-count">{gearChips.length+advancedCount}</span>}</button>}</div>
       {state.page==='items'&&<div className="gear-slots" role="group" aria-label="部位快篩">{[['all','全部'],...Object.entries(SLOTS)].map(([key,label])=>{
        const active=baseEquipmentSlot(state.slot)===key;
        return <button type="button" key={key} className={'chip'+(active?' selected':'')} aria-pressed={active} onClick={()=>navigate({slot:key})}>{label}</button>;
       })}</div>}
       {state.page==='items'&&gearChips.length>0&&<ul className="applied-chips gear-active" aria-label="已選條件">{gearChips.map(chip=><li key={chip.label}><button type="button" className="chip selected applied-chip" onClick={chip.clear} aria-label={'移除篩選：'+chip.label}>{chip.label}<X size={14} aria-hidden="true"/></button></li>)}</ul>}
-      <div className="gear-filters" id={state.page==='items'?'gear-filters':undefined}>
+      <div className="item-filters" id={state.page==='items'?'item-filters':undefined}>
       {state.page!=='stages'&&<div className="primary-filters catalog-filters">
         <EquipmentJobPicker label="職業" value={state.job} onChange={job=>navigate({job,slot:normalizeEquipmentSlot(state.slot,job,catalog.items)})}/>
         <EquipmentSlotSelect label="裝備部位" items={catalog.items} job={state.job} value={state.slot} onChange={slot=>navigate({slot})}/>
@@ -739,7 +739,7 @@ function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,
  return <button type="button" className={'result-card loot-result'+(card?' card-with-gs':'')+(compact?' loot-result-compact':'')} onClick={()=>onOpen(item?'item':'card',entry.id,plus,gearPreview)}>
   <Artwork kind={item?'item':'card'} entity={entry}/>
   <span className="result-main"><strong>{card?cardName(card,rules,lap)+(plus?'+'+plus:''):entry.name+(nameSuffix||'')}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
-   <span className="result-sub">{item?<span className="gear-pills"><span className="gear-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'gear-pill gear-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
+   <span className="result-sub">{item?<span className="loot-pills"><span className="loot-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'loot-pill loot-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
     {card?<span>{effect||cardEffects(card,rules,lap,plus?cardPlusMultiplier(card,rules,plus):undefined).join(' · ')}</span>:itemLine&&<span>{itemLine}</span>}</span>
    {affixes.length>0&&<span className="fixed-affixes" aria-label="固定詞綴">{affixes.map(affix=><span key={affix.key} className="fixed-affix" title="固定詞綴">★ {affix.name}{affix.value&&' '+affix.value}</span>)}</span>}
    {source&&<small className="result-place">{item&&<MapPin size={13} aria-hidden="true"/>}{source}</small>}
@@ -1060,7 +1060,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
        const tierOk=tierFilter==='all'||(tierFilter!=='unknown'&&stageEquipmentTiers(stage,lap).includes(Number(tierFilter)));
        return tierOk&&(showUnknown||hasConfirmedAcquisition(item))&&equipmentUsableBy(item,localJob);
       }).map(row=>row.item as Equipment);
-      return (stageBaseGear.length>0||effectiveSlot!=='all')&&<div className="stage-gear-pills"><EquipmentSlotPills items={stageBaseGear} value={effectiveSlot} onChange={slot=>changeGear(slot,localJob)} label="關卡部位快篩" allLabel={kind==='all'?'全部裝備':'全部'}/></div>;
+      return (stageBaseGear.length>0||effectiveSlot!=='all')&&<div className="stage-loot-pills"><EquipmentSlotPills items={stageBaseGear} value={effectiveSlot} onChange={slot=>changeGear(slot,localJob)} label="關卡部位快篩" allLabel={kind==='all'?'全部裝備':'全部'}/></div>;
      })()}
      {rows.length?<div className="compact-results stage-compact-grid">{rows.map((row,i)=><LootResult key={row.kind+'-'+row.item.id+'-'+i}
       entry={row.item} rules={data.lapRules} lap={lap} onOpen={openDetail} compact={row.kind==='item'}
