@@ -98,8 +98,9 @@ await withPreview({live:process.env.WIKI_SMOKE_URL,webKit:web},async (browser,ba
    assert.match(await talent.getAttribute('aria-label'),/，1\//);
   }
   await go('?page=notes');
-  const older=p.locator('#wiki-main details').filter({has:p.locator('summary').filter({hasText:/^V0\.18\.0 /})}).first();
-  await older.locator('summary').click();
+  await p.getByRole('button',{name:/顯示更早的公告/}).click();
+  const older=p.locator('.notes-release').filter({has:p.locator('summary').filter({hasText:/^V0\.18\.0 /})}).first();
+  await older.locator('summary').first().click();
   await older.getByRole('link',{name:'看這版的職業平衡'}).click();
   const version=p.locator('.balance-version select');
   await version.waitFor();

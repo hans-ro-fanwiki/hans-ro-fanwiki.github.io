@@ -115,10 +115,11 @@ await withPreview({live},async (browser,base)=>{
       await fits('balance-v0240');
 
       await visit('?page=notes');
-      const firstNote=page.locator('.gear-set-list details').first();
+      const firstNote=page.locator('.notes-release').first();
       await firstNote.waitFor();
-      assert.ok((await firstNote.locator('summary').innerText()).startsWith('V'+latestAnnouncement+' '));
-      assert.match(await page.locator('.gear-set-list').innerText(),/V0\.25\.1[\s\S]*V0\.24\.0[\s\S]*V0\.23\.1/);
+      assert.ok((await firstNote.locator('summary').first().innerText()).startsWith('V'+latestAnnouncement+' '));
+      await page.getByRole('button',{name:/顯示更早的公告/}).click();
+      assert.match(await page.locator('.notes-list').innerText(),/V0\.25\.1[\s\S]*V0\.24\.0[\s\S]*V0\.23\.1/);
       await fits('notes-v0250');
 
       // 6. Combat: 56 Pets + 4 Ch.4 pets + 4 Ch.5 pets + empty search state + 3-profile GS

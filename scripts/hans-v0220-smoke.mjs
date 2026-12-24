@@ -31,8 +31,10 @@ await withPreview({live},async (browser,base)=>{
    assert.match(await chapter.innerText(),/四至六週目 T10/);assert.doesNotMatch(await chapter.innerText(),/六週目基礎 T9/);
    await page.goto(base+'?page=notes',{waitUntil:'domcontentloaded'});
    for(const [version,content] of [['0.22.1',/150 件/],['0.22.0',/波利卡/]]){
-    const note=page.locator('.gear-set-list details').filter({has:page.locator('summary',{hasText:'V'+version+' '})});
-    await note.locator('summary').click();
+    await page.getByRole('searchbox',{name:'搜尋公告'}).fill('V'+version);
+    const note=page.locator('.notes-release').filter({has:page.locator('summary',{hasText:'V'+version+' '})});
+    await note.waitFor();
+    if(!await note.evaluate(el=>el.open))await note.locator('summary').first().click();
     assert.match(await note.innerText(),content);
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);

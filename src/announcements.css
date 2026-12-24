@@ -1,0 +1,27 @@
+/* 遊戲公告：日期方塊＋分類膠囊，點開才看細項。沿用 topic-cards 的卡片。 */
+.topic-page.notes-page{gap:14px}
+.notes-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--wiki-muted);font-size:.88rem}
+.notes-search{position:relative;flex:1 1 100%;min-width:0}
+.notes-search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--wiki-subtle);pointer-events:none}
+.notes-search input{box-sizing:border-box;width:100%;min-height:46px;padding:8px 14px 8px 42px;border:1px solid var(--wiki-border);border-radius:12px;background:var(--wiki-field);color:var(--wiki-text);font:inherit;font-size:16px}
+.notes-search input:focus-visible{outline:2px solid var(--wiki-focus);outline-offset:1px}
+.notes-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+/* 日期在畫面上排最前面；文字順序仍是版本與標題先。 */
+.notes-date{order:-1;flex:none;display:grid;place-items:center;width:52px;height:42px;border-radius:11px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums}
+.notes-group{min-width:0}
+.notes-group+.notes-group{margin-top:6px}
+.notes-group>h3{margin:0 0 4px;font-size:.9rem}
+.notes-group>h3 .topic-pill{font-size:.86rem;font-weight:700}
+.notes-plain,.notes-short{padding:10px 0;overflow-wrap:anywhere}
+.notes-plain .topic-pills,.notes-short .topic-pills{margin:2px 0 4px}
+.notes-heading{padding:14px 0 6px;font-weight:700;color:var(--wiki-text)}
+.notes-short>strong{font-size:.93rem;color:var(--wiki-text)}
+.notes-short>p,.notes-plain{color:var(--wiki-muted)}
+/* 收合時先露一行內文，展開後由完整內文取代。 */
+.notes-preview{overflow:hidden;color:var(--wiki-muted);font-size:.85rem;text-overflow:ellipsis;white-space:nowrap}
+.notes-page .topic-point .topic-copy{gap:2px}
+details[open]>summary .notes-preview{display:none}
+.notes-page .topic-point[data-hit]{box-shadow:inset 3px 0 0 var(--wiki-accent);padding-inline-start:12px}
+.notes-more{min-height:48px;border:1px solid var(--wiki-border);border-radius:12px;background:var(--wiki-raised);color:var(--wiki-accent);font:inherit;font-weight:700;cursor:pointer}
+.notes-more:focus-visible{outline:2px solid var(--wiki-focus);outline-offset:2px}
+@media(min-width:900px){.notes-search{flex:1 1 260px}.notes-group>.topic-points{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}.notes-heading{grid-column:1/-1}}

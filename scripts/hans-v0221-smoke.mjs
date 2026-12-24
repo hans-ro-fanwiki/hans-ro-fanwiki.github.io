@@ -61,9 +61,10 @@ await withPreview({live},async (browser,base)=>{
       assert.match(await raidRules.innerText(),/100 件 × 隊伍人數[\s\S]*負百分比/);
       await fits();
       await visit('?page=notes');
-      const announcement=page.locator('.gear-set-list details').filter({has:page.locator('summary',{hasText:'V0.22.1'})}).first();
+      await page.getByRole('button',{name:/顯示更早的公告/}).click();
+      const announcement=page.locator('.notes-release').filter({has:page.locator('summary',{hasText:'V0.22.1'})}).first();
       await announcement.waitFor();
-      await announcement.locator('summary').click();
+      await announcement.locator('summary').first().click();
       assert.equal(await announcement.locator('.pending-note').count(),0);
       assert.match(await announcement.innerText(),/V0\.22\.1[\s\S]*主戰場誤判[\s\S]*連線/);
       await fits();
