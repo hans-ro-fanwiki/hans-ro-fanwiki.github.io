@@ -263,46 +263,46 @@ const ADDED = {
 };
 // 不能換算成單一倍率的追加攻擊與條件，用文字說明。
 const KICKS = (rate, n) => '踢技冷卻時，普攻有 ' + rate + ' 機率自動踢一下（60% 傷害）；每次間隔 5 秒內，滿 ' + n + ' 次再接一次迴旋踢（要學會）';
-const EMPEROR_KICKS = '踢技冷卻時，普攻有 25% 機率自動踢一下（60% 傷害，1 秒最多一次）；每次間隔 5 秒內，連踢 4 次後，第 5 次改放完整威力的迴旋踢（要學會）';
+const EMPEROR_KICKS = '踢技冷卻時，普攻有 25% 機率自動踢一下（60% 傷害，與滿月腳追加合計 1 秒最多一次）；每次間隔 5 秒內，連踢 4 次後，第 5 次改放完整威力的迴旋踢（要學會）';
 const BUMP = (v) => '被擊退的怪撞到後面的怪，造成 ' + v + ' 傷害';
 const AGAIN = '0.55 秒後自動再放一次';
 const AXE = '回程打中首領後 8 秒內，去程打中首領都多打一下';
 const ORE = '附近只有首領時，追加一次 38% 傷害';
-const STIG = '受傷累積聖痕，每層 +10%，最多 10 層';
+const STIG = '受傷累積聖痕，每層 +10%，最多 10 層（已算進倍率）';
 const LOAD3 = '普攻裝彈滿 3 發後，下一次多打一發';
 const STAR = '換天體時，附近最多 4 個目標落下流星（4 秒一次）';
-const LINK = '換招時 35% 傷害連到附近 3 隻怪；打中首領每層 +21%，最多 5 層';
+const LINK = '換招時 35% 傷害連到附近 3 隻怪；打中首領每層 +21%，最多 5 層（已算進倍率）';
 const NOTES = {
   alchemist: { demonstration: AGAIN + '；燃燒中的怪死亡時，附近再丟一瓶（50% 傷害）', summon_flora: AGAIN, acid_terror: '命中時濺射周圍 60% 傷害', call_homunculus: '召喚後 18 秒內，每 6 秒自動丟一次火煙瓶' },
-  arch_bishop: { judex: '讚美詩生效時，受傷最多的一個目標 ×3' },
+  arch_bishop: { judex: '讚美詩生效時，受傷最多的一個目標 ×3（已算進倍率）' },
   archer: { arrow_shower: BUMP('60%') },
   bard: { arrow_shower: BUMP('50%') },
   blacksmith: { axe_boomerang: AXE, ore_discovery: ORE },
   crusader: { grand_cross: STIG + '（只對首領）；滿 10 層再放一次，附近沒有首領時 5 層就會' },
-  genetic: { cart_cannon: '目標每 2 層腐蝕多一發，最多 3 發', acid_terror: '命中時濺射周圍 60% 傷害', mammonite: '留下 8 秒印記，推車技能打印記內的怪 +15%', demonstration: '0.55 秒後自動再放一次', summon_flora: '0.55 秒後自動再放一次', hells_plant: '0.55 秒後自動再放一次' },
+  genetic: { cart_cannon: '目標每 2 層腐蝕多一發，最多 3 發（已算進倍率）', acid_terror: '命中時濺射周圍 60% 傷害', mammonite: '留下 8 秒印記，推車技能打印記內的怪 +15%（已算進倍率）', demonstration: '0.55 秒後自動再放一次', summon_flora: '0.55 秒後自動再放一次', hells_plant: '0.55 秒後自動再放一次' },
   gunslinger: { triple_action: LOAD3, desperado: '普攻裝彈滿 6 發後施放，打中的目標裡最近 8 個各多打一發' },
   hunter: { claymore_trap: '學會閃電衝擊時，老鷹撲擊陷阱周圍，造成 33% 傷害', arrow_shower: BUMP('50%') },
   kagerou: { cross_slash: '飛鏢、飛刀、風魔飛鏢、八方苦無命中累積忍印，滿 3 印再放一次' },
   knight: { charge_attack: '撞到怪後，已學會的連刺攻擊、怪物互擊會自動接上', bowling_bash: '往後連撞最多 3 隻怪，各受同等傷害' },
   mage: { firebolt: '每放 3 次，追加一次 50% 傷害', coldbolt: '每放 3 次，追加一次 50% 傷害', lightning: '每放 3 次，追加一次 50% 傷害', thunderstorm: '每 1.2 秒自動在身邊放一次 54% 傷害，對首領無效' },
-  mechanic: { arms_cannon: '機關砲臂命中累積熱度，滿 12 自動多開一砲；臂砲先前打中過時，再追加 2 發，各約平常傷害的 65%（世界王改為 7 秒內 ×2）', axe_boomerang: AXE, ore_discovery: ORE },
-  merchant: { mammonite: '留下 6 秒印記，手推車攻擊打印記內的怪 +15%' },
+  mechanic: { arms_cannon: '機關砲臂命中累積熱度，滿 12 自動多開一砲；臂砲先前打中過時，再追加 2 發，各約平常傷害的 65%（世界王改為 7 秒內 ×2，已算進倍率）', axe_boomerang: AXE, ore_discovery: ORE },
+  merchant: { mammonite: '留下 6 秒印記，手推車攻擊打印記內的怪 +15%（已算進倍率）' },
   monk: { chain_combo: '命中時縮短猛龍誇強的冷卻' },
   ninja: { shuriken: '滿 3 個忍印時多射 2 個小怪', lightning_strike: '消耗忍印，每印再放一次，最多 3 次', flaming_petals: '消耗忍印，每印再放一次，最多 3 次' },
   priest: { sanctuary: '站在光耀之堂內治療時，對最強的敵人追加神聖之光（12% 傷害，首領 43%）' },
-  ranger: { warg_strike: '同一次施放咬中同一目標 2 次後，再咬一次，旁邊的怪受 50% 傷害；6 秒後冷卻歸零', aimed_bolt: '座狼咬過 1.5 秒內的目標，再受一次同等傷害（世界王改為固定倍率）', arrow_shower: BUMP('50%') },
+  ranger: { warg_strike: '同一次施放咬中同一目標 2 次後，再咬一次，旁邊的怪受 50% 傷害；6 秒後冷卻歸零', aimed_bolt: '座狼咬過 1.5 秒內的目標，再受一次同等傷害（世界王改為固定倍率，已算進倍率）', arrow_shower: BUMP('50%') },
   rebellion: { triple_action: LOAD3, desperado: '普攻裝彈滿 6 發後施放，打中的目標裡最近 8 個各多打一發', round_trip: '子彈追蹤被緋紅標記的目標；彈匣滿 6 發時才是最多段' },
   rogue: { back_stab: '學會潛擊時，落地掃周圍一圈，造成潛擊 50% 傷害' },
   shadow_chaser: { back_stab: '學會潛擊時，落地掃周圍一圈，造成潛擊 50% 傷害', reproduce: '對小怪追加 20% 傷害', triangle_shot: '目標被複製的技能控制時（定住、致盲等），追加 50% 傷害' },
   royal_guard: { grand_cross: STIG, cannon_spear: '學會大地衝擊時，落地引爆 3 次，各 35% 傷害；盾壓冷卻歸零' },
   rune_knight: { charge_attack: '撞到怪後，已學會的連刺攻擊、百槍刺、怪物互擊、龍息會自動接上；撞到首領時，約 1 秒後再放一次百槍刺', hundred_spear: '每下間隔 0.3 秒內接連打中首領時，每 5 下多打 2 下', bowling_bash: '往後連撞最多 3 隻怪' },
-  sage: { heavens_drive: '站在元素領域內 ×1.4，冷卻也變快', volcano: '施放時追加 2 次崩裂術（350% 傷害，對首領無效）', deluge: '施放時追加 2 次崩裂術（350% 傷害，對首領無效）' },
-  soul_linker: { esma: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層', estin: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層', estun: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層', tornado_kick: KICKS('25%', 5), heel_drop: KICKS('25%', 5), roundhouse: KICKS('25%', 5) },
+  sage: { heavens_drive: '站在元素領域內 ×1.4（已算進倍率），冷卻也變快', volcano: '施放時追加 2 次崩裂術（350% 傷害，對首領無效）', deluge: '施放時追加 2 次崩裂術（350% 傷害，對首領無效）' },
+  soul_linker: { esma: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層（已算進倍率）', estin: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層（已算進倍率）', estun: '換招時 30% 傷害連到附近 2 隻怪；打中首領每層 +6%，最多 5 層（已算進倍率）', tornado_kick: KICKS('25%', 5), heel_drop: KICKS('25%', 5), roundhouse: KICKS('25%', 5) },
   soul_reaper: { esma: LINK, estin: LINK, estun: LINK, eswhoo: LINK, espa: LINK + '；滿 5 層後再打中首領，追加一次 7 倍傷害並重新累積', tornado_kick: KICKS('15%', 5), heel_drop: KICKS('15%', 5), roundhouse: KICKS('15%', 5) },
-  star_emperor: { new_moon_kick: '第一個目標追加 130% 傷害', full_moon_kick: '40% 機率再放一次（1 秒最多一次）', flash_kick: '10 秒內放過太陽與月亮招式時，第一個目標追加 200% 傷害', tornado_kick: EMPEROR_KICKS, heel_drop: EMPEROR_KICKS, roundhouse: EMPEROR_KICKS },
+  star_emperor: { new_moon_kick: '第一個目標追加 130% 傷害', full_moon_kick: '40% 機率再放一次（與自動踢合計 1 秒最多一次）', flash_kick: '10 秒內放過太陽與月亮招式時，第一個目標追加 200% 傷害', tornado_kick: EMPEROR_KICKS, heel_drop: EMPEROR_KICKS, roundhouse: EMPEROR_KICKS },
   star_gladiator: { warmth_sun: STAR, solar_burst: STAR, full_moon_kick: STAR, new_moon_kick: STAR + '；第一個目標追加 130% 傷害（首領 144%）；換天體的加成對首領無效', tornado_kick: KICKS('25%', 5), heel_drop: KICKS('25%', 5), roundhouse: KICKS('25%', 5) },
   taekwon: { heel_drop: KICKS('40%', 4), tornado_kick: KICKS('40%', 4), roundhouse: KICKS('40%', 4) },
-  super_novice: { '*': '每次換成不同職業系的招式，傷害 +10%，最多 +50%；換滿 6 次後，下一招多半會再放一次（移動技能除外）' },
+  super_novice: { '*': '每次換成不同職業系的招式，傷害 +10%，最多 +50%（已算進倍率）；換滿 6 次後，下一招多半會再放一次（移動技能除外），層數退回 3 層' },
   warlock: { tetra_vortex: '最多追加 25% 傷害，已有進階三轉增幅時較少' },
   wizard: { meteor_storm: '打中凍結的敵人時，再受一次同等傷害', fire_pillar: '打中凍結的敵人時，再受一次同等傷害' },
 };

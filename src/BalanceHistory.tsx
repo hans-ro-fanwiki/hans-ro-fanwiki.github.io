@@ -129,7 +129,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
  const rows=jobs.filter(job=>job.boost);
  if(!rows.length)return null;
  return <>
-  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。職業名稱下面是遊戲內的介紹；技能名稱下面是額外效果，不算進倍率，為簡要說明。「首領」包含菁英怪。</p>
+  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。職業名稱下面是遊戲內的介紹；技能名稱下面是額外效果的簡要說明，標「已算進倍率」的不用再乘一次。「首領」包含菁英怪。</p>
   <div className="balance-layers" role="list" aria-label="職業技能增幅">
    {rows.map(job=><div role="listitem" key={job.id}><details className="balance-layer balance-boost">
     <summary>
