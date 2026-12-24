@@ -62,7 +62,7 @@ await withPreview({live,webKit:useWebKit},async (browser,base)=>{
   assert.match(await attack.innerText(),/暴擊傷害[\s\S]*未公開/);
   assert.doesNotMatch(await attack.innerText(),/穿透|急速/);
   assert.match(await defense.innerText(),/25%[\s\S]*HP[\s\S]*\+117\.52/);
-  const comparison=affixes.getByText('地獄至地獄Ⅴ · T8～T10 數值對照（地獄Ⅴ沿用地獄Ⅳ）',{exact:true});
+  const comparison=affixes.getByText('地獄至地獄Ⅳ · T8～T10 數值對照（地獄Ⅴ更高，倍率由伺服器設定）',{exact:true});
   const hell4=affixes.getByRole('region',{name:'地獄Ⅳ數值範圍'});
   assert.equal(await hell4.isVisible(),false);
   await comparison.click();

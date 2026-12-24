@@ -1,6 +1,2535 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "releases": [
+    {
+      "version": "0.34.0",
+      "date": "2026-12-24",
+      "title": "聖誕主城・修煉場・全職業增幅・地獄套裝",
+      "notes": [
+        "[新增] 聖誕主城：主城換上聖誕樹、雪景與聖誕裝飾，普隆德拉、斐揚、吉芬換上聖誕音樂，活動到 1 月 3 日晚上。",
+        "[新增] 修煉場：遠征視窗周目列（六周目右邊）新增「修煉場」，可以對大型天使波利測試傷害與技能搭配，沒有時間和次數限制。第一章沒有屬性規則：屬性相剋不影響傷害；武器鍛造的傷害加成照算。傭兵不參加修煉場的測試。",
+        "[新增] 三套地獄套裝：赤焰煉獄（物理）、墮天深淵（魔法）、黑龍冥騎（生存），由地獄Ⅴ副本首領掉落；多出來的 3 件可以兌換 1 件指定部位。",
+        "[新增] 移除鍛造屬性：在鐵匠「屬性鍛造」選擇鍛造過的武器，可以花費卡普拉點數移除鍛造屬性，武器回到原本的屬性。鍛造時用掉的材料不會退還；也可以直接換一把沒鍛造過的武器，不用花費。",
+        "[新增] 攻略百科：開始畫面右上角新增「攻略百科」按鈕，不用進遊戲就能直接查看遊戲內圖書館的內容（部分章節如轉蛋、無際篇章，登入後才會顯示）。",
+        "[調整] 全職業技能增幅：一轉、二轉、三轉技能全面調整，第一～五章與無際篇章都適用，部分職業在副本、世界王也一起加強（刺客系維持不變）。",
+        "[新增] 魔法鍛造加成：魔法師、巫師、賢者與三轉的指定法術也吃武器鍛造加成（最多 ×1.75），在無際篇章與第一～五章（含英雄關、每日個人王、個人副本）。",
+        "[調整] 地獄Ⅴ裝備與 T11 增強：地獄Ⅴ副本裝備、轉蛋 T11 與「T11・地獄Ⅴ」能力大幅提升，媲美無際篇章第六周目，新舊裝備都適用。",
+        "[調整] 之前拿到的地獄Ⅳ、地獄Ⅴ副本難度裝整件加成一起提高，名稱統一改為「・地獄Ⅴ」；之後地獄Ⅳ新掉的裝備維持「・地獄Ⅳ」。",
+        "[調整] 地獄Ⅴ副本首領變強，副本畫面會顯示「建議戰力 15000+」。",
+        "[調整] 無際篇章寶箱：由一般怪升級而來的菁英怪，改為有機率掉落寶箱，減少寶箱堆滿地圖的情況；定時出現的菁英怪照常掉落。",
+        "[調整] 世界王：每秒傷害上限暫時放寬。",
+        "[改善] 拍賣場：新增第一～五章、副本、無際篇章的分章節篩選。",
+        "[改善] 升星：拿掉確認視窗，按一下就直接升星，可以連續點。成功率、手續費和失敗掉 1 星的說明照樣顯示在畫面上；洗鍊的確認視窗保留。",
+        "[修正] 盾牌卡片：盾牌卡只在盾牌上生效，插在其他部位的盾牌卡會退回卡冊，卡片不會消失。",
+        "[修正] 公會倉庫存入：裝備上的卡片插在不能插的部位時，會直接告訴你原因。",
+        "[修正] 武器與盾牌外觀：風靈之劍、巨毒短劍、業火毀滅之斧等 17 把武器與 2 面盾牌，拿在手上時會顯示外觀了，組隊擲骰的「需要」也改成和同類武器一樣。重新整理頁面後生效。",
+        "[說明] 地獄Ⅴ套裝：如果更新後沒有重新整理就登入，套裝上的卡片會自動退回卡冊。卡片不會消失，重新整理後再插上即可。",
+        "更新後請重新整理頁面。"
+      ],
+      "pending": [],
+      "changes": [],
+      "families": [
+        {
+          "id": "swordsman",
+          "name": "劍士系",
+          "jobs": [
+            {
+              "id": "swordsman",
+              "name": "劍士",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "怒爆點火，之後每一劍帶火",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "bash",
+                        "name": "狂擊"
+                      },
+                      {
+                        "id": "sword_dance",
+                        "name": "劍刃之舞"
+                      },
+                      {
+                        "id": "shield_bash",
+                        "name": "盾擊"
+                      },
+                      {
+                        "id": null,
+                        "name": "普通攻擊"
+                      }
+                    ],
+                    "field": "×1～1.1",
+                    "boundless": "首領 ×1～1.08、小怪 ×1～1.1",
+                    "raid": "首領 ×1～1.1、小怪不加成",
+                    "worldBoss": "×1.15～1.26",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "knight",
+              "name": "騎士",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "衝鋒撞進怪群，怪物互擊連環撞飛",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "pierce",
+                        "name": "連刺攻擊"
+                      }
+                    ],
+                    "field": "×1～1.16",
+                    "raid": "首領 ×1～1.12、小怪 ×1～1.16",
+                    "worldBoss": "×1～1.16",
+                    "effects": [
+                      "段數 3 → 5"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "bowling_bash",
+                        "name": "怪物互擊"
+                      }
+                    ],
+                    "field": "×1.19～1.38",
+                    "raid": "首領 ×1.15～1.3、小怪 ×1.19～1.38",
+                    "worldBoss": "×1.19～1.22",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "charge_attack",
+                        "name": "衝鋒攻擊"
+                      },
+                      {
+                        "id": "brandish_spear",
+                        "name": "騎乘攻擊"
+                      },
+                      {
+                        "id": "sword_dance",
+                        "name": "劍刃之舞"
+                      },
+                      {
+                        "id": "auto_counter",
+                        "name": "反擊"
+                      },
+                      {
+                        "id": "magnum",
+                        "name": "怒爆"
+                      },
+                      {
+                        "id": "bash",
+                        "name": "狂擊"
+                      },
+                      {
+                        "id": "spear_boomerang",
+                        "name": "投擲長矛攻擊"
+                      }
+                    ],
+                    "field": "×1～1.16",
+                    "raid": "首領 ×1～1.12、小怪 ×1～1.16",
+                    "worldBoss": "×1～1.16",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "crusader",
+              "name": "十字軍",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "越挨打聖痕越多，聖十字審判一次炸開（聖十字審判自身扣血減半）",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "grand_cross",
+                        "name": "聖十字審判"
+                      }
+                    ],
+                    "field": "首領 ×1.33～2.67、小怪 ×5.09～6",
+                    "boundless": "首領 ×1.39～2.78、小怪 ×5.09～6",
+                    "raid": "首領 ×1.33～2.67、小怪 ×3.67～3.85",
+                    "worldBoss": "×1.33～2.67",
+                    "effects": [
+                      "冷卻 −50%",
+                      "副本最多打 24 個目標",
+                      "自身扣血 ×0.5，自動追加的不扣血"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "holy_cross",
+                        "name": "聖十字攻擊"
+                      }
+                    ],
+                    "field": "首領 ×1.4、小怪 ×5.35",
+                    "boundless": "首領 ×1.46、小怪 ×5.35",
+                    "raid": "首領 ×1.4、小怪 ×3.85",
+                    "worldBoss": "×1.4",
+                    "effects": [
+                      "段數 2 → 4（副本 3、世界王 3）"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "rune_knight",
+              "name": "盧恩騎士",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "騎龍衝鋒穿陣，百槍、互擊、龍息一路炸過去",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "hundred_spear",
+                        "name": "百槍刺"
+                      }
+                    ],
+                    "field": "首領 ×3.44～6、小怪 ×1～1.74",
+                    "boundless": "首領 ×3.44～6、小怪 ×1.25～2.18",
+                    "raid": "首領 ×3.04、小怪不加成",
+                    "worldBoss": "×4.68～8.16",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "pierce",
+                        "name": "連刺攻擊"
+                      }
+                    ],
+                    "field": "首領 ×1.19～1.74、小怪 ×1～1.46",
+                    "boundless": "首領 ×1.19～1.74、小怪 ×1.25～1.83",
+                    "raid": "首領 ×1.19～1.74、小怪不加成",
+                    "worldBoss": "×1.61～2.36",
+                    "effects": [
+                      "段數 3 → 5（副本 3）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "dragon_breath",
+                        "name": "龍息"
+                      }
+                    ],
+                    "field": "首領 ×1.19～2.2、小怪 ×1～1.85",
+                    "boundless": "首領 ×1.19～2.2、小怪 ×1.25～2.32",
+                    "raid": "首領 ×1.19～2.2、小怪不加成",
+                    "worldBoss": "×1.61～2.99",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "ignition_break",
+                        "name": "點火爆破"
+                      }
+                    ],
+                    "field": "首領 ×1.19～2.37、小怪 ×1～2",
+                    "boundless": "首領 ×1.19～2.37、小怪 ×1.25～2.5",
+                    "raid": "首領 ×1.03～1.2、小怪不加成",
+                    "worldBoss": "×1.61～3.23",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "wind_cutter",
+                        "name": "風之刃"
+                      },
+                      {
+                        "id": "dragon_howling",
+                        "name": "龍之咆哮"
+                      },
+                      {
+                        "id": "charge_attack",
+                        "name": "衝鋒攻擊"
+                      },
+                      {
+                        "id": "brandish_spear",
+                        "name": "騎乘攻擊"
+                      },
+                      {
+                        "id": "bash",
+                        "name": "狂擊"
+                      },
+                      {
+                        "id": "magnum",
+                        "name": "怒爆"
+                      },
+                      {
+                        "id": "sword_dance",
+                        "name": "劍刃之舞"
+                      }
+                    ],
+                    "field": "首領 ×1.19、小怪不加成",
+                    "boundless": "首領 ×1.19、小怪 ×1.25",
+                    "raid": "首領 ×1.03、小怪不加成",
+                    "worldBoss": "×1.61",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "bowling_bash",
+                        "name": "怪物互擊"
+                      }
+                    ],
+                    "field": "首領 ×1.19～1.98、小怪 ×1～1.67",
+                    "boundless": "首領 ×1.19～1.98、小怪 ×1.25～2.08",
+                    "raid": "首領 ×1.19～1.98、小怪不加成",
+                    "worldBoss": "×1.61～2.69",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "royal_guard",
+              "name": "皇家禁衛隊",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "盾壓連擊兩下，加農矛落地引爆大地衝擊並讓盾壓立刻可再用（無際篇章另外提高）",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "shield_press",
+                        "name": "盾壓"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.61",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "段數 1 → 2"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "grand_cross",
+                        "name": "聖十字審判"
+                      }
+                    ],
+                    "field": "×1～2",
+                    "boundless": "首領 ×1～2、小怪 ×1.61～3.22",
+                    "raid": "首領 ×1～2、小怪 ×1～1.89",
+                    "worldBoss": "×1～2",
+                    "effects": [
+                      "冷卻 −33%",
+                      "自身扣血 ×0.67"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "bash",
+                        "name": "狂擊"
+                      },
+                      {
+                        "id": "cannon_spear",
+                        "name": "加農矛"
+                      },
+                      {
+                        "id": "genesis_ray",
+                        "name": "創世之光"
+                      },
+                      {
+                        "id": "holy_cross",
+                        "name": "聖十字攻擊"
+                      },
+                      {
+                        "id": "magnum",
+                        "name": "怒爆"
+                      },
+                      {
+                        "id": "shield_bash",
+                        "name": "盾擊"
+                      },
+                      {
+                        "id": "shield_boomerang",
+                        "name": "迴旋盾擊"
+                      },
+                      {
+                        "id": "shield_charge",
+                        "name": "盾擊"
+                      },
+                      {
+                        "id": "sword_dance",
+                        "name": "劍刃之舞"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.61",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "earth_drive",
+                        "name": "大地衝擊"
+                      }
+                    ],
+                    "field": "×1～1.41",
+                    "boundless": "首領 ×1～1.41、小怪 ×1.61～2.27",
+                    "raid": "首領 ×1～1.41、小怪 ×1～1.36",
+                    "worldBoss": "×1～1.41",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mage",
+          "name": "魔法師系",
+          "jobs": [
+            {
+              "id": "mage",
+              "name": "魔法師",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "雷雲跟著你走（雷雲主要用來清怪）",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "firebolt",
+                        "name": "火箭術"
+                      },
+                      {
+                        "id": "coldbolt",
+                        "name": "冰箭術"
+                      },
+                      {
+                        "id": "lightning",
+                        "name": "雷擊術"
+                      }
+                    ],
+                    "field": "×1～1.2",
+                    "boundless": "首領 ×1.08～1.3、小怪 ×1.37～1.64",
+                    "raid": "不加成",
+                    "worldBoss": "×1～1.2",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "thunderstorm",
+                        "name": "雷爆術"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領 ×1.08、小怪 ×1.37",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "範圍 95 → 99",
+                      "冷卻 −25%"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "wizard",
+              "name": "巫師",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "先凍住，再用火砸碎；無際篇章另外提高打王",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "jupitel_thunder",
+                        "name": "雷鳴術"
+                      }
+                    ],
+                    "field": "×1～6",
+                    "boundless": "首領 ×1.34～6、小怪 ×1～6",
+                    "raid": "不加成",
+                    "worldBoss": "×1～6",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "meteor_storm",
+                        "name": "隕石術"
+                      },
+                      {
+                        "id": "fire_pillar",
+                        "name": "火柱攻擊"
+                      },
+                      {
+                        "id": "storm_gust",
+                        "name": "暴風雪"
+                      },
+                      {
+                        "id": "lord_of_vermilion",
+                        "name": "怒雷強擊"
+                      },
+                      {
+                        "id": "firebolt",
+                        "name": "火箭術"
+                      },
+                      {
+                        "id": "coldbolt",
+                        "name": "冰箭術"
+                      },
+                      {
+                        "id": "lightning",
+                        "name": "雷擊術"
+                      },
+                      {
+                        "id": "thunderstorm",
+                        "name": "雷爆術"
+                      },
+                      {
+                        "id": "napalm",
+                        "name": "心靈爆破"
+                      },
+                      {
+                        "id": "soul_strike",
+                        "name": "聖靈召喚"
+                      },
+                      {
+                        "id": "frost_diver",
+                        "name": "冰凍術"
+                      },
+                      {
+                        "id": "fire_wall",
+                        "name": "火焰之壁"
+                      },
+                      {
+                        "id": "sight",
+                        "name": "火狩"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領 ×1.34、小怪不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "frost_nova",
+                        "name": "霜凍之術"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領 ×1.34、小怪不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "冷卻 −50%"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sage",
+              "name": "賢者",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "守著元素領域，崩裂術在裡面爆發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "heavens_drive",
+                        "name": "崩裂術"
+                      }
+                    ],
+                    "field": "×1.46～2.04",
+                    "boundless": "首領 ×1.62～2.27、小怪 ×1.46～2.04",
+                    "raid": "首領不加成、小怪 ×1.46～2.04",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "volcano",
+                        "name": "火元素領域"
+                      },
+                      {
+                        "id": "deluge",
+                        "name": "水元素領域"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領 ×1.11、小怪不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "持續 8 → 12 秒"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "earth_spike",
+                        "name": "地震術"
+                      },
+                      {
+                        "id": "firebolt",
+                        "name": "火箭術"
+                      },
+                      {
+                        "id": "coldbolt",
+                        "name": "冰箭術"
+                      },
+                      {
+                        "id": "lightning",
+                        "name": "雷擊術"
+                      },
+                      {
+                        "id": "soul_strike",
+                        "name": "聖靈召喚"
+                      },
+                      {
+                        "id": "thunderstorm",
+                        "name": "雷爆術"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領 ×1.11、小怪不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "warlock",
+              "name": "咒術士",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "法球一放，下一顆彗星詠唱更快",
+                "rows": []
+              }
+            },
+            {
+              "id": "sorcerer",
+              "name": "元素使",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "元素精靈在場，同元素法術共鳴；無際篇章另外提高清怪",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "firebolt",
+                        "name": "火箭術"
+                      },
+                      {
+                        "id": "volcano",
+                        "name": "火元素領域"
+                      },
+                      {
+                        "id": "fire_walk",
+                        "name": "火焰步道"
+                      },
+                      {
+                        "id": "coldbolt",
+                        "name": "冰箭術"
+                      },
+                      {
+                        "id": "frost_diver",
+                        "name": "冰凍術"
+                      },
+                      {
+                        "id": "deluge",
+                        "name": "水元素領域"
+                      },
+                      {
+                        "id": "diamond_dust",
+                        "name": "鑽石星塵"
+                      },
+                      {
+                        "id": "lightning",
+                        "name": "雷擊術"
+                      },
+                      {
+                        "id": "thunderstorm",
+                        "name": "雷爆術"
+                      },
+                      {
+                        "id": "varetyr_spear",
+                        "name": "瓦雷特之矛"
+                      },
+                      {
+                        "id": "heavens_drive",
+                        "name": "崩裂術"
+                      },
+                      {
+                        "id": "earth_spike",
+                        "name": "地震術"
+                      },
+                      {
+                        "id": "elemental_spirit",
+                        "name": "元素精靈"
+                      },
+                      {
+                        "id": "psychic_wave",
+                        "name": "念力波"
+                      },
+                      {
+                        "id": "vacuum_extreme",
+                        "name": "真空極限"
+                      },
+                      {
+                        "id": "napalm",
+                        "name": "心靈爆破"
+                      },
+                      {
+                        "id": "soul_strike",
+                        "name": "聖靈召喚"
+                      },
+                      {
+                        "id": "fire_wall",
+                        "name": "火焰之壁"
+                      },
+                      {
+                        "id": "sight",
+                        "name": "火狩"
+                      }
+                    ],
+                    "field": "×1～1.5",
+                    "boundless": "首領 ×1～1.5、小怪 ×1.2～1.8",
+                    "raid": "首領不加成、小怪 ×1～1.5",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "archer",
+          "name": "弓箭手系",
+          "jobs": [
+            {
+              "id": "archer",
+              "name": "弓箭手",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "箭雨推人撞人：被擊退的怪撞倒後面的怪",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "arrow_shower",
+                        "name": "箭雨"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "段數 2 → 3"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "arrow_rain",
+                        "name": "驟雨箭"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "段數 10 → 14"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hunter",
+              "name": "獵人",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "陷阱加獵鷹：踩到陷阱，老鷹就撲下來",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "claymore_trap",
+                        "name": "爆散陷阱"
+                      }
+                    ],
+                    "field": "×1.45～1.58",
+                    "raid": "×1.45～1.58",
+                    "worldBoss": "×1.45",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "blitz_beat",
+                        "name": "閃電衝擊"
+                      }
+                    ],
+                    "field": "×1.15～1.25",
+                    "raid": "×1.15～1.25",
+                    "worldBoss": "×1.15～1.25",
+                    "effects": [
+                      "範圍 50 → 75"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": null,
+                        "name": "普通攻擊"
+                      },
+                      {
+                        "id": "double_strafe",
+                        "name": "二連矢"
+                      },
+                      {
+                        "id": "arrow_shower",
+                        "name": "箭雨"
+                      },
+                      {
+                        "id": "arrow_rain",
+                        "name": "驟雨箭"
+                      },
+                      {
+                        "id": "arcane_shot",
+                        "name": "祕法射擊"
+                      },
+                      {
+                        "id": "fire_arrow",
+                        "name": "火焰箭"
+                      },
+                      {
+                        "id": "arrow_repel",
+                        "name": "衝鋒箭"
+                      },
+                      {
+                        "id": "phantasmic_arrow",
+                        "name": "幻影箭"
+                      },
+                      {
+                        "id": "beast_strafing",
+                        "name": "動物猛擊"
+                      },
+                      {
+                        "id": null,
+                        "name": "其他陷阱"
+                      },
+                      {
+                        "id": "sandman",
+                        "name": "睡魔陷阱"
+                      }
+                    ],
+                    "field": "×1～1.09",
+                    "raid": "×1～1.09",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bard",
+              "name": "吟遊詩人 / 舞孃",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "不諧和音舞台：在自己的音樂裡越打越痛",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "dissonance",
+                        "name": "不諧和音"
+                      }
+                    ],
+                    "field": "×1.07～1.44",
+                    "raid": "首領 ×1.04～1.25、小怪 ×1.07～1.44",
+                    "worldBoss": "×1.07～1.29",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "double_strafe",
+                        "name": "二連矢"
+                      },
+                      {
+                        "id": "arrow_shower",
+                        "name": "箭雨"
+                      },
+                      {
+                        "id": "arrow_rain",
+                        "name": "驟雨箭"
+                      },
+                      {
+                        "id": "arcane_shot",
+                        "name": "祕法射擊"
+                      },
+                      {
+                        "id": "fire_arrow",
+                        "name": "火焰箭"
+                      },
+                      {
+                        "id": "arrow_repel",
+                        "name": "衝鋒箭"
+                      },
+                      {
+                        "id": "arrow_vulcan",
+                        "name": "奧義箭亂舞"
+                      }
+                    ],
+                    "field": "×1～1.2",
+                    "raid": "×1～1.2",
+                    "worldBoss": "×1～1.2",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ranger",
+              "name": "遊俠",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "座狼群狩獵：狼咬住，箭補刀",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "warg_strike",
+                        "name": "座狼突襲"
+                      }
+                    ],
+                    "field": "首領 ×1.5～2.25、小怪 ×1.25～1.88",
+                    "raid": "首領 ×1.43～2.08、小怪 ×1.1～1.37",
+                    "worldBoss": "×1.5～2.25",
+                    "effects": [
+                      "暈眩機率 50% → 100%"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "aimed_bolt",
+                        "name": "瞄準射擊"
+                      }
+                    ],
+                    "field": "首領 ×1.5～3.44、小怪 ×1.25～2.86",
+                    "raid": "首領 ×1.43～2.5、小怪 ×1.1～1.78",
+                    "worldBoss": "×1.5～3.44",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "arrow_storm",
+                        "name": "萬箭齊發"
+                      }
+                    ],
+                    "field": "首領 ×1.6、小怪 ×2",
+                    "raid": "不加成",
+                    "worldBoss": "×1.6",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "minstrel",
+              "name": "宮廷樂師／浪姬舞者",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "自己的舞台越唱越重",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "dissonance",
+                        "name": "不諧和音"
+                      },
+                      {
+                        "id": "double_strafe",
+                        "name": "二連矢"
+                      },
+                      {
+                        "id": "arrow_shower",
+                        "name": "箭雨"
+                      },
+                      {
+                        "id": "arrow_rain",
+                        "name": "驟雨箭"
+                      },
+                      {
+                        "id": "arcane_shot",
+                        "name": "祕法射擊"
+                      },
+                      {
+                        "id": "fire_arrow",
+                        "name": "火焰箭"
+                      },
+                      {
+                        "id": "arrow_repel",
+                        "name": "衝鋒箭"
+                      },
+                      {
+                        "id": "arrow_vulcan",
+                        "name": "奧義箭亂舞"
+                      },
+                      {
+                        "id": "severe_rainstorm",
+                        "name": "嚴酷暴雨"
+                      },
+                      {
+                        "id": "reverberation",
+                        "name": "回響"
+                      },
+                      {
+                        "id": "metallic_sound",
+                        "name": "金屬之音"
+                      },
+                      {
+                        "id": "great_echo",
+                        "name": "大回聲"
+                      }
+                    ],
+                    "field": "首領 ×1～1.2、小怪 ×1.11～1.33",
+                    "raid": "首領 ×1～1.2、小怪 ×1.11～1.33",
+                    "worldBoss": "×1～1.06",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acolyte",
+          "name": "服事系",
+          "jobs": [
+            {
+              "id": "acolyte",
+              "name": "服事",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "熱誠聖擊，神聖之光照得更廣",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "holy_light",
+                        "name": "神聖之光"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "範圍 80 → 95"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "holy_smite",
+                        "name": "聖擊"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "每次施放多祝福 1 次普通攻擊"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "priest",
+              "name": "祭司",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "光耀之堂治療時對最強的敵人降淨化之光",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "heal",
+                        "name": "治癒術"
+                      },
+                      {
+                        "id": "holy_light",
+                        "name": "神聖之光"
+                      },
+                      {
+                        "id": "ruwach",
+                        "name": "光獵"
+                      },
+                      {
+                        "id": "decrease_agi",
+                        "name": "緩速術"
+                      },
+                      {
+                        "id": "signum_crucis",
+                        "name": "天使之光"
+                      },
+                      {
+                        "id": "aqua_benedicta",
+                        "name": "天使之淚"
+                      },
+                      {
+                        "id": "holy_smite",
+                        "name": "聖擊"
+                      },
+                      {
+                        "id": "sanctuary",
+                        "name": "光耀之堂"
+                      },
+                      {
+                        "id": "benedictio",
+                        "name": "聖之祈福"
+                      },
+                      {
+                        "id": "magnus_exorcismus",
+                        "name": "十字驅魔攻擊"
+                      }
+                    ],
+                    "field": "首領 ×1.08、小怪不加成",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "monk",
+              "name": "武道家",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "連環全身掌一路接，猛龍誇強收尾變震波",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "chain_combo",
+                        "name": "連環全身掌"
+                      }
+                    ],
+                    "field": "×1.08",
+                    "boundless": "首領不加成、小怪 ×1.08",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "combo_finish",
+                        "name": "猛龍誇強"
+                      }
+                    ],
+                    "field": "×1～1.37",
+                    "raid": "首領不加成、小怪 ×1～1.37",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "範圍 85 → 100"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "arch_bishop",
+              "name": "大主教",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "唱讚美詩時，審判之光加倍降下",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "judex",
+                        "name": "審判之光"
+                      }
+                    ],
+                    "field": "首領 ×1.08～3.25、小怪 ×1～3",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sura",
+              "name": "修羅",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "蓄氣越滿，虎砲越重",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "tiger_cannon",
+                        "name": "虎砲"
+                      }
+                    ],
+                    "field": "首領 ×1～1.15、小怪 ×1.13～1.3",
+                    "raid": "首領 ×1～1.15、小怪 ×1.13～1.3",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "knuckle_arrow",
+                        "name": "拳之箭"
+                      },
+                      {
+                        "id": "rampage_blaster",
+                        "name": "狂暴爆破"
+                      },
+                      {
+                        "id": "skynet_blow",
+                        "name": "天羅地網"
+                      },
+                      {
+                        "id": "howling_of_lion",
+                        "name": "獅子吼"
+                      },
+                      {
+                        "id": "asura_strike",
+                        "name": "阿修羅霸凰拳"
+                      },
+                      {
+                        "id": "chain_combo",
+                        "name": "連環全身掌"
+                      },
+                      {
+                        "id": "combo_finish",
+                        "name": "猛龍誇強"
+                      },
+                      {
+                        "id": "finger_offensive",
+                        "name": "彈指神通"
+                      },
+                      {
+                        "id": "call_spirits",
+                        "name": "蓄氣"
+                      },
+                      {
+                        "id": "holy_light",
+                        "name": "神聖之光"
+                      },
+                      {
+                        "id": "holy_smite",
+                        "name": "聖擊"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.13",
+                    "raid": "首領不加成、小怪 ×1.13",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "thief",
+          "name": "盜賊系",
+          "jobs": [
+            {
+              "id": "rogue",
+              "name": "流氓",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "潛行偷襲：背刺閃到背後，落地掃一圈",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "back_stab",
+                        "name": "背刺"
+                      }
+                    ],
+                    "field": "首領 ×1.2、小怪不加成",
+                    "raid": "首領 ×1.2、小怪不加成",
+                    "worldBoss": "×1.2",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "shadow_chaser",
+              "name": "魅影追蹤者",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "抄來的大魔法定住怪，三角射擊補刀",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "back_stab",
+                        "name": "背刺"
+                      }
+                    ],
+                    "field": "首領 ×1.2、小怪 ×1.32",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "reproduce",
+                        "name": "複製"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.32",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "暈眩機率 20% → 100%",
+                      "凍結機率 15% → 100%"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "feint_bomb",
+                        "name": "假爆彈"
+                      },
+                      {
+                        "id": "raid",
+                        "name": "潛擊"
+                      },
+                      {
+                        "id": "fatal_menace",
+                        "name": "致命威脅"
+                      },
+                      {
+                        "id": "triangle_shot",
+                        "name": "三角射擊"
+                      },
+                      {
+                        "id": "masquerade",
+                        "name": "假面詛咒"
+                      },
+                      {
+                        "id": "auto_shadow_spell",
+                        "name": "自動魅影念咒"
+                      },
+                      {
+                        "id": "fan_of_knives",
+                        "name": "刀扇"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.32",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "merchant",
+          "name": "商人系",
+          "jobs": [
+            {
+              "id": "merchant",
+              "name": "商人",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "金錢砸人撒金幣，推車專輾印記",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      }
+                    ],
+                    "field": "×1.05～1.26",
+                    "boundless": "首領不加成、小怪 ×1.05～1.26",
+                    "raid": "首領 ×1.05～1.26、小怪 ×1.01～1.05",
+                    "worldBoss": "×1.45",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      }
+                    ],
+                    "field": "×1～1.2",
+                    "boundless": "首領不加成、小怪 ×1～1.2",
+                    "raid": "首領 ×1～1.2、小怪不加成",
+                    "worldBoss": "×1.38～1.45",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "blacksmith",
+              "name": "鐵匠",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "回力斧去回各砍，越砍越多段",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "axe_boomerang",
+                        "name": "迴旋斧"
+                      }
+                    ],
+                    "field": "首領 ×1.09、小怪 ×1.07",
+                    "raid": "首領 ×1.09、小怪 ×1.02",
+                    "worldBoss": "×1.64",
+                    "effects": [
+                      "段數 1 → 2（副本 1）",
+                      "回程也會打"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      },
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      },
+                      {
+                        "id": "zeny_rain",
+                        "name": "撒錢術"
+                      },
+                      {
+                        "id": "cart_rush",
+                        "name": "手推車突進"
+                      },
+                      {
+                        "id": "axe_tornado",
+                        "name": "戰斧颶風"
+                      },
+                      {
+                        "id": "rush_quake",
+                        "name": "衝擊撼動"
+                      },
+                      {
+                        "id": "ore_discovery",
+                        "name": "尋找礦石"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "×1.5",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "alchemist",
+              "name": "鍊金術師",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "火煙瓶野火蔓延、生命體一起丟",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "demonstration",
+                        "name": "火煙瓶投擲"
+                      }
+                    ],
+                    "field": "×1.55～6",
+                    "raid": "首領 ×1.36～4.25、小怪 ×1.55～6",
+                    "worldBoss": "×2.94",
+                    "effects": [
+                      "冷卻 −25%"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "summon_flora",
+                        "name": "生物調撥"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "×1.9",
+                    "effects": [
+                      "範圍 170 → 221"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "acid_terror",
+                        "name": "強酸攻擊"
+                      },
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      },
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      },
+                      {
+                        "id": "call_homunculus",
+                        "name": "生命體召喚"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "×1.9",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mechanic",
+              "name": "機械工匠",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "機關砲過熱，臂砲三連發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "vulcan_arm",
+                        "name": "機關砲臂"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.2",
+                    "raid": "首領不加成、小怪 ×1.06",
+                    "worldBoss": "×1.8",
+                    "effects": [
+                      "段數 5 → 9（副本 5）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "axe_boomerang",
+                        "name": "迴旋斧"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.2",
+                    "raid": "不加成",
+                    "worldBoss": "×1.8",
+                    "effects": [
+                      "段數 1 → 2（副本 1）",
+                      "回程也會打"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "arms_cannon",
+                        "name": "臂砲"
+                      }
+                    ],
+                    "field": "首領 ×1～2、小怪 ×1.2～2.4",
+                    "raid": "首領不加成、小怪 ×1.06～1.2",
+                    "worldBoss": "×1.8～3.6",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "flame_launcher",
+                        "name": "火焰噴射器"
+                      },
+                      {
+                        "id": "silver_sniper",
+                        "name": "自走砲台：銀色狙擊手"
+                      },
+                      {
+                        "id": "cold_slower",
+                        "name": "冷凍彈"
+                      },
+                      {
+                        "id": "axe_tornado",
+                        "name": "戰斧颶風"
+                      },
+                      {
+                        "id": "ore_discovery",
+                        "name": "尋找礦石"
+                      },
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      },
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      },
+                      {
+                        "id": "rush_quake",
+                        "name": "衝擊撼動"
+                      },
+                      {
+                        "id": "greed",
+                        "name": "蕭貪"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.2",
+                    "raid": "首領不加成、小怪 ×1.06",
+                    "worldBoss": "×1.8",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "genetic",
+              "name": "基因學者",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "酸瓶越蝕，推車砲越多發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "acid_demonstration",
+                        "name": "強酸火煙瓶"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.76",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "段數 5 → 7（副本 5）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "acid_terror",
+                        "name": "強酸攻擊"
+                      }
+                    ],
+                    "field": "×1.21",
+                    "boundless": "首領 ×1.21、小怪 ×2.13",
+                    "raid": "首領不加成、小怪 ×1.1",
+                    "worldBoss": "×1.19",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      }
+                    ],
+                    "field": "×1.05",
+                    "boundless": "首領 ×1.05、小怪 ×1.85",
+                    "raid": "首領不加成、小怪 ×1.02",
+                    "worldBoss": "×1.05",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "demonstration",
+                        "name": "火煙瓶投擲"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.76",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": [
+                      "冷卻 −25%"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "spore_explosion",
+                        "name": "孢子爆炸"
+                      },
+                      {
+                        "id": "hells_plant",
+                        "name": "地獄之花"
+                      },
+                      {
+                        "id": "summon_flora",
+                        "name": "生物調撥"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.76",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      },
+                      {
+                        "id": "cart_tornado",
+                        "name": "推車龍捲風"
+                      }
+                    ],
+                    "field": "×1～1.15",
+                    "boundless": "首領 ×1～1.15、小怪 ×1.76～2.02",
+                    "raid": "首領不加成、小怪 ×1～1.07",
+                    "worldBoss": "×1～1.14",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "cart_cannon",
+                        "name": "推車砲"
+                      }
+                    ],
+                    "field": "×1～4.6",
+                    "boundless": "首領 ×1～4.6、小怪 ×1.76～6",
+                    "raid": "首領不加成、小怪 ×1～1.21",
+                    "worldBoss": "×1～4.31",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "taekwon",
+          "name": "跆拳少年系",
+          "jobs": [
+            {
+              "id": "taekwon",
+              "name": "跆拳少年",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "架式：踢技冷卻時普攻自動接踢",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "heel_drop",
+                        "name": "砸踢"
+                      }
+                    ],
+                    "field": "首領 ×1.21、小怪不加成",
+                    "boundless": "首領 ×1.06、小怪不加成",
+                    "raid": "首領 ×1.21、小怪不加成",
+                    "worldBoss": "×1.21",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "star_gladiator",
+              "name": "拳聖",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "日月星輪替：換天體就更強，還會落下流星",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "warmth_sun",
+                        "name": "太陽的溫暖"
+                      },
+                      {
+                        "id": "solar_burst",
+                        "name": "太陽爆炸"
+                      },
+                      {
+                        "id": "full_moon_kick",
+                        "name": "滿月腳"
+                      },
+                      {
+                        "id": "new_moon_kick",
+                        "name": "朔月腳"
+                      },
+                      {
+                        "id": "falling_star",
+                        "name": "流星殞落"
+                      }
+                    ],
+                    "field": "×1～1.6",
+                    "raid": "×1～1.6",
+                    "worldBoss": "×1～1.45",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "soul_linker",
+              "name": "悟靈士",
+              "rank": 2,
+              "skillIds": [],
+              "boost": {
+                "summary": "靈魂連結：換招就跳到連結的敵人",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "esma",
+                        "name": "艾斯麻"
+                      }
+                    ],
+                    "field": "×1～1.3",
+                    "raid": "首領不加成、小怪 ×1～1.23",
+                    "worldBoss": "×1～1.1",
+                    "effects": [
+                      "段數 1 → 2（副本 1、世界王 1）",
+                      "光束數量 ×1.25"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "estin",
+                        "name": "艾斯提"
+                      }
+                    ],
+                    "field": "×1～1.3",
+                    "raid": "首領不加成、小怪 ×1～1.23",
+                    "worldBoss": "×1～1.1",
+                    "effects": [
+                      "段數 1 → 3（副本 1、世界王 2）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "estun",
+                        "name": "艾斯敦"
+                      }
+                    ],
+                    "field": "×1～1.3",
+                    "raid": "首領不加成、小怪 ×1～1.23",
+                    "worldBoss": "×1～1.1",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "tornado_kick",
+                        "name": "迴旋踢"
+                      },
+                      {
+                        "id": "heel_drop",
+                        "name": "砸踢"
+                      },
+                      {
+                        "id": "roundhouse",
+                        "name": "轉身踢"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "首領不加成、小怪 ×1.77",
+                    "worldBoss": "×1.08",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "star_emperor",
+              "name": "拳皇",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "帝星歸位：轉滿一輪，星帝降臨冷卻歸零（每 7.5 秒最多一次；副本只加清怪、世界王減量）",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "warmth_sun",
+                        "name": "太陽的溫暖"
+                      },
+                      {
+                        "id": "solar_burst",
+                        "name": "太陽爆炸"
+                      },
+                      {
+                        "id": "prominence_kick",
+                        "name": "日珥踢"
+                      },
+                      {
+                        "id": "full_moon_kick",
+                        "name": "滿月腳"
+                      },
+                      {
+                        "id": "new_moon_kick",
+                        "name": "朔月腳"
+                      },
+                      {
+                        "id": "falling_star",
+                        "name": "流星殞落"
+                      }
+                    ],
+                    "field": "×1～1.25",
+                    "raid": "首領不加成、小怪 ×1～1.03",
+                    "worldBoss": "×1～1.11",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "nova_explosion",
+                        "name": "新星爆炸"
+                      }
+                    ],
+                    "field": "×1～1.25",
+                    "raid": "首領不加成、小怪 ×1～1.03",
+                    "worldBoss": "×1～1.11",
+                    "effects": [
+                      "範圍 85 → 110"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "flash_kick",
+                        "name": "閃光踢"
+                      }
+                    ],
+                    "field": "×1～1.25",
+                    "raid": "首領不加成、小怪 ×1～1.03",
+                    "worldBoss": "×1～1.11",
+                    "effects": [
+                      "段數 2 → 6（副本 3、世界王 5）"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "soul_reaper",
+              "name": "獵靈士",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "靈魂收割：滿 5 層艾斯帕 7 連發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "esma",
+                        "name": "艾斯麻"
+                      }
+                    ],
+                    "field": "首領 ×1.5～3.07、小怪 ×1～2.05",
+                    "raid": "首領 ×1.15～1.62、小怪 ×1～1.03",
+                    "worldBoss": "×2.18～3.08",
+                    "effects": [
+                      "段數 1 → 2（副本 1、世界王 1）",
+                      "光束數量 ×1.25"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "estin",
+                        "name": "艾斯提"
+                      }
+                    ],
+                    "field": "×1～2.05",
+                    "raid": "首領 ×1～1.31、小怪 ×1～1.03",
+                    "worldBoss": "×1.9～2.5",
+                    "effects": [
+                      "段數 1 → 3（副本 1、世界王 2）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "estun",
+                        "name": "艾斯敦"
+                      },
+                      {
+                        "id": "espa",
+                        "name": "艾斯帕"
+                      },
+                      {
+                        "id": "eswhoo",
+                        "name": "艾斯乎"
+                      }
+                    ],
+                    "field": "×1～2.05",
+                    "raid": "首領 ×1～1.31、小怪 ×1～1.03",
+                    "worldBoss": "×1.9～2.5",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "tornado_kick",
+                        "name": "迴旋踢"
+                      },
+                      {
+                        "id": "heel_drop",
+                        "name": "砸踢"
+                      },
+                      {
+                        "id": "roundhouse",
+                        "name": "轉身踢"
+                      }
+                    ],
+                    "field": "不加成",
+                    "raid": "不加成",
+                    "worldBoss": "×1.9",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ninja",
+          "name": "忍者系",
+          "jobs": [
+            {
+              "id": "ninja",
+              "name": "忍者",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "忍印：滿 3 印飛鏢變扇形 3 發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "shuriken",
+                        "name": "投擲飛鏢"
+                      },
+                      {
+                        "id": "kunai",
+                        "name": "投擲飛刀"
+                      },
+                      {
+                        "id": "huuma",
+                        "name": "投擲風魔飛鏢"
+                      },
+                      {
+                        "id": "lightning_strike",
+                        "name": "雷擊斬"
+                      },
+                      {
+                        "id": "flaming_petals",
+                        "name": "火炎花"
+                      }
+                    ],
+                    "field": "首領不加成、小怪 ×1.01",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            },
+            {
+              "id": "kagerou_rank3",
+              "name": "影狼／朧（三轉）",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "十文字：滿 3 印十字斬變兩道交叉；風魔花亂對首領與精英傷害提高；無際篇章另外提高",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "swirling_petal",
+                        "name": "風魔花亂"
+                      }
+                    ],
+                    "field": "首領 ×1.8、小怪不加成",
+                    "boundless": "首領 ×1.8、小怪 ×1.38",
+                    "raid": "首領 ×1.8、小怪不加成",
+                    "worldBoss": "×1.8",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "kunai_splash",
+                        "name": "八方苦無"
+                      }
+                    ],
+                    "field": "首領 ×1.5、小怪 ×1.2",
+                    "boundless": "首領 ×1.5、小怪 ×1.66",
+                    "raid": "首領 ×1.5、小怪 ×1.2",
+                    "worldBoss": "×1.5",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "cross_slash",
+                        "name": "十字斬"
+                      },
+                      {
+                        "id": "flaming_petals",
+                        "name": "火炎花"
+                      },
+                      {
+                        "id": "huuma",
+                        "name": "投擲風魔飛鏢"
+                      },
+                      {
+                        "id": "kunai",
+                        "name": "投擲飛刀"
+                      },
+                      {
+                        "id": "kunai_explosion",
+                        "name": "爆裂苦無"
+                      },
+                      {
+                        "id": "lightning_strike",
+                        "name": "雷擊斬"
+                      },
+                      {
+                        "id": "shadow_warrior",
+                        "name": "影武者"
+                      },
+                      {
+                        "id": "shuriken",
+                        "name": "投擲飛鏢"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.38",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "gunslinger",
+          "name": "神槍手系",
+          "jobs": [
+            {
+              "id": "gunslinger",
+              "name": "神槍手",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "彈匣：普攻裝彈，三連攻擊多射幾發",
+                "rows": []
+              }
+            },
+            {
+              "id": "rebellion_rank3",
+              "name": "叛亂者",
+              "rank": 3,
+              "skillIds": [],
+              "boost": {
+                "summary": "獵殺標記：子彈追蹤被標記的目標；無際篇章另外提高；副本：往返射擊不追蹤、不多發；世界王：往返射擊不多發",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "round_trip",
+                        "name": "往返射擊"
+                      }
+                    ],
+                    "field": "首領 ×1.22、小怪不加成",
+                    "boundless": "首領 ×1.22、小怪 ×1.43",
+                    "raid": "不加成",
+                    "worldBoss": "×1.22",
+                    "effects": [
+                      "段數 12 → 15（副本 12、世界王 12）"
+                    ]
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "fire_dance",
+                        "name": "烈火之舞"
+                      }
+                    ],
+                    "field": "首領 ×1.65、小怪不加成",
+                    "boundless": "首領 ×1.65、小怪 ×1.43",
+                    "raid": "首領 ×1.65、小怪不加成",
+                    "worldBoss": "×1.65",
+                    "effects": []
+                  },
+                  {
+                    "skills": [
+                      {
+                        "id": "crimson_marker",
+                        "name": "緋紅標記"
+                      },
+                      {
+                        "id": "desperado",
+                        "name": "亡命之徒"
+                      },
+                      {
+                        "id": "dragon_tail",
+                        "name": "龍尾"
+                      },
+                      {
+                        "id": "ground_drift",
+                        "name": "四面埋伏"
+                      },
+                      {
+                        "id": "hammer_of_god",
+                        "name": "神之雷鎚"
+                      },
+                      {
+                        "id": "howling_mine",
+                        "name": "嚎叫地雷"
+                      },
+                      {
+                        "id": "rapid_shower",
+                        "name": "五連擊"
+                      },
+                      {
+                        "id": "spread_attack",
+                        "name": "火力全開"
+                      },
+                      {
+                        "id": "tracking",
+                        "name": "百步穿楊"
+                      },
+                      {
+                        "id": "triple_action",
+                        "name": "三連攻擊"
+                      }
+                    ],
+                    "field": "不加成",
+                    "boundless": "首領不加成、小怪 ×1.43",
+                    "raid": "不加成",
+                    "worldBoss": "不加成",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "super_novice",
+          "name": "超級初心者",
+          "jobs": [
+            {
+              "id": "super_novice",
+              "name": "超級初心者",
+              "rank": 1,
+              "skillIds": [],
+              "boost": {
+                "summary": "百家輪轉：換不同職業的技能越換越強，換滿六家下一招必定兩次",
+                "rows": [
+                  {
+                    "skills": [
+                      {
+                        "id": "bash",
+                        "name": "狂擊"
+                      },
+                      {
+                        "id": "magnum",
+                        "name": "怒爆"
+                      },
+                      {
+                        "id": "sword_dance",
+                        "name": "劍刃之舞"
+                      },
+                      {
+                        "id": "shield_bash",
+                        "name": "盾擊"
+                      },
+                      {
+                        "id": "provoke",
+                        "name": "挑釁"
+                      },
+                      {
+                        "id": "demoralizing_shout",
+                        "name": "恐嚇吶喊"
+                      },
+                      {
+                        "id": "endure",
+                        "name": "霸體"
+                      },
+                      {
+                        "id": "hp_recovery",
+                        "name": "快速恢復"
+                      },
+                      {
+                        "id": "firebolt",
+                        "name": "火箭術"
+                      },
+                      {
+                        "id": "coldbolt",
+                        "name": "冰箭術"
+                      },
+                      {
+                        "id": "lightning",
+                        "name": "雷擊術"
+                      },
+                      {
+                        "id": "soul_strike",
+                        "name": "聖靈召喚"
+                      },
+                      {
+                        "id": "napalm",
+                        "name": "心靈爆破"
+                      },
+                      {
+                        "id": "fire_wall",
+                        "name": "火焰之壁"
+                      },
+                      {
+                        "id": "frost_diver",
+                        "name": "冰凍術"
+                      },
+                      {
+                        "id": "sight",
+                        "name": "火狩"
+                      },
+                      {
+                        "id": "thunderstorm",
+                        "name": "雷爆術"
+                      },
+                      {
+                        "id": "double_strafe",
+                        "name": "二連矢"
+                      },
+                      {
+                        "id": "arrow_shower",
+                        "name": "箭雨"
+                      },
+                      {
+                        "id": "arrow_rain",
+                        "name": "驟雨箭"
+                      },
+                      {
+                        "id": "arrow_repel",
+                        "name": "衝鋒箭"
+                      },
+                      {
+                        "id": "retreat",
+                        "name": "撤退"
+                      },
+                      {
+                        "id": "arcane_shot",
+                        "name": "祕法射擊"
+                      },
+                      {
+                        "id": "fire_arrow",
+                        "name": "火焰箭"
+                      },
+                      {
+                        "id": "concentration",
+                        "name": "心神凝聚"
+                      },
+                      {
+                        "id": "heal",
+                        "name": "治癒術"
+                      },
+                      {
+                        "id": "holy_light",
+                        "name": "神聖之光"
+                      },
+                      {
+                        "id": "ruwach",
+                        "name": "光獵"
+                      },
+                      {
+                        "id": "decrease_agi",
+                        "name": "緩速術"
+                      },
+                      {
+                        "id": "signum_crucis",
+                        "name": "天使之光"
+                      },
+                      {
+                        "id": "aqua_benedicta",
+                        "name": "天使之淚"
+                      },
+                      {
+                        "id": "blessing",
+                        "name": "天使之賜福"
+                      },
+                      {
+                        "id": "holy_smite",
+                        "name": "聖擊"
+                      },
+                      {
+                        "id": "envenom",
+                        "name": "施毒"
+                      },
+                      {
+                        "id": "sand_attack",
+                        "name": "噴砂"
+                      },
+                      {
+                        "id": "hiding",
+                        "name": "隱匿"
+                      },
+                      {
+                        "id": "throw_stone",
+                        "name": "投擲石頭"
+                      },
+                      {
+                        "id": "poison_bomb",
+                        "name": "毒彈"
+                      },
+                      {
+                        "id": "shadowstep",
+                        "name": "影步"
+                      },
+                      {
+                        "id": "fan_of_knives",
+                        "name": "刀扇"
+                      },
+                      {
+                        "id": "caltrops",
+                        "name": "鐵蒺藜"
+                      },
+                      {
+                        "id": "mammonite",
+                        "name": "金錢攻擊"
+                      },
+                      {
+                        "id": "cart_revolution",
+                        "name": "手推車攻擊"
+                      },
+                      {
+                        "id": "zeny_rain",
+                        "name": "撒錢術"
+                      },
+                      {
+                        "id": "cart_rush",
+                        "name": "手推車突進"
+                      },
+                      {
+                        "id": "vending",
+                        "name": "露天商店"
+                      },
+                      {
+                        "id": "crazy_uproar",
+                        "name": "大聲吶喊"
+                      },
+                      {
+                        "id": "enlarge_weight",
+                        "name": "負重量上升"
+                      }
+                    ],
+                    "field": "×1～1.76",
+                    "raid": "×1～1.76",
+                    "worldBoss": "×1～1.76",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2026-12-23",
+      "date": "2026-12-23",
+      "title": "無際篇章・屬性說明",
+      "notes": [
+        "最近有玩家發現，有些怪物以前打得動，現在卻出現「無效」，跟大家說明一下。",
+        "無際篇章從開放起就有屬性相剋，體驗時間正式結束：）現在已嚴格執行屬性相剋～",
+        "出現「無效」，代表這個屬性打不動那隻怪，不是戰力不夠。",
+        "馬來亞：地屬性每隻都打得動；打巨鱷、巴科納瓦用風更痛",
+        "熔岩谷：水屬性；不要用火、地",
+        "風暴沼澤：地屬性；不要用風、水",
+        "聖骸遺跡：不死怪用聖或火，天使系用暗；不想一直換，就用沒鍛造過的無屬性武器",
+        "幽冥幻境：火、水、聖、暗都打得動；無屬性打不動部分念屬性怪",
+        "武器鍛造過，沒開轉換器時會固定用鍛造的屬性攻擊；開了轉換器，會自動用兩者中比較痛的屬性。遇到「無效」，請換一把武器，或使用別的屬性轉換器。轉換器選「無屬性」會回到武器的鍛造屬性，不會變成無屬性。",
+        "第一～五章沒有屬性相剋，不受影響。完整表格請看圖書館「屬性剋制速查」。"
+      ],
+      "pending": [],
+      "changes": [],
+      "families": []
+    },
     {
       "version": "0.33.2",
       "date": "2026-12-23",

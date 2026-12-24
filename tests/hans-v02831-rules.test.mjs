@@ -27,7 +27,7 @@ test('四版公告原日期、條目數與來源鏈，40 職、246 招內容不�
  assert.ok(history.note.includes(createHash('sha256').update(JSON.stringify([skills.jobs,skills.skills])).digest('hex')));
  assert.deepEqual(audit.skillHistory.at(-1),audit.skillsSoul);
  assert.deepEqual(skills.source,{...snapshot.soul,relativeFile:snapshot.soul.file,version});
- assert.deepEqual([docs.checkedAt,balance.checkedAt,skills.reviewedAt],['2026-12-23','2026-12-23',date]);
+ assert.deepEqual([docs.checkedAt,balance.checkedAt,skills.reviewedAt],['2026-12-24','2026-12-24',date]);
  assert.deepEqual([skills.jobs.length,skills.skills.length],[40,246]);
  assert.equal(createHash('sha256').update(JSON.stringify([skills.jobs,skills.skills])).digest('hex'),'a7637c79c736aa733179726a8b9ddd1a8173af811bdf8fcddea8aac324d207c6');
  const at=docs.releases.findIndex(r=>r.version==='0.28.31');

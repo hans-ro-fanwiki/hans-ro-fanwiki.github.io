@@ -74,6 +74,21 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
    </ul>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
   </section>
+  <section aria-labelledby="v0340">
+   <h3 id="v0340">V0.34.0 聖誕主城、修煉場與地獄套裝（12/24）</h3>
+   <ul>
+    <li><strong>全職業技能增幅</strong>：一到三轉都有，刺客系不變。<a href="?page=balance&v=0.34.0">看各職業技能的倍率</a></li>
+    <li><strong>地獄套裝</strong>：<a href="?page=sets&set=hell_crimson">赤焰煉獄（物理）</a>、<a href="?page=sets&set=hell_abyss">墮天深淵（魔法）</a>、<a href="?page=sets&set=hell_dragon">黑龍冥騎（生存）</a>。地獄Ⅴ首領掉落，3 件換 1 件指定部位。</li>
+    <li><strong>地獄Ⅴ裝備與 T11 大幅提升</strong>：公告稱媲美無際篇章第六周目，新舊都適用。之前拿到的地獄Ⅳ、Ⅴ難度裝一起提高，名稱統一成「・地獄Ⅴ」；之後地獄Ⅳ新掉的維持「・地獄Ⅳ」。</li>
+    <li><strong>地獄Ⅴ首領變強</strong>：建議戰力 15,000 以上。<a href="?page=stages&raid=all&rules=1">看副本規則</a></li>
+    <li><strong>魔法鍛造加成</strong>：指定法術也吃武器鍛造加成，最多 ×1.75。鐵匠也能花卡普拉點數移除鍛造屬性。<a href="?page=stages&ch=60#element-forge">看法術清單與規則</a></li>
+    <li><strong>修煉場</strong>：遠征視窗周目列、六周目右邊。對大型天使波利測傷害，畫面會顯示每秒傷害、總傷害與單下最高，沒有時間和次數限制。屬性相剋不影響，鍛造加成照算；傭兵不參加，組隊中不能進，也不會得到或失去任何東西。</li>
+    <li><strong>聖誕主城</strong>：主城換上雪景與聖誕裝飾，普隆德拉、斐揚、吉芬換聖誕音樂，到 1/3 晚上。</li>
+    <li><strong>無際篇章寶箱</strong>：一般怪升級的菁英怪改成有機率掉，定時出現的照常掉。</li>
+    <li><strong>攻略百科</strong>：開始畫面右上角，不用進遊戲就能看圖書館；轉蛋、無際篇章要登入才看得到。</li>
+    <li><strong>其他</strong>：盾牌卡只在盾牌上生效，插在其他部位的會退回卡冊；升星拿掉確認視窗，按一下就升（失敗仍掉 1 星）；拍賣場可依章節篩選；世界王每秒傷害上限暫時放寬。</li>
+   </ul>
+  </section>
   <section aria-labelledby="v0332">
    <h3 id="v0332">V0.29.0～V0.33.2 新功能（12/22～12/23）</h3>
    <ul>
@@ -149,7 +164,7 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
   <section aria-labelledby="v0270">
    <h3 id="v0270">V0.27.0／V0.27.1 更新（12/12）</h3>
    <ul>
-    <li><strong>轉蛋</strong>：新增最高等級「{v0270.gacha.mythic.name}」（{v0270.gacha.mythic.difficulty}，機率 {v0270.gacha.mythic.chancePercent}%，抽到全服公告，不能用保底選）；一般 T11 整件能力 ×{v0270.gacha.t11.itemMultiplier}（原為 ×{v0270.gacha.t11.previousItemMultiplier}）。新增極稀有時裝 {v0270.gacha.ultraRareCostumes.count} 件（{v0270.gacha.ultraRareCostumes.note}，抽到全服公告，不能用保底選）；精煉礦石與防爆道具也進獎池。{v0270.gacha.duplicateRule}。</li>
+    <li><strong>轉蛋</strong>：新增最高等級「{v0270.gacha.mythic.name}」（{v0270.gacha.mythic.difficulty}，機率 {v0270.gacha.mythic.chancePercent}%，抽到全服公告，不能用保底選）；一般 T11 整件能力 ×{v0270.gacha.t11.itemMultiplier}（原為 ×{v0270.gacha.t11.previousItemMultiplier}；V0.34.0 再提高，倍率由伺服器設定）。新增極稀有時裝 {v0270.gacha.ultraRareCostumes.count} 件（{v0270.gacha.ultraRareCostumes.note}，抽到全服公告，不能用保底選）；精煉礦石與防爆道具也進獎池。{v0270.gacha.duplicateRule}。</li>
     <li><strong>鐵匠的祝福</strong>：精煉 +{v0270.blacksmithBlessing.minRefine} 以上（精煉到 +9、+10）勾選使用，失敗時裝備不會損壞、精煉值不變；每次精煉消耗 {v0270.blacksmithBlessing.consumedPerRefine} 個，成功也消耗；可以交易、上拍賣所、擺攤，轉蛋可抽到。鑲的卡片照舊會先退回卡冊。</li>
     <li><strong>雙手武器</strong>：詞綴效果 ×{twoHanded.affixMultiplier}（主屬性、暴擊類、HP 類、技能詞綴都算）；最多 {twoHanded.cardSlots.twoHand} 孔（單手武器 {twoHanded.cardSlots.oneHand} 孔）；樂器、鞭子也算雙手武器，基本攻擊提高到與弓相同；戰力重新計算，不會比更新前低。<a href="?page=combat#newsys">看打孔價格</a></li>
     <li><strong>無限之塔</strong>：改成帳號共用（同帳號的角色共用進度）；塔代幣每局結算時發放；老玩家依更新前樓層補發代幣。</li>
@@ -177,7 +192,7 @@ export function GameNotes({standalone=false}:{standalone?:boolean}){
   </section>
   <h3>世界王</h3>
   <p>11/22 公告為暫停維修，當前狀態以遊戲內為準。11/21 規則為每場 10 個戰場、每個戰場 400 人，全服共 4,000 席，設參加獎與傷害排名獎。</p>
-  <p id="world-boss-lost-dragon"><strong>新世界王「{lostDragon.name}」（V0.29.0）</strong>：外觀獎勵頭飾「<a href={'?page=items&detail=item:'+lostDragon.headgear.id}>{lostDragon.headgear.name}</a>」（#{lostDragon.headgear.id}），另有 <a href={'?page=cards&detail=card:'+lostDragon.cardId}>{lostDragon.name}卡片</a>。開放時段與獎勵機率以遊戲內為準。</p>
+  <p id="world-boss-lost-dragon"><strong>新世界王「{lostDragon.name}」（V0.29.0）</strong>：外觀獎勵頭飾「<a href={'?page=items&detail=item:'+lostDragon.headgear.id}>{lostDragon.headgear.name}</a>」（#{lostDragon.headgear.id}，附「{lostDragon.headgear.lookName}」外觀），另有 <a href={'?page=cards&detail=card:'+lostDragon.cardId}>{lostDragon.name}卡片</a>。開放時段與獎勵機率以遊戲內為準。</p>
   <h3>無限之塔</h3>
   <p>樓層隨第二章延伸。開放樓層依各角色進度；節慶關卡不列入塔的進度。</p>
   <p>樓層頭飾獎勵（V0.19.1 客戶端資料）：20 層 羽毛帽、50 層 大嘴鳥髮圈、100 層 飛行魔書帽、150 層 女武神羽毛髮圈、200 層 飛里樂之羽翼、300 層 月桂樹頭冠、400 層 黑暗頭盔、500 層 勝利之翼、700 層 皇帝的月桂冠、1000 層 王者之冠。領取條件與道具效果尚未核實。</p>

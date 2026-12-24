@@ -10,6 +10,6 @@ export function RaidDifficultyRules({hard}:{hard:{bossHpYi:number[];minutes:numb
   </table></div>
   <p>惡夢以上時限 {hard.minutes} 分鐘；普通每日 {hard.dailyNormal} 次。{R.dailyNote}</p>
   <p>入場費：首次通關前免費；惡夢 ×{R.feeMultiplier.nightmare}、地獄以上 ×{R.feeMultiplier.hell}（一場最多 {R.feeMultiplier.maxFee.toLocaleString('zh-TW')} 點）。{R.unlock}{R.firstDrop}</p>
-  <p className="raid-detail-meta">來源：遊戲內遠征副本管理員視窗（{R.verifiedAt}），地獄Ⅴ依 V0.28.37 公告。</p>
+  <p className="raid-detail-meta">來源：遊戲內遠征副本管理員視窗（{R.verifiedAt}），地獄Ⅴ依 V0.28.37 公告；V0.34.0 起首領變強，實際王血以遊戲內視窗為準。</p>
  </details>;
 }

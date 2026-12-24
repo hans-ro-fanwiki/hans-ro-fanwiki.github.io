@@ -55,12 +55,20 @@ export function BoundlessSummary(){
      <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，可升到 <strong>+{upgrade.maxLevel}</strong>，同屬性傷害最高 <strong>+{pct(upgrade.maxBonus)}</strong>，也會提升戰力。失敗只扣屬性石和卡普拉點數，不降級、不損壞。</li>
      <li><strong>手別倍率 ×{upgrade.handMultiplier}</strong>：雙手武器（含弓、拳刃、樂器、鞭子），以及副手空著或拿盾牌的單手武器，+{upgrade.maxLevel} 為 +{pct(upgrade.maxBonus*upgrade.handMultiplier)}。雙刀兩把屬性相同時相加，+{upgrade.maxLevel} 兩把為 +{pct(upgrade.maxBonus*2)}。</li>
      <li><strong>生效範圍</strong>：無際篇章，以及第一～五章一般關、英雄關、每日個人王與試煉洞窟（{upgrade.chapterElements.join('、')} {upgrade.chapterElements.length} 種）。副本、世界王、公會戰、主戰場、PVP、無限之塔不算。</li>
-     <li>攻擊屬性要和鍛造屬性相同才有加成。在無際篇章開了別種屬性的轉換器，就沒有鍛造加成；第一～五章不受轉換器與屬性相剋影響。</li>
+     <li>攻擊屬性要和鍛造屬性相同才有加成。在無際篇章開了轉換器，會自動用「轉換器」和「鍛造」中比較痛的屬性；用到鍛造屬性時照樣有加成。第一～五章不受轉換器與屬性相剋影響。</li>
+     <li><strong>魔法鍛造加成（V0.34.0）</strong>：法術不分屬性都吃武器鍛造加成，最多 ×1.75，武器沒鍛造就沒有；生效範圍同上。
+      <ul>
+       <li>魔法師、巫師、賢者、咒術士、元素使：火箭術、冰箭術、雷擊術</li>
+       <li>巫師、咒術士：隕石術、火柱攻擊、暴風雪、霜凍之術、雷鳴術、怒雷強擊</li>
+       <li>賢者、元素使：崩裂術（遊戲內寫天地崩裂）、火元素領域（熔岩）、水元素領域（洪水）</li>
+      </ul>
+     </li>
+     <li><strong>移除鍛造屬性（V0.34.0）</strong>：同一分頁可花卡普拉點數把武器變回原本的屬性，材料不退，鍛造加成也會消失。想用無屬性時，直接換一把沒鍛造的武器就不用花費。</li>
      <li>屬性石可 {upgrade.exchangeRate}:1 兌換，聖骸遺跡、幽冥幻境也會掉落。換成其他屬性會回到 +1。</li>
      <li>各級成功率、費用與加成由伺服器設定，請看遊戲圖書館「裝備強化」。</li>
      <li>初始武器、卡普拉倉庫內的武器、本身固定屬性的武器（{bd1.eleForge.fixedWeapons.length} 把）不可鍛造。</li>
      <li>遠征中不可鍛造。</li>
-     <li><strong>限時轉屬（屬性轉換器／券）</strong>：<strong>角色面板 → 戰力（Gearscore）旁「屬性轉換器」按鈕</strong>；以點數購買，或使用各區區域王首通送的轉換器券（每張 {bd1.eleForge.voucher.hours} 小時，只在該區域生效），<strong>僅在無際篇章生效</strong>；遠征中不可使用。選「無屬性」0 點即可取消，回到武器原本或鍛造的屬性。開啟後，固定屬性的魔法技能會自動採用傷害較高的屬性。注意念屬性打無屬性怪物僅 0～25%（無屬性 Lv2～4 為 0%）。</li>
+     <li><strong>限時轉屬（屬性轉換器／券）</strong>：<strong>角色面板 → 戰力（Gearscore）旁「屬性轉換器」按鈕</strong>；以點數購買，或使用各區區域王首通送的轉換器券（每張 {bd1.eleForge.voucher.hours} 小時，只在該區域生效），<strong>僅在無際篇章生效</strong>；遠征中不可使用。選「無屬性」0 點即可取消，回到武器原本或鍛造的屬性（鍛造過的武器不會變成無屬性）。開啟後，固定屬性的魔法技能會自動採用傷害較高的屬性。注意念屬性打無屬性怪物僅 0～25%（無屬性 Lv2～4 為 0%）。</li>
     </ul>
    </section>
   </div>

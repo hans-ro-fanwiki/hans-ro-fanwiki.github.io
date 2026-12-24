@@ -21,7 +21,7 @@ test('wiki cannot silently serve Coffee or any non-HANS catalog',()=>{
  assert.equal(catalog.official.main.sha256,audit.main.sha256);
 });
 test('HANS registered equipment, cards, stages are complete at snapshot baseline',()=>{
- assert.equal(catalog.items.length,860);
+ assert.equal(catalog.items.length,878);
  assert.equal(catalog.cards.length,467);
  assert.equal(catalog.stages.length,46);
  assert.equal(catalog.monsters.length,487);

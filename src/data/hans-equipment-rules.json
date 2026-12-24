@@ -3623,6 +3623,13 @@
         "str"
       ]
     },
+    "2447": {
+      "slot": "shoes",
+      "fixed": [
+        "armor",
+        "spd"
+      ]
+    },
     "2450": {
       "slot": "shoes",
       "fixed": [
@@ -3639,6 +3646,13 @@
       "slot": "shoes",
       "fixed": [
         "dr"
+      ]
+    },
+    "2469": {
+      "slot": "shoes",
+      "fixed": [
+        "armor",
+        "spd"
       ]
     },
     "2475": {
@@ -3669,6 +3683,13 @@
       "slot": "shoes",
       "fixed": [
         "int"
+      ]
+    },
+    "2483": {
+      "slot": "shoes",
+      "fixed": [
+        "armor",
+        "spd"
       ]
     },
     "2491": {
@@ -3782,6 +3803,12 @@
         "agi"
       ]
     },
+    "2532": {
+      "slot": "garment",
+      "fixed": [
+        "agi"
+      ]
+    },
     "2536": {
       "slot": "garment",
       "fixed": [
@@ -3833,6 +3860,12 @@
         "dr"
       ]
     },
+    "2568": {
+      "slot": "garment",
+      "fixed": [
+        "agi"
+      ]
+    },
     "2570": {
       "slot": "garment",
       "fixed": [
@@ -3873,6 +3906,12 @@
       "slot": "garment",
       "fixed": [
         "int"
+      ]
+    },
+    "2589": {
+      "slot": "garment",
+      "fixed": [
+        "agi"
       ]
     },
     "2590": {
@@ -4171,6 +4210,18 @@
         "luk"
       ]
     },
+    "2779": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
+      ]
+    },
+    "2780": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
+      ]
+    },
     "2788": {
       "slot": "acc",
       "fixed": [
@@ -4189,6 +4240,18 @@
         "luk"
       ]
     },
+    "2858": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
+      ]
+    },
+    "2861": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
+      ]
+    },
     "2883": {
       "slot": "acc",
       "fixed": [
@@ -4199,6 +4262,18 @@
       "slot": "acc",
       "fixed": [
         "cast"
+      ]
+    },
+    "2891": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
+      ]
+    },
+    "2894": {
+      "slot": "acc",
+      "fixed": [
+        "luk"
       ]
     },
     "2907": {
@@ -4538,6 +4613,13 @@
         "luk"
       ]
     },
+    "5138": {
+      "slot": "head_top",
+      "fixed": [
+        "dr",
+        "hp"
+      ]
+    },
     "5141": {
       "slot": "head_top",
       "fixed": [
@@ -4647,6 +4729,13 @@
       "slot": "head_top",
       "fixed": [
         "agi"
+      ]
+    },
+    "5227": {
+      "slot": "head_top",
+      "fixed": [
+        "dr",
+        "hp"
       ]
     },
     "5252": {
@@ -5466,6 +5555,18 @@
         "dr"
       ]
     },
+    "15008": {
+      "slot": "armor",
+      "fixed": [
+        "dr"
+      ]
+    },
+    "15014": {
+      "slot": "armor",
+      "fixed": [
+        "dr"
+      ]
+    },
     "15036": {
       "slot": "armor",
       "fixed": [
@@ -5482,6 +5583,12 @@
       "slot": "armor",
       "fixed": [
         "str"
+      ]
+    },
+    "15055": {
+      "slot": "armor",
+      "fixed": [
+        "dr"
       ]
     },
     "15068": {
@@ -5559,6 +5666,13 @@
       "slot": "head_top",
       "fixed": [
         "dr"
+      ]
+    },
+    "18691": {
+      "slot": "head_top",
+      "fixed": [
+        "dr",
+        "hp"
       ]
     },
     "18776": {

@@ -3610,12 +3610,13 @@
     "bgm": "wb_lost_dragon",
     "headgear": {
       "id": 19295,
-      "name": "黃龍天翼",
-      "nameEn": "Yellow Dragon Wings",
+      "name": "寶貝紅龍帽",
+      "nameEn": "Red Baby Dragon Hat",
       "look": 19104,
       "fixed": [
         "dr"
-      ]
+      ],
+      "lookName": "黃龍天翼"
     },
     "cardId": 300251
   },

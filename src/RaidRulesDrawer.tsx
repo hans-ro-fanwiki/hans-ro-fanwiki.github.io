@@ -42,7 +42,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
         return <tr key={d.id}>
          <th scope="row">{d.name}</th>
          <td>×{d.cardMultiplier}</td>
-         <td>{d.gearMultiplier ? '×' + d.gearMultiplier : '原始'}</td>
+         <td>{d.gearMultiplier ? '×' + d.gearMultiplier + (d.id === 6 ? ' 以上' : '') : '原始'}</td>
          <td>{d.affixMultiplier ? '×' + d.affixMultiplier : '—'}</td>
          <td>{hardIdx >= 0 ? raidMultiplierText(R.minionHp[hardIdx]) : '原始'}</td>
          <td>{hardIdx >= 0 ? raidMultiplierText(R.damage[hardIdx]) : '原始'}</td>
@@ -74,7 +74,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
      </table>
     </div>
     <p>入場費：首次通關前免費；惡夢 ×{R.feeMultiplier.nightmare}、地獄以上 ×{R.feeMultiplier.hell}（一場最多 {R.feeMultiplier.maxFee.toLocaleString('zh-TW')} 點）。{R.unlock}{R.firstDrop}</p>
-    <p className="raid-detail-meta">來源：遊戲內遠征副本管理員視窗（{R.verifiedAt}），地獄Ⅴ依 V0.28.37 公告與 V0.28.40 機制提示。</p>
+    <p className="raid-detail-meta">來源：遊戲內遠征副本管理員視窗（{R.verifiedAt}），地獄Ⅴ依 V0.28.37 公告與 V0.28.40 機制提示。V0.34.0 公告地獄Ⅴ首領變強，實際王血以遊戲內視窗為準。</p>
    </details>
    <details className="raid-rules-sub">
     <summary>擲骰、勳章兌換與刻印規則</summary>

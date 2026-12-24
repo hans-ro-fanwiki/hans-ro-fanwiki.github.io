@@ -25,6 +25,14 @@ interface SuperNoviceGrowth {
  breakthroughBonusPerFirstJob:number;
  jobCap:number;
 }
+interface BoostRow {
+ skills:{id:string|null;name:string}[];
+ field:string;
+ boundless?:string;
+ raid:string;
+ worldBoss:string;
+ effects:string[];
+}
 interface BalanceJob {
  id:string;
  name:string;
@@ -36,6 +44,7 @@ interface BalanceJob {
  expeditionBalance?:{expedition:[number,number];raid:number};
  advancedSignature?:AdvancedSignature;
  superNoviceGrowth?:SuperNoviceGrowth;
+ boost?:{summary:string;rows:BoostRow[]};
 }
 interface LayerSource {id:string;name:string;raid:number;solo:number;basic:boolean}
 interface JobLayers {
@@ -116,6 +125,37 @@ function LayerList({jobs}:{jobs:BalanceJob[]}) {
  </>;
 }
 
+function BoostList({jobs}:{jobs:BalanceJob[]}) {
+ const rows=jobs.filter(job=>job.boost);
+ if(!rows.length)return null;
+ return <>
+  <p className="balance-layers-help">「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。「首領」包含菁英怪。</p>
+  <div className="balance-layers" role="list" aria-label="職業技能增幅">
+   {rows.map(job=><div role="listitem" key={job.id}><details className="balance-layer balance-boost">
+    <summary>
+     <span><b>{job.name}</b><small>{RANK_LABELS[job.rank]}</small></span>
+     <span className="balance-boost-summary">{job.boost!.summary}</span>
+    </summary>
+    <div className="balance-layer-body">
+     {job.boost!.rows.map((row,i)=><section className="balance-boost-row" key={i}>
+      <h4>{row.skills.map((skill,index)=><span key={skill.id??skill.name}>{index>0&&'、'}{skill.id?<a href={'?'+new URLSearchParams({page:'skills',sk:skill.id})}>{skill.name}</a>:skill.name}</span>)}</h4>
+      {row.effects.length>0&&<p>{row.effects.join('；')}</p>}
+      <dl>
+       <div><dt>第一～五章</dt><dd>{row.field}</dd></div>
+       {row.boundless&&<div><dt>無際</dt><dd>{row.boundless}</dd></div>}
+       <div><dt>副本</dt><dd>{row.raid}</dd></div>
+       <div><dt>世界王</dt><dd>{row.worldBoss}</dd></div>
+      </dl>
+     </section>)}
+     {!job.boost!.rows.length&&<p className="balance-source">沒有固定倍率，增幅就是上面這個效果。</p>}
+    </div>
+   </details></div>)}
+  </div>
+  <p className="balance-source">英雄關與每日個人王同第一～五章；沒列「無際」表示和第一～五章相同。試煉洞窟、無限之塔、公會王、對戰、公會戰與主戰場不加成。刺客系（盜賊、刺客、十字斬首者）沒有增幅。</p>
+  <p className="balance-source">數值取自用戶端，伺服器可調整；已有進階三轉招牌增幅的技能，會扣掉重疊的部分。</p>
+ </>;
+}
+
 function ExpeditionBalance({family}:{family:Family}) {
  const rows=family.jobs.filter(job=>job.expeditionBalance);
  if(!rows.length)return null;
@@ -186,6 +226,7 @@ function FamilyChanges({family,skills}:{family:Family;skills:SkillChange[]}) {
   owners.set(id,[...current,job]);
  }
  return <>
+  <BoostList jobs={family.jobs}/>
   <AdvancedSignatureSection family={family}/>
   <ExpeditionBalance family={family}/>
   <LayerList jobs={family.jobs}/>

@@ -112,7 +112,7 @@ function SkillDetail({skill,reviewedAt,jobs}:{skill:Skill;reviewedAt:string;jobs
    <p className="sk-source-note">依遊戲程式的傷害公式整理，未經實戰測試。</p>
   </div>}
   <details className="combat-details sk-compatibility"><summary>傷害詞條與套用條件</summary><SkillCompatibility skillId={skill.id} skillName={skill.name}/></details>
-  {(skill.cooldown!==null||skill.baseDamage!=null)&&<p className="sk-source-note">基礎值會受技能等級、角色屬性與天賦等效果影響。</p>}
+  {(skill.cooldown!==null||skill.baseDamage!=null)&&<p className="sk-source-note">基礎值會受技能等級、角色屬性與天賦等效果影響，另有<a href="?page=balance&v=0.34.0">各職業技能增幅</a>。</p>}
   <p className="sk-source-note">{skill.translationState==='wiki-zh'?'依 HANS 效果整理':'HANS 遊戲資料'} · {reviewedAt}</p>
   <p className="sk-source-note sk-term-links">標籤意思（光環、遠程打擊、地面、穿透）：<a href="?page=combat#terms">詞條說明</a> · <a href="?page=combat#overflow">溢出轉傷害</a></p>
  </div>;

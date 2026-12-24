@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "V0.34.0 地獄套裝與全職業技能增幅",
+    "items": [
+      {
+        "text": "新增 37 個職業的技能增幅倍率",
+        "href": "?page=balance&v=0.34.0"
+      },
+      {
+        "text": "新增三套地獄套裝與 18 件部件",
+        "href": "?page=sets&set=hell_crimson"
+      },
+      {
+        "text": "地獄Ⅳ、地獄Ⅴ裝備分開顯示，更新地獄Ⅴ規則",
+        "href": "?page=stages&raid=all&rules=1"
+      },
+      {
+        "text": "補上魔法鍛造加成與移除鍛造屬性",
+        "href": "?page=stages&ch=60#element-forge"
+      },
+      {
+        "text": "修正無際篇章轉換器與鍛造屬性的判定",
+        "href": "?page=stages&ch=60#element-forge"
+      },
+      {
+        "text": "新增修煉場、聖誕主城等更新整理",
+        "href": "?page=events#v0340"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "title": "屬性鍛造、核心卡與無際屬性更新",
     "items": [

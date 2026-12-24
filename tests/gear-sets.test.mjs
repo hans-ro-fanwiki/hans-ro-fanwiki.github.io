@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {filterSets,parseSetId,slotLabels,summarizeSetBonuses,tiers} from '../src/gear-sets.ts';
+import {filterSets,parseSetId,slotLabels,summarizeSetBonuses,tierLabel,tiers} from '../src/gear-sets.ts';
 
 const expected={
+ hell_dragon:'傷害 +18%・頭目 +30%・HP +10%・減傷 +5%・STR +3・VIT +3',
+ hell_crimson:'傷害 +18%・頭目 +30%・HP +6%・減傷 +3%・STR +5・VIT +4・DEX +5',
+ hell_abyss:'傷害 +18%・頭目 +30%・HP +6%・減傷 +3%・VIT +5・INT +5・DEX +4',
  sand_dynasty:'傷害 +22%・頭目 +16%・暴率 +5%・暴傷 +15%',
  ankou:'傷害 +18%・頭目 +12%・暴率 +4%・暴傷 +12%',
  sealed:'傷害 +18%・頭目 +10%・HP +8%・減傷 +5%・INT +5',
@@ -25,20 +28,25 @@ const expected={
 };
 // 無際篇章 · 其一的五套區域套裝排在沙之王朝之後；其加成含小數（如 +16.5%），摘要另行驗證。
 const BOUNDLESS=['south_sea','b1_lava','b1_marsh','b1_relic','b1_phantom'];
-test('24 套依階級排序，同階保留原序，沙之王朝優先',()=>{
+test('27 套依階級排序，地獄套裝在前，其次沙之王朝',()=>{
  const ids=Object.keys(expected);
- assert.deepEqual(filterSets().map(s=>s.id),[ids[0],...BOUNDLESS,...ids.slice(1)]);
- assert.deepEqual(['10','9','8','old'].map(t=>filterSets('',t).length),[10,2,7,5]);
+ assert.deepEqual(filterSets().map(s=>s.id),[...ids.slice(0,4),...BOUNDLESS,...ids.slice(4)]);
+ assert.deepEqual(['10','9','8','old'].map(t=>filterSets('',t).length),[13,2,7,5]);
  assert.deepEqual(filterSets(' 人面獅身帽 ','10').map(s=>s.id),['sand_dynasty']);
  assert.equal(filterSets('沙之王朝','old').length,0);
 });
 test('無際晶片只列出五套無際區域套裝',()=>{
- assert.deepEqual(tiers.map(([value])=>value),['all','bd1','10','9','8','old']);
+ assert.deepEqual(tiers.map(([value])=>value),['all','h5','bd1','10','9','8','old']);
  assert.ok(tiers.some(([value,label])=>value==='bd1'&&label==='無際'));
  const sets=filterSets('','bd1');
  assert.deepEqual(sets.map(s=>s.id),BOUNDLESS);
  assert.ok(sets.every(s=>s.boundless));
  assert.equal(filterSets('沙之王朝','bd1').length,0);
+});
+test('地獄晶片只列出三套地獄套裝',()=>{
+ const sets=filterSets('','h5');
+ assert.deepEqual(sets.map(s=>s.id),['hell_dragon','hell_crimson','hell_abyss']);
+ assert.ok(sets.every(s=>s.needH5&&s.pieces.length===6&&tierLabel(s)==='限地獄Ⅴ'));
 });
 test('滿件累加所有階段及六屬性',()=>{
  for(const set of filterSets().filter(s=>!s.boundless))assert.equal(summarizeSetBonuses(set.bonuses),expected[set.id],set.name);

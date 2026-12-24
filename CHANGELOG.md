@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-24
+
+- 同步 HANS V0.34.0 公告、12/23 屬性說明公告與來源雜湊（mechanicsLatest 升至 0.34.0）。來源清單見 `docs/HANS_V0340_SOURCE.json`。
+  - main-BNOcv2PN.hza8263724.js  b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8
+  - soul_linker-DllBVIRO.hz792c7ac4.js  eac854b247c4e64fcd2451407d19fd17f20019a6d8658c81b0c3d617c01d553a
+  - manifest.json  42e643221951453c9a4d1c9e865020c6a6a064c48413b260fedb77bf8b3480cf
+- 新增 37 個職業的技能增幅：一般遠征、無際篇章、副本、世界王分列，套用用戶端的折減與上限；刺客系無增幅。40 職、246 招技能資料不變。
+- 新增赤焰煉獄、墮天深淵、黑龍冥騎三套地獄套裝與 18 件部件；只有地獄Ⅴ來源計件，並列出混穿上限。
+- 副本裝備版本新增獨立的「地獄Ⅴ」。V0.34.0 提高後的整件倍率由伺服器設定，未列數值，頁面以提高前倍率標示「以上」。
+- 無際篇章補上魔法鍛造加成與移除鍛造屬性；更正轉換器說明為自動採用較痛的屬性。
+- 更新地獄Ⅴ副本規則、無際寶箱、修煉場、聖誕主城等說明；48 件裝備補上原圖；世界王頭飾 19295 名稱改為「寶貝紅龍帽」，仍可用「黃龍天翼」搜尋。
+- 卡片能力、階數表與卡片套裝逐項比對，與 V0.33.2 相同。
+- 新增 `scripts/import-hans-v0340.cjs`。
+- 驗證方式為 npm run typecheck、npm test、VITE_PUBLIC_MODE=1 npm run build、npm run smoke、node scripts/verify-public-dist.mjs。
+
 ## 2026-12-23
 
 - 同步 HANS V0.29.0～V0.33.2 公告與來源雜湊（mechanicsLatest 升至 0.33.2；用戶端畫面仍標示 0.28.42）。來源清單見 `docs/HANS_V0332_SOURCE.json`。

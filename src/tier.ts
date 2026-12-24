@@ -3,7 +3,7 @@ import {expandGearVersions,stageEquipmentTiers} from './equipment-difficulty.ts'
 
 export type TierStatus='verified'|'candidate'|'unknown';
 export interface EquipmentTier {text:string;status:TierStatus;levels:number[]}
-export interface GearTierOption {tier:number;raid:boolean;difficulty?:number;enhanced?:boolean;enhancedChapter?:4|5|60}
+export interface GearTierOption {tier:number;raid:boolean;difficulty?:number;hell5?:true;enhanced?:boolean;enhancedChapter?:4|5|60}
 export const TIER_FILTER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
  ['all','全部等級'],...Array.from({length:10},(_,i)=>[String(i+1),'T'+(i+1)] as const),['unknown','等級未確認']
 ];
@@ -13,7 +13,7 @@ export function parseTierFilter(v:string|null):string{
 export function sourceTierOptions(source:Source,stages:Map<string,Stage>,lap?:number,verifiedOnly=true):GearTierOption[]{
  if(verifiedOnly&&source.verificationState!=='official')return [];
  const result:GearTierOption[]=[];
- if(Number.isInteger(source.sourceTier)&&source.sourceTier!>=1)result.push({tier:source.sourceTier!,raid:source.sourceType==='raid'});
+ if(Number.isInteger(source.sourceTier)&&source.sourceTier!>=1)result.push({tier:source.sourceTier!,raid:source.sourceType==='raid',...(source.hell5?{hell5:true as const}:{})});
  if(source.sourceType==='monsterDrop')for(const ref of source.stageRefs){
   if(verifiedOnly&&!ref.verified)continue;
   const stage=stages.get(ref.stageId);
@@ -24,7 +24,7 @@ export function sourceTierOptions(source:Source,stages:Map<string,Stage>,lap?:nu
  return uniqueOptions(result);
 }
 function uniqueOptions(values:GearTierOption[]):GearTierOption[]{
- return [...new Map(values.map(x=>[String(x.raid)+':'+x.tier,x])).values()].sort((a,b)=>Number(a.raid)-Number(b.raid)||a.tier-b.tier);
+ return [...new Map(values.map(x=>[String(x.raid)+':'+x.tier+(x.hell5?':h5':''),x])).values()].sort((a,b)=>Number(a.raid)-Number(b.raid)||a.tier-b.tier);
 }
 export function equipmentTierOptions(item:Equipment,stages:Map<string,Stage>,lap?:number,sourceFilter:(s:Source)=>boolean=()=>true):GearTierOption[]{
  return uniqueOptions(item.sources.filter(sourceFilter).flatMap(s=>sourceTierOptions(s,stages,lap)));

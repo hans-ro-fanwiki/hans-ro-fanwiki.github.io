@@ -17,7 +17,7 @@ export function RunItemsGuide(){
 
  return <>
   <h2 id="run-items-title">寶箱道具圖鑑</h2>
-  <p>菁英怪會掉落寶箱。花費 Zeny 開箱後，從最多 {rules.choicesPerChest} 個不同類別的選項中選 1 個局內道具，只在該場有效。{categories.map(c=>c.name).join('、')}共 {items.length} 種。</p>
+  <p>菁英怪會掉落寶箱（V0.34.0 起，無際篇章由一般怪升級的菁英怪改成有機率掉，定時出現的照常掉）。花費 Zeny 開箱後，從最多 {rules.choicesPerChest} 個不同類別的選項中選 1 個局內道具，只在該場有效。{categories.map(c=>c.name).join('、')}共 {items.length} 種。</p>
   <details className="combat-details">
    <summary>開箱與疊加規則</summary>
    <ul>

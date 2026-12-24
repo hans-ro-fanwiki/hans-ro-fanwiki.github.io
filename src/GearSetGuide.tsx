@@ -1,10 +1,22 @@
 import {Fragment,useEffect,useRef,useState} from 'react';
-import {filterSets,setBonusLines,slotLabels,summarizeSetBonuses,tierLabel,tiers,type GearSet} from './gear-sets';
+import {filterSets,hellSetCap,isHellSet,setBonusLines,slotLabels,summarizeSetBonuses,tierLabel,tiers,type GearSet} from './gear-sets';
 
 const boundlessSets=filterSets().filter(set=>'boundless' in set&&set.boundless);
 const sandRule='每件皆須為「T10・第五章」精良品或第五章英雄模式的「T10・英雄」裝備';
 
+const HELL_USE:Record<string,string>={hell_crimson:'物理',hell_abyss:'魔法',hell_dragon:'生存'};
+
+function HellAcquisition({set}:{set:GearSet}){
+ return <>
+  <ul className="gear-set-get" aria-label={set.name+'取得方式'}>
+   {set.get.map(line=>{const at=line.indexOf('：');return <li key={line}><strong>{line.slice(0,at)}</strong>：{line.slice(at+1)}</li>;})}
+  </ul>
+  <p className="gear-hint">適合{HELL_USE[set.id]}，全職業可穿。拿去兌換的部件不能精煉、升星、鍛造、插卡、刻印、打孔或洗鍊過；換到的品質以交出的 3 件中最低的為準。</p>
+ </>;
+}
+
 function Acquisition({set}:{set:GearSet}){
+ if(isHellSet(set))return <HellAcquisition set={set}/>;
  const lines=set.get.length?set.get.filter(line=>!line.startsWith('機率：')):set.source.split('；');
  return <>
   <ul className="gear-set-get" aria-label={set.name+'取得方式'}>
@@ -34,6 +46,7 @@ function SetRules(){
   <p><strong>高階向下相容</strong>　T9 可計入 T8 套裝，T10 可計入 T9 套裝。<strong>T9（含地獄難度）不可計入 T10 套裝。</strong></p>
   <p><strong>沙之王朝</strong>　{sandRule}（英雄裝計件方式待遊戲內核對）。</p>
   <p><strong>無際篇章</strong>　{boundlessSets.map(set=>set.name).join('、')}（{boundlessSets.length} 套）每件皆須為「・T10・無際」精良品。</p>
+  <p><strong>地獄套裝</strong>　只有地獄Ⅴ首領掉落或兌換來的部件才算，外觀相同的其他裝備不算。三套可以混穿，各自計件，但合計最多到：{hellSetCap.join('、')}。在對戰、公會戰、主戰場與世界王，百分比加成減半（能力值不減）。</p>
   <p><strong>計件與難度</strong>　同一格的替代裝備只計 1 件。副本難度不影響計件，也不會乘算套裝加成。各階效果累加，摘要中的「頭目」包含菁英。</p>
   <p><strong>遠征刻印兌換與 T8 隨機取得</strong>　遠征副本管理員的自選箱所需刻印為 T8 90 枚、T9 120 枚、T10 180 枚（待遊戲內核對）。</p>
   <table className="gear-rates">

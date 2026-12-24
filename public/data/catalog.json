@@ -3951,7 +3951,7 @@
       ],
       "image": {
         "assetId": "1167",
-        "officialPath": "items/1167.png",
+        "officialPath": "items/1167_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -7393,7 +7393,7 @@
       ],
       "image": {
         "assetId": "1239",
-        "officialPath": "items/1239.png",
+        "officialPath": "items/1239_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -12491,7 +12491,7 @@
       ],
       "image": {
         "assetId": "1341",
-        "officialPath": "items/1341.png",
+        "officialPath": "items/1341_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -12642,7 +12642,7 @@
       ],
       "image": {
         "assetId": "1357",
-        "officialPath": "items/1357.png",
+        "officialPath": "items/1357_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -30629,7 +30629,7 @@
       ],
       "image": {
         "assetId": "1800",
-        "officialPath": "items/1800.png",
+        "officialPath": "items/1800_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -43418,7 +43418,7 @@
       ],
       "image": {
         "assetId": "2145",
-        "officialPath": "items/2145.png",
+        "officialPath": "items/2145_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -43525,7 +43525,7 @@
       ],
       "image": {
         "assetId": "2159",
-        "officialPath": "items/2159.png",
+        "officialPath": "items/2159_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -43579,7 +43579,7 @@
       ],
       "image": {
         "assetId": "2169",
-        "officialPath": "items/2169.png",
+        "officialPath": "items/2169_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -43633,7 +43633,7 @@
       ],
       "image": {
         "assetId": "2193",
-        "officialPath": "items/2193.png",
+        "officialPath": "items/2193_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -52897,6 +52897,167 @@
       "chapterThree": true
     },
     {
+      "id": 2447,
+      "name": "深淵行軍靴",
+      "originalName": "Abyss March Boots",
+      "slot": "shoes",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2447"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2447",
+        "officialPath": "items/2447_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2447",
+        "officialPath": "items/2447.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 3
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2450,
       "name": "生命樹枝鞋",
       "originalName": "Vital Tree Shoes",
@@ -53312,6 +53473,167 @@
         "atk": 0,
         "matk": 0,
         "def": 4
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2469,
+      "name": "赤獄炎靴",
+      "originalName": "Crimson Hell Boots",
+      "slot": "shoes",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2469"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2469",
+        "officialPath": "items/2469_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2469",
+        "officialPath": "items/2469.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 3
       },
       "chapterThree": false
     },
@@ -53746,6 +54068,167 @@
       "chapterThree": false
     },
     {
+      "id": 2483,
+      "name": "冥騎脛甲",
+      "originalName": "Dreadknight Greaves",
+      "slot": "shoes",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2483"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2483",
+        "officialPath": "items/2483_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2483",
+        "officialPath": "items/2483.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 3
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2491,
       "name": "噩夢死神戰靴",
       "originalName": "Bangungot Boots of Nightmare",
@@ -53988,7 +54471,7 @@
       ],
       "image": {
         "assetId": "2491",
-        "officialPath": "items/2491.png",
+        "officialPath": "items/2491_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -55623,6 +56106,167 @@
       "chapterThree": false
     },
     {
+      "id": 2532,
+      "name": "冥夜斗篷",
+      "originalName": "Nightshade Mantle",
+      "slot": "garment",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2532"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2532",
+        "officialPath": "items/2532_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2532",
+        "officialPath": "items/2532.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 4
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2536,
       "name": "魔王的表皮披肩",
       "originalName": "Skin of Ventus",
@@ -56087,6 +56731,167 @@
         "def": 5
       },
       "chapterThree": true
+    },
+    {
+      "id": 2568,
+      "name": "業火圍巾",
+      "originalName": "Hellfire Muffler",
+      "slot": "garment",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2568"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2568",
+        "officialPath": "items/2568_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2568",
+        "officialPath": "items/2568.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 4
+      },
+      "chapterThree": false
     },
     {
       "id": 2570,
@@ -56592,6 +57397,167 @@
       "chapterThree": false
     },
     {
+      "id": 2589,
+      "name": "墮天黑翼",
+      "originalName": "Fallen Black Wings",
+      "slot": "garment",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2589"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2589",
+        "officialPath": "items/2589_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2589",
+        "officialPath": "items/2589.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 4
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2590,
       "name": "巨鱷皮囊披肩",
       "originalName": "Buwaya Pouch Garment",
@@ -56834,7 +57800,7 @@
       ],
       "image": {
         "assetId": "2590",
-        "officialPath": "items/2590.png",
+        "officialPath": "items/2590_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -60840,6 +61806,328 @@
       "chapterThree": false
     },
     {
+      "id": 2779,
+      "name": "暗黑騎士腰帶",
+      "originalName": "Dark Knight Belt",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2779"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2779",
+        "officialPath": "items/2779_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2779",
+        "officialPath": "items/2779.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2780,
+      "name": "暗黑騎士臂甲",
+      "originalName": "Dark Knight Gauntlet",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:2780"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2780",
+        "officialPath": "items/2780_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2780",
+        "officialPath": "items/2780.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2788,
       "name": "鈽鐳耳環",
       "originalName": "Bradium Earring",
@@ -61212,6 +62500,328 @@
       "chapterThree": true
     },
     {
+      "id": 2858,
+      "name": "冥蝠墜子",
+      "originalName": "Netherbat Pendant",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2858"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2858",
+        "officialPath": "items/2858_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2858",
+        "officialPath": "items/2858.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2861,
+      "name": "業火靈球",
+      "originalName": "Hellfire Orb",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2861"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2861",
+        "officialPath": "items/2861_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2861",
+        "officialPath": "items/2861.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
       "id": 2883,
       "name": "烏勒印鑑",
       "originalName": "Frostbound Ur's Seal",
@@ -61303,6 +62913,328 @@
       "icon": {
         "assetId": "2887",
         "officialPath": "items/2887.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2891,
+      "name": "墮羽胸針",
+      "originalName": "Fallen Feather Brooch",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:2891"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2891",
+        "officialPath": "items/2891_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2891",
+        "officialPath": "items/2891.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 0
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 2894,
+      "name": "修羅血手",
+      "originalName": "Asura's Bloodhand",
+      "slot": "acc",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:2894"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "2894",
+        "officialPath": "items/2894_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "2894",
+        "officialPath": "items/2894.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -61560,7 +63492,7 @@
       ],
       "image": {
         "assetId": "2907",
-        "officialPath": "items/2907.png",
+        "officialPath": "items/2907_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -61824,7 +63756,7 @@
       ],
       "image": {
         "assetId": "2910",
-        "officialPath": "items/2910.png",
+        "officialPath": "items/2910_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -62088,7 +64020,7 @@
       ],
       "image": {
         "assetId": "2911",
-        "officialPath": "items/2911.png",
+        "officialPath": "items/2911_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -62247,7 +64179,7 @@
       ],
       "image": {
         "assetId": "2957",
-        "officialPath": "items/2957.png",
+        "officialPath": "items/2957_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -68062,6 +69994,167 @@
       "chapterThree": false
     },
     {
+      "id": 5138,
+      "name": "深淵魔眼帽",
+      "originalName": "Abyssal Eye Hat",
+      "slot": "head_top",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:5138"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "5138",
+        "officialPath": "items/5138_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "5138",
+        "officialPath": "items/5138.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 1
+      },
+      "chapterThree": false
+    },
+    {
       "id": 5141,
       "name": "傀儡娃娃頭飾",
       "originalName": "Marionette Doll",
@@ -69582,6 +71675,167 @@
       "chapterThree": false
     },
     {
+      "id": 5227,
+      "name": "業火小惡魔帽",
+      "originalName": "Hellfire Imp Hat",
+      "slot": "head_top",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:5227"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "5227",
+        "officialPath": "items/5227_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "5227",
+        "officialPath": "items/5227.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 1
+      },
+      "chapterThree": false
+    },
+    {
       "id": 5252,
       "name": "下垂的九尾狐",
       "originalName": "Drooping Ninetail",
@@ -69878,7 +72132,7 @@
       ],
       "image": {
         "assetId": "5263",
-        "officialPath": "items/5263.png",
+        "officialPath": "items/5263_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -74588,7 +76842,7 @@
       ],
       "image": {
         "assetId": "13078",
-        "officialPath": "items/13078.png",
+        "officialPath": "items/13078_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -83660,7 +85914,7 @@
       ],
       "image": {
         "assetId": "13469",
-        "officialPath": "items/13469.png",
+        "officialPath": "items/13469_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -83736,6 +85990,328 @@
         "def": 7
       },
       "chapterThree": true
+    },
+    {
+      "id": 15008,
+      "name": "煉獄炎鎧",
+      "originalName": "Purgatory Flame Armor",
+      "slot": "armor",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成赤焰煉獄套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_crimson:15008"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "15008",
+        "officialPath": "items/15008_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15008",
+        "officialPath": "items/15008.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 10
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 15014,
+      "name": "漆黑之鎧",
+      "originalName": "Pitch-Black Plate",
+      "slot": "armor",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:15014"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "15014",
+        "officialPath": "items/15014_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15014",
+        "officialPath": "items/15014.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 10
+      },
+      "chapterThree": false
     },
     {
       "id": 15036,
@@ -84086,7 +86662,7 @@
       ],
       "image": {
         "assetId": "15051",
-        "officialPath": "items/15051.png",
+        "officialPath": "items/15051_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -84104,6 +86680,167 @@
         "atk": 0,
         "matk": 0,
         "def": 55
+      },
+      "chapterThree": false
+    },
+    {
+      "id": 15055,
+      "name": "霧中暗影",
+      "originalName": "Veil of Shadows",
+      "slot": "armor",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成墮天深淵套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_abyss:15055"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "15055",
+        "officialPath": "items/15055_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "15055",
+        "officialPath": "items/15055.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 10
       },
       "chapterThree": false
     },
@@ -84215,7 +86952,7 @@
       ],
       "image": {
         "assetId": "15068",
-        "officialPath": "items/15068.png",
+        "officialPath": "items/15068_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -84374,7 +87111,7 @@
       ],
       "image": {
         "assetId": "15378",
-        "officialPath": "items/15378.png",
+        "officialPath": "items/15378_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -84503,7 +87240,7 @@
       ],
       "image": {
         "assetId": "15383",
-        "officialPath": "items/15383.png",
+        "officialPath": "items/15383_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -84662,7 +87399,7 @@
       ],
       "image": {
         "assetId": "15390",
-        "officialPath": "items/15390.png",
+        "officialPath": "items/15390_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -85416,7 +88153,7 @@
       ],
       "image": {
         "assetId": "18537",
-        "officialPath": "items/18537.png",
+        "officialPath": "items/18537_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -85600,6 +88337,167 @@
       "chapterThree": true
     },
     {
+      "id": 18691,
+      "name": "昇天黑龍",
+      "originalName": "Ascending Black Dragon",
+      "slot": "head_top",
+      "jobs": [],
+      "gender": null,
+      "bonuses": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "raidId": "r1",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r2",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r3",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r4",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r5",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r6",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r7",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        },
+        {
+          "sourceType": "raid",
+          "raidId": "r8",
+          "sourceTier": 10,
+          "hell5": true,
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "地獄Ⅴ首領掉落的裝備有小機率換成黑龍冥騎套裝部件（機率未公開）",
+          "verificationState": "official",
+          "evidence": {
+            "file": "main-BNOcv2PN.hza8263724.js",
+            "hash": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8",
+            "kind": "hans-static-registration",
+            "key": "RO_H5X:hell_dragon:18691"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "18691",
+        "officialPath": "items/18691_art.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "icon": {
+        "assetId": "18691",
+        "officialPath": "items/18691.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official"
+      },
+      "baseStats": {
+        "atk": 0,
+        "matk": 0,
+        "def": 1
+      },
+      "chapterThree": false
+    },
+    {
       "id": 18776,
       "name": "改良型天使之吻",
       "originalName": "Improved Angel's Kiss",
@@ -85707,7 +88605,7 @@
       ],
       "image": {
         "assetId": "18776",
-        "officialPath": "items/18776.png",
+        "officialPath": "items/18776_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -85866,7 +88764,7 @@
       ],
       "image": {
         "assetId": "18941",
-        "officialPath": "items/18941.png",
+        "officialPath": "items/18941_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -85889,8 +88787,8 @@
     },
     {
       "id": 19295,
-      "name": "黃龍天翼",
-      "originalName": "Yellow Dragon Wings",
+      "name": "寶貝紅龍帽",
+      "originalName": "Red Baby Dragon Hat",
       "slot": "head_top",
       "jobs": [],
       "gender": null,
@@ -85913,7 +88811,7 @@
       ],
       "image": {
         "assetId": "19295",
-        "officialPath": "items/19295.png",
+        "officialPath": "items/19295_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -85932,7 +88830,10 @@
         "matk": 0,
         "def": 3
       },
-      "chapterThree": false
+      "chapterThree": false,
+      "nameAliases": [
+        "黃龍天翼"
+      ]
     },
     {
       "id": 20710,
@@ -86042,7 +88943,7 @@
       ],
       "image": {
         "assetId": "20710",
-        "officialPath": "items/20710.png",
+        "officialPath": "items/20710_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86201,7 +89102,7 @@
       ],
       "image": {
         "assetId": "20935",
-        "officialPath": "items/20935.png",
+        "officialPath": "items/20935_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86330,7 +89231,7 @@
       ],
       "image": {
         "assetId": "20939",
-        "officialPath": "items/20939.png",
+        "officialPath": "items/20939_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86489,7 +89390,7 @@
       ],
       "image": {
         "assetId": "20945",
-        "officialPath": "items/20945.png",
+        "officialPath": "items/20945_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86545,7 +89446,7 @@
       ],
       "image": {
         "assetId": "21055",
-        "officialPath": "items/21055.png",
+        "officialPath": "items/21055_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86676,7 +89577,7 @@
       ],
       "image": {
         "assetId": "22015",
-        "officialPath": "items/22015.png",
+        "officialPath": "items/22015_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86835,7 +89736,7 @@
       ],
       "image": {
         "assetId": "22199",
-        "officialPath": "items/22199.png",
+        "officialPath": "items/22199_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -86964,7 +89865,7 @@
       ],
       "image": {
         "assetId": "22204",
-        "officialPath": "items/22204.png",
+        "officialPath": "items/22204_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87123,7 +90024,7 @@
       ],
       "image": {
         "assetId": "22206",
-        "officialPath": "items/22206.png",
+        "officialPath": "items/22206_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87211,7 +90112,7 @@
       ],
       "image": {
         "assetId": "26007",
-        "officialPath": "items/26007.png",
+        "officialPath": "items/26007_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87270,7 +90171,7 @@
       ],
       "image": {
         "assetId": "26138",
-        "officialPath": "items/26138.png",
+        "officialPath": "items/26138_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87328,7 +90229,7 @@
       ],
       "image": {
         "assetId": "28023",
-        "officialPath": "items/28023.png",
+        "officialPath": "items/28023_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87386,7 +90287,7 @@
       ],
       "image": {
         "assetId": "28223",
-        "officialPath": "items/28223.png",
+        "officialPath": "items/28223_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87444,7 +90345,7 @@
       ],
       "image": {
         "assetId": "28224",
-        "officialPath": "items/28224.png",
+        "officialPath": "items/28224_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87500,7 +90401,7 @@
       ],
       "image": {
         "assetId": "28907",
-        "officialPath": "items/28907.png",
+        "officialPath": "items/28907_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87556,7 +90457,7 @@
       ],
       "image": {
         "assetId": "32027",
-        "officialPath": "items/32027.png",
+        "officialPath": "items/32027_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87687,7 +90588,7 @@
       ],
       "image": {
         "assetId": "32221",
-        "officialPath": "items/32221.png",
+        "officialPath": "items/32221_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87801,7 +90702,7 @@
       ],
       "image": {
         "assetId": "560072",
-        "officialPath": "items/560072.png",
+        "officialPath": "items/560072_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87859,7 +90760,7 @@
       ],
       "image": {
         "assetId": "570002",
-        "officialPath": "items/570002.png",
+        "officialPath": "items/570002_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87917,7 +90818,7 @@
       ],
       "image": {
         "assetId": "650047",
-        "officialPath": "items/650047.png",
+        "officialPath": "items/650047_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -87975,7 +90876,7 @@
       ],
       "image": {
         "assetId": "800042",
-        "officialPath": "items/800042.png",
+        "officialPath": "items/800042_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },

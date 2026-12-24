@@ -23,7 +23,7 @@ const HEROES=['4969','4970','4971','4972','4973','4974','4975','4976','4977','49
 const LOWER_IS_BETTER=new Set(['cd','every','n']);
 
 test('V0.28.42 source chain keeps the 12/22 snapshot as previous under BD1',()=>{
- const cur=audit.mechanicsLatest.previous;
+ const cur=audit.mechanicsLatest.previous.previous;
  assert.deepEqual([cur.version,cur.date,cur.directory],['0.28.42','2026-12-22','hans-20261222b']);
  const m=cur.previous;
  assert.deepEqual([m.version,m.date,m.directory],['0.28.42','2026-12-22','hans-20261222']);

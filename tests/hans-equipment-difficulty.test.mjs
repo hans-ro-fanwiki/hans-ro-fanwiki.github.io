@@ -10,7 +10,7 @@ const read=f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url),'utf8'));
 const catalog=read('public/data/catalog.json'),raids=read('src/data/hans-raids.json'),sets=read('src/data/hans-gear-sets.json');
 const stages=new Map(catalog.stages.map(s=>[s.id,s])),byId=new Map(catalog.items.map(i=>[i.id,i]));
 const c4=s=>s.sourceType==='monsterDrop'&&s.stageRefs.some(r=>CHAPTER4_LOOT.stages.includes(r.stageId));
-const normal=tier=>({tier,raid:false}),raid=(tier,difficulty)=>({tier,raid:true,...(difficulty?{difficulty}:{})});
+const normal=tier=>({tier,raid:false}),raid=(tier,difficulty)=>({tier,raid:true,...(difficulty===6?{difficulty:5,hell5:true}:difficulty?{difficulty}:{})});
 test('C4 V0.21.0 T10 is conditional in laps 2-3 and guaranteed tier in laps 4-6',()=>{
  assert.deepEqual(CHAPTER4_LOOT.loot.map(x=>x.tier),[9,9,9,10,10,10]);
  assert.deepEqual(CHAPTER4_LOOT.loot.map(x=>x.t10?.p??0),[0,.01,.03,0,0,0]);
@@ -33,7 +33,7 @@ test('C4 V0.21.0 T10 is conditional in laps 2-3 and guaranteed tier in laps 4-6'
   assert.ok(!equipmentMatchesVersion(item,stages,'10','5',c4,6));
  }
 });
-test('all 487 raid pool links expand into six independent difficulty options',()=>{
+test('all 487 raid pool links expand into seven independent difficulty options',()=>{
  assert.deepEqual(GEAR_DIFFICULTIES.map(d=>[d.multiplier,d.affixMultiplier]),[[1.05,.7],[1.07,1.1],[1.09,1.5],[1.11,1.9],[1.13,2.3]]);
  const links=raids.raids.flatMap(r=>r.gear.map(id=>[r.tier,id]));
  assert.equal(links.length,487);
@@ -41,9 +41,9 @@ test('all 487 raid pool links expand into six independent difficulty options',()
  for(const [tier,id] of links){
   const item={...(byId.get(id)??{...byId.get(raids.extraItems[id].baseId),id}),sources:[{sourceType:'raid',sourceTier:tier,verificationState:'official',stageRefs:[]}]};
   const options=equipmentVersionOptions(item,stages);
-  assert.deepEqual(options,Array.from({length:6},(_,d)=>raid(tier,d)));
-  assert.equal(new Set(options.map(gearVersionKey)).size,6);
-  for(let d=0;d<=5;d++){
+  assert.deepEqual(options,Array.from({length:7},(_,d)=>raid(tier,d)));
+  assert.equal(new Set(options.map(gearVersionKey)).size,7);
+  for(let d=0;d<=6;d++){
    assert.deepEqual(equipmentVersionOptions(item,stages,undefined,()=>true,String(d)),[raid(tier,d)]);
    assert.ok(!equipmentMatchesVersion(item,stages,String(tier+1),String(d)));
    assert.ok(gearRecord(item));
@@ -70,9 +70,9 @@ test('T9/T10 and hell IV use effective tier, whole-item multiplier and unscaled 
  assert.equal(equipmentBaseGs(shoe,opt,4,{stat:'str',value:25}).values.melee,Math.round(base+(fixed+25*3)*1.13+flat));
 });
 test('sets use minimum displayed tier and item identity rather than difficulty',()=>{
- assert.equal(sets.sets.length,24);assert.equal(sets.sets.filter(s=>s.tier>=8).length,19);
+ assert.equal(sets.sets.length,27);assert.equal(sets.sets.filter(s=>s.tier>=8).length,22);
  assert.deepEqual(sets.sets.filter(s=>s.boundless).map(s=>[s.id,s.needT11]),[['south_sea',true],['b1_lava',true],['b1_marsh',true],['b1_relic',true],['b1_phantom',true]]);
- for(const s of sets.sets.filter(s=>s.tier&&!s.needT11)){
+ for(const s of sets.sets.filter(s=>s.tier&&!s.needT11&&!s.needH5)){
   const id=s.pieces[0][0].id;
   assert.ok(!gearSetPieceEligible(s,id,raid(s.tier-1,5)));
   assert.ok(gearSetPieceEligible(s,id,normal(s.tier)));
@@ -87,6 +87,7 @@ test('sets use minimum displayed tier and item identity rather than difficulty',
  assert.ok(!gearSetPieceEligible(sand,5166,{tier:10,raid:false,enhanced:true,enhancedChapter:4}));
  assert.ok(gearSetPieceEligible(sand,5166,CHAPTER5_ENHANCED_PREVIEW));
  assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,chapter4:true},false,false),'・四章T10');
- assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,rg:1,dg:5},false,false),'・副本T10・地獄Ⅳ');
+ assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,rg:1,dg:5},false,false),'・副本T10・地獄Ⅴ');
+ assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,rg:1,dg:9},false,false),'・副本T10・地獄Ⅳ');
  assert.equal(GEAR_DIFFICULTY_SOURCE.coverage.gearRecords,784);
 });

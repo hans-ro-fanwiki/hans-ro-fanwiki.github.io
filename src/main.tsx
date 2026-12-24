@@ -40,7 +40,7 @@ import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPi
 import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
-import {raidRollDifficulty} from './equipment-difficulty';
+import {HELL5_GEAR_NOTE,matchesRaidDifficulty,raidGearOption,raidVersionName} from './equipment-difficulty';
 import raidRules from './data/hans-raids.json';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
@@ -246,7 +246,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
 const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
@@ -659,8 +659,8 @@ function App(){
      {state.page==='items'&&(state.mode!=='stages'?<div className="cards-list">
        {equip.slice(0,visibleCount).map(entry=>{
         const versions='slot'in entry?listGearOptions(entry):[],chosen=versions[0],filteredVersion=state.raidDifficulty!=='all'||state.tier!=='all'||state.stageChapter!=='all';
-        const raidTag=state.raidDifficulty==='6'?'地獄Ⅴ（沿用Ⅳ裝）':(raidGearDifficulty(chosen?.difficulty)?.name??'普通');
-        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(state.raidDifficulty==='6'?'・地獄Ⅴ（沿用Ⅳ裝）':versions.length===1?gearVersionSuffix(chosen):'・'+(raidGearDifficulty(chosen.difficulty)?.name??'普通副本')):state.stageChapter==='5'&&versions.length===1?'・五章T'+chosen.tier:state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
+        const raidTag=chosen?raidVersionName(chosen):'普通';
+        const suffix='slot'in entry&&chosen?(state.raidDifficulty!=='all'?(versions.length===1?gearVersionSuffix(chosen):'・'+(chosen.hell5||chosen.difficulty?raidVersionName(chosen):'普通副本')):state.stageChapter==='5'&&versions.length===1?'・五章T'+chosen.tier:state.stageChapter==='4'&&versions.length===1?'・四章T'+chosen.tier:state.stageChapter==='3'?equipmentChapterSuffix({itemId:entry.id,tier:8,ilvl:71},!!entry.chapterThree,entry.sources.some(src=>src.chapterThree)):undefined):undefined;
         return <LootResult key={entry.id} entry={entry} rules={catalog.lapRules} lap={state.lap}
          onOpen={openDetail} gearPreview={filteredVersion&&chosen?gearVersionKey(chosen):undefined} source={sourceLine(entry)}
          tier={'slot'in entry?(filteredVersion&&versions.length?formatEquipmentTiers(versions)+(state.raidDifficulty!=='all'?'・'+raidTag:''):equipmentTier(entry,stages).text):undefined}
@@ -773,7 +773,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
  const result=results.find(entry=>entry.raid.id===selected)||results[0];
  const {raid,baseGear,gear,lootCards}=result??{raid:raids[0],baseGear:[],gear:[],lootCards:[]};
  const activeDiffNum=effectiveDiff==='all'?0:Number(effectiveDiff);
- const gearOption:GearTierOption={tier:raid.tier,raid:true,...(activeDiffNum>0?{difficulty:Number(raidRollDifficulty(effectiveDiff))}:{})};
+ const gearOption=raidGearOption(raid.tier,activeDiffNum);
  const gearNarrowed=!!terms||view.slot!=='all'||view.job!=='all'||view.tier!=='all'||view.attr!=='all';
  const explicitGearFilter=!!terms||view.slot!=='all'||view.tier!=='all'||view.attr!=='all';
  const filtered=view.raidDifficulty!=='all'||gearNarrowed;
@@ -1093,7 +1093,7 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
   {raidSources.map((s,i)=><a key={(s.raidId??'')+'-'+i} className="raid-route" href={raidUrl(s.raidId!)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>
    {raids.find(raid=>raid.id===s.raidId)?.name??s.raidId}{Number.isInteger(s.sourceTier)?' · T'+s.sourceTier:''}<ChevronRight size={14}/>
   </a>)}
-  <p className="source-detail">擲骰池掉落（普通～地獄Ⅴ，地獄Ⅴ沿用地獄Ⅳ裝備，王掉落每件有 5% 升為 T11・地獄Ⅴ），首通與兌換不帶難度。</p>
+  <p className="source-detail">{raidSources.every(s=>s.hell5)?<>只有地獄Ⅴ首領掉落的裝備有小機率換成這件，也能用任 3 件地獄套裝部件兌換。<a href="?page=sets">看地獄套裝</a></>:'擲骰池掉落（普通～地獄Ⅴ），地獄Ⅴ王掉落的每件有 5% 升為 T11・地獄Ⅴ，首通與兌換不帶難度。'}</p>
  </div>}
  </div>;
 }
@@ -1123,7 +1123,7 @@ function DifficultyAffixGuide({options}:{options:DifficultyAffix[]}){
    </section>)}
   </div>}
   <details className="combat-details difficulty-affix-reference">
-   <summary>地獄至地獄Ⅴ · T8～T10 數值對照（地獄Ⅴ沿用地獄Ⅳ）</summary>
+   <summary>地獄至地獄Ⅳ · T8～T10 數值對照（地獄Ⅴ更高，倍率由伺服器設定）</summary>
    <p>區間從副本 T8 到 T10。穿透率只適用於可出該詞綴的部位。</p>
    <div className="difficulty-affix-ranges">
     {HELL_AFFIX_RANGES.map(({name,stats})=><section className="difficulty-affix-group" key={name} aria-label={name+'數值範圍'}>
@@ -1144,7 +1144,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const hasChapter5=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&(CHAPTER5_LOOT.stages.includes(r.stageId)||isChapter5Festival(r.stageId))));
  const hasBoundless=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&isBoundlessStage(r.stageId)));
  const previews=[...options,...(hasChapter4?[CHAPTER4_ENHANCED_PREVIEW]:[]),...(hasChapter5?[CHAPTER5_ENHANCED_PREVIEW]:[]),...(hasBoundless?[BOUNDLESS_ENHANCED_PREVIEW]:[])];
- const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||x.raid&&String(x.difficulty??0)===raidRollDifficulty(raidDifficulty)));
+ const matching=options.filter(x=>(tierFilter==='all'||String(x.tier)===tierFilter)&&(raidDifficulty==='all'||matchesRaidDifficulty(x,raidDifficulty)));
  const first=(tierFilter!=='all'||raidDifficulty!=='all'?matching[0]:undefined)??equipmentVersionOptions(item,stages,lap)[0]??options[0];
  const [quality,setQuality]=useState(4);
  const [grip,setGrip]=useState<OneHandGrip>('shield');
@@ -1177,11 +1177,11 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
     <dl className="equipment-gs-list">{GS_CLASSES.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{baseGs.values[key]}</dd></div>)}</dl>
     <p className="card-gs-note">依所選版本與品質換算基礎能力、固定效果與品級加分，不含隨機詞綴、精煉、升星、卡片與刻印。{baseGs.partial&&' 含未換算特效，實際略高。'}</p>
    </div>}
-   <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?raidDifficulty==='6'&&option.difficulty===5?6:option.difficulty??0:undefined}/>
+   <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?option.hell5?6:option.difficulty??0:undefined}/>
    {difficulty&&<section className="stage-lap-note difficulty-affix-preview" aria-label="額外難度詞綴">
     <h3>額外難度詞綴</h3>
-    <p className="difficulty-affix-version">{raidDifficulty==='6'&&option?.difficulty===5?'地獄Ⅴ（沿用地獄Ⅳ難度裝；王掉落每件 5% 升為 T11・地獄Ⅴ）':difficulty.name} · 整件 ×{difficulty.multiplier} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
-    <p>隨機附帶 1 條（固定不可洗鍊），已套用難度倍率。</p>
+    <p className="difficulty-affix-version">{option?raidVersionName(option):difficulty.name} · 整件 ×{difficulty.multiplier}{option?.hell5&&' 以上'} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
+    <p>隨機附帶 1 條（固定不可洗鍊），已套用難度倍率。{option?.hell5&&HELL5_GEAR_NOTE+'。'}</p>
     <DifficultyAffixGuide options={extraChoices}/>
    </section>}
    {affixes&&<><h3 className="sheet-section">隨機／可洗鍊詞綴</h3>
@@ -1197,7 +1197,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
   </section>
   {item.fieldProvenance.name==='unknown'&&<p className="tier-note">HANS 已登錄此裝備。名稱及圖片索引待確認，目前以遊戲 ID 顯示。</p>}
   {item.jobs.length>0&&<><h3 className="sheet-section">可用職業</h3><div className="bonus-list">{rules.jobs.filter(job=>equipmentUsableBy(item,job.id)).map(job=><span key={job.id}>{job.name}</span>)}</div>{item.gender&&<p className="tier-note">此裝備另有性別限制（{item.gender==='m'?'男性':item.gender==='f'?'女性':item.gender}）。</p>}</>}
-  {(()=>{const owned=gearSets.sets.filter(set=>set.pieces.some(slot=>slot.some(piece=>piece.id===item.id)));return owned.length>0&&<><h3 className="sheet-section">所屬套裝</h3>{owned.map(set=>{const needT11='needT11'in set&&Boolean(set.needT11);const boundless='boundless'in set&&Boolean(set.boundless);return <details className="combat-details gear-set" key={set.id}><summary>{set.name}<small>{boundless?'限 T10・無際 · ':needT11?'限 T10・第五章／英雄 · ':set.tier?'T'+set.tier+' · ':''}{set.pieces.length} 件</small></summary><dl className="gear-set-bonuses">{setBonusLines(set).map((row,i)=><div key={row.pieces+'-'+i}><dt>{row.pieces} 件</dt><dd>{row.text}</dd></div>)}</dl><p className="tier-note">{option?(gearSetPieceEligible(set,item.id,option)?'此版本符合套裝計件條件。':boundless?'此版本不符合套裝條件（需為「・T10・無際」精良品；本頁可切換預覽）。':needT11?'此版本不符合套裝條件（需為「T10・第五章」精良品或第五章英雄模式的「T10・英雄」裝備；本頁可切換到前者預覽）。':'此版本未達套裝最低 Tier。'):'請先選擇裝備版本。'} 難度不改變套裝計件或套裝加成。<a href={`?page=sets&set=${encodeURIComponent(set.id)}`}>看完整成員與取得方式</a></p></details>;})}</>;})()}
+  {(()=>{const owned=gearSets.sets.filter(set=>set.pieces.some(slot=>slot.some(piece=>piece.id===item.id)));return owned.length>0&&<><h3 className="sheet-section">所屬套裝</h3>{owned.map(set=>{const needT11='needT11'in set&&Boolean(set.needT11);const boundless='boundless'in set&&Boolean(set.boundless);const needH5='needH5'in set&&Boolean(set.needH5);return <details className="combat-details gear-set" key={set.id}><summary>{set.name}<small>{needH5?'限地獄Ⅴ · ':boundless?'限 T10・無際 · ':needT11?'限 T10・第五章／英雄 · ':set.tier?'T'+set.tier+' · ':''}{set.pieces.length} 件</small></summary><dl className="gear-set-bonuses">{setBonusLines(set).map((row,i)=><div key={row.pieces+'-'+i}><dt>{row.pieces} 件</dt><dd>{row.text}</dd></div>)}</dl><p className="tier-note">{option?(gearSetPieceEligible(set,item.id,option)?'此版本符合套裝計件條件。':needH5?'此版本不符合套裝條件（需為地獄Ⅴ首領掉落或兌換來的部件）。':boundless?'此版本不符合套裝條件（需為「・T10・無際」精良品；本頁可切換預覽）。':needT11?'此版本不符合套裝條件（需為「T10・第五章」精良品或第五章英雄模式的「T10・英雄」裝備；本頁可切換到前者預覽）。':'此版本未達套裝最低 Tier。'):'請先選擇裝備版本。'}{needH5?'':' 難度不改變套裝計件或套裝加成。'}<a href={`?page=sets&set=${encodeURIComponent(set.id)}`}>看完整成員與取得方式</a></p></details>;})}</>;})()}
  </>;
 }
 function MonsterDetail({monster,data,lap,gsJob,stages,openDetail}:{monster:Monster;data:Catalog;lap:number;gsJob:string;stages:Map<string,Stage>;openDetail:(kind:Kind,id:string|number)=>void}){

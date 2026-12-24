@@ -57,3 +57,12 @@
 .balance-expedition-table thead th:nth-child(2){width:33%}
 .balance-expedition-table td:nth-child(3){color:var(--wiki-accent);font-weight:650}
 .balance-expedition-table td{white-space:nowrap}
+.balance-boost>summary{grid-template-columns:minmax(0,1fr);gap:4px}
+.balance-boost-summary{color:var(--wiki-muted);font-size:.86rem;line-height:1.5}
+.balance-boost-row{padding:10px 0;border-top:1px solid var(--wiki-border)}
+.balance-boost-row h4{margin:0 0 4px;font-size:.92rem;font-weight:600;line-height:1.6}
+.balance-boost-row h4 a{color:var(--wiki-accent)}
+.balance-boost-row p{margin:0 0 6px;font-size:.86rem;line-height:1.5}
+.balance-boost-row dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin:0}
+.balance-boost-row dt{color:var(--wiki-muted);font-size:.78rem}
+.balance-boost-row dd{margin:0;font-size:.88rem;font-variant-numeric:tabular-nums}

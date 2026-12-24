@@ -1,0 +1,35 @@
+{
+  "version": "0.34.0",
+  "date": "2026-12-24",
+  "directory": "hans-20261224",
+  "note": "官方即時公告檔已到 V0.34.0；版本號以公告為準，資料以同時下載的用戶端檔為準。",
+  "main": {
+    "file": "main-BNOcv2PN.hza8263724.js",
+    "sha256": "b6a2111dc8ddba725c15774e96fbcad2a15c9b2a0abf670c90b947710c2292e8"
+  },
+  "soul": {
+    "file": "soul_linker-DllBVIRO.hz792c7ac4.js",
+    "sha256": "eac854b247c4e64fcd2451407d19fd17f20019a6d8658c81b0c3d617c01d553a"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "sha256": "42e643221951453c9a4d1c9e865020c6a6a064c48413b260fedb77bf8b3480cf"
+  },
+  "news": {
+    "file": "hans-news.json",
+    "sha256": "96be43211c3ff2473e49117ba3e87c9012b91c6e94858f1ed880f6d046a37706"
+  },
+  "releases": ["0.34.0"],
+  "bulletin": { "version": "2026-12-23", "ver": "公告", "title": "無際篇章・屬性說明" },
+  "gearSetIds": ["hell_dragon", "hell_crimson", "hell_abyss"],
+  "itemIds": [18691, 15014, 2532, 2483, 2779, 2780, 5227, 15008, 2568, 2469, 2861, 2894, 5138, 15055, 2589, 2447, 2891, 2858],
+  "jobCount": 37,
+  "jobsWithoutBoost": ["thief", "assassin", "guillotine_cross"],
+  "serverOnly": [
+    "地獄Ⅴ、T11、T11・地獄Ⅴ 裝備提高後的整件倍率（dgm5／dgm7／dgm8）",
+    "首領裝備換成地獄套裝部件的機率",
+    "移除鍛造屬性的費用",
+    "一般怪升級的菁英怪掉寶箱的機率",
+    "世界王每秒傷害上限"
+  ]
+}

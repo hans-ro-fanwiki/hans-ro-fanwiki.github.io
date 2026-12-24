@@ -13,13 +13,14 @@ import {findLookupResults} from '../src/site-lookup.ts';
 const read=file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
 
 test('V0.33.2 來源鏈與四版公告',()=>{
- const cur=audit.mechanicsLatest;
+ const cur=audit.mechanicsLatest.previous;
+ const at=balance.releases.findIndex(r=>r.version==='0.33.2'),releases=balance.releases.slice(at,at+5);
  assert.deepEqual([cur.version,cur.date,cur.directory],['0.33.2','2026-12-23','hans-20261223']);
  for(const key of ['main','soul','manifest'])assert.deepEqual(cur[key],source[key]);
  assert.equal(cur.previous.directory,'hans-20261222b');
- assert.deepEqual(balance.releases.slice(0,5).map(r=>r.version),[...source.releases,'0.28.42']);
- assert.deepEqual(balance.releases.slice(0,5).map(r=>r.notes.length),[7,8,7,7,4]);
- assert.ok(balance.releases.slice(0,5).every(r=>r.notes.every(n=>/^\[/.test(n))));
+ assert.deepEqual(releases.map(r=>r.version),[...source.releases,'0.28.42']);
+ assert.deepEqual(releases.map(r=>r.notes.length),[7,8,7,7,4]);
+ assert.ok(releases.every(r=>r.notes.every(n=>/^\[/.test(n))));
  assert.equal(new Set(balance.releases.map(r=>r.version)).size,balance.releases.length);
 });
 
