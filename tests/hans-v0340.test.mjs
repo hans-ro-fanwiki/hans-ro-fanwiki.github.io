@@ -79,8 +79,11 @@ test('職業增幅：動態倍率只在實際觸發的模式出現',()=>{
  assert.deepEqual(row('mage','firebolt'),['不加成','首領 ×1.08、小怪 ×1.37','不加成','×1.2']);
  // 雷鳴術：世界王是固定倍率，其他模式追加 5 倍傷害（副本首領 0.73）。
  assert.deepEqual(row('wizard','jupitel_thunder'),['×6','首領 ×8.04、小怪 ×6','首領 ×4.65、小怪 ×6','×6']);
- for(const [job,skill,text] of [['warlock','tetra_vortex',/補上 25% 傷害/],['gunslinger','triple_action',/多打一發/],['gunslinger','desperado',/最近 8 個目標/],['taekwon','tornado_kick',/自動踢/]])assert.match(rowOf(job,skill).effects.join(),text);
- assert.match(jobs.get('mechanic').boost.extra,/副本對首領無效、小怪30%/);
+ for(const [job,skill,text] of [['warlock','tetra_vortex',/最多追加 25% 傷害/],['gunslinger','triple_action',/多打一發/],['gunslinger','desperado',/最近 8 個目標/],['taekwon','tornado_kick',/自動踢/],['star_gladiator','heel_drop',/自動踢/],['star_emperor','roundhouse',/自動踢/],['soul_reaper','estin',/附近 3 隻怪/]])assert.match(rowOf(job,skill).effects.join(),text);
+ // 追加攻擊的折減逐機制不同，說明只寫第一～五章，不概括各模式百分比。
+ for(const job of jobs.values())if(job.boost.extra)assert.match(job.boost.extra,/以第一～五章為準/,job.id);
+ for(const id of ['alchemist','soul_reaper','rune_knight','ranger','monk'])assert.ok(jobs.get(id).boost.extra,id);
+ assert.doesNotMatch(JSON.stringify([...jobs.values()].map(j=>j.boost.rows.map(r=>r.effects))),/（副本[^）]*沒有|副本威力/);
  for(const job of jobs.values())assert.ok(job.boost.rows.length,job.id);
 });
 
