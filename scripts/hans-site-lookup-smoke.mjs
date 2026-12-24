@@ -180,6 +180,7 @@ await withPreview({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFO
    await open();
    await press(lookup.getByRole('link',{name:'最新公告'}));
    await page.getByRole('heading',{name:'遊戲公告',exact:true}).waitFor();
+   await page.getByRole('button',{name:/顯示更早的公告/}).click();
    await page.locator('#wiki-main summary').filter({hasText:/^V0\.22\.1 /}).first().waitFor();
    await trigger.waitFor();
    assert.deepEqual(errors,[]);

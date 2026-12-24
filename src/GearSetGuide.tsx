@@ -1,4 +1,7 @@
-import {Fragment,useEffect,useRef,useState} from 'react';
+import {Fragment,useEffect,useMemo,useRef,useState} from 'react';
+import {Shield} from 'lucide-react';
+import type {Equipment,ImageEvidence} from './types';
+import {Pills,type Pill} from './TopicCards';
 import {filterSets,hellSetCap,isHellSet,setBonusLines,slotLabels,summarizeSetBonuses,tierLabel,tiers,type GearSet} from './gear-sets';
 
 const boundlessSets=filterSets().filter(set=>'boundless' in set&&set.boundless);
@@ -64,7 +67,15 @@ function SetRules(){
  </details>;
 }
 
-export function GearSetGuide({target}:{target?:string|null}){
+function PieceIcon({src}:{src?:string|null}){
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>setFailed(false),[src]);
+ return <span className="gear-piece-icon" aria-hidden="true">{src&&!failed?<img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<Shield size={16}/>}</span>;
+}
+const bonusPills=(set:GearSet):Pill[]=>summarizeSetBonuses(set.bonuses).split('・').map(text=>/^(傷害|頭目) /.test(text)?['good',text] as const:text);
+
+export function GearSetGuide({target,items,imageUrl}:{target?:string|null;items?:readonly Equipment[];imageUrl:(icon:ImageEvidence|null|undefined)=>string|null}){
+ const icons=useMemo(()=>new Map((items??[]).map(item=>[item.id,imageUrl(item.icon)])),[items,imageUrl]);
  const [query,setQuery]=useState('');
  const [tier,setTier]=useState('all');
  const shown=filterSets(query,tier);
@@ -89,7 +100,8 @@ export function GearSetGuide({target}:{target?:string|null}){
    {shown.map(set=><details className="combat-details gear-set" key={set.id} id={'gear-set-'+set.id} ref={target===set.id?selected:null}>
     <summary>
      <span className="gear-title">{set.name}<span className="gear-pill">{tierLabel(set)}</span><span>{set.pieces.length} 件</span></span>
-     <span className="gear-total">滿件　{summarizeSetBonuses(set.bonuses).split('・').map((text,i,all)=><span key={text+'-'+i}>{text}{i<all.length-1?'・':''}</span>)}</span>
+     <span className="gear-pieces-row">{set.pieces.map(options=><PieceIcon key={options[0].id} src={icons.get(options[0].id)}/>)}</span>
+     <span className="gear-total"><span className="gear-total-label">滿件</span> <Pills items={bonusPills(set)}/></span>
     </summary>
     <h3>套裝效果</h3>
     <dl className="gear-set-bonuses">
@@ -98,6 +110,7 @@ export function GearSetGuide({target}:{target?:string|null}){
     <h3>套裝部件</h3>
     <ul className="gear-set-pieces" aria-label={set.name+'成員'}>
      {set.pieces.map(options=><li key={options[0].id}>
+      <PieceIcon src={icons.get(options[0].id)}/>
       <span className="gear-pill">{slotLabels[options[0].slot]}</span>
       <div>{options.map((item,i)=><Fragment key={item.id}>{i>0&&'／'}<a href={'?page=items&detail=item:'+item.id}>{item.name}</a></Fragment>)}
        {options.length>1&&<strong className="gear-hint">同部位任選一件即可，不重複計件</strong>}

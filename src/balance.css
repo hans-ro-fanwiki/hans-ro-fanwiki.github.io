@@ -3,7 +3,7 @@
 .balance-version select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--wiki-border);border-radius:10px;background:var(--wiki-raised);color:var(--wiki-text);font:inherit;font-size:1rem;color-scheme:dark}
 .balance-family-panel{min-width:0}
 .balance-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:6px;margin-bottom:12px}
-.balance-picker button{min-height:44px;padding:5px;border:1px solid var(--wiki-border);border-radius:8px;background:var(--wiki-raised);color:var(--wiki-text);font:inherit;font-size:.9rem}
+.balance-picker button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:5px;border:1px solid var(--wiki-border);border-radius:8px;background:var(--wiki-raised);color:var(--wiki-text);font:inherit;font-size:.9rem}
 .balance-picker button[aria-pressed=true]{background:#2a483c;border-color:var(--wiki-accent);color:var(--wiki-accent);font-weight:700}
 .balance-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
 .balance-table th,.balance-table td{padding:7px 6px;border-bottom:1px solid var(--wiki-border);text-align:left}
@@ -47,8 +47,8 @@
 @media(max-width:520px){
  .balance-layer>summary{grid-template-columns:minmax(0,1fr);gap:4px}
  .balance-pair{white-space:normal}
- .balance-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
- .balance-picker button{font-size:.82rem}
+ .balance-picker{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .balance-picker button{flex-direction:column;gap:3px;min-height:60px;padding:6px 2px;font-size:.7rem;line-height:1.25;text-wrap:balance}
  .balance-table th,.balance-table td{padding-inline:4px}
  .balance-table td{font-size:.8rem}
 }
@@ -63,6 +63,32 @@
 .balance-boost-row h4{margin:0 0 4px;font-size:.92rem;font-weight:600;line-height:1.6}
 .balance-boost-row h4 a{color:var(--wiki-accent)}
 .balance-boost-row p{margin:0 0 6px;font-size:.86rem;line-height:1.5}
-.balance-boost-row dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin:0}
+.balance-boost-row dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px;margin:0 0 8px}
+.balance-boost-row dl>div{min-width:0;padding:6px 8px;border:1px solid var(--wiki-border);border-radius:10px;background:var(--wiki-field)}
 .balance-boost-row dt{color:var(--wiki-muted);font-size:.78rem}
-.balance-boost-row dd{margin:0;font-size:.88rem;font-variant-numeric:tabular-nums}
+.balance-boost-row dd{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;font-size:.92rem;font-weight:650;font-variant-numeric:tabular-nums}
+.balance-boost-row dd small{font-size:.78rem;font-weight:400;color:var(--wiki-muted)}
+.balance-boost-row .topic-pills{margin:0 0 6px}
+.boost-effects{margin:0;padding-inline-start:18px;font-size:.86rem;line-height:1.55;color:var(--wiki-muted)}
+/* 倍率大小：灰＝不加成，綠＝小幅，金＝1.5 倍起，橘紅＝2.5 倍起。數字本身都有寫出來。 */
+.boost-none{color:var(--wiki-subtle)}
+.boost-low{color:var(--wiki-accent)}
+.boost-mid{color:var(--wiki-pending)}
+.boost-high{color:#ffb199}
+.boost-peaks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.boost-peaks>span{display:grid;padding:4px 8px;border:1px solid var(--wiki-border);border-radius:9px;background:var(--wiki-field);font-variant-numeric:tabular-nums}
+.balance-layer>summary .boost-peaks small{margin:0;font-size:.74rem}
+.balance-layer>summary .boost-peaks b{font-size:.88rem;white-space:nowrap}
+.boost-help{margin:0 0 10px;color:var(--wiki-muted);font-size:.85rem;line-height:1.6}
+.boost-help>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px;cursor:pointer}
+.boost-help>summary>span:first-child{color:var(--wiki-accent);text-decoration:underline}
+.boost-help ul{margin:0 0 6px;padding-inline-start:18px}
+.boost-legend{display:flex;gap:10px;font-size:.78rem}
+.boost-legend i{font-style:normal}
+.boost-legend i::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:4px;border-radius:50%;background:currentColor}
+.boost-skills>summary{display:flex;align-items:center;min-height:44px;cursor:pointer}
+.boost-skills>summary h4{margin:0;text-decoration:underline;text-underline-offset:3px}
+.boost-skills a{color:var(--wiki-accent)}
+@media(max-width:520px){.boost-peaks{grid-template-columns:repeat(2,minmax(0,1fr))}.boost-peaks>span{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.balance-boost-row dl{grid-template-columns:repeat(2,minmax(0,1fr))}.balance-boost-row dd{display:grid}}
+.boost-peaks small{white-space:nowrap}
+@media(max-width:360px){.boost-peaks>span{display:grid}}

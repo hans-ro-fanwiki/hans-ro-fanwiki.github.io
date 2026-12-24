@@ -33,7 +33,8 @@
 .wiki-update-entry li+li{margin-top:3px}
 .wiki-update-entry a{display:inline;white-space:normal;overflow-wrap:anywhere;color:var(--wiki-accent,#256c56);text-decoration:none;text-underline-offset:3px}
 .wiki-updates-older{border-top:1px solid var(--wiki-border,#dce6df)}
-@media(max-width:480px){.site-top-links-inner{flex-wrap:wrap;justify-content:space-between;column-gap:12px;row-gap:0;padding:0 12px}.wiki-updates-body{left:8px;right:8px;width:auto}}
+/* 手機縮短文字讓四個連結排成一行；隱藏的字不會被朗讀，名稱仍和畫面一致。 */
+@media(max-width:480px){.site-link-long{display:none}.site-top-links-inner{justify-content:space-between;column-gap:8px;padding:0 12px}.wiki-updates-body{left:8px;right:8px;width:auto}}
 @media(max-width:335px){.site-top-links-inner{column-gap:6px}}
 .site-footer-note{color:#6d7973}
 .site-footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px}

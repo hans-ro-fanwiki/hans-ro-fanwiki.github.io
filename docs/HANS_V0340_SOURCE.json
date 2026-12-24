@@ -15,6 +15,11 @@
     "file": "manifest.json",
     "sha256": "42e643221951453c9a4d1c9e865020c6a6a064c48413b260fedb77bf8b3480cf"
   },
+  "manifestFollowUp": {
+    "sha256": "6ca2931e6c51f68e7cb896d0640805ee953d266b3d71c80797ad9598f4159b41",
+    "renamedIcons": [2193, 28907],
+    "note": "同日稍後的圖檔清單更新：兩面盾牌換圖，其餘為角色手持外觀；main 與 soul 未變。"
+  },
   "news": {
     "file": "hans-news.json",
     "sha256": "96be43211c3ff2473e49117ba3e87c9012b91c6e94858f1ed880f6d046a37706"

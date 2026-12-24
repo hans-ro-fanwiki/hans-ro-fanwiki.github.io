@@ -67,9 +67,9 @@ export function SiteTopLinks({feedbackHref}:{feedbackHref:string}){
  return <nav className="site-top-links" aria-label="網站工具">
   <div className="site-top-links-inner">
    <WikiUpdates/>
-   <a href={feedbackHref} target="_blank" rel="noopener noreferrer">問題回報／功能許願</a>
+   <a href={feedbackHref} target="_blank" rel="noopener noreferrer"><span><span className="site-link-long">問題</span>回報／<span className="site-link-long">功能</span>許願</span></a>
    {SUPPORT_URL&&<a className="site-support-link" href={SUPPORT_URL} onClick={()=>trackUsage(['link:support'])} target="_blank" rel="noopener noreferrer"><Coffee size={13} aria-hidden="true"/>贊助維基</a>}
-   <a href={HANS_URL} target="_blank" rel="noopener noreferrer">HANS 漢斯服 <ExternalLink size={13} aria-hidden="true"/></a>
+   <a href={HANS_URL} target="_blank" rel="noopener noreferrer"><span><span className="site-link-long">HANS </span>漢斯服</span> <ExternalLink size={13} aria-hidden="true"/></a>
   </div>
  </nav>;
 }

@@ -43633,13 +43633,13 @@
       ],
       "image": {
         "assetId": "2193",
-        "officialPath": "items/2193_art.png",
+        "officialPath": "items/2193_v2_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
       "icon": {
         "assetId": "2193",
-        "officialPath": "items/2193.png",
+        "officialPath": "items/2193_v2.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
@@ -90401,13 +90401,13 @@
       ],
       "image": {
         "assetId": "28907",
-        "officialPath": "items/28907_art.png",
+        "officialPath": "items/28907_v2_art.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },
       "icon": {
         "assetId": "28907",
-        "officialPath": "items/28907.png",
+        "officialPath": "items/28907_v2.png",
         "rights": "not-cleared",
         "renderAllowed": false
       },

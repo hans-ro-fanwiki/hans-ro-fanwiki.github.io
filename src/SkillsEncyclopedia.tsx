@@ -3,6 +3,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {BookOpen,ChevronDown,ChevronRight,Clock3,Search,Sparkles,X} from 'lucide-react';
 import type {CareerRoute,Skill,SkillCatalog,SkillJob} from './skills';
 import {careerRoutes,routeForJob,routeForSkill,RANK_LABELS,searchSkillName,SKILL_TAGS} from './skills';
+import {JobGlyph} from './JobGlyph';
+import {Pills,type Pill} from './TopicCards';
 import './skills.css';
 import {SkillCompatibility} from './CombatGuide';
 import bossBalance from './data/hans-boss-skill-multipliers.json';
@@ -25,6 +27,11 @@ function SkillArtwork({skill}:{skill:Skill}){
   {src&&!failed?<img src={src} loading="lazy" decoding="async" alt="" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<Sparkles size={25}/>}
  </span>;
 }
+
+const skillPills=(skill:Skill):Pill[]=>[
+ ...(skill.cooldown!==null?[['time','冷卻 '+skill.cooldown+' 秒'] as const]:[]),
+ ...[...new Set(skill.tags.map(tag=>SKILL_TAGS[tag]).filter((tag):tag is string=>Boolean(tag)))].slice(0,4),
+];
 
 function CareerPicker({jobs,route,onPick}:{jobs:SkillJob[];route:CareerRoute|null;onPick:(route:CareerRoute)=>void}){
  const routes=useMemo(()=>careerRoutes(jobs),[jobs]);
@@ -49,8 +56,8 @@ function CareerPicker({jobs,route,onPick}:{jobs:SkillJob[];route:CareerRoute|nul
    </button>}
   </div>
   {visibleBases?<div className="sk-base-grid" role="group" aria-label="起始職業">
-    {firstJobs.map(job=><button key={job.id} type="button" className={'sk-base-choice'+(route?.base.id===job.id?' active':'')} aria-pressed={route?.base.id===job.id} onClick={()=>selectBase(job.id)}>{job.name}</button>)}
-   </div>:<div className="sk-base-current"><strong>{route?.base.name}</strong><span>一轉起始職業</span></div>}
+    {firstJobs.map(job=><button key={job.id} type="button" className={'sk-base-choice'+(route?.base.id===job.id?' active':'')} aria-pressed={route?.base.id===job.id} onClick={()=>selectBase(job.id)}><JobGlyph name={job.name}/><span>{job.name}</span></button>)}
+   </div>:<div className="sk-base-current"><JobGlyph name={route?.base.name??''}/><strong>{route?.base.name}</strong><span>一轉起始職業</span></div>}
   {route&&<div className="sk-branch-picker" role="group" aria-label="轉職路線">
    <strong>選擇轉職路線</strong>
    <div className="sk-route-grid">
@@ -236,7 +243,7 @@ export function SkillsEncyclopedia({jobId,rank,query,selectedId,onChange}:Props)
        <button type="button" className={'sk-result'+(selectedId===skill.id?' active':'')} aria-expanded={selectedId===skill.id}
         onClick={()=>onChange({skillId:selectedId===skill.id?null:skill.id},true)}>
         <SkillArtwork skill={skill}/>
-        <span className="sk-result-copy"><strong>{skill.name}</strong><small>{skill.description||skill.originalName}{skill.cooldown!==null?' · 冷卻 '+skill.cooldown+'s':''}</small></span>
+        <span className="sk-result-copy"><strong>{skill.name}</strong><Pills items={skillPills(skill)}/><small>{skill.description||skill.originalName}</small></span>
         <ChevronDown size={18} className={selectedId===skill.id?'sk-rotated':''}/>
        </button>
        {selectedId===skill.id&&<SkillDetail skill={skill} jobs={data.jobs} reviewedAt={data.source.version ? data.reviewedAt+" · V"+data.source.version : data.reviewedAt}/>}

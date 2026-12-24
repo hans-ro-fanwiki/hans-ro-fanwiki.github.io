@@ -1,5 +1,8 @@
 import {useEffect,useState} from 'react';
 import {RANK_LABELS} from './skills';
+import {Pills} from './TopicCards';
+import {JobGlyph} from './JobGlyph';
+import {BOOST_MODES,boostLevel,boostPeaks,parseBoost} from './boost-values';
 import './balance.css';
 
 interface SkillChange {
@@ -125,28 +128,47 @@ function LayerList({jobs}:{jobs:BalanceJob[]}) {
  </>;
 }
 
+const MANY_SKILLS=8;
+function BoostSkills({skills}:{skills:BoostRow['skills']}) {
+ const list=skills.map((skill,index)=><span key={skill.id??skill.name}>{index>0&&'、'}{skill.id?<a href={'?'+new URLSearchParams({page:'skills',sk:skill.id})}>{skill.name}</a>:skill.name}</span>);
+ if(skills.length<=MANY_SKILLS)return <h4>{list}</h4>;
+ return <details className="boost-skills"><summary><h4>{skills.slice(0,3).map(skill=>skill.name).join('、')} 等 {skills.length} 招</h4></summary><p>{list}</p></details>;
+}
+
+/** 短效果用膠囊，長句維持條列，避免膠囊裡塞整段文字。 */
+function BoostEffects({effects}:{effects:string[]}) {
+ const short=effects.filter(text=>text.length<=16),long=effects.filter(text=>text.length>16);
+ return <>
+  {short.length>0&&<Pills items={short}/>}
+  {long.length>0&&<ul className="boost-effects">{long.map(text=><li key={text}>{text}</li>)}</ul>}
+ </>;
+}
+
 function BoostList({jobs}:{jobs:BalanceJob[]}) {
  const rows=jobs.filter(job=>job.boost);
  if(!rows.length)return null;
  return <>
-  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。職業名稱下面是遊戲內的介紹；技能名稱下面是額外效果的簡要說明，標「已算進倍率」的不用再乘一次。「首領」包含菁英怪。</p>
+  <details className="boost-help">
+   <summary><span>倍率怎麼看</span><span className="boost-legend" aria-hidden="true"><i className="boost-low">1.5 倍以下</i><i className="boost-mid">1.5 倍起</i><i className="boost-high">2.5 倍起</i></span></summary>
+   <ul>
+    <li>職業卡片上的數字，是該模式裡單一技能最高能拿到的倍率，不是全部技能都有。</li>
+    <li>只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。</li>
+    <li>標「已算進倍率」的效果不用再乘一次。「首領」包含菁英怪。</li>
+   </ul>
+  </details>
   <div className="balance-layers" role="list" aria-label="職業技能增幅">
    {rows.map(job=><div role="listitem" key={job.id}><details className="balance-layer balance-boost">
     <summary>
      <span><b>{job.name}</b><small>{RANK_LABELS[job.rank]}</small></span>
      <span className="balance-boost-summary">{job.boost!.summary}</span>
+     {job.boost!.rows.length>0&&<span className="boost-peaks">{boostPeaks(job.boost!.rows).map(({label,max})=><span className={'boost-'+boostLevel(max)} key={label}><small>{label}</small> <b>{max>1?'最高 ×'+max:'不加成'}</b></span>)}</span>}
     </summary>
     <div className="balance-layer-body">
      {job.boost!.extra&&<p className="balance-source">{job.boost!.extra}。</p>}
      {job.boost!.rows.map((row,i)=><section className="balance-boost-row" key={i}>
-      <h4>{row.skills.map((skill,index)=><span key={skill.id??skill.name}>{index>0&&'、'}{skill.id?<a href={'?'+new URLSearchParams({page:'skills',sk:skill.id})}>{skill.name}</a>:skill.name}</span>)}</h4>
-      {row.effects.length>0&&<p>{row.effects.join('；')}</p>}
-      <dl>
-       <div><dt>第一～五章</dt><dd>{row.field}</dd></div>
-       {row.boundless&&<div><dt>無際</dt><dd>{row.boundless}</dd></div>}
-       <div><dt>副本</dt><dd>{row.raid}</dd></div>
-       <div><dt>世界王</dt><dd>{row.worldBoss}</dd></div>
-      </dl>
+      <BoostSkills skills={row.skills}/>
+      <dl>{BOOST_MODES.map(([key,label])=>row[key]&&<div key={key}><dt>{label}</dt><dd>{parseBoost(row[key]!).map(value=><span className={'boost-'+boostLevel(value.max)} key={value.target}>{value.target&&<small>{value.target} </small>}{value.text}</span>)}</dd></div>)}</dl>
+      <BoostEffects effects={row.effects}/>
      </section>)}
      {!job.boost!.rows.length&&<p className="balance-source">沒有固定倍率，增幅就是上面這個效果。</p>}
     </div>
@@ -316,7 +338,7 @@ export function BalanceHistory() {
   {family&&<section className="balance-family-panel" aria-label="職業系變動">
    <div className="balance-picker" role="group" aria-label="選擇職業系">
     {families.map(entry=><button key={entry.id} type="button" aria-pressed={family.id===entry.id}
-     onClick={()=>setFamilyId(entry.id)}>{entry.name}</button>)}
+     onClick={()=>setFamilyId(entry.id)}><JobGlyph name={entry.name}/><span>{entry.name}</span></button>)}
    </div>
    <FamilyChanges family={family} skills={release.changes}/>
    {family.jobs.some(job=>job.bossSkills?.length)&&<p className="balance-source">此倍率只套用該職業對首領或菁英怪造成的指定技能來源傷害；一般怪不變，並非治療量或最終 DPS 倍率。</p>}

@@ -56,7 +56,8 @@ assert.equal(balance.checkedAt,audited.mechanicsLatest.date,'Balance and mechani
 const latestBalance=balance.releases[0];
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
 assert.equal(audited.mechanicsLatest.version,'0.34.0');
-for(const source of ['main','soul','manifest'])assert.deepEqual(audited.mechanicsLatest[source],v0340[source],'V0.34.0 source hash drift');
+for(const source of ['main','soul'])assert.deepEqual(audited.mechanicsLatest[source],v0340[source],'V0.34.0 source hash drift');
+assert.equal(audited.mechanicsLatest.manifest.sha256,v0340.manifestFollowUp.sha256,'V0.34.0 manifest hash drift');
 assert.equal(latestBalance.version,v0340.version);
 assert.equal(latestBalance.families.flatMap(f=>f.jobs).filter(j=>j.boost).length,v0340.jobCount);
 const expansion=audited.mechanicsLatest.previous;

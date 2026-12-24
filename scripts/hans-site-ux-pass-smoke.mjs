@@ -63,7 +63,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL,webKit:web},async (browser,ba
    return card?.open&&y>=document.querySelector('.topbar').getBoundingClientRect().bottom-1&&y<160;
   },id);
   await aligned('sand_dynasty');
-  assert.match(await p.locator('#gear-set-sand_dynasty .gear-total').textContent(),/傷害 \+22%・頭目 \+16%/);
+  assert.match(await p.locator('#gear-set-sand_dynasty .gear-total').textContent(),/傷害 \+22%\s*頭目 \+16%/);
   for(const colorScheme of ['dark','light']){
    await p.emulateMedia({colorScheme});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

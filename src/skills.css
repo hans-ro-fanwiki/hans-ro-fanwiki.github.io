@@ -16,10 +16,10 @@
 .sk-career-title strong,.sk-branch-picker>strong{font-size:13px;color:var(--wiki-text)}
 .sk-change-base{display:inline-flex;gap:5px;align-items:center;justify-content:center;border:1px solid #54776a;border-radius:8px;background:#293f3b;color:#d8f4e5;font-size:12px;padding:6px 10px;min-height:42px}
 .sk-base-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.sk-base-choice{border:1px solid #49635b;background:#293b3c;border-radius:9px;color:var(--wiki-text);font-size:13px;font-weight:700;min-width:0;min-height:46px;padding:8px 3px}
+.sk-base-choice{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #49635b;background:#293b3c;border-radius:9px;color:var(--wiki-text);font-size:13px;font-weight:700;min-width:0;min-height:46px;padding:8px 3px}
 .sk-base-choice.active{background:#345d4e;border-color:#8ecdb0;color:#f0fff5}
 .sk-base-choice:hover,.sk-base-choice:focus-visible,.sk-change-base:hover{background:#3a574b}
-.sk-base-current{display:flex;align-items:baseline;gap:8px;background:#233b36;border:1px solid #4c7362;border-radius:9px;padding:10px 12px}
+.sk-base-current{display:flex;align-items:center;gap:8px;background:#233b36;border:1px solid #4c7362;border-radius:9px;padding:10px 12px}
 .sk-base-current strong{color:#dbf9e9;font-size:15px}
 .sk-base-current span{color:var(--wiki-muted);font-size:12px}
 .sk-branch-picker{display:grid;gap:8px}
@@ -41,7 +41,8 @@
 .sk-matching-jobs button{border:1px solid #5a8573;border-radius:8px;color:#e9f9ef;background:#2d4a41;padding:9px 12px;min-height:44px;font-size:13px}
 @media(max-width:650px){
  .sk-route-grid{grid-template-columns:1fr}
- .sk-base-choice{font-size:12px;min-height:46px}
+ .sk-base-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .sk-base-choice{flex-direction:column;gap:3px;font-size:12px;line-height:1.25;text-wrap:balance;min-height:60px;padding:6px 2px}
  .sk-route-choice{min-height:62px}
 }
 .sk-rank-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -102,3 +103,7 @@
 .sk-advanced>strong{color:var(--wiki-accent)}
 .sk-advanced button{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;min-height:44px;padding:8px 10px;text-align:left;background:transparent;color:inherit;border:1px solid var(--wiki-accent);border-radius:8px;cursor:pointer;font:inherit}
 .sk-advanced p{margin:0}
+.sk-result .topic-pills{gap:4px}
+.sk-result .topic-pill{padding:0 7px;font-size:.74rem}
+.sk-term-links a{color:var(--wiki-accent)}
+@media(min-width:651px){.sk-base-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

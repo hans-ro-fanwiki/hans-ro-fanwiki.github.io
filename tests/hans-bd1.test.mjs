@@ -65,7 +65,7 @@ test('BD1 exclusive items expose ids and official image references', () => {
       const ref = item[field];
       assert.ok(ref, 'missing ' + field + ' ' + id);
       assert.equal(ref.assetId, String(id));
-      assert.match(ref.officialPath, /^items\/\d+(?:_art)?\.png$/, field + ' ' + id);
+      assert.match(ref.officialPath, /^items\/\d+(?:_v\d+)?(?:_art)?\.png$/, field + ' ' + id);
       assert.equal(ref.rights, 'not-cleared');
       assert.equal(ref.renderAllowed, false);
     }

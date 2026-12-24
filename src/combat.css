@@ -283,10 +283,14 @@
 .gear-pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.78rem;font-weight:650;line-height:1.55;text-align:center}
 .gear-total,.gear-hint{display:block;color:var(--wiki-muted);font-size:.85rem;line-height:1.65}
 .gear-total{grid-column:1/-1;font-weight:500}
-.gear-total span{display:inline-block}
+.gear-total{display:flex;align-items:baseline;gap:8px}
+.gear-total-label{flex:none}
+.gear-pieces-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.gear-piece-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--wiki-border);border-radius:8px;background:var(--wiki-field);color:var(--wiki-subtle)}
+.gear-piece-icon img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated}
 .gear-guide h3{margin:.8rem 0 .45rem;padding-top:.65rem;border-top:1px solid var(--wiki-border);font-size:.95rem}
 .gear-guide .gear-set-pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:0 1rem;list-style:none;padding:0}
-.gear-guide .gear-set-pieces li{display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;gap:.5rem;margin:0}
+.gear-guide .gear-set-pieces li{display:grid;grid-template-columns:34px 3.2rem 1fr;align-items:center;gap:.5rem;margin:0}
 .gear-set-get li{line-height:1.7;margin-bottom:.35rem}
 .gear-set-get ul{padding-left:1rem}
 .gear-rates{width:100%;border-collapse:collapse;font-size:.88rem}
