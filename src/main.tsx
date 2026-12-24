@@ -23,7 +23,7 @@ import {TalentSimulator} from './TalentSimulator';
 import {SkillsEncyclopedia} from './SkillsEncyclopedia';
 import {CombatGuide} from './CombatGuide';
 import {BalanceHistory} from './BalanceHistory';
-import {equipmentTier,equipmentVersionOptions,equipmentMatchesVersion,formatEquipmentTiers,formatT11Grade,isT11GradeStage,t11GradeVersions,dropTierFilter,parseTierFilter,DROP_TIER_OPTIONS,GACHA_T11,T11_GRADE,TIER_FILTER_OPTIONS} from './tier';
+import {equipmentTier,equipmentVersionOptions,equipmentMatchesVersion,formatEquipmentTiers,formatT11Grade,isT11GradeStage,t11GradeVersions,dropTierFilter,parseTierFilter,DROP_TIER_OPTIONS,GACHA_T11,T11_GRADE,tierFilterOptions} from './tier';
 import {GachaT11Panel,T11GradeNote} from './GachaT11Panel';
 import type {GearTierOption} from './tier';
 import {CHAPTER4_LOOT,CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER4_ENHANCED_PREVIEW,CHAPTER5_LOOT,CHAPTER5_T10_TEXT,CHAPTER5_FESTIVAL_T10_TEXT,isChapter5Festival,CHAPTER5_ENHANCED_PREVIEW,BOUNDLESS_ENHANCED_PREVIEW,isBoundlessStage,chapter4LapLootText,chapter4GearTierText,chapter5LapLootText,chapter5StageMechanics,gearVersionKey,gearVersionLabel,gearVersionSuffix,raidGearDifficulty,stageEquipmentTiers,gearSetPieceEligible,isChapter4FestivalStage} from './equipment-difficulty';
@@ -248,7 +248,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
 const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
@@ -492,7 +492,7 @@ function App(){
  const searchActive=Boolean(state.query.trim()||state.attr!=='all');
  const itemList=state.page==='items'&&state.mode==='list';
  const dropValue=dropValueFor(state);
- const raidSelected=itemList&&dropValue.startsWith('rd:');
+ const raidSelected=itemList&&(dropValue==='raid'||dropValue.startsWith('rd:'));
  const bd1NewSelected=itemList&&dropValue===BD1_NEW_SOURCE;
  const advancedSource=state.source!=='all'&&!(raidSelected&&state.source==='raid')&&!bd1NewSelected;
  const advancedCount=Number(state.attr!=='all')+Number(advancedSource)+Number(state.page==='items'&&state.showUnknown);
@@ -511,7 +511,7 @@ function App(){
  const gearChips:{label:string;clear:()=>void}[]=state.page!=='items'?[]:[
   ...(state.job!=='all'?[{label:equipmentJobLabel(state.job),clear:clearGearJob}]:[]),
   ...(isWeaponSubtype(state.slot)?[{label:weaponOptions(catalog?.items??[],state.job).find(([key])=>key===state.slot)?.[1]??'武器細分類',clear:()=>navigate({slot:'weapon'})}]:[]),
-  ...((itemList?state.tier:dropTierFilter(state.tier))!=='all'?[{label:TIER_FILTER_OPTIONS.find(([key])=>key===state.tier)?.[1]??'T'+state.tier,clear:()=>navigate({tier:'all'})}]:[]),
+  ...((itemList?state.tier:dropTierFilter(state.tier))!=='all'?[{label:tierFilterOptions(state.tier).find(([key])=>key===state.tier)?.[1]??'T'+state.tier,clear:()=>navigate({tier:'all'})}]:[]),
   ...(itemList&&dropValue!=='all'?[{label:dropOptions.find(([key])=>key===dropValue)?.[1]??'副本・不限難度',clear:()=>navigate(dropPatch('all',state.source))}]:[])
  ];
  const clearSearchFilters=()=>{if(state.job!=='all')pauseAutoEquipmentJob();navigate({plus:0,query:'',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,attr:'all',stageChapter:'all',showUnknown:false,...defaultCardQuick(),raidDifficulty:'all',sort:'auto',minGs:'',allLaps:false,includePlus:false});};
@@ -530,7 +530,9 @@ function App(){
   :catalog.items.filter(item=>(state.showUnknown||hasConfirmedAcquisition(item))&&entryMatches(item,state.query,state.attr));
  const listGearOptions=(item:Equipment)=>state.tier===T11_GRADE?t11GradeVersions(item,s=>matchesSource(s,state.source,stages)&&sourceChapterMatches(s,state.stageChapter,stages)):equipmentVersionOptions(item,stages,undefined,s=>matchesSource(s,state.source,stages)&&sourceChapterMatches(s,state.stageChapter,stages),state.raidDifficulty).filter(v=>state.tier==='all'||String(v.tier)===state.tier);
  const sourceLine=(entry:GameEntry)=>{
-  const refs=entry.sources.filter(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official').flatMap(s=>s.stageRefs.filter(r=>r.verified&&(!(itemList&&state.tier===T11_GRADE&&'slot'in entry)||isT11GradeStage(r.stageId))));
+  const t11Only=itemList&&state.tier===T11_GRADE&&'slot'in entry;
+  // T11 級只列目前章節與來源中真的會出的關卡，和列表上的版本一致。
+  const refs=entry.sources.filter(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&(!t11Only||matchesSource(s,state.source,stages))).flatMap(s=>s.stageRefs.filter(r=>r.verified&&(!t11Only||isT11GradeStage(r.stageId)&&(state.stageChapter==='all'||String(stages.get(r.stageId)?.chapter)===state.stageChapter))));
   const names=[...new Set(refs.map(ref=>{
    const stage=stages.get(ref.stageId);
    const boss='slot'in entry?'':ref.boss?'（Boss）':'';
@@ -654,7 +656,7 @@ function App(){
       {state.page!=='stages'&&<div className="primary-filters catalog-filters">
         <EquipmentJobPicker label="職業" value={state.job} onChange={job=>navigate({job,slot:normalizeEquipmentSlot(state.slot,job,catalog.items)})}/>
         <EquipmentSlotSelect label="裝備部位" items={catalog.items} job={state.job} value={state.slot} onChange={slot=>navigate({slot})}/>
-        <CatalogSelect label="裝備等級" value={itemList?state.tier:dropTierFilter(state.tier)} options={itemList?TIER_FILTER_OPTIONS:DROP_TIER_OPTIONS} onChange={tier=>navigate({tier})}/>
+        <CatalogSelect label="裝備等級" value={itemList?state.tier:dropTierFilter(state.tier)} options={itemList?tierFilterOptions(state.tier):DROP_TIER_OPTIONS} onChange={tier=>navigate({tier})}/>
         {itemList&&<CatalogSelect label="掉落來源" value={dropValue}
          options={dropValue==='raid'?[...dropOptions,['raid','副本・不限難度']]:dropOptions}
          onChange={value=>navigate(dropPatch(value,state.source))}/>}

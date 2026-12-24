@@ -26,7 +26,7 @@ await withPreview({live},async (browser,base)=>{
    const trading=page.locator('#trading');await trading.waitFor();// 這兩段在收合的說明裡，innerText 看不到，改用 textContent 檢查內容仍在。
    assert.match(await trading.textContent(),/接受並移動/);assert.match(await trading.textContent(),/所有人／好友／不接受/);
    await page.goto(base+'?page=events#chapter-4',{waitUntil:'domcontentloaded'});
-   const event=page.locator('#chapter-4');await event.waitFor();assert.match(await event.innerText(),/建議難度 ×1/);assert.match(await event.textContent(),/未公開調降後的確切機率/);
+   const event=page.locator('#chapter-4');await event.waitFor();assert.match(await event.innerText(),/建議難度 ×1/);const draw=event.locator('.topic-point').filter({hasText:'節慶抽獎'});await draw.locator('summary').click();assert.match(await draw.innerText(),/未公開調降後的確切機率/);
    await page.goto(base+'?page=stages&ch=4',{waitUntil:'domcontentloaded'});const chapter=page.locator('.stage-chapter-section').filter({hasText:'第四章'}).first();await chapter.waitFor();
    assert.match(await chapter.innerText(),/四至六週目 T10/);assert.doesNotMatch(await chapter.innerText(),/六週目基礎 T9/);
    await page.goto(base+'?page=notes',{waitUntil:'domcontentloaded'});

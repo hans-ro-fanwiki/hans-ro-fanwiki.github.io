@@ -90,6 +90,11 @@ test('T11 級只列第五章與無際精良品；初始與活動裝備不再叫�
  assert.equal(equipmentMatchesTier(drop(ch5),stages,'11'),false);
  const starter=item(1101);
  assert.equal(equipmentTier(starter,stages).text,'初始裝備');
+ assert.ok(equipmentMatchesTier(starter,stages,'starter'));
+ assert.equal(equipmentMatchesTier({...base,sources:[]},stages,'starter'),false);
+ // 舊網址 tier=unknown 的範圍不變：所有查不到等級的裝備。
+ assert.equal(parseTierFilter('unknown'),'unknown');
  assert.ok(equipmentMatchesTier(starter,stages,'unknown'));
- assert.equal(equipmentMatchesTier({...base,sources:[]},stages,'unknown'),false);
+ assert.ok(equipmentMatchesTier({...base,sources:[]},stages,'unknown'));
+ assert.ok(equipmentMatchesTier(item(1107),stages,'unknown'));
 });

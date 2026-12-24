@@ -8,13 +8,16 @@ export interface GearTierOption {tier:number;raid:boolean;difficulty?:number;hel
 export const DROP_TIER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
  ['all','全部等級'],...Array.from({length:10},(_,i)=>[String(i+1),'T'+(i+1)] as const)
 ];
-export const GACHA_T11='11',T11_GRADE='t11eq';
+export const GACHA_T11='11',T11_GRADE='t11eq',STARTER_GEAR='starter',UNKNOWN_TIER='unknown';
 export const TIER_FILTER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
- ...DROP_TIER_OPTIONS,[T11_GRADE,'T11 級（精良品）'],[GACHA_T11,'T11（轉蛋限定）'],['unknown','初始／活動裝備']
+ ...DROP_TIER_OPTIONS,[T11_GRADE,'T11 級（精良品）'],[GACHA_T11,'T11（轉蛋限定）'],[STARTER_GEAR,'初始／活動裝備']
 ];
+/** 舊網址 tier=unknown 仍要列出所有等級未確認的裝備；選單只在網址帶入時顯示這一項。 */
+const UNKNOWN_OPTION=[UNKNOWN_TIER,'等級未確認'] as const;
+export const tierFilterOptions=(value:string)=>value===UNKNOWN_TIER?[...TIER_FILTER_OPTIONS,UNKNOWN_OPTION]:TIER_FILTER_OPTIONS;
 export const dropTierFilter=(v:string)=>DROP_TIER_OPTIONS.some(([key])=>key===v)?v:'all';
 export function parseTierFilter(v:string|null):string{
- return TIER_FILTER_OPTIONS.some(([key])=>key===v)?v!:'all';
+ return v===UNKNOWN_TIER||TIER_FILTER_OPTIONS.some(([key])=>key===v)?v!:'all';
 }
 export function sourceTierOptions(source:Source,stages:Map<string,Stage>,lap?:number,verifiedOnly=true):GearTierOption[]{
  if(verifiedOnly&&source.verificationState!=='official')return [];
@@ -40,7 +43,8 @@ export function equipmentMatchesTier(item:Equipment,stages:Map<string,Stage>,fil
  if(filter===GACHA_T11)return false; // 獎池要登入才看得到，尚無裝備清單
  if(filter===T11_GRADE)return t11GradeVersions(item,sourceFilter).length>0;
  const options=equipmentTierOptions(item,stages,lap,sourceFilter);
- return filter==='unknown'?options.length===0&&item.sources.some(s=>sourceFilter(s)&&(s.sourceType==='starter'||s.sourceType==='event')):options.some(x=>x.tier===Number(filter));
+ if(filter===UNKNOWN_TIER)return options.length===0;
+ return filter===STARTER_GEAR?options.length===0&&item.sources.some(s=>sourceFilter(s)&&(s.sourceType==='starter'||s.sourceType==='event')):options.some(x=>x.tier===Number(filter));
 }
 export const isT11GradeStage=(id:string)=>CHAPTER5_LOOT.stages.includes(id)||isChapter5Festival(id)||isBoundlessStage(id);
 /** 撿到後可能升級成「T11 級」的精良品（名稱仍是 T10）；第四章強化版實際取得待確認，不列入。 */

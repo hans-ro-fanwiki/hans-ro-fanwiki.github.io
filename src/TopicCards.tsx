@@ -1,4 +1,4 @@
-import {Fragment,useEffect,useRef,type MouseEvent,type ReactNode} from 'react';
+import {Fragment,useEffect,useRef,type ReactNode} from 'react';
 import {ChevronDown,type LucideIcon} from 'lucide-react';
 import './topic-cards.css';
 
@@ -51,21 +51,23 @@ export function TopicPage({groups,children}:{groups:readonly (readonly [string,s
  useEffect(()=>{
   const sync=()=>reveal(location.hash,ref.current);
   sync();
+  // 網址已經是同一個 # 時不會有 hashchange，收合後再點連結仍要展開；全站搜尋在這頁外面，所以聽整份文件。
+  const onClick=(event:MouseEvent)=>{
+   if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!(event.target instanceof Element))return;
+   const link=event.target.closest<HTMLAnchorElement>('a[href^="#"],a[href^="?page=events#"]');
+   const hash=link&&new URL(link.href).hash;
+   if(hash&&hash===location.hash)requestAnimationFrame(()=>reveal(hash,ref.current));
+  };
   addEventListener('hashchange',sync);
-  return ()=>removeEventListener('hashchange',sync);
+  document.addEventListener('click',onClick);
+  return ()=>{removeEventListener('hashchange',sync);document.removeEventListener('click',onClick)};
  },[]);
  const jump=(id:string)=>{
   const heading=document.getElementById(id);
   heading?.scrollIntoView({block:'start'});
   heading?.focus({preventScroll:true});
  };
- // 網址已經是同一個 # 時不會有 hashchange，收合後再點連結仍要展開。
- const onClick=(event:MouseEvent)=>{
-  const link=(event.target as Element).closest?.('a[href^="#"],a[href^="?page=events#"]');
-  const hash=link&&new URL((link as HTMLAnchorElement).href).hash;
-  if(hash&&hash===location.hash)requestAnimationFrame(()=>reveal(hash,ref.current));
- };
- return <div className="topic-page" ref={ref} onClick={onClick}>
+ return <div className="topic-page" ref={ref}>
   <nav className="topic-jump" aria-label="本頁分類">{groups.map(([id,label])=><button type="button" className="chip" key={id} onClick={()=>jump(id)}>{label}</button>)}</nav>
   {children}
  </div>;
