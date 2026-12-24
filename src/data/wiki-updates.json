@@ -4,6 +4,14 @@
     "title": "V0.34.0 地獄套裝、技能增幅與介面改版",
     "items": [
       {
+        "text": "恐怖玩具工廠補上 17 件副本裝備",
+        "href": "?page=stages&raid=r3"
+      },
+      {
+        "text": "無際篇章新增屬性倍率查詢",
+        "href": "?page=stages&ch=60#element-lookup"
+      },
+      {
         "text": "新增 37 個職業的技能增幅倍率",
         "href": "?page=balance&v=0.34.0"
       },

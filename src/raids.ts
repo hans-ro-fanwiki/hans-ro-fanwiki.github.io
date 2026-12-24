@@ -1,5 +1,6 @@
 import data from './data/hans-raids.json';
 import audit from '../docs/HANS_RAID_SOURCE_20261123.json';
+import library from '../docs/HANS_V0340_SOURCE.json';
 import type {Catalog, Equipment, ImageEvidence, Source} from './types';
 
 /** Christmas variants drop from the Lutie event stage; UA registrations in the 2026-12-07 client. */
@@ -41,13 +42,19 @@ export function addRaidSources(catalog: Catalog): Catalog {
  const evidence = (key:string):NonNullable<Source['evidence']>=>({
   file:audit.main.file,hash:audit.main.sha256,kind:'hans-raid-preview',key,
  });
+ const libraryGear:Record<string,number[]> = data.libraryGear;
  for (const raid of raids) {
+  const libraryOnly=new Set(libraryGear[raid.id]);
   for (const id of raid.gear) {
    const item=items.get(id);
    if (!item) throw Error('Unknown HANS raid equipment: '+id);
    items.set(id,{...item,sources:[...item.sources.filter(source=>source.raidId!==raid.id),{
     sourceType:'raid',raidId:raid.id,sourceTier:raid.tier,monsterId:null,stageRefs:[],
-    detail:'出現在遊戲內擲骰裝備池',verificationState:'official',evidence:evidence(raid.id+'.pool:'+id),
+    ...(libraryOnly.has(id)?{
+     detail:'列於遊戲圖書館的副本裝備清單',
+     evidence:{file:library.main.file,hash:library.main.sha256,kind:'hans-raid-library',key:raid.id+'.ids:'+id},
+    }:{detail:'出現在遊戲內擲骰裝備池',evidence:evidence(raid.id+'.pool:'+id)}),
+    verificationState:'official',
    }]});
   }
   for (const id of raid.cards) {

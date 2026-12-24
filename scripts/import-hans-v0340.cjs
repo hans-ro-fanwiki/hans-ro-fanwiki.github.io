@@ -423,6 +423,43 @@ const families = FAMILY.map(([id, name, jobs]) => ({
 }));
 
 // =========================================================================
+// 4b. 副本裝備清單與屬性倍率
+// =========================================================================
+// 副本預覽的 pool 最多列 80 件；圖書館清單前段與預覽完全相同，多出的裝備另記於 libraryGear。
+const previews = [], libraries = [];
+walk(main, (n) => {
+  if (!ts.isPropertyAssignment(n) || !ts.isStringLiteral(n.name) || n.name.text !== 'raids') return;
+  if (ts.isArrayLiteralExpression(n.initializer)) libraries.push(main.literal(n.initializer));
+  else if (ts.isObjectLiteralExpression(n.initializer) && n.initializer.properties.some((p) => p.name?.text === 'r1')) previews.push(main.literal(n.initializer));
+});
+const preview = only(previews.filter((p) => p.r1.pool), 'raid preview');
+const library = libraries.filter((list) => list[0]?.rid === 'r1' && list[0].ids);
+assert.ok(library.length >= 1, 'Raid library list missing');
+for (const list of library) assert.deepEqual(list.map((r) => [r.rid, r.ids]), library[0].map((r) => [r.rid, r.ids]), 'Raid library lists differ');
+assert.deepEqual(library[0].map((r) => r.rid), raids.raids.map((r) => r.id));
+const registered = new Set([...catalog.items.map((i) => i.id), ...Object.keys(raids.extraItems).map(Number)]);
+raids.libraryGear = {};
+for (const raid of raids.raids) {
+  const { ids, tier } = library[0].find((r) => r.rid === raid.id);
+  const { pool } = preview[raid.id];
+  assert.equal(tier, raid.tier);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids.slice(0, pool.length), pool, 'Preview is not a prefix of the library list ' + raid.id);
+  assert.ok(ids.every((id) => registered.has(id)), 'Unknown raid equipment ' + raid.id);
+  raid.gear = ids;
+  if (ids.length > pool.length) raids.libraryGear[raid.id] = ids.slice(pool.length);
+}
+
+// 倍率表 F[(攻擊 * 10 + 防禦) * 4 + (Lv - 1)]；速查只用最高的 Lv4。
+const eleCfg = iife(main, 'eleRuntime', 0);
+assert.equal(eleCfg.F.length, eleCfg.E.length ** 2 * 4);
+bd1.elementRates = {
+  level: 4,
+  names: eleCfg.NZ,
+  percent: eleCfg.E.map((_, atk) => eleCfg.E.map((__, def) => Math.round(eleCfg.F[(atk * eleCfg.E.length + def) * 4 + 3] * 100)).join(' ')),
+};
+
+// =========================================================================
 // 5. 公告
 // =========================================================================
 const notesOf = (entry) => entry.highlights.filter((line) => !line.startsWith('### '));
@@ -459,6 +496,7 @@ const outputs = [
   put('public/data/catalog.json', catalog),
   put('src/data/hans-equipment-rules.json', eqRules),
   put('src/data/hans-bd1.json', bd1),
+  put('src/data/hans-raids.json', raids),
   put('src/data/hans-gear-sets.json', gearSets),
   put('src/data/hans-mvp-descriptions.json', descriptions),
   put('docs/HANS_BALANCE_RELEASES.json', mergeReleases('docs/HANS_BALANCE_RELEASES.json')),

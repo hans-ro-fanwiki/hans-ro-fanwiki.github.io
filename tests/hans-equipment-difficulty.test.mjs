@@ -33,11 +33,11 @@ test('C4 V0.21.0 T10 is conditional in laps 2-3 and guaranteed tier in laps 4-6'
   assert.ok(!equipmentMatchesVersion(item,stages,'10','5',c4,6));
  }
 });
-test('all 487 raid pool links expand into seven independent difficulty options',()=>{
+test('all 504 raid gear links expand into seven independent difficulty options',()=>{
  assert.deepEqual(GEAR_DIFFICULTIES.map(d=>[d.multiplier,d.affixMultiplier]),[[1.05,.7],[1.07,1.1],[1.09,1.5],[1.11,1.9],[1.13,2.3]]);
  const links=raids.raids.flatMap(r=>r.gear.map(id=>[r.tier,id]));
- assert.equal(links.length,487);
- assert.equal(new Set(links.map(x=>x[1])).size,299);
+ assert.equal(links.length,504);
+ assert.equal(new Set(links.map(x=>x[1])).size,316);
  for(const [tier,id] of links){
   const item={...(byId.get(id)??{...byId.get(raids.extraItems[id].baseId),id}),sources:[{sourceType:'raid',sourceTier:tier,verificationState:'official',stageRefs:[]}]};
   const options=equipmentVersionOptions(item,stages);

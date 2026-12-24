@@ -4,7 +4,7 @@ import bd1 from './data/hans-bd1.json';
 import {STAGE_NOTE_DETAILS} from './boundless-notes';
 import './boundless.css';
 
-const ANCHORS=['#boundless-summary','#element-forge'];
+const ANCHORS=['#boundless-summary','#element-lookup','#element-forge'];
 const fmt=(value:number)=>value.toLocaleString('en-US');
 const clock=(seconds:number)=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 const pct=(value:number)=>Math.round(value*100)+'%';
@@ -16,6 +16,34 @@ const upgrade=bd1.eleForge.upgrade;
 const minGs=Math.min(...bd1.lapGS),maxGs=Math.max(...bd1.lapGS);
 const gsRange=fmt(minGs)+'～'+fmt(maxGs);
 
+const elementNames=bd1.elementRates.names;
+const elementRates=bd1.elementRates.percent.map(row=>row.split(' ').map(Number));
+const RATE_GROUPS=[
+ {label:'有利',tone:'good',kind:'best',match:(rate:number)=>rate>100},
+ {label:'偏弱',tone:'special',kind:'muted',match:(rate:number)=>rate>0&&rate<100},
+ {label:'無效',tone:'avoid',kind:'avoid',match:(rate:number)=>rate===0},
+];
+
+/** One attack element at a time, so the full 10 × 10 chart never has to be shown. */
+function ElementLookup(){
+ const [attack,setAttack]=useState(elementNames.indexOf('火'));
+ const targets=elementNames.map((name,index)=>({name,rate:elementRates[attack][index]}));
+ return <section className="element-lookup" id="element-lookup" aria-labelledby="element-lookup-title">
+  <h3 id="element-lookup-title">屬性倍率查詢</h3>
+  <p className="boundless-note">點你的攻擊屬性，看打哪些怪有利。</p>
+  <div className="element-picker" role="group" aria-label="攻擊屬性">{elementNames.map((name,index)=>
+   <button type="button" key={name} aria-pressed={index===attack} onClick={()=>setAttack(index)}>{name}</button>)}</div>
+  <div className="boundless-stage-ele" role="status" aria-label={elementNames[attack]+'屬性攻擊的倍率'}>{RATE_GROUPS.map(group=>{
+   const hits=targets.filter(target=>group.match(target.rate));
+   return hits.length>0&&<div className="ele-row" key={group.label}>
+    <span className="ele-row-label" data-tone={group.tone}>{group.label}</span>
+    <div className="ele-pills">{hits.map(target=><span className="ele-pill" data-kind={group.kind} key={target.name}>{target.name} {target.rate}%</span>)}</div>
+   </div>;
+  })}</div>
+  <p className="boundless-note element-lookup-note">沒列出的是一般的 100%。以怪物屬性 Lv{bd1.elementRates.level} 計算，各關實際倍率以「⚠ 注意」為準。</p>
+ </section>;
+}
+
 /** Region rotation cheat sheet and element forge rules for the Boundless chapter. */
 export function BoundlessSummary(){
  const ref=useRef<HTMLDetailsElement>(null);
@@ -26,8 +54,15 @@ export function BoundlessSummary(){
    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:'start'});
   };
   open();
+  // 網址已經是同一個 # 時不會有 hashchange，收合後再從搜尋點同一個連結仍要展開並捲到位。
+  const onClick=(event:MouseEvent)=>{
+   if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!(event.target instanceof Element))return;
+   const link=event.target.closest<HTMLAnchorElement>('a[href*="ch=60#"]');
+   if(link&&new URL(link.href).hash===window.location.hash)requestAnimationFrame(()=>requestAnimationFrame(open));
+  };
   window.addEventListener('hashchange',open);
-  return ()=>window.removeEventListener('hashchange',open);
+  document.addEventListener('click',onClick);
+  return ()=>{window.removeEventListener('hashchange',open);document.removeEventListener('click',onClick)};
  },[]);
  return <details className="boundless-summary" id="boundless-summary" ref={ref}>
   <summary>五區循環速查與屬性鍛造（{bd1.stageIds.length} 關・建議戰力 {fmt(bd1.recommendedGs)}+）</summary>
@@ -47,6 +82,7 @@ export function BoundlessSummary(){
      </tr>;
     })}</tbody>
    </table>
+   <ElementLookup/>
    <p className="boundless-note boundless-ele-hint">各關推薦屬性、別用屬性（0% 無效）與王戰機制，可直接點下方各關標題列的「⚠ 注意」膠囊或展開關卡查看。</p>
    <section className="boundless-forge" id="element-forge" aria-label="屬性鍛造">
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>

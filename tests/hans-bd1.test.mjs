@@ -185,10 +185,20 @@ test('BD1 enhanced preview, gear set eligibility, labels, and lookup shortcuts',
   for (const region of bd1.regions) assert.ok(hrefs(region.name).includes('?page=stages&ch=60#boundless-summary'), region.name);
   assert.ok(hrefs('屬性鍛造').includes('?page=stages&ch=60#element-forge'));
   assert.ok(hrefs('屬性石').includes('?page=stages&ch=60#element-forge'));
+  for (const q of ['屬性剋制', '屬性相剋', '屬性表', '屬性倍率']) assert.equal(hrefs(q)[0], '?page=stages&ch=60#element-lookup', q);
   for (const q of ['屬性剋制', '屬性相剋', '屬性表', '無際屬性', '波伊塔塔']) {
     const list = hrefs(q);
-    assert.ok(list.includes('?page=stages&ch=60#boundless-summary'), q);
+    if (['無際屬性', '波伊塔塔'].includes(q)) assert.ok(list.includes('?page=stages&ch=60#boundless-summary'), q);
     assert.ok(!list.includes('?page=stages&ch=60#element-chart'), q + ' must not link removed chart');
+  }
+  const { names, percent, level } = bd1.elementRates;
+  const rate = (atk, def) => Number(percent[names.indexOf(atk)].split(' ')[names.indexOf(def)]);
+  assert.equal(level, 4);
+  assert.ok(percent.length === 10 && percent.every((row) => row.split(' ').length === 10));
+  assert.deepEqual([rate('火', '地'), rate('地', '火'), rate('聖', '暗'), rate('暗', '聖'), rate('無', '念'), rate('念', '無')], [200, 0, 200, 200, 0, 0]);
+  // 逐關資料裡 Lv4 隱藏王的倍率要和查詢一致。
+  for (const { hidden } of Object.values(bd1.stageElements)) {
+    if (hidden?.level === 4) for (const atk of hidden.attack) assert.equal(rate(atk, hidden.element), hidden.rate * 100, hidden.name);
   }
   for (const q of ['轉屬', '屬性轉換器', '忽克連']) assert.ok(hrefs(q).includes('?page=stages&ch=60#element-forge'), q);
   assert.ok(hrefs('失落之龍').includes('?page=events#world-boss-lost-dragon'));

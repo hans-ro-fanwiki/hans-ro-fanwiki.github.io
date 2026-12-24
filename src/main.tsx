@@ -249,7 +249,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
 const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
-const STAGE_ANCHORS=['#boundless-summary','#element-forge'];
+const STAGE_ANCHORS=['#boundless-summary','#element-lookup','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
  // 舊連結 ?page=cards#card-sets 由 readLocation 轉成 mode=sets，不保留 hash，以免切回卡片列表後又跳回套裝。
@@ -296,7 +296,7 @@ function App(){
    setVisibleCount(saved?.visibleCount??40);
    setState(next);
    requestAnimationFrame(()=>{
-    const anchor=!saved?.scroll&&next.page==='events'&&EVENT_ANCHORS.includes(location.hash)?document.getElementById(location.hash.slice(1)):null;
+    const anchor=!saved?.scroll&&pageHash(next.page,next.stageChapter)?document.getElementById(location.hash.slice(1)):null;
     if(anchor)anchor.scrollIntoView({block:'start'});else if(!next.setId)scrollTo(0,saved?.scroll||0);
     if(listRef.current)listRef.current.scrollTop=saved?.listScroll||0;
     const trigger=saved?.cardTrigger?document.getElementById(saved.cardTrigger):detailTriggerRef.current;

@@ -3,13 +3,13 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
 const read = path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
-const {raids,extraItems}=read('../src/data/hans-raids.json');
+const {raids,extraItems,libraryGear}=read('../src/data/hans-raids.json');
 const catalog=read('../public/data/catalog.json');
 
-test('all V0.17.3 raid-preview rewards resolve to the wiki equipment and raid-card catalogs',()=>{
+test('all raid rewards resolve to the wiki equipment and raid-card catalogs',()=>{
  const items=new Set(catalog.items.map(item=>item.id));
  const variantCards=new Set(catalog.cards.filter(card=>card.raid).map(card=>card.id));
- assert.deepEqual(raids.map(raid=>raid.gear.length),[57,63,80,53,53,77,52,52]);
+ assert.deepEqual(raids.map(raid=>raid.gear.length),[57,63,97,53,53,77,52,52]);
  assert.deepEqual(raids.map(raid=>raid.gs),[900,1400,2250,3600,3700,3900,4250,4550]);
  assert.deepEqual(raids.map(raid=>raid.tier),[5,6,7,8,8,9,10,10]);
  assert.equal(Object.keys(extraItems).length,45);
@@ -31,6 +31,21 @@ test('all V0.17.3 raid-preview rewards resolve to the wiki equipment and raid-ca
   assert.equal(raid.gearPer10,raid.id==='r8'?7.5:6);
  }
  assert.equal(variantCards.size,0);
+});
+
+test('toy factory gear beyond the 80-entry preview comes from the in-game library list',()=>{
+ assert.deepEqual(libraryGear,{r3:[5024,1471,13005,1720,2358,2521,2743,5025,5074,39002,39011,39007,39045,5384,1164,1468,2111]});
+ const toyFactory=raids.find(raid=>raid.id==='r3');
+ assert.deepEqual(toyFactory.gear.slice(80),libraryGear.r3);
+});
+
+test('every library-only toy factory item links to the raid with its own evidence',async()=>{
+ const source=read('../docs/HANS_V0340_SOURCE.json');
+ const file=readFileSync(new URL('../src/raids.ts',import.meta.url),'utf8');
+ assert.match(file,/kind:'hans-raid-library'/);
+ assert.match(file,/library\.main\.sha256/);
+ assert.equal(source.main.sha256.length,64);
+ for(const id of libraryGear.r3)assert.deepEqual(raids.filter(raid=>raid.gear.includes(id)).map(raid=>raid.id),['r3'],String(id));
 });
 
 test('current raid preview has no hard healer thresholds and keeps suggested roles',()=>{

@@ -72,6 +72,24 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    assert.match(text,/0～25%/);
    await fits('stages');
 
+   // 1a. Element lookup shows one attack element at a time.
+   const lookup=page.locator('#element-lookup');
+   const pickElement=async(name,has,hasNot)=>{
+    const button=lookup.getByRole('button',{name,exact:true});
+    await press(button);
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.equal(await lookup.locator('button[aria-pressed="true"]').count(),1);
+    const box=await button.boundingBox();
+    assert.ok(box.height>=43.5,'element button too small: '+box.height);
+    const result=await lookup.getByRole('status').innerText();
+    for(const pattern of has)assert.match(result,pattern,name);
+    for(const pattern of hasNot)assert.doesNotMatch(result,pattern,name);
+   };
+   assert.equal(await lookup.getByRole('button').count(),10);
+   await pickElement('火',[/有利\s*地 200%\s*不死 200%/,/偏弱\s*毒 75%\s*暗 25%/,/無效\s*水 0%\s*火 0%\s*聖 0%/],[/100%/]);
+   await pickElement('無',[/無效\s*念 0%/],[/有利/,/偏弱/]);
+   await fits('element lookup');
+
    // 1b. Removed global element chart; verify collapsed quick-note pills and per-stage element notes.
    assert.equal(await page.locator('#element-chart').count(),0,'element chart must be removed');
    assert.equal(await region.locator('.boundless-note-pill').count(),bd1.stageIds.length,'each collapsed stage must show a quick note pill');
@@ -143,6 +161,20 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await go('?page=stages&ch=60#element-forge');
    await page.locator('#element-forge').waitFor({state:'visible'});
    assert.notEqual(await page.locator('#boundless-summary').getAttribute('open'),null);
+
+   await go('?page=stages&ch=60#element-lookup');
+   await page.locator('#element-lookup').waitFor({state:'visible'});
+   assert.notEqual(await page.locator('#boundless-summary').getAttribute('open'),null);
+   // Collapsing, then choosing the same search result again, reopens it in view.
+   await press(page.locator('#boundless-summary > summary'));
+   await press(page.getByRole('button',{name:/全站搜尋/}).first());
+   const search=page.getByRole('dialog');
+   await search.locator('input').first().fill('屬性表');
+   await press(search.getByRole('link',{name:/屬性倍率查詢/}).first());
+   await page.waitForFunction(()=>{
+    const box=document.querySelector('#element-lookup')?.getBoundingClientRect();
+    return box&&box.height>0&&box.top>=0&&box.top<innerHeight/2;
+   });
 
    // 3. Weapon details show forge status.
    const forgeNote=async(id,pattern)=>{
