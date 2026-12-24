@@ -31,3 +31,8 @@
  .gear-search .catalog-filters{grid-column:1/-1}
  .gear-search .catalog-actions{justify-content:flex-end}
 }
+.gacha-t11{grid-column:1/-1;display:grid;gap:12px;padding:16px;border:1px solid var(--wiki-pending-border);border-radius:12px;background:var(--wiki-field)}
+.cards-list>.tier-note{grid-column:1/-1;margin:0}
+.gacha-t11 h2{margin:0;font-size:1.1rem}
+.gacha-t11 .tier-note{margin:0}
+.gacha-t11-links{display:flex;flex-wrap:wrap;gap:8px}

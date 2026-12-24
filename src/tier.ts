@@ -1,12 +1,18 @@
 import type {Equipment,Source,Stage} from './types.ts';
-import {expandGearVersions,stageEquipmentTiers} from './equipment-difficulty.ts';
+import {BOUNDLESS_ENHANCED_PREVIEW,CHAPTER5_ENHANCED_PREVIEW,CHAPTER5_LOOT,expandGearVersions,gearVersionLabel,isBoundlessStage,isChapter5Festival,stageEquipmentTiers} from './equipment-difficulty.ts';
 
 export type TierStatus='verified'|'candidate'|'unknown';
 export interface EquipmentTier {text:string;status:TierStatus;levels:number[]}
 export interface GearTierOption {tier:number;raid:boolean;difficulty?:number;hell5?:true;enhanced?:boolean;enhancedChapter?:4|5|60}
-export const TIER_FILTER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
- ['all','全部等級'],...Array.from({length:10},(_,i)=>[String(i+1),'T'+(i+1)] as const),['unknown','等級未確認']
+/** 關卡、副本會掉的等級；T11 只有轉蛋，不在這裡。 */
+export const DROP_TIER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
+ ['all','全部等級'],...Array.from({length:10},(_,i)=>[String(i+1),'T'+(i+1)] as const)
 ];
+export const GACHA_T11='11',T11_GRADE='t11eq';
+export const TIER_FILTER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
+ ...DROP_TIER_OPTIONS,[T11_GRADE,'T11 級（精良品）'],[GACHA_T11,'T11（轉蛋限定）'],['unknown','初始／活動裝備']
+];
+export const dropTierFilter=(v:string)=>DROP_TIER_OPTIONS.some(([key])=>key===v)?v:'all';
 export function parseTierFilter(v:string|null):string{
  return TIER_FILTER_OPTIONS.some(([key])=>key===v)?v!:'all';
 }
@@ -31,9 +37,18 @@ export function equipmentTierOptions(item:Equipment,stages:Map<string,Stage>,lap
 }
 export function equipmentMatchesTier(item:Equipment,stages:Map<string,Stage>,filter:string,sourceFilter:(s:Source)=>boolean=()=>true,lap?:number):boolean{
  if(filter==='all')return true;
+ if(filter===GACHA_T11)return false; // 獎池要登入才看得到，尚無裝備清單
+ if(filter===T11_GRADE)return t11GradeVersions(item,sourceFilter).length>0;
  const options=equipmentTierOptions(item,stages,lap,sourceFilter);
- return filter==='unknown'?options.length===0:options.some(x=>x.tier===Number(filter));
+ return filter==='unknown'?options.length===0&&item.sources.some(s=>sourceFilter(s)&&(s.sourceType==='starter'||s.sourceType==='event')):options.some(x=>x.tier===Number(filter));
 }
+export const isT11GradeStage=(id:string)=>CHAPTER5_LOOT.stages.includes(id)||isChapter5Festival(id)||isBoundlessStage(id);
+/** 撿到後可能升級成「T11 級」的精良品（名稱仍是 T10）；第四章強化版實際取得待確認，不列入。 */
+export function t11GradeVersions(item:Equipment,sourceFilter:(s:Source)=>boolean=()=>true):GearTierOption[]{
+ const drops=(match:(stageId:string)=>boolean)=>item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&sourceFilter(s)&&s.stageRefs.some(r=>r.verified&&match(r.stageId)));
+ return [...(drops(id=>CHAPTER5_LOOT.stages.includes(id)||isChapter5Festival(id))?[CHAPTER5_ENHANCED_PREVIEW]:[]),...(drops(isBoundlessStage)?[BOUNDLESS_ENHANCED_PREVIEW]:[])];
+}
+export const formatT11Grade=(versions:GearTierOption[])=>versions.map(v=>gearVersionLabel(v).replace('（精良品）','')).join('／');
 /** Difficulty describes an equipment instance, not a new base ID. */
 export function equipmentVersionOptions(item:Equipment,stages:Map<string,Stage>,lap?:number,sourceFilter:(s:Source)=>boolean=()=>true,difficulty='all'):GearTierOption[]{
  return expandGearVersions(equipmentTierOptions(item,stages,lap,sourceFilter),difficulty);
@@ -59,5 +74,6 @@ export function equipmentTier(item:Equipment,stages:Map<string,Stage>):Equipment
  if(confirmed.length)return {text:formatEquipmentTiers(confirmed),levels:[...new Set(confirmed.map(x=>x.tier))].sort((a,b)=>a-b),status:'verified'};
  const possible=uniqueOptions(item.sources.flatMap(s=>sourceTierOptions(s,stages,undefined,false)));
  if(possible.length)return {text:'可能 '+formatEquipmentTiers(possible),levels:[...new Set(possible.map(x=>x.tier))].sort((a,b)=>a-b),status:'candidate'};
- return {text:'Tier 未確認',levels:[],status:'unknown'};
+ const text=item.sources.some(s=>s.sourceType==='starter')?'初始裝備':item.sources.some(s=>s.sourceType==='event')?'活動裝備':'等級未確認';
+ return {text,levels:[],status:'unknown'};
 }

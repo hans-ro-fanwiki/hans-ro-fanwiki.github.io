@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,equipmentSearchEffects,gearRecord} from '../src/equipment-stats.ts';
-import {equipmentTier,equipmentTierOptions,equipmentMatchesTier,parseTierFilter} from '../src/tier.ts';
+import {equipmentTier,equipmentTierOptions,equipmentMatchesTier,parseTierFilter,dropTierFilter,t11GradeVersions} from '../src/tier.ts';
 import {attributeMatches} from '../src/search.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 const projection=JSON.parse(readFileSync(new URL('../src/data/hans-equipment-rules.json',import.meta.url),'utf8'));
@@ -39,7 +39,11 @@ test('tiers follow source, not item id; preserve separate raid grade',()=>{
  assert.equal(equipmentMatchesTier(x,stages,'8',s=>s.sourceType==='raid'),false);
  assert.deepEqual(equipmentBaseStats(x,{tier:9,raid:true},4),['DEF +20']);
  assert.deepEqual(fixedEquipmentEffects(x,{tier:9,raid:true}),['傷害減免 +10%']);
- assert.equal(parseTierFilter('11'),'all');
+ assert.equal(parseTierFilter('11'),'11');
+ assert.equal(parseTierFilter('12'),'all');
+ assert.equal(dropTierFilter('11'),'all','T11 只有轉蛋，關卡與副本篩選不套用');
+ assert.equal(dropTierFilter('t11eq'),'all');
+ assert.equal(dropTierFilter('10'),'10');
  assert.equal(parseTierFilter('8'),'8');
 });
 test('equipment stats use real HANS formulas rather than manifest flavor numbers',()=>{
@@ -75,4 +79,17 @@ test('monster-drop equipment clears legacy bonuses and uses only HANS fixed affi
    assert.ok(gearRecord(gear),'Monster-drop gear must have an equipment rule record: '+gear.id);
   }
  }
+});
+test('T11 級只列第五章與無際精良品；初始與活動裝備不再叫等級未確認',()=>{
+ const base=item(2426),drop=stageId=>({...base,sources:[{sourceType:'monsterDrop',verificationState:'official',stageRefs:[{stageId,verified:true}]}]});
+ const boundless=[...stages.keys()].find(id=>id.startsWith('bd1_')),ch5=[...stages.keys()].find(id=>/^c5_/.test(id)),ch4=[...stages.keys()].find(id=>/^c4_/.test(id));
+ assert.deepEqual(t11GradeVersions(drop(ch5)).map(v=>v.enhancedChapter),[5]);
+ assert.deepEqual(t11GradeVersions(drop(boundless)).map(v=>v.enhancedChapter),[60]);
+ assert.deepEqual(t11GradeVersions(drop(ch4)),[]);
+ assert.ok(equipmentMatchesTier(drop(ch5),stages,'t11eq'));
+ assert.equal(equipmentMatchesTier(drop(ch5),stages,'11'),false);
+ const starter=item(1101);
+ assert.equal(equipmentTier(starter,stages).text,'初始裝備');
+ assert.ok(equipmentMatchesTier(starter,stages,'unknown'));
+ assert.equal(equipmentMatchesTier({...base,sources:[]},stages,'unknown'),false);
 });
