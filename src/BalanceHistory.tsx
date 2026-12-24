@@ -129,7 +129,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
  const rows=jobs.filter(job=>job.boost);
  if(!rows.length)return null;
  return <>
-  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。自動追加的攻擊寫在技能名稱下面，不算進倍率。「首領」包含菁英怪。</p>
+  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。職業名稱下面是遊戲內的介紹；技能名稱下面是額外效果，不算進倍率，為簡要說明。「首領」包含菁英怪。</p>
   <div className="balance-layers" role="list" aria-label="職業技能增幅">
    {rows.map(job=><div role="listitem" key={job.id}><details className="balance-layer balance-boost">
     <summary>
@@ -152,7 +152,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
     </div>
    </details></div>)}
   </div>
-  <p className="balance-source">英雄關與每日個人王同第一～五章；沒列「無際」表示和第一～五章相同。試煉洞窟、無限之塔、公會王、對戰、公會戰與主戰場不加成。刺客系（盜賊、刺客、十字斬首者）沒有增幅。</p>
+  <p className="balance-source">英雄關與每日個人王同第一～五章；沒列「無際」表示倍率和第一～五章相同。試煉洞窟、無限之塔、公會王、對戰、公會戰與主戰場不加成。刺客系（盜賊、刺客、十字斬首者）沒有增幅。</p>
   <p className="balance-source">數值取自用戶端，伺服器可調整；已有進階三轉招牌增幅的技能，會扣掉重疊的部分。</p>
  </>;
 }
