@@ -40,7 +40,7 @@ function ElementLookup(){
     <div className="ele-pills">{hits.map(target=><span className="ele-pill" data-kind={group.kind} key={target.name}>{target.name} {target.rate}%</span>)}</div>
    </div>;
   })}</div>
-  <p className="boundless-note element-lookup-note">沒列出的是一般的 100%。以怪物屬性 Lv{bd1.elementRates.level} 計算，各關實際倍率以「⚠ 注意」為準。</p>
+  <p className="boundless-note element-lookup-note">沒列出的是 100%。這裡以怪物屬性 Lv{bd1.elementRates.level} 計算，各關實際倍率、推薦屬性與王戰機制，請點各關的「⚠ 注意」。</p>
  </section>;
 }
 
@@ -83,7 +83,6 @@ export function BoundlessSummary(){
     })}</tbody>
    </table>
    <ElementLookup/>
-   <p className="boundless-note boundless-ele-hint">各關推薦屬性、別用屬性（0% 無效）與王戰機制，可直接點下方各關標題列的「⚠ 注意」膠囊或展開關卡查看。</p>
    <section className="boundless-forge" id="element-forge" aria-label="屬性鍛造">
     <h3>屬性鍛造（鐵匠第 4 分頁）</h3>
     <ul>

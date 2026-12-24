@@ -9,7 +9,6 @@
 .boundless-table thead th{font-size:.8rem;color:var(--wiki-muted);font-weight:700}
 .boundless-table tbody th strong{color:var(--wiki-text)}
 .boundless-ele{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--wiki-accent-soft);color:var(--wiki-accent);font-size:.75rem;font-weight:700}
-.boundless-ele-hint{margin-top:8px}
 .element-lookup{scroll-margin-top:72px;min-width:0}
 .element-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
 .element-picker button{min-height:44px;padding:4px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:transparent;color:var(--wiki-text);font:inherit;font-weight:700;cursor:pointer}
