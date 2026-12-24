@@ -823,16 +823,16 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
    source={raid.name} score={cardGsContribution(card,data.lapRules,view.lap,view.gsJob)} onOpen={openDetail}/>)}</div>
   <p className="raid-detail-meta">難度決定掉落的卡片版本。惡夢以上精英／中王卡於通關後擲骰；通關對應難度後也可用遠征勳章兌換。</p>
  </section>;
- const gearSection=kind!=='card'&&raid.gear.length>0&&<section className={'raid-gear-disclosure'+(gearOpen?' is-open':'')} aria-label="擲骰裝備">
+ const gearSection=kind!=='card'&&raid.gear.length>0&&<section className={'raid-gear-disclosure'+(gearOpen?' is-open':'')} aria-label="副本裝備">
   <button type="button" className="raid-gear-summary" aria-expanded={gearOpen} aria-controls={gearOpen?'raid-gear-'+raid.id:undefined} onClick={()=>setGearOpenManual(!gearOpen)}>
    <span className="raid-gear-summary-main">
-    <strong>{gearVersionLabel(gearOption)} 擲骰裝備</strong>
+    <strong>{gearVersionLabel(gearOption)} 副本裝備</strong>
     <span className="raid-gear-summary-badge">{gear.length} 件{view.job!=='all'?' · '+equipmentJobLabel(view.job):''}</span>
    </span>
    <span className="raid-gear-summary-hint">{gearOpen?'收合':'展開篩選'}<ChevronDown size={16} aria-hidden="true"/></span>
   </button>
   {gearOpen&&<div id={'raid-gear-'+raid.id} className="raid-gear-body">
-   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{libraryGear[raid.id]&&'其中 '+libraryGear[raid.id]!.length+' 件只列在遊戲圖書館的副本清單，掉落對象未公開。'}{activeDiffNum===6&&HELL5_GEAR_NOTE+'。'}{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
+   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{libraryGear[raid.id]&&'完整清單 '+raid.gear.length+' 件，其中 '+libraryGear[raid.id]!.length+' 件只列在遊戲圖書館，是否進擲骰池未確認。'}{activeDiffNum===6&&HELL5_GEAR_NOTE+'。'}{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
    <div className="raid-gear-local-filters">
     {kind!=='item'&&<EquipmentJobPicker label="副本職業" value={view.job} compact onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
     <EquipmentSlotPills items={baseGear} value={selectedSlot} onChange={slot=>onChange({slot})} label="副本裝備部位快篩"/>
@@ -843,7 +843,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
     {gear.length>visibleGear.length&&<button type="button" className="load-more raid-gear-more" onClick={()=>setShowAllGear(true)}>顯示全部 {gear.length} 件裝備（還有 {gear.length-visibleGear.length} 件）</button>}
     {showAllGear&&!gearNarrowed&&gear.length>initialGearLimit&&<button type="button" className="search-more raid-gear-collapse" onClick={()=>setShowAllGear(false)}>收合裝備清單</button>}
    </>:<div className="raid-gear-empty">
-    <p>目前職業／部位條件在此副本沒有符合的擲骰裝備。</p>
+    <p>目前職業／部位條件在此副本沒有符合的裝備。</p>
     <button type="button" className="search-more" onClick={()=>{pauseAutoEquipmentJob();onChange({slot:'all',job:'all'})}}>重設裝備篩選</button>
    </div>}
   </div>}
