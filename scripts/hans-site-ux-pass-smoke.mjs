@@ -54,7 +54,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL,webKit:web},async (browser,ba
   await p.getByRole('button',{name:'清除搜尋與篩選'}).click();
   assert.equal(await setInput.inputValue(),'');
   await rs.waitFor();
-  assert.equal(await rs.getAttribute('id'),'gear-set-sand_dynasty');
+  assert.equal(await rs.getAttribute('id'),'gear-set-hell_dragon');
   assert.ok(setY<(width<360?500:400),`first set card y=${setY} at ${width}px`);
   await go('?page=sets&set=sand_dynasty');
   const aligned=async id=>p.waitForFunction(id=>{
@@ -63,7 +63,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL,webKit:web},async (browser,ba
    return card?.open&&y>=document.querySelector('.topbar').getBoundingClientRect().bottom-1&&y<160;
   },id);
   await aligned('sand_dynasty');
-  assert.match(await rs.locator('.gear-total').textContent(),/傷害 \+22%・頭目 \+16%/);
+  assert.match(await p.locator('#gear-set-sand_dynasty .gear-total').textContent(),/傷害 \+22%・頭目 \+16%/);
   for(const colorScheme of ['dark','light']){
    await p.emulateMedia({colorScheme});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -78,7 +78,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL,webKit:web},async (browser,ba
   await p.goBack();
   await aligned('sand_dynasty');
   await go('?page=sets&set=missing');
-  assert.equal(await p.locator('.gear-set-list details').count(),24);
+  assert.equal(await p.locator('.gear-set-list details').count(),27);
   assert.equal(await p.locator('.gear-guide details[open]').count(),0);
 
   await go('?page=skills&sk=ruwach');
