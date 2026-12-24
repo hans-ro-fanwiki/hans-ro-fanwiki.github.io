@@ -142,7 +142,7 @@ function VersionTopics(){
  return <TopicGroup id="events-versions" title="版本更新">
   <Topic id="v0350" icon={Sparkles} title="V0.35.0（12/24）" pills={[['good','異●卡片'],'外觀與坐騎','鍛造發光']} open>
    <Points>
-    <Point title="異●卡片" pills={['15 種','一般關卡怪掉落',['good','多張可疊加'],['warn','機率未公開']]} link={<a href="?page=cards&q=異●">看 15 張異●卡片</a>}>各有專屬效果，全部不適用傭兵。合成規則和小王卡相同。</Point>
+    <Point title="異●卡片" pills={['15 種','一般關卡怪掉落',['good','多張可疊加'],['warn','機率未公開']]} link={<a href="?page=cards&q=異●">看 15 張異●卡片</a>}>各有專屬效果，插在傭兵身上都沒有作用。合成規則和小王卡相同。</Point>
     <Point title="前面章節卡片新效果" pills={['15 張','指定卡片 25% 效果',['good','可跟原卡相加']]} link={<>{card(4019,'蜂兵')}{card(4023,'沙漠幼狼')}{card(4072,'巨石怪')}{card(4074,'大腳熊')}{card(4089,'異變魚')}{card(4106,'木乃伊')}{card(4113,'傀儡娃娃')}{card(4122,'小惡魔')}{card(4124,'米杜沙')}{card(4136,'卡利斯格')}{card(4229,'鐘塔守護者')}{card(4230,'火忍西怒畢')}{card(4299,'古鐘魔')}{card(4316,'偽天使')}{card(4438,'惡耗女妖')}</>}/>
     <Point title="職業平衡公告" pills={['30 條','技能前後數值']} link={<><a href="?page=balance&v=0.34.0">看各職業技能的倍率</a><a href="?page=notes">看公告原文</a></>}/>
     <Point title="外觀欄" pills={['武器','盾牌','背飾','坐騎']}>角色視窗「外觀」。新外觀有瘋狂兔寶寶（盾牌）、超大泰迪熊與瘋狂兔寶寶後背包、三款背掛盾牌、嘲弄之盾，從轉蛋與無限之塔取得。武器外觀可以選「隱藏」。</Point>

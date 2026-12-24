@@ -75,7 +75,7 @@ assert.equal(expansion.previous.main.sha256,'16c40d6b47d43095eb09433636e37530225
 assert.equal(expansion.previous.soul.sha256,'6662f3c2a23a646d54a97f271de166ba6d030d2c473a7543c294a0cc548df0a2');
 const v0332=JSON.parse(readFileSync('docs/HANS_V0332_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.deepEqual(v0332[source],bd1[source],'V0.33.2 source hash drift');
-assert.deepEqual(balance.releases.slice(0,5),JSON.parse(readFileSync('docs/HANS_BALANCE_RELEASES.json','utf8')).releases.slice(0,5));
+assert.deepEqual(balance.releases.slice(0,7),JSON.parse(readFileSync('docs/HANS_BALANCE_RELEASES.json','utf8')).releases.slice(0,7));
 let skillSnap=expansion;while(skillSnap.version!=='0.28.31')skillSnap=skillSnap.previous;
 assert.equal(skills.source.version,skillSnap.version);
 assert.equal(skills.reviewedAt,skillSnap.date);

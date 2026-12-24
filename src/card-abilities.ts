@@ -96,10 +96,13 @@ const triggers:Record<number,AbilityTrigger>={
  4019:'kill',4023:'interval',4072:'hurt',4074:'hit',4089:'hit',4106:'interval',4113:'basic',4122:'health',
  4124:'hit',4136:'hit',4229:'kill',4230:'interval',4299:'interval',4316:'hurt',4438:'health',
 };
+const tags:Record<number,AbilityTag[]>={
+ 4072:['shield'],4673:['shield'],4697:['shield'],4122:['conditional'],4136:['conditional'],4438:['conditional'],4705:['conditional'],
+};
 const detailsById=cardAbilityDetails as Record<number,Details>;
 for(const [key,lines] of Object.entries(expansion.special)){
  const id=Number(key);
- detailsById[id]={trigger:triggers[HERO_BASE_CARD[id]??id],describe:(_,level=1)=>lines[level-1]};
+ detailsById[id]={trigger:triggers[HERO_BASE_CARD[id]??id],tags:tags[HERO_BASE_CARD[id]??id],describe:(_,level=1)=>lines[level-1]};
 }
 /** 無際篇章特殊能力卡：文字取自 HANS 卡片敘述（依等級），這裡只標示觸發條件與分類。 */
 const boundlessAbilities:Record<number,{trigger:AbilityTrigger;tags?:AbilityTag[]}>={

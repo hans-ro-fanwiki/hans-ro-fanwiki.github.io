@@ -55,6 +55,9 @@ assert.equal(touched.size, 30);
 
 const levels = iife(main, 'cmRuntime', 0);
 const heroText = iife(main, 'heroCt', 5);
+// 舊卡 → 指定原卡：與用戶端的宿主對照表逐組比對。
+const hosts = iife(main, 'cmRuntime', 5).wk;
+assert.deepEqual(Object.fromEntries(Object.entries(hosts).map(([id, [base]]) => [id, base])), source.quarterCards, 'Quarter card mapping changed');
 const meta = nested(soul, 'RO_CMB', 'T');
 const abilities = getJson('src/data/hans-card-abilities.json');
 const model = getJson('src/data/hans-card-model.json');
@@ -101,7 +104,9 @@ for (const id of touched) {
   const replaces = source.limitReplacesText.includes(id);
   assert.equal(replaces, !!limit?.startsWith('【'), 'Limit format ' + id);
   if (replaces) assert.ok(levels[id].every((row) => same(row, levels[id][0])), 'Fixed text on a scaling card ' + id);
-  const tail = [limit, share].filter((text) => text && !(replaces && text === limit));
+  // 遊戲只寫「原卡」，這裡補上是哪一張。
+  const baseName = share && only(catalog.cards.filter((c) => c.id === source.quarterCards[id]), 'base card ' + id).name;
+  const tail = [limit, share?.replace('原卡', '原卡（' + baseName + '）')].filter((text) => text && !(replaces && text === limit));
   cardSets.special[id] = levels[id].map((row) => {
     const filled = fill(template, row);
     if (replaces) assert.ok(limit.startsWith(filled.replace(/）$/, '')), 'Rewritten text differs ' + id);
@@ -190,7 +195,7 @@ assert.deepEqual(Object.keys(cl).filter((id) => cl[id] === 'mini').map(Number).s
 // 5. 職業增幅說明更正：對照「職業平衡」公告與 RO_JB 回呼
 // =========================================================================
 const SCOPE = '以下額外效果以第一～五章為準，在無際、副本、世界王可能減弱或沒有';
-const STAGE = '不諧和音每響一段疊 1 層舞台，每層 +5%，最多 4 層，2 秒沒疊就歸零（已算進倍率）';
+const STAGE = '不諧和音打中時疊 1 層舞台（每 0.4 秒最多 1 層），每層 +5%，最多 4 層，2 秒沒疊就歸零（已算進倍率）';
 const FIELD = '站在元素領域內，崩裂術、地震術與兩種領域冷卻 −25%';
 const SWAP = '換天體時傷害 +60%，3 秒最多一次（已算進倍率）';
 // [職業, 技能（null＝整職業每列）, 舊字串（null＝新增一項）, 新字串]
@@ -212,6 +217,7 @@ const FIXES = [
   ['merchant', 'mammonite', '留下 6 秒印記，手推車攻擊打印記內的怪 +15%（已算進倍率）', '留下 6 秒印記，最多 4 個，手推車攻擊打印記內的怪 +15%（已算進倍率）'],
   ['genetic', 'acid_demonstration', null, '每瓶讓目標腐蝕 +1 層，最多 14 層，持續 10 秒'],
   ['star_gladiator', 'warmth_sun', null, SWAP],
+  ['star_gladiator', 'new_moon_kick', '換天體的加成對首領無效', '身邊有首領時，換天體不加傷害'],
   ['star_gladiator', 'new_moon_kick', null, SWAP],
   ['star_gladiator', 'falling_star', null, SWAP],
   ['star_emperor', 'warmth_sun', null, '換天體時傷害 +25%（已算進倍率）'],
@@ -220,8 +226,22 @@ const FIXES = [
   ['star_emperor', 'nova_explosion', null, '換天體時傷害 +25%（已算進倍率）'],
   ['star_emperor', 'flash_kick', '段數 2 → 6（副本 3、世界王 5）', '星之印記：附近多標記 2 → 6 個敵人（副本 3、世界王 5）'],
   ['star_emperor', 'flash_kick', null, '換天體時傷害 +25%（已算進倍率）'],
-  ['super_novice', 'bash', '每次換成不同職業系的招式，傷害 +10%，最多 +50%（已算進倍率）', '每次換成不同職業系的招式，傷害 +10%，最多 +50%；三轉階段再 ×1.1（已算進倍率）'],
+  ['super_novice', 'bash', '每次換成不同職業系的招式，傷害 +10%，最多 +50%（已算進倍率）', '每換一次不同職業系的招式疊 1 層，每層傷害 +10%，最多 +50%；6 秒沒換掉 1 層；三轉階段再 ×1.1（已算進倍率）'],
+  ['super_novice', 'bash', '換滿 6 次後，下一招多半會再放一次（移動技能除外），層數退回 3 層', '疊到第 6 層時退回 3 層，下一招多半會再放一次（移動技能除外）'],
+  // 次數欄位實際控制的東西：目標、波、把、瓶、發（照公告的單位）。
+  ...['soul_linker', 'soul_reaper'].flatMap((job) => [
+    [job, 'esma', '段數 1 → 2（副本 1、世界王 1）', '目標 1 → 2 個（副本 1、世界王 1）'],
+    [job, 'esma', '光束數量 ×1.25', '每個目標的連數 ×1.25（四捨五入）'],
+    [job, 'estin', '段數 1 → 3（副本 1、世界王 2）', '波數 1 → 3（副本 1、世界王 2）'],
+  ]),
+  ['blacksmith', 'axe_boomerang', '段數 1 → 2（副本 1）', '一次丟 1 → 2 把（副本 1）'],
+  ['mechanic', 'axe_boomerang', '段數 1 → 2（副本 1）', '一次丟 1 → 2 把（副本 1）'],
+  ['mechanic', 'vulcan_arm', '段數 5 → 9（副本 5）', '發數 5 → 9（副本 5）'],
+  ['genetic', 'acid_demonstration', '段數 5 → 7（副本 5）', '瓶數 5 → 7（副本 5）'],
+  ['rebellion_rank3', 'round_trip', '段數 12 → 15（副本 12、世界王 12）', '發數 12 → 15（副本 12、世界王 12）'],
 ];
+// 摘要與實際條件不符的職業：交替兩個職業系也會疊層，不必六系都換過。
+const SUMMARIES = { super_novice: '百家輪轉：輪流換不同職業系的招式，越換越強' };
 const COMET = { skills: [{ id: 'comet', name: '彗星術' }], field: '不加成', raid: '不加成', worldBoss: '不加成', effects: ['放出元素法球後，下一次彗星術詠唱時間 −50%'] };
 function fixBoost(families) {
   const jobs = new Map(families.flatMap((f) => f.jobs).map((j) => [j.id, j]));
@@ -236,6 +256,7 @@ function fixBoost(families) {
     }
     job.boost.extra ??= SCOPE;
   }
+  for (const [id, summary] of Object.entries(SUMMARIES)) jobs.get(id).boost.summary = summary;
   const warlock = jobs.get('warlock').boost.rows;
   if (!warlock.some((r) => r.skills.some((s) => s.id === 'comet'))) warlock.push(COMET);
   return families;
