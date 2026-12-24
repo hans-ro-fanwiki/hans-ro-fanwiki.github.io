@@ -94,7 +94,7 @@ test('職業增幅：動態倍率只在實際觸發的模式出現',()=>{
  assert.match(text('star_emperor','roundhouse'),/連踢 4 次後，第 5 次改放/);
  assert.match(text('star_gladiator','roundhouse'),/滿 5 次再接一次/);
  assert.match(text('soul_reaper','espa'),/滿 5 層後再打中首領/);
- assert.match(text('super_novice','bash'),/多半會再放一次（移動技能除外）/);
+ assert.match(text('super_novice','bash'),/會再放一次（移動技能除外；同一秒已命中 30 次時不會放）/);
  assert.match(text('knight','charge_attack'),/已學會的/);
  // 已反映在倍率範圍內的加成要標明，避免玩家重複相乘。
  for(const [job,skill] of [['super_novice','bash'],['crusader','grand_cross'],['royal_guard','grand_cross'],['arch_bishop','judex'],['sage','heavens_drive'],['genetic','cart_cannon'],['genetic','mammonite'],['merchant','mammonite'],['mechanic','arms_cannon'],['ranger','aimed_bolt'],['soul_linker','esma'],['soul_reaper','espa']])assert.match(text(job,skill),/已算進倍率/,job);

@@ -97,7 +97,7 @@ const triggers:Record<number,AbilityTrigger>={
  4124:'hit',4136:'hit',4229:'kill',4230:'interval',4299:'interval',4316:'hurt',4438:'health',
 };
 const tags:Record<number,AbilityTag[]>={
- 4072:['shield'],4673:['shield'],4697:['shield'],4122:['conditional'],4136:['conditional'],4438:['conditional'],4705:['conditional'],
+ 4072:['shield'],4673:['shield'],4697:['shield'],4122:['conditional'],4136:['conditional'],4438:['conditional'],4700:['conditional'],4705:['conditional'],
 };
 const detailsById=cardAbilityDetails as Record<number,Details>;
 for(const [key,lines] of Object.entries(expansion.special)){
