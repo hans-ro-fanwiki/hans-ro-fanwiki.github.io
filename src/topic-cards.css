@@ -1,0 +1,45 @@
+/* 主題卡：收合時只看圖示、標題與重點膠囊，點開才是完整說明。 */
+.topic-page{display:grid;gap:22px;min-width:0;line-height:1.6}
+.topic-page a{color:var(--wiki-accent)}
+.topic-page p{margin:0}
+.topic-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.topic-jump .chip{flex:none;min-height:44px}
+.topic-group{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.topic-group>h2{margin:0 0 2px;font-size:1.05rem;color:var(--wiki-text);scroll-margin-top:84px}
+.topic-group>h2:focus{outline:none}
+.topic{min-width:0;border:1px solid var(--wiki-border);border-radius:14px;background:var(--wiki-raised);scroll-margin-top:84px}
+.topic [id]{scroll-margin-top:84px}
+.topic summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:focus-visible{outline:2px solid var(--wiki-focus);outline-offset:2px;border-radius:12px}
+.topic>summary{padding:12px;min-height:68px}
+.topic>summary:hover{background:color-mix(in srgb,var(--wiki-accent) 6%,transparent);border-radius:13px}
+.topic-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--wiki-accent-soft);color:var(--wiki-accent)}
+.topic-copy{display:grid;gap:6px;flex:1;min-width:0;overflow-wrap:anywhere}
+.topic-copy>strong{font-size:1rem;line-height:1.35;color:var(--wiki-text)}
+.topic-arrow{flex:none;color:var(--wiki-subtle);transition:transform .15s}
+details[open]>summary>.topic-arrow{transform:rotate(180deg)}
+.topic-pills{display:flex;flex-wrap:wrap;gap:5px}
+.topic-pill{padding:1px 9px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-text);font-size:.8rem;line-height:1.55;font-variant-numeric:tabular-nums}
+.topic-pill-time{border-color:var(--wiki-pending-border);background:var(--wiki-pending-soft);color:var(--wiki-pending)}
+.topic-pill-need{border-color:#41627a;background:#1c303d;color:#b5dcf5}
+.topic-pill-good{border-color:#3f7461;background:var(--wiki-accent-soft);color:var(--wiki-accent)}
+.topic-pill-warn{border-color:#7d4b47;background:#3a2422;color:#f6bdb5}
+.topic-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:2px 12px 14px;font-size:.92rem}
+.topic-body>:is(h3,h4){margin:8px 0 0;font-size:.98rem;color:var(--wiki-text)}
+.topic-body :is(.wiki-mini-table,.combat-details){margin:0}
+.topic-body>ul:not(.topic-points){margin:0;padding-inline-start:20px}
+.topic-body .combat-details>summary{display:list-item;list-style:revert;min-height:44px;align-content:center}
+.topic-points{display:grid;margin:0;padding:0;list-style:none}
+.topic-point{border-top:1px solid color-mix(in srgb,var(--wiki-border) 65%,transparent)}
+.topic-line,.topic-point summary{padding:9px 0;min-height:44px}
+.topic-line{display:flex;align-items:center}
+.topic-point .topic-copy>strong{font-size:.93rem}
+.topic-more{padding:0 0 10px;color:var(--wiki-muted)}
+.topic-links{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:-4px;padding-bottom:4px}
+.topic-links a,.topic-link{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){
+ .topic-group{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .topic-group>h2,.topic[open]{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.topic-arrow{transition:none}}

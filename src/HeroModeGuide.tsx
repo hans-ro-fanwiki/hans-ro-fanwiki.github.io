@@ -2,6 +2,8 @@ import hero from './data/hans-hero.json';
 import v0260 from './data/hans-v0260.json';
 import {heroTiers,pressureRows} from './hero-pressure';
 import {thornsStageNote} from './thorns-bosses';
+import {Crown,Flame,Medal,WalletCards} from 'lucide-react';
+import {Topic} from './TopicCards';
 
 const power=(n:number)=>n.toLocaleString('en-US');
 const strength=[['王 HP','bossHp'],['小怪 HP','mobHp'],['王傷害','bossDamage'],['小怪傷害','mobDamage'],['怪物數量','count'],['王招冷卻','skillCooldown'],['王招傷害（再乘王傷害）','skillDamage']] as const;
@@ -10,8 +12,7 @@ const {pressure,ultimate,defaults,bonusLimit}=hero.plus;
 const decimal=(n:number)=>Number(n.toFixed(3));
 
 function HeroPressure(){
- return <>
-  <h4 id="hero-pressure">第四、五章英雄壓力與大招</h4>
+ return <Topic id="hero-pressure" icon={Flame} title="英雄壓力與大招" pills={['第四、五章共用','壓力 0～'+pressure.max,['warn','紅圈要離開'],'組隊固定 0']}>
   <p>單人從壓力 0 開始，在同一關、同一英雄難度通關後，逐級解鎖至 {pressure.max}。組隊固定壓力 0。通關時間按壓力分榜，舊賽季紀錄封存。</p>
   <table className="wiki-mini-table" aria-label="英雄壓力各級倍率">
    <thead><tr><th scope="col">壓力</th><th scope="col">怪物 HP</th><th scope="col">王傷害</th><th scope="col">精英間隔</th></tr></thead>
@@ -42,14 +43,13 @@ function HeroPressure(){
    </table>
    <p>一般怪另有 HP ×{defaults.mobHp}、經驗 ×{defaults.exp}。精英上限 {defaults.eliteMax} 隻，王上限 {defaults.bossMax} 隻。以上為客戶端預設，實際開放與數值以遊戲內為準。</p>
   </details>
- </>;
+ </Topic>;
 }
 
 export function HeroModeGuide(){
- return <section aria-labelledby="hero-mode">
-  <h3 id="hero-mode">第四章英雄模式（V{hero.version}）</h3>
-  <p>第四章四關分{hero.tiers.map(t=>t.name).join('、')}三級。<a href="#hero-mode-c5">第五章英雄模式</a>也適用下列壓力與大招規則。</p>
-  <HeroPressure/>
+ return <>
+  <Topic id="hero-mode" icon={Crown} title="第四章英雄模式" pills={[...hero.tiers.map(t=>t.name),['need',`先打倒第 ${hero.unlockLap} 週目 MVP`],['good','每天 1 件英雄裝']]}>
+  <p>第四章四關分{hero.tiers.map(t=>t.name).join('、')}三級。<a href="#hero-mode-c5">第五章英雄模式</a>也適用<a href="#hero-pressure">英雄壓力與大招</a>。</p>
   <h4>第四章入場與獎勵</h4>
   <ul>
    <li><strong>解鎖</strong>：「{hero.tiers[0].name}」需打倒該關第 {hero.unlockLap} 週目（・改⁵）MVP；「{hero.tiers[1].name}」「{hero.tiers[2].name}」需先通關同一關的前一級。帳號內任一角色達成即可。</li>
@@ -93,8 +93,9 @@ export function HeroModeGuide(){
    </ul>
   </details>)}
   <p><a href="?page=stages&ch=4">查看第四章關卡及掉落圖鑑</a></p>
+  </Topic>
 
-  <h3 id="hero-mode-c5">第五章英雄模式（V{v0260.version}）</h3>
+  <Topic id="hero-mode-c5" icon={Medal} title="第五章英雄模式" pills={[...v0260.heroChapter5.tiers.map(t=>t.name),['need','第五章六週目通關'],['need','戰力 '+power(v0260.heroChapter5.tiers[0].minPower)+' 起']]}>
   <p>第五章四關也能挑戰{v0260.heroChapter5.tiers.map(t=>t.name).join('／')}，{v0260.heroChapter5.unlock}。<a href="#hero-pressure">查看英雄壓力與大招</a>。</p>
   <table className="wiki-mini-table" aria-label="第五章英雄模式戰力門檻與獎勵">
    <thead><tr><td/>{v0260.heroChapter5.tiers.map(t=><th scope="col" key={t.name}>{t.name}</th>)}</tr></thead>
@@ -111,8 +112,10 @@ export function HeroModeGuide(){
    {thornsStageNote('c5h1_sograt')&&<li><strong>反傷小王（V0.28.2，索格拉特沙漠・沙暴）</strong>：{thornsStageNote('c5h1_sograt')}</li>}
   </ul>
   <p className="combat-note">各關戰力門檻與復活次數為客戶端預設值，英雄詞綴及實際設定以遊戲內為準。</p>
+  </Topic>
+  <HeroPressure/>
 
-  <h4 id="hero-cards">英雄卡（第四、五章）</h4>
+  <Topic id="hero-cards" icon={WalletCards} title="英雄卡" pills={['第四、五章英雄關卡',...v0260.heroCards.map(c=>c.kind.replace(/^英雄\s*/,'')+' '+c.count+' 張')]}>
   <table className="wiki-mini-table" aria-label="英雄卡機率">
    <thead><tr><td/><th scope="col">張數</th>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
    <tbody>{v0260.heroCards.map(card=><tr key={card.kind}><th scope="row">{card.kind}<br/><small>{card.scope}</small></th><td>{card.count}</td>{card.rates.map((rate,i)=><td key={i} style={{whiteSpace:'nowrap'}}>{rate}%</td>)}</tr>)}</tbody>
@@ -123,5 +126,6 @@ export function HeroModeGuide(){
    <li>可以在卡片合成師合成；一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
   </ul>
   <p><a href="?page=cards&q=英雄&hc=1&mode=gs">查看英雄卡的效果與 GS</a></p>
- </section>;
+  </Topic>
+ </>;
 }
