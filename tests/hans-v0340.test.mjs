@@ -8,7 +8,7 @@ import raids from '../src/data/hans-raids.json' with {type:'json'};
 import rules from '../src/data/hans-equipment-rules.json' with {type:'json'};
 import audit from '../docs/HANS_SOURCE_AUDIT.json' with {type:'json'};
 import source from '../docs/HANS_V0340_SOURCE.json' with {type:'json'};
-import {gearSetPieceEligible,gearVersionKey,gearVersionLabel,gearVersionSuffix} from '../src/equipment-difficulty.ts';
+import {gearPreviewParam,gearSetPieceEligible,parseGearPreview,gearVersionKey,gearVersionLabel,gearVersionSuffix} from '../src/equipment-difficulty.ts';
 import {equipmentMatchesVersion,equipmentVersionOptions} from '../src/tier.ts';
 import {findLookupResults} from '../src/site-lookup.ts';
 
@@ -58,16 +58,38 @@ test('職業增幅：37 職業、刺客系沒有，副本與世界王套用折�
   for(const row of job.boost.rows){
    assert.ok(row.skills.length&&row.skills.every(s=>s.name));
    for(const text of [row.field,row.boundless,row.raid,row.worldBoss,...row.effects])if(text!==undefined)assert.doesNotMatch(text,/undefined|NaN|null/,job.id);
-   for(const text of [row.field,row.boundless??'',row.raid])for(const [,n] of text.matchAll(/[×～]([\d.]+)/g))assert.ok(Number(n)<=6,job.id+' '+text);
+   // 追加傷害另計的兩招除外，其餘倍率在一般、無際、副本不超過 6。
+   if(!row.skills.some(s=>['jupitel_thunder','cart_cannon'].includes(s.id)))for(const text of [row.field,row.boundless??'',row.raid])for(const [,n] of text.matchAll(/[×～]([\d.]+)/g))assert.ok(Number(n)<=6,job.id+' '+text);
   }
  }
- // 盧恩騎士百槍刺：副本 1+(6−1)×0.836 超過上限 3.04；世界王 3.439×1.36，最高 8.16。
- assert.deepEqual([rowOf('rune_knight','hundred_spear').raid,rowOf('rune_knight','hundred_spear').worldBoss],['首領 ×3.04、小怪不加成','×4.68～8.16']);
- // 鍊金術師火煙瓶：副本首領 1+(1.55−1)×0.65；世界王封頂 2.945。
- assert.deepEqual([rowOf('alchemist','demonstration').field,rowOf('alchemist','demonstration').raid,rowOf('alchemist','demonstration').worldBoss],['×1.55～6','首領 ×1.36～4.25、小怪 ×1.55～6','×2.94']);
- assert.equal(rowOf('sorcerer','firebolt').raid,'首領不加成、小怪 ×1～1.5');
- assert.equal(rowOf('gunslinger','triple_action'),undefined);
+ // 盧恩騎士百槍刺：副本 1+(6−1)×0.836 超過上限 3.04；世界王 3.439×1.36×1.7446，封頂 8.16。
+ assert.deepEqual([rowOf('rune_knight','hundred_spear').raid,rowOf('rune_knight','hundred_spear').worldBoss],['首領 ×3.04、小怪不加成','×8.16']);
+ // 鍊金術師火煙瓶：副本首領 1+(6−1)×0.65，副本內 ×3.87 一直有效；世界王封頂 2.945。
+ assert.deepEqual([rowOf('alchemist','demonstration').field,rowOf('alchemist','demonstration').raid,rowOf('alchemist','demonstration').worldBoss],['×1.55','首領 ×4.25、小怪 ×6','×2.94']);
+ assert.equal(rowOf('sorcerer','firebolt').raid,'首領不加成、小怪 ×1.5');
  assert.match(rowOf('mechanic','axe_boomerang').effects.join(),/段數 1 → 2（副本 1）,回程也會打/);
+});
+
+test('職業增幅：動態倍率只在實際觸發的模式出現',()=>{
+ const row=(job,skill)=>{const r=rowOf(job,skill);return [r.field,r.boundless,r.raid,r.worldBoss];};
+ assert.deepEqual(row('rune_knight','ignition_break'),['首領 ×1.19、小怪不加成','首領 ×2.37、小怪 ×2.5','首領 ×1.03、小怪不加成','×1.61']);
+ assert.deepEqual(row('sorcerer','firebolt'),['×1～1.03','首領不加成、小怪 ×1.2','首領不加成、小怪 ×1.5','不加成']);
+ assert.deepEqual(row('mechanic','arms_cannon'),['首領不加成、小怪 ×1.2',undefined,'首領不加成、小怪 ×1.06','×1.8～3.6']);
+ assert.deepEqual(row('ranger','aimed_bolt'),['首領 ×1.5、小怪 ×1.25',undefined,'首領 ×1.43、小怪 ×1.1','×3.44']);
+ assert.deepEqual(row('mage','firebolt'),['不加成','首領 ×1.08、小怪 ×1.37','不加成','×1.2']);
+ // 雷鳴術：世界王是固定倍率，其他模式追加 5 倍傷害（副本首領 0.73）。
+ assert.deepEqual(row('wizard','jupitel_thunder'),['×6','首領 ×8.04、小怪 ×6','首領 ×4.65、小怪 ×6','×6']);
+ for(const [job,skill,text] of [['warlock','tetra_vortex',/補上 25% 傷害/],['gunslinger','triple_action',/多打一發/],['gunslinger','desperado',/最近 8 個目標/],['taekwon','tornado_kick',/自動踢/]])assert.match(rowOf(job,skill).effects.join(),text);
+ assert.match(jobs.get('mechanic').boost.extra,/副本對首領無效、小怪30%/);
+ for(const job of jobs.values())assert.ok(job.boost.rows.length,job.id);
+});
+
+test('地獄Ⅴ舊連結開地獄Ⅴ，刻意選的地獄Ⅳ保留',()=>{
+ assert.equal(parseGearPreview('raid:10:5','6'),'raid:10:6');
+ assert.equal(parseGearPreview('raid:10:5','5'),'raid:10:5');
+ assert.equal(parseGearPreview('raid:10:5','all'),'raid:10:5');
+ for(const rd of ['all','5','6'])for(const key of ['raid:10:5','raid:10:6','raid:9:4','normal:10',''])assert.equal(parseGearPreview(gearPreviewParam(key,rd),rd),key);
+ assert.match(read('GearSetGuide.tsx'),/穿著中、上鎖、綁定、放倉庫或傭兵穿著的都不行/);
 });
 
 test('說明文字：轉換器取較痛的、魔法鍛造、地獄Ⅴ不再寫沿用地獄Ⅳ',()=>{

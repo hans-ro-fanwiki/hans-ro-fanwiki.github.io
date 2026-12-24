@@ -44,7 +44,7 @@ interface BalanceJob {
  expeditionBalance?:{expedition:[number,number];raid:number};
  advancedSignature?:AdvancedSignature;
  superNoviceGrowth?:SuperNoviceGrowth;
- boost?:{summary:string;rows:BoostRow[]};
+ boost?:{summary:string;extra?:string;rows:BoostRow[]};
 }
 interface LayerSource {id:string;name:string;raid:number;solo:number;basic:boolean}
 interface JobLayers {
@@ -129,7 +129,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
  const rows=jobs.filter(job=>job.boost);
  if(!rows.length)return null;
  return <>
-  <p className="balance-layers-help">「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。「首領」包含菁英怪。</p>
+  <p className="balance-layers-help">只有一個倍率的，一直都有效。「×1.5～2」表示平時 ×1.5，達成該職業的條件時最高 ×2。自動追加的攻擊寫在技能名稱下面，不算進倍率。「首領」包含菁英怪。</p>
   <div className="balance-layers" role="list" aria-label="職業技能增幅">
    {rows.map(job=><div role="listitem" key={job.id}><details className="balance-layer balance-boost">
     <summary>
@@ -137,6 +137,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
      <span className="balance-boost-summary">{job.boost!.summary}</span>
     </summary>
     <div className="balance-layer-body">
+     {job.boost!.extra&&<p className="balance-source">{job.boost!.extra}。</p>}
      {job.boost!.rows.map((row,i)=><section className="balance-boost-row" key={i}>
       <h4>{row.skills.map((skill,index)=><span key={skill.id??skill.name}>{index>0&&'、'}{skill.id?<a href={'?'+new URLSearchParams({page:'skills',sk:skill.id})}>{skill.name}</a>:skill.name}</span>)}</h4>
       {row.effects.length>0&&<p>{row.effects.join('；')}</p>}

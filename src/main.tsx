@@ -40,7 +40,7 @@ import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPi
 import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
-import {HELL5_GEAR_NOTE,matchesRaidDifficulty,raidGearOption,raidVersionName} from './equipment-difficulty';
+import {HELL5_GEAR_NOTE,gearPreviewParam,parseGearPreview,matchesRaidDifficulty,raidGearOption,raidVersionName} from './equipment-difficulty';
 import raidRules from './data/hans-raids.json';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
@@ -125,7 +125,7 @@ function readLocation(allowAutoJob=false):View{
  const normalizedRd=isBd1New?'all':raidDifficulty;
  const stageChapter=isBd1New||(resolvedPage==='items'&&mode==='list'&&normalizedRd!=='all')?'all':parseStageChapter(q.get('ch'));
  return {...quick,sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,setId:resolvedPage==='sets'?parseSetId(q):null,slot:q.get('slot')||'all',job:urlJob??restoredJob,
- tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:q.get('gv')||'',plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
+ tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:parseGearPreview(q.get('gv')||'',normalizedRd),plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
 }
 function pathFor(v:View){
  const q=new URLSearchParams();
@@ -152,7 +152,7 @@ function pathFor(v:View){
  if(v.gsJob!=='swordsman')q.set('gsjob',v.gsJob);
  if(v.showUnknown)q.set('unknown','1');
  if(v.page==='cards'&&!v.detail&&v.plus)q.set('plus',String(v.plus));
- if(v.detail){q.set('detail',v.detail);if(v.plus)q.set('plus',String(v.plus));if(v.detail.startsWith('item:')&&v.gearPreview)q.set('gv',v.gearPreview);}
+ if(v.detail){q.set('detail',v.detail);if(v.plus)q.set('plus',String(v.plus));if(v.detail.startsWith('item:')&&v.gearPreview)q.set('gv',gearPreviewParam(v.gearPreview,v.raidDifficulty));}
  if(v.stage)q.set('stage',v.stage);
  if(v.raid&&(v.page==='stages'||v.mode==='stages'))q.set('raid',v.raid);
  if(v.raidDifficulty==='every'&&v.raid)q.set('rd','all');
@@ -657,6 +657,7 @@ function App(){
       </FilterSheet>
      </section>
      {state.page==='items'&&(state.mode!=='stages'?<div className="cards-list">
+       {state.raidDifficulty==='6'&&equip.length>0&&<p className="tier-note">{HELL5_GEAR_NOTE}。</p>}
        {equip.slice(0,visibleCount).map(entry=>{
         const versions='slot'in entry?listGearOptions(entry):[],chosen=versions[0],filteredVersion=state.raidDifficulty!=='all'||state.tier!=='all'||state.stageChapter!=='all';
         const raidTag=chosen?raidVersionName(chosen):'普通';
@@ -804,7 +805,7 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
    <span className="raid-gear-summary-hint">{gearOpen?'收合':'展開篩選'}<ChevronDown size={16} aria-hidden="true"/></span>
   </button>
   {gearOpen&&<div id={'raid-gear-'+raid.id} className="raid-gear-body">
-   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
+   <p className="raid-detail-meta">王約每 10 人掉 {raid.gearPer10} 件（無條件進位），精英另計，單品掉落機率未公開。{activeDiffNum===6&&HELL5_GEAR_NOTE+'。'}{effectiveDiff==='all'?'目前預覽普通版，點上方難度可查看各難度掉落。':activeDiffNum>0?'只列此難度的擲骰版本；首通、兌換及場內小怪裝備沒有難度。':'首通、兌換及場內小怪裝備沒有難度。'}</p>
    <div className="raid-gear-local-filters">
     {kind!=='item'&&<EquipmentJobPicker label="副本職業" value={view.job} compact onChange={job=>onChange({job,slot:normalizeEquipmentSlot(selectedSlot,job,data.items)})}/>}
     <EquipmentSlotPills items={baseGear} value={selectedSlot} onChange={slot=>onChange({slot})} label="副本裝備部位快篩"/>
@@ -1093,7 +1094,7 @@ function DropRoutes({sources,stages,monsters,openDetail,raidDifficulty,equipment
   {raidSources.map((s,i)=><a key={(s.raidId??'')+'-'+i} className="raid-route" href={raidUrl(s.raidId!)+(raidDifficulty===undefined?'':'&rd='+raidDifficulty)}>
    {raids.find(raid=>raid.id===s.raidId)?.name??s.raidId}{Number.isInteger(s.sourceTier)?' · T'+s.sourceTier:''}<ChevronRight size={14}/>
   </a>)}
-  <p className="source-detail">{raidSources.every(s=>s.hell5)?<>只有地獄Ⅴ首領掉落的裝備有小機率換成這件，也能用任 3 件地獄套裝部件兌換。<a href="?page=sets">看地獄套裝</a></>:'擲骰池掉落（普通～地獄Ⅴ），地獄Ⅴ王掉落的每件有 5% 升為 T11・地獄Ⅴ，首通與兌換不帶難度。'}</p>
+  <p className="source-detail">{raidSources.every(s=>s.hell5)?<>只有地獄Ⅴ首領掉落的裝備有小機率換成這件，也能用任 3 件地獄套裝部件兌換（部件有限制）。<a href="?page=sets">看地獄套裝</a></>:'擲骰池掉落（普通～地獄Ⅴ），地獄Ⅴ王掉落的每件有 5% 升為 T11・地獄Ⅴ，首通與兌換不帶難度。'}</p>
  </div>}
  </div>;
 }

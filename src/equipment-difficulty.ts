@@ -77,6 +77,9 @@ export function chapter4GearTierText(stage:Stage,lap:number,filter:string):strin
 export const HELL5_GEAR_NOTE='地獄Ⅴ裝整件數值已提高，倍率由伺服器設定，實際會比這裡高';
 export const raidVersionName=(x:GearTierOption)=>x.hell5?'地獄Ⅴ':raidGearDifficulty(x.difficulty)?.name??'普通';
 export const gearVersionKey=(x:GearTierOption)=>x.enhanced?(x.enhancedChapter===60?'bd1:10:6':x.enhancedChapter===5?'c5:10:6':'c4:10:6'):(x.raid?'raid:':'normal:')+x.tier+(x.hell5?':6':x.raid&&x.difficulty?':'+x.difficulty:'');
+/** 舊連結把地獄Ⅴ寫成 rd=6&gv=raid:T:5；在地獄Ⅴ清單裡刻意選地獄Ⅳ時，網址改寫成 raid:T:5:4 以便區分。 */
+export const parseGearPreview=(gv:string,raidDifficulty:string)=>raidDifficulty==='6'?gv.replace(/^(raid:\d+):5$/,'$1:6').replace(/^(raid:\d+:5):4$/,'$1'):gv.replace(/^(raid:\d+:5):4$/,'$1');
+export const gearPreviewParam=(key:string,raidDifficulty:string)=>raidDifficulty==='6'?key.replace(/^(raid:\d+:5)$/,'$1:4'):key;
 export const gearVersionLabel=(x:GearTierOption)=>x.enhanced?(x.enhancedChapter===60?BOUNDLESS_ENHANCED.name+'（精良品）':x.enhancedChapter===5?'T10・第五章（精良品）':'T10・第四章強化（理論）'):(x.raid?'副本 ':'')+'T'+x.tier+(x.raid?'・'+raidVersionName(x):'');
 export const gearVersionSuffix=(x:GearTierOption)=>x.enhanced?enhancedInfo(x).suffix:x.raid?'・副本T'+x.tier+(x.hell5?'・'+raidVersionName(x):raidGearDifficulty(x.difficulty)?.suffix??''):'・T'+x.tier;
 export const raidGearOption=(tier:number,difficulty:number):GearTierOption=>({tier,raid:true,...(difficulty===6?{difficulty:5,hell5:true as const}:difficulty>0?{difficulty}:{})});

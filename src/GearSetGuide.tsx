@@ -11,7 +11,7 @@ function HellAcquisition({set}:{set:GearSet}){
   <ul className="gear-set-get" aria-label={set.name+'取得方式'}>
    {set.get.map(line=>{const at=line.indexOf('：');return <li key={line}><strong>{line.slice(0,at)}</strong>：{line.slice(at+1)}</li>;})}
   </ul>
-  <p className="gear-hint">適合{HELL_USE[set.id]}，全職業可穿。拿去兌換的部件不能精煉、升星、鍛造、插卡、刻印、打孔或洗鍊過；換到的品質以交出的 3 件中最低的為準。</p>
+  <p className="gear-hint">適合{HELL_USE[set.id]}，全職業可穿。拿去兌換的部件要放在自己的背包：穿著中、上鎖、綁定、放倉庫或傭兵穿著的都不行，也不能精煉、升星、鍛造、插卡、刻印、打孔或洗鍊過。換到的品質以交出的 3 件中最低的為準。</p>
  </>;
 }
 
