@@ -55,10 +55,19 @@ const balance=JSON.parse(readFileSync(path.join(root,'data/balance.json'),'utf8'
 assert.equal(balance.checkedAt,audited.mechanicsLatest.date,'Balance and mechanics verification dates differ');
 const latestBalance=balance.releases.find(r=>r.families.some(f=>f.jobs.some(j=>j.boost)));
 const v0350=JSON.parse(readFileSync('docs/HANS_V0350_SOURCE.json','utf8'));
-assert.equal(audited.mechanicsLatest.version,'0.35.0');
-for(const source of ['main','soul','manifest'])assert.deepEqual(audited.mechanicsLatest[source],v0350[source],'V0.35.0 source hash drift');
-assert.equal(balance.releases[0].version,v0350.version);
-const prior=audited.mechanicsLatest.previous;
+const v0360=JSON.parse(readFileSync('docs/HANS_V0360_SOURCE.json','utf8'));
+const current=audited.mechanicsLatest;
+assert.equal(current.version,'0.36.0');
+assert.equal(current.date,v0360.date);
+assert.equal(balance.releases[0].version,v0360.version);
+assert.equal(balance.releases[0].notes.length,v0360.notes);
+assert.equal(current.previous.version,'0.35.0');
+assert.equal(balance.releases[1].version,v0350.version);
+for(const source of ['main','soul','manifest']){
+ assert.deepEqual(current[source],v0360[source],'V0.36.0 source hash drift');
+ assert.deepEqual(current.previous[source],v0350[source],'V0.35.0 source hash drift');
+}
+const prior=current.previous.previous;
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
 assert.equal(prior.version,'0.34.0');
 for(const source of ['main','soul'])assert.deepEqual(prior[source],v0340[source],'V0.34.0 source hash drift');
@@ -75,7 +84,7 @@ assert.equal(expansion.previous.main.sha256,'16c40d6b47d43095eb09433636e37530225
 assert.equal(expansion.previous.soul.sha256,'6662f3c2a23a646d54a97f271de166ba6d030d2c473a7543c294a0cc548df0a2');
 const v0332=JSON.parse(readFileSync('docs/HANS_V0332_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.deepEqual(v0332[source],bd1[source],'V0.33.2 source hash drift');
-assert.deepEqual(balance.releases.slice(0,7),JSON.parse(readFileSync('docs/HANS_BALANCE_RELEASES.json','utf8')).releases.slice(0,7));
+assert.deepEqual(balance.releases.slice(0,8),JSON.parse(readFileSync('docs/HANS_BALANCE_RELEASES.json','utf8')).releases.slice(0,8));
 let skillSnap=expansion;while(skillSnap.version!=='0.28.31')skillSnap=skillSnap.previous;
 assert.equal(skills.source.version,skillSnap.version);
 assert.equal(skills.reviewedAt,skillSnap.date);

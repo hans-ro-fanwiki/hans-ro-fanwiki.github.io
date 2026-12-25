@@ -1,0 +1,46 @@
+{
+  "version": "0.36.0",
+  "date": "2026-12-25",
+  "directory": "hans-20261225",
+  "main": {
+    "file": "main-BNOcv2PN.hz373c7e91.js",
+    "sha256": "f0376bc0561d226296855433bb7cc879a2bdfbd74f419140bbfed92cc4751ec1"
+  },
+  "soul": {
+    "file": "soul_linker-DllBVIRO.hzc6f02297.js",
+    "sha256": "68fb1f008df10af9dff8b982abf463eb1b6f8e6449d3e98efa58d0719510cdb9"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "sha256": "cae913cbd2517bbb79cd2751b7bcfebcfd60bd5dd26cd59302a4cf80fd86d678"
+  },
+  "news": {
+    "file": "hans-news.json",
+    "sha256": "d6d8252652be42ed58f825536e31b0af73da868f36ead67257c0b8a638f7115c"
+  },
+  "cardIds": [
+    4145,
+    4533,
+    4601,
+    4603,
+    4980,
+    4981,
+    4982,
+    4983,
+    4984,
+    4985,
+    4986,
+    4987
+  ],
+  "abilityIds": [
+    4143,
+    4145,
+    4456,
+    4534,
+    4601,
+    4980,
+    4983,
+    4985
+  ],
+  "notes": 12
+}

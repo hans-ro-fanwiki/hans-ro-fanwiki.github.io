@@ -1,3 +1,4 @@
+import {mercOptions,parseMerc,resetMerc,type MercFilter} from '../card-merc';
 import {useEffect,useState} from 'react';
 import {Check,Search,SlidersHorizontal,X} from 'lucide-react';
 import {FilterSheet} from '../FilterSheet';
@@ -42,7 +43,7 @@ function useCompact(){
 
 type CardMode='list'|'gs'|'stages'|'sets';
 type ToolbarState=CardQuickFilters&{
- query:string;mode:CardMode;sort:CardSort;raidDifficulty:string;slot:string;lap:number;gsJob:string;attr:string;source:string;
+ merc:MercFilter;query:string;mode:CardMode;sort:CardSort;raidDifficulty:string;slot:string;lap:number;gsJob:string;attr:string;source:string;
  cardSources:readonly CardSource[];plus:number;minGs:string;allLaps:boolean;includePlus:boolean;stage:string|null;
 };
 const MODES:ReadonlyArray<readonly [CardMode,string]>=[['gs','卡片列表'],['stages','依關卡看'],['sets','卡片套裝']];
@@ -69,6 +70,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
   ...(gs&&view.allLaps&&view.includePlus?[{label:'加列合成',patch:{includePlus:false}}]:[]),
  ];
  // 手機版快篩收進篩選面板，與預設不同時在首屏顯示可清除的膠囊。
+ if(!locations&&view.merc!=='all')applied.push({label:mercOptions.find(([key])=>key===view.merc)![1],patch:resetMerc});
  if(compact&&!locations)applied.push(...quickFilterChips(view,raidMaxLabel).map(({label,patch})=>({label,patch})));
  const lapSelect=<CatalogSelect label="週目" showLabel={!compact} value={view.plus&&!locations&&!(gs&&view.allLaps)?'p'+view.plus:String(view.lap)} options={[...rules.labels.map((label,i)=>[String(i+1),label] as const),...(locations||gs&&view.allLaps?[]:[1,2,3,4,5].map(n=>['p'+n,'改⁵＋'+n+' 以下'] as const))]} onChange={value=>onChange(value.startsWith('p')?{plus:Number(value.slice(1)),lap:rules.max}:{lap:Number(value),plus:0})}/>;
  const sortSelect=gs&&<CatalogSelect label="排序" showLabel={!compact} value={effectiveCardSort(view.sort,view.attr)} options={[['gs','GS 高→低'],['gs-asc','GS 低→高'],...(sortable?[['attr',attributeName+' 高→低'],['attr-asc',attributeName+' 低→高']] as const:[])]} onChange={value=>onChange({sort:value as CardSort})}/>;
@@ -122,6 +124,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
    <div className="filter-block"><div className="filter-label">卡片特殊效果</div><div className="chips">{Object.values(abilityTags).map(attr=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{attr}</Chip>)}</div></div>
    {!locations&&<>
     <CatalogSelect label="特殊能力" value={view.attr==='special'||view.attr.startsWith('trigger:')?view.attr:'all'} options={[['all','全部卡片'],['special','有特殊能力'],...Object.entries(abilityTriggers).map(([id,label]):[string,string]=>['trigger:'+id,label])]} onChange={attr=>onChange({attr})}/>
+    <CatalogSelect label="傭兵適用" value={view.merc} options={mercOptions} onChange={value=>onChange({merc:parseMerc(value)})}/>
     <div className="card-source-filters filter-block" role="group" aria-labelledby="card-source-label">
      <div className="card-source-heading"><span id="card-source-label" className="filter-label">取得方式</span>
       <button className="search-more" type="button" onClick={()=>onChange({cardSources:view.cardSources.length===CARD_SOURCES.length?[]:CARD_SOURCES})}>{view.cardSources.length===CARD_SOURCES.length?'取消全選':'全選'}</button>

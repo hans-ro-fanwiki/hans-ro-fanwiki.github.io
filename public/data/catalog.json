@@ -96917,7 +96917,7 @@
       "bonuses": [
         "詠唱速度 +6",
         "急速 +8",
-        "傷害 +5%"
+        "傷害 +5.4%"
       ],
       "effects": [
         {
@@ -96930,7 +96930,7 @@
         },
         {
           "stat": "damageMult",
-          "value": 0.05
+          "value": 0.054
         }
       ],
       "tags": [
@@ -108993,12 +108993,17 @@
       "monsterId": "md_octopus_leg",
       "equipSlot": "shoes",
       "bonuses": [
-        "移動速度 +4%"
+        "移動速度 +5%",
+        "閃避 +3.3%"
       ],
       "effects": [
         {
           "stat": "speedMult",
-          "value": 0.04
+          "value": 0.05
+        },
+        {
+          "stat": "flee",
+          "value": 0.033
         }
       ],
       "tags": [],
@@ -109839,17 +109844,22 @@
       "monsterId": "mg_amdarais",
       "equipSlot": "headgear",
       "bonuses": [
-        "對頭目與不死系傷害 +12%",
-        "傷害 +8%"
+        "對頭目與不死系傷害 +13.4%",
+        "傷害 +8%",
+        "最大 HP +3.6%"
       ],
       "effects": [
         {
           "stat": "bossUndeadMult",
-          "value": 0.12
+          "value": 0.134
         },
         {
           "stat": "damageMult",
           "value": 0.08
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.036
         }
       ],
       "tags": [
@@ -109897,12 +109907,12 @@
       "monsterId": "mg_corruption_root",
       "equipSlot": "shield",
       "bonuses": [
-        "傷害減免 +4%"
+        "傷害減免 +5.3%"
       ],
       "effects": [
         {
           "stat": "damageReduction",
-          "value": 0.04
+          "value": 0.053
         }
       ],
       "tags": [],
@@ -114836,17 +114846,22 @@
       "monsterId": "celine_kimi",
       "equipSlot": "weapon",
       "bonuses": [
-        "範圍 +12%",
-        "傷害 +8%"
+        "範圍 +13%",
+        "傷害 +8%",
+        "暴擊率 +1.2%"
       ],
       "effects": [
         {
           "stat": "areaMult",
-          "value": 0.12
+          "value": 0.13
         },
         {
           "stat": "damageMult",
           "value": 0.08
+        },
+        {
+          "stat": "critChance",
+          "value": 0.012
         }
       ],
       "tags": [],
@@ -114892,12 +114907,12 @@
       "monsterId": "raid_toy_captain",
       "equipSlot": "accessory",
       "bonuses": [
-        "傷害 +3%"
+        "傷害 +5.3%"
       ],
       "effects": [
         {
           "stat": "damageMult",
-          "value": 0.03
+          "value": 0.053
         }
       ],
       "tags": [
@@ -114945,12 +114960,17 @@
       "monsterId": "nydhog_memory1_1",
       "equipSlot": "headgear",
       "bonuses": [
-        "HP 回復 +0.8 HP/s"
+        "HP 回復 +1 HP/s",
+        "最大 HP +0.7%"
       ],
       "effects": [
         {
           "stat": "regen",
-          "value": 0.8
+          "value": 1
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.007
         }
       ],
       "tags": [
@@ -114998,17 +115018,17 @@
       "monsterId": "faceworm_queen",
       "equipSlot": "garment",
       "bonuses": [
-        "閃避 +4%",
-        "傷害減免 +2%"
+        "閃避 +8%",
+        "傷害減免 +7.5%"
       ],
       "effects": [
         {
           "stat": "flee",
-          "value": 0.04
+          "value": 0.08
         },
         {
           "stat": "damageReduction",
-          "value": 0.02
+          "value": 0.075
         }
       ],
       "tags": [],
@@ -115054,12 +115074,17 @@
       "monsterId": "faceworm_dark",
       "equipSlot": "weapon",
       "bonuses": [
-        "穿透率 +5%"
+        "穿透率 +5%",
+        "傷害 +4.1%"
       ],
       "effects": [
         {
           "stat": "pierceChance",
           "value": 0.05
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.041
         }
       ],
       "tags": [],
@@ -115105,22 +115130,22 @@
       "monsterId": "grim_reaper_ankou",
       "equipSlot": "weapon",
       "bonuses": [
-        "暴擊率 +4%",
-        "暴擊傷害 +8%",
-        "傷害 +2%"
+        "暴擊率 +5.3%",
+        "暴擊傷害 +13.4%",
+        "傷害 +8%"
       ],
       "effects": [
         {
           "stat": "critChance",
-          "value": 0.04
+          "value": 0.053
         },
         {
           "stat": "critMult",
-          "value": 0.08
+          "value": 0.134
         },
         {
           "stat": "damageMult",
-          "value": 0.02
+          "value": 0.08
         }
       ],
       "tags": [
@@ -115169,12 +115194,17 @@
       "monsterId": "raid_dullahan",
       "equipSlot": "armor",
       "bonuses": [
-        "最大 HP +4%"
+        "最大 HP +5%",
+        "傷害減免 +1.7%"
       ],
       "effects": [
         {
           "stat": "maxHpPct",
-          "value": 0.04
+          "value": 0.05
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.017
         }
       ],
       "tags": [
@@ -115222,17 +115252,17 @@
       "monsterId": "raid_apostle",
       "equipSlot": "shoes",
       "bonuses": [
-        "移動速度 +3%",
-        "閃避 +2%"
+        "移動速度 +4%",
+        "閃避 +3.8%"
       ],
       "effects": [
         {
           "stat": "speedMult",
-          "value": 0.03
+          "value": 0.04
         },
         {
           "stat": "flee",
-          "value": 0.02
+          "value": 0.038
         }
       ],
       "tags": [],

@@ -72,15 +72,15 @@ test('zero GS stays, ties sort by zh-Hant card name then numeric ID; pure raid c
  assert.deepEqual(rows.map(r=>r.card.id),[990003,990001,990002]);
 });
 
-test('the audited V0.16.0 registry keeps all 258 card modifiers and socket identities intact',()=>{
+test('V0.36.0 modifiers and socket identities for the 258 original cards',()=>{
  const baseline=catalog.cards.filter(c=>!BD1.has(c.id)&&!V0350.aberrantCards[c.id]&&c.id!==4988&&c.id!==4463&&c.id!==4998&&!(c.id>=4640&&c.id<=4668)&&!(c.id>=4968&&c.id<=4979)&&!c.sources.some(s=>s.stageRefs.some(ref=>ref.stageId.startsWith('c4_')||ref.stageId.startsWith('c4f_')||ref.stageId.startsWith('c5_')||ref.stageId.startsWith('c5f_'))));// 4988, Hero cards, c4f_*, c5_* and c5f_* post-date the pinned V0.18.0 snapshot
  const rows=baseline.slice().sort((a,b)=>a.id-b.id)
   .map(c=>({id:c.id,monsterId:c.monsterId,equipSlot:c.equipSlot,effects:c.effects,bossRank:c.bossRank}));
  assert.equal(rows.length,258);
  assert.equal(new Set(rows.map(c=>c.id)).size,258);
- // Pinned to the 2026-11-30 SHA-reviewed HANS V0.18.0 Me registrations.
+ // HANS V0.36.0 Me 登錄，含副本卡新增詞條。
  assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-  'f638577b2ddeb2a2ff76e4b6ee0da5cf95b6210909b6f381d49f6ad0633e7089');
+  'ee7d0205746556faeb29d426a6366bb57a178795aa087128c0fc994384006999');
  let effectsChecked=0;
  for(const card of catalog.cards){
   assert.equal(card.effects.length,card.bonuses.length);
@@ -94,10 +94,10 @@ test('the audited V0.16.0 registry keeps all 258 card modifiers and socket ident
    effectsChecked++;
   }
  }
- assert.equal(effectsChecked,496+42+12+41+120+94+168+28);
+ assert.equal(effectsChecked,496+42+12+41+120+94+168+28+6);
 });
 
-test('V0.28.31 GS across 244 unchanged display variants, six weeks and three scaling profiles',async()=>{
+test('V0.36.0 GS across 244 display variants, six weeks and three scaling profiles',async()=>{
  const {catalogCardVariants}=await import('../src/card-ranking.ts');
  const {cardScore}=await import('../src/laps.ts');
  const cards=catalogCardVariants(catalog.cards,catalog.lapRules);
@@ -109,7 +109,7 @@ test('V0.28.31 GS across 244 unchanged display variants, six weeks and three sca
  const baseline=matrix.filter(row=>!BD1.has(row[0]%1000000)&&!V0350.aberrantCards[row[0]]&&!V0350.quarterCards[row[0]]&&!chapter4Ids.has(row[0])&&![4988,4463,4998].includes(row[0])&&!(row[0]%1000000>=4640&&row[0]%1000000<=4668)&&!(row[0]%1000000>=4968&&row[0]%1000000<=4979));// 4988 post-dates the pinned snapshot
  // V0.35.0 有 15 張舊卡因新效果改變戰力，另在 hans-v0350.test.mjs 核對。
  assert.equal(baseline.length,259-15);
- assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),'66c47fec7e6a564aabaaa2e624b4fc8df97c5600eb118777291c651be63775dc');
+ assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),'3eaa068a23798ca5af5141a9e5cec934a6c40cc6f6077b5c5186ff560d74b0e1');
 });
 
 test('reference model, special ability and raid floor can each govern the score',async()=>{
@@ -129,7 +129,7 @@ test('reference model, special ability and raid floor can each govern the score'
  assert.deepEqual([1,2,3,4,5,6].map(lap=>score(4263,lap,'archer')),[73,104,135,167,198,230]);
  // The Hero raid uses its dedicated 30 * 7 * 1.2 floor.
  assert.equal(score(6004143),252);
- assert.equal(score(6004145,1,'mage'),187);
+ assert.equal(score(6004145,1,'mage'),191);
 });
 
 test('4144 uses lap revival effects and the separate 30% base GS increment',async()=>{
@@ -165,12 +165,12 @@ test('raw raid-only catalog entries require an explicit raid variant for display
  }
 });
 
-test('all 15 raid variants match 11/27 source scores and rank consistently for all 41 jobs',async()=>{
+test('all 15 raid variants match V0.36.0 scores and rank consistently for all 41 jobs',async()=>{
  const {catalogCardVariants,cardGsContribution,rankCardsByGs}=await import('../src/card-ranking.ts');
  const {cardScore,cardId,cardEffects}=await import('../src/laps.ts');
  const rules=catalog.lapRules,cards=catalogCardVariants(catalog.cards,rules);
- const expected={4143:252,4145:176,4456:158,4533:84,4534:189,4601:127,4603:84,
-  4980:147,4981:84,4982:84,4983:126,4984:84,4985:202,4986:84,4987:84};
+ const expected={4143:252,4145:176,4456:158,4533:84,4534:189,4601:159,4603:84,
+  4980:161,4981:84,4982:84,4983:159,4984:84,4985:202,4986:84,4987:84};
  const variants=cards.filter(c=>c.raidVariant&&!c.raidDifficulty);
  assert.equal(cards.length,483+75+15);
  assert.equal(variants.length,Object.keys(expected).length);
@@ -178,7 +178,7 @@ test('all 15 raid variants match 11/27 source scores and rank consistently for a
   const base=card.id-rules.max*rules.cardStep;
   assert.ok(Object.hasOwn(expected,base));
   for(let lap=1;lap<=6;lap++)for(const job of rules.jobs){
-   const score=base===4145&&job.scaling==='magic'?187:expected[base];
+   const score=base===4145&&job.scaling==='magic'?191:expected[base];
    assert.equal(cardScore(card,rules,lap,job.id),score,card.name);
    assert.equal(cardGsContribution(card,rules,lap,job.id),score,card.name);
    assert.equal(cardId(card,rules,lap),card.id);

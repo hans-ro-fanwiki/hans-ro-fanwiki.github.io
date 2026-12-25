@@ -26,12 +26,12 @@ const jobs=new Map(boosted.families.flatMap(f=>f.jobs).map(j=>[j.id,j]));
 const rowOf=(job,skill)=>jobs.get(job).boost.rows.find(r=>r.skills.some(s=>s.id===skill));
 
 test('V0.35.0 來源鏈與公告',()=>{
- const cur=audit.mechanicsLatest;
+ const cur=audit.mechanicsLatest.previous;
  assert.deepEqual([cur.version,cur.directory,cur.previous.version],['0.35.0','hans-20261224b','0.34.0']);
  for(const key of ['main','soul','manifest'])assert.deepEqual(cur[key],source[key]);
- for(const doc of [balance,docs])assert.deepEqual(doc.releases.slice(0,3).map(r=>[r.version,r.title,r.notes.length]),source.releases.map(r=>[r.version,r.title,r.notes]));
- assert.deepEqual(balance.releases.slice(0,3),docs.releases.slice(0,3));
- assert.ok(balance.releases.slice(0,3).every(r=>r.notes.every(n=>!n.startsWith('#'))));
+ for(const doc of [balance,docs])assert.deepEqual(doc.releases.slice(1,4).map(r=>[r.version,r.title,r.notes.length]),source.releases.map(r=>[r.version,r.title,r.notes]));
+ assert.deepEqual(balance.releases.slice(1,4),docs.releases.slice(1,4));
+ assert.ok(balance.releases.slice(1,4).every(r=>r.notes.every(n=>!n.startsWith('#'))));
 });
 
 test('15 張異●卡片：對應一般怪、部位、合成分級與未公開機率',()=>{
@@ -150,7 +150,7 @@ test('公告寫明的次數、冷卻與上限都列在技能說明',()=>{
 });
 
 test('新內容入口：主題卡、錨點與搜尋',()=>{
- assert.match(read('game-notes.tsx'),/id="v0350"[^>]*open>/);
+ assert.match(read('game-notes.tsx'),/id="v0350"[^>]*\]}>/);
  assert.equal(read('game-notes.tsx').match(/<Topic id="v0[^>]* open>/g).length,1);
  assert.match(read('main.tsx'),/const EVENT_ANCHORS=\[[^\]]*'#v0350'/);
  const hrefs=query=>findLookupResults([],query,'route').map(r=>r.href);
