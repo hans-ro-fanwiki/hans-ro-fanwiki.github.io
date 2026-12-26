@@ -5,6 +5,14 @@ import {RAID_GS_RULES,RAID_GS_MIN_COEFFICIENT,RAID_GS_EXTRA_MULTIPLIER,osirisPlu
 
 import {RAID_DIFFICULTIES,cardAbilityLevel} from './raid-difficulties.ts';
 import {chapter4CardMultiplier} from './chapter4-live.ts';
+import cardModel from './data/hans-card-model.json' with {type:'json'};
+
+const raidStatFactors=(cardModel as {raidStatFactors?:Record<string,Record<string,number>>}).raidStatFactors??{};
+export function raidEffectFactor(card:Card,rules:LapRules,stat:string):number{
+ if(!card.raidVariant&&!isRaidOnlyCard(card))return 1;
+ const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
+ return raidStatFactors[String(baseId)]?.[stat]??1;
+}
 
 export function clampLap(value:number,max=6):number{
  return Number.isInteger(value)&&value>=1&&value<=max?value:1;
@@ -43,8 +51,10 @@ const pointStats=new Set(['haste','castHaste']);
 export function cardEffects(card:Card,rules:LapRules,lap:number,mult=isRaidOnlyCard(card)?card.raid!.mult:cardMultiplier(card,rules,lap)):string[]{
  return card.bonuses.map((original,index)=>{
   const effect=card.effects[index];
-  if(!effect||mult===1)return original;
-  const signValue=appliedValue(effect.stat,effect.value,mult)*(original.trim().endsWith('%')||pointStats.has(effect.stat)?100:1);
+  if(!effect)return original;
+  const effective=mult*raidEffectFactor(card,rules,effect.stat);
+  if(effective===1)return original;
+  const signValue=appliedValue(effect.stat,effect.value,effective)*(original.trim().endsWith('%')||pointStats.has(effect.stat)?100:1);
   const scaled=displayValue(Math.abs(signValue));
   return original.replace(/[-+]\d+(?:\.\d+)?(?=%| HP\/s|$)/, (signValue<0?'-':'+')+scaled);
  });
@@ -116,7 +126,7 @@ function unliftedCardScore(card:Card,rules:LapRules,lap:number,jobId:string,mult
  const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
  const upgrade=cardAbilityLevel(card.raidVariant?7:level,card.raidDifficulty,plus,!!card.raidVariant);
  const scaled=card.effects.map(effect=>{
-  const value=appliedValue(effect.stat,effect.value,multiplier);
+  const value=appliedValue(effect.stat,effect.value,multiplier*raidEffectFactor(card,rules,effect.stat));
   // HANS measures damageMult against its initial value of 1 after applying the
   // modifier. Keeping the same subtraction matters at half-point GS boundaries.
   return {...effect,value:effect.stat==='damageMult'?(1+value)-1:value};
@@ -154,8 +164,8 @@ export function stageTierLabel(stage:Stage,lap:number):string{
 }
 
 /** 最大 HP 減幅放大後超過 100%：遊戲實測放大負面效果（賽依連改⁵＋1 = −34.6%，與正面同倍率），但超過 100% 時遊戲怎麼顯示、怎麼算 GS 沒有實測。 */
-export function hpPenaltyOverflow(card:Card,multiplier:number):boolean{
- return card.effects.some(e=>e.stat==='maxHpPct'&&e.value*multiplier<=-1);
+export function hpPenaltyOverflow(card:Card,multiplier:number,rules?:LapRules):boolean{
+ return card.effects.some(e=>e.stat==='maxHpPct'&&e.value*multiplier*(rules?raidEffectFactor(card,rules,e.stat):1)<=-1);
 }
 
 function raidFusionRank(card:Card,rules:LapRules):'mvp'|'mini'|null{
@@ -166,7 +176,7 @@ function raidFusionRank(card:Card,rules:LapRules):'mvp'|'mini'|null{
 export function cardStatValue(card:Card,rules:LapRules,lap:number,plus:number,stats:readonly string[]):number|null{
  const mult=plus?cardPlusMultiplier(card,rules,plus):isRaidOnlyCard(card)?card.raid!.mult:cardMultiplier(card,rules,lap);
  let best:number|null=null;
- for(const effect of card.effects)if(stats.includes(effect.stat)){const value=appliedValue(effect.stat,effect.value,mult);if(best===null||value>best)best=value;}
+ for(const effect of card.effects)if(stats.includes(effect.stat)){const value=appliedValue(effect.stat,effect.value,mult*raidEffectFactor(card,rules,effect.stat));if(best===null||value>best)best=value;}
  return best;
 }
 /** 「改⁵＋N 以下」：取這張卡能合到的最高等級（不超過 N）。GS 模式下該級分數未確認就往下取。 */

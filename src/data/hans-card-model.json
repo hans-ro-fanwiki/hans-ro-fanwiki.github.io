@@ -11579,5 +11579,10 @@
     "worldBossCards": [
       300251
     ]
+  },
+  "raidStatFactors": {
+    "4143": {
+      "maxHpPct": 1.5
+    }
   }
 }

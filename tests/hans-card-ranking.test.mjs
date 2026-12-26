@@ -210,13 +210,13 @@ test('raid card variants are searchable and rank by the same score shown in deta
  assert.equal(cards.filter(card=>card.raidVariant).length,105);
  const [ordinary,raid]=matches;
  assert.equal(cardName(raid,rules,6),'獸人英雄卡片・副本');
- assert.deepEqual(cardEffects(raid,rules,6),['護甲 +12.6','HP +168','最大 HP +21%']);
+ assert.deepEqual(cardEffects(raid,rules,6),['護甲 +12.6','HP +168','最大 HP +31.5%']);
  assert.equal(cardGsContribution(ordinary,rules,1,'swordsman'),37);
  for(let lap=1;lap<=rules.max;lap++)assert.equal(cardGsContribution(raid,rules,lap,'swordsman'),252);
  assert.deepEqual(rankCardsByGs(matches,rules,1,'swordsman').map(({score})=>score),[1008,840,756,630,504,378,252,37]);
  const hellFour=matches.at(-2);
- assert.deepEqual(cardEffects(matches.at(-1),rules,1),['護甲 +50.4','HP +672','最大 HP +84%']);
- assert.deepEqual(cardEffects(hellFour,rules,1),['護甲 +42','HP +560','最大 HP +70%']);
+ assert.deepEqual(cardEffects(matches.at(-1),rules,1),['護甲 +50.4','HP +672','最大 HP +126%']);
+ assert.deepEqual(cardEffects(hellFour,rules,1),['護甲 +42','HP +560','最大 HP +105%']);
  assert.deepEqual(cards.filter(card=>entryMatches(card,'獸人英雄 地獄IV','all')).map(card=>card.id),[34004143]);
  assert.equal(new Set(cards.map(card=>card.id)).size,cards.length);
  assert(raid.sources.every(source=>source.sourceType==='raid'));

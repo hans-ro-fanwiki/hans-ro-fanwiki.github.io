@@ -1,5 +1,5 @@
 import type {Card} from './types';
-import {chapterSets,abilityTriggers,cardAbilityDetails,cardAbilityText} from './card-abilities';
+import {chapterSets,abilityTriggers,cardAbilityDetails,cardAbilityText,cardAbilityCapNote} from './card-abilities';
 import {cardAbilities} from './card-combat-score';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from './raid-difficulties';
 import {OPENING_SKILL,PORING_ABILITY_TEXT,OPENING_SKILL_LIMIT_TEXT} from './v0220';
@@ -13,10 +13,12 @@ export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;
  if(!ability||!details)return null;
  const level=cardAbilityLevel(card.raidVariant?7:lap,card.raidDifficulty,plus,!!card.raidVariant);
  const effects=cardAbilityText(baseId,level)?.match(/[^。]+。?/g)??[];
+ const capNote=cardAbilityCapNote(baseId,level);
  return <div className="card-gs-section">
   <h3>特殊能力 · {card.raidDifficulty===6?'地獄Ⅴ（同地獄Ⅳ）':levelLabel(level)}</h3>
   <p><strong>觸發</strong> · {abilityTriggers[details.trigger]}</p>
   <ul className="combat-key-points">{effects.map(effect=><li key={effect}>{effect}</li>)}</ul>
+  {capNote&&<p className="card-gs-note">{capNote}</p>}
   {baseId===4144&&<details className="combat-details" aria-label="俄塞里斯卡疊加規則">
    <summary>多張卡片如何疊加？</summary>
    <ul className="combat-key-points">

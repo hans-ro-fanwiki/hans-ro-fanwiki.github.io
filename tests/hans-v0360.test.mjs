@@ -9,9 +9,9 @@ import source from '../docs/HANS_V0360_SOURCE.json' with {type:'json'};
 import abilities from '../src/data/hans-card-abilities.json' with {type:'json'};
 import descriptions from '../src/data/hans-mvp-descriptions.json' with {type:'json'};
 import scores from '../src/data/hans-card-model.json' with {type:'json'};
-import {cardAbilityText} from '../src/card-abilities.ts';
+import {cardAbilityText,cardAbilityCapNote} from '../src/card-abilities.ts';
 import {cardAbilityLevel} from '../src/raid-difficulties.ts';
-import {cardScore} from '../src/laps.ts';
+import {cardEffects,cardPlusMultiplier,cardScore,cardStatValue} from '../src/laps.ts';
 import {catalogCardVariants} from '../src/card-ranking.ts';
 import {matchesMerc,parseMerc,writeMerc,resetMerc} from '../src/card-merc.ts';
 
@@ -109,4 +109,37 @@ test('merc 網址往返與重置保留快速篩選',()=>{
  writeMerc(q,resetMerc.merc);
  assert.equal(q.toString(),'cv=raid&rm=6&cr=mvp');
  assert.match(read('main.tsx'),/const clearSearchFilters=.*navigate\(\{\.\.\.resetMerc/);
+});
+
+test('V0.36.0 獸人英雄（4143）副本系列最大 HP 詞條 ×1.5，一般周目維持原值',()=>{
+ assert.deepEqual(scores.raidStatFactors,{4143:{maxHpPct:1.5}});
+ const base=catalog.cards.find(c=>c.id===4143);
+ assert.deepEqual(cardEffects(base,rules,1),['護甲 +3','HP +40','最大 HP +5%']);
+ assert.deepEqual(cardEffects(base,rules,6),['護甲 +10.5','HP +140','最大 HP +17.5%']);
+ assert.equal(cardEffects(base,rules,6,cardPlusMultiplier(base,rules,5))[2],'最大 HP +139.3%');
+ assert.ok(Math.abs(cardStatValue(base,rules,6,0,['maxHpPct'])-0.175)<1e-9);
+ const expectedHp={0:'+31.5%',1:'+47.25%',2:'+63%',3:'+78.75%',4:'+94.5%',5:'+105%',6:'+126%'};
+ const versions=raids.filter(c=>c.id%1000000===4143);
+ for(const [diffKey,hpText] of Object.entries(expectedHp)){
+  const diff=Number(diffKey);
+  const card=versions.find(c=>c.raidDifficulty===diff);
+  const effects=cardEffects(card,rules,1);
+  assert.equal(effects[2],'最大 HP '+hpText,'diff '+diff);
+ }
+ const hell4=versions.find(c=>c.raidDifficulty===5);
+ assert.deepEqual(cardEffects(hell4,rules,1),['護甲 +42','HP +560','最大 HP +105%']);
+ assert.equal(cardScore(hell4,rules,1,'knight'),840);
+ assert.ok(Math.abs(cardStatValue(hell4,rules,1,0,['maxHpPct'])-1.05)<1e-9);
+ const normalRaid=versions.find(c=>c.raidDifficulty===0);
+ const plus5Mult=cardPlusMultiplier(normalRaid,rules,5);
+ assert.equal(cardEffects(normalRaid,rules,1,plus5Mult)[2],'最大 HP +250.74%');
+});
+
+test('V0.36.0 副本王卡特技已達上限提示與官方 main 同步',()=>{
+ assert.equal(cardAbilityCapNote(4143,cardAbilityLevel(7,5,0,true)),'（部分數值已達上限）');
+ assert.equal(cardAbilityCapNote(4143,cardAbilityLevel(7,0,5,true)),'（已達上限：6 秒受傷 -60%、每秒回 12%）');
+ assert.equal(cardAbilityCapNote(4145,cardAbilityLevel(7,6,0,true)),'（已達上限：下一個施放的技能冷卻 -58.38%）');
+ assert.equal(cardAbilityCapNote(4980,cardAbilityLevel(7,0,5,true)),'（已達上限：200% 傷害）');
+ assert.equal(cardAbilityCapNote(4983,cardAbilityLevel(7,0,5,true)),'（已達上限：閃避時回復 10% 最大 HP）');
+ assert.equal(cardAbilityCapNote(4601,cardAbilityLevel(7,6,0,true)),undefined);
 });

@@ -54,6 +54,42 @@ const descriptions = getJson('src/data/hans-mvp-descriptions.json');
 const links = getJson('src/data/hans-v02840.json');
 const catalog = getJson('public/data/catalog.json');
 
+function callArg(client, fnName, index) {
+  const found = [];
+  (function visit(n) {
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === fnName) {
+      found.push(client.literal(n.arguments[index]));
+    }
+    ts.forEachChild(n, visit);
+  })(client.ast);
+  return only(found, fnName);
+}
+const rawRfk = callArg(soul, 'RFK', 1);
+const raidStatFactors = {};
+for (const [idKey, entries] of Object.entries(rawRfk)) {
+  const id = Number(idKey);
+  const card = catalog.cards.find(c => c.id === id);
+  assert.ok(card, 'Missing RFK card ' + idKey);
+  const factors = {};
+  for (const [stat, factor] of entries) {
+    assert.ok(card.effects.some(e => e.stat === stat), 'Missing RFK stat ' + idKey + '.' + stat);
+    assert.ok(Number.isFinite(factor) && factor > 0, 'Invalid RFK factor ' + idKey + '.' + stat);
+    if (factor !== 1) factors[stat] = factor;
+  }
+  if (Object.keys(factors).length) raidStatFactors[idKey] = factors;
+}
+model.raidStatFactors = raidStatFactors;
+const abilityCapNotes = {};
+for (const [idKey, byLevel] of Object.entries(heroText.cap)) {
+  const zhByLevel = {};
+  for (const [lv, pair] of Object.entries(byLevel)) {
+    assert.ok(Array.isArray(pair) && typeof pair[0] === 'string' && pair[0].length > 0, 'Invalid cap note ' + idKey + ':' + lv);
+    zhByLevel[lv] = pair[0];
+  }
+  if (Object.keys(zhByLevel).length) abilityCapNotes[idKey] = zhByLevel;
+}
+links.abilityCapNotes = abilityCapNotes;
+
 const { cardIds, abilityIds } = source;
 assert.equal(catalog.server, 'hans');
 assert.ok(['0.35.0', source.version].includes(audit.mechanicsLatest.version));
@@ -149,7 +185,7 @@ const previous = audit.mechanicsLatest.directory === source.directory ? audit.me
 assert.equal(previous.directory, 'hans-20261224b');
 audit.mechanicsLatest = {
   date: source.date, version: source.version, directory: source.directory,
-  scope: 'V0.36.0：12 張副本卡基礎素質、8 張副本王卡特技與別西卜戰力更新。傭兵副本卡沿用原值。',
+  scope: 'V0.36.0：12 張副本卡基礎素質、獸人英雄（4143）副本系列最大 HP 詞條 ×1.5、8 張副本王卡特技與上限提示、別西卜戰力更新。傭兵副本卡沿用原值。',
   cardIds: [...new Set([...cardIds, ...abilityIds])].sort((a,b) => a-b), itemIds: [], main: source.main, soul: source.soul, manifest: source.manifest, previous,
 };
 
@@ -159,6 +195,7 @@ const outputs = [
   put('src/data/hans-card-abilities.json', abilities),
   put('src/data/hans-card-model.json', model),
   put('src/data/hans-mvp-descriptions.json', descriptions),
+  put('src/data/hans-v02840.json', links),
   put('docs/HANS_BALANCE_RELEASES.json', mergeReleases('docs/HANS_BALANCE_RELEASES.json')),
   put('public/data/balance.json', mergeReleases('public/data/balance.json')),
   put('docs/HANS_SOURCE_AUDIT.json', audit),

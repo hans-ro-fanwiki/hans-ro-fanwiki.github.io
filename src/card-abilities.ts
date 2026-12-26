@@ -149,6 +149,10 @@ export function cardAbilityText(id:number,level:number){
  if(merc&&!text.includes(merc))extra.push(merc);
  return extra.length?text.replace(/。?$/,'。')+extra.join('。')+'。':text;
 }
+export function cardAbilityCapNote(id:number,level:number):string|undefined{
+ const table=(latest as {abilityCapNotes?:Record<string,Record<string,string>>}).abilityCapNotes;
+ return table?.[String(id)]?.[String(level-1)];
+}
 export function cardSetEffect(sealed:number,level:number){
  const params=cardAbilities[sealed]?.levels[level-1];
  return params&&cardSets.find(set=>set.sealed===sealed)?.effect(params);

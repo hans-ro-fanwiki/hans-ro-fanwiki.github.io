@@ -56,7 +56,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   1+peers.filter(row=>baseCardId(row.card,rules)!==baseId&&row.score>score).length;
  const rankLabel=classes.find(row=>row.id===group)?.label;
  const stageLabel=raid?versionLabel(card)+(plus?'＋'+plus:''):plus?'改⁵＋'+plus:rules.labels[lap-1];
- const overflow=hpPenaltyOverflow(card,mult);
+ const overflow=hpPenaltyOverflow(card,mult,rules);
  const root=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{
   const target=versionFocus;
@@ -145,7 +145,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    {card.id===4144&&<><p>此卡的復活次數隨週目增加；GS 依官方特殊公式，每提升一週目增加基礎 GS 的 30%。</p><p>玩家實測：改⁵＋1 為 240 GS、＋2 為 330 GS（三系相同）。＋3～＋5 依實測每級＋90 GS 推算為 420／510／600（試算），遊戲內數字不同請回報。</p></>}
    {raid&&<p>副本卡片的 GS 為效果換算分數與該卡專屬保底兩者較高值，不受一般週目選擇影響。</p>}
    {raid&&maxPlus>0&&<p>副本卡＋N 的倍率取自公開客戶端的副本合成預設值。V0.36.0 強化後的普通副本卡合成 GS 為試算，待遊戲內核對。高難度卡能否合成＋N、倍率是否直接相乘，都沒有遊戲內佐證，不顯示 GS。</p>}
-   {(overflow||upgradeLevels.some(level=>level>0&&hpPenaltyOverflow(card,cardPlusMultiplier(card,rules,level))))&&<p>負面效果和正面一樣會被放大（遊戲實測：闇●騎士領主 賽依連卡片 改⁵＋1 的最大 HP −34.6%）。放大後最大 HP 減幅超過 100%，遊戲怎麼顯示、怎麼算 GS 沒有實測，這裡的數字與 GS 僅供參考。</p>}
+   {(overflow||upgradeLevels.some(level=>level>0&&hpPenaltyOverflow(card,cardPlusMultiplier(card,rules,level),rules)))&&<p>負面效果和正面一樣會被放大（遊戲實測：闇●騎士領主 賽依連卡片 改⁵＋1 的最大 HP −34.6%）。放大後最大 HP 減幅超過 100%，遊戲怎麼顯示、怎麼算 GS 沒有實測，這裡的數字與 GS 僅供參考。</p>}
    {maxPlus>0&&<p>哪一級的數字和遊戲對不上、或你有實測？歡迎回報，感謝。</p>}
   </details>
  </article>;
@@ -178,7 +178,7 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
      const label=level?'＋'+level:raid?'副本':'改⁵';
      return <tr key={level} className={'plus-row'+(plus===level?' is-active':'')}>
       <th scope="row">{preview?<button type="button" className="chip" aria-pressed={plus===level} onClick={()=>onLevel(level)}>{label}</button>:label}</th>
-      <td>{preview?cardEffects(card,rules,rules.max,mult).join(' · '):'—'}{preview&&(hpPenaltyOverflow(card,mult)||gs===null)&&pending()}</td><td>{scoreText(gs)}{card.id===4144&&preview&&osirisPlusEstimated(level)&&<PendingBadge/>}</td>
+      <td>{preview?cardEffects(card,rules,rules.max,mult).join(' · '):'—'}{preview&&(hpPenaltyOverflow(card,mult,rules)||gs===null)&&pending()}</td><td>{scoreText(gs)}{card.id===4144&&preview&&osirisPlusEstimated(level)&&<PendingBadge/>}</td>
       {costs&&<><td>{cost?.cards??'—'}</td><td>{cost?formatFee(cost.fee):'—'}</td>{price>0&&<td>{cost?formatFee(cost.cards*price+cost.fee):'—'}</td>}</>}
      </tr>;
     })}</tbody>
