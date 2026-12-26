@@ -41,7 +41,7 @@ import {EquipmentJobPicker,EquipmentSlotPills} from './components/EquipmentJobPi
 import {cappedPlus,cardPlusMultiplier,cardEffects,cardName,clampLap,stageLapInfo,stageTierLabel} from './laps';
 import type {LapRules} from './types';
 import {plusCardScore} from './laps.ts';
-import {HELL5_GEAR_NOTE,gearPreviewParam,parseGearPreview,matchesRaidDifficulty,raidGearOption,raidVersionName} from './equipment-difficulty';
+import {HELL5_GEAR_NOTE,gearDifficultyMultiplier,gearPreviewParam,parseGearPreview,matchesRaidDifficulty,raidGearOption,raidVersionName} from './equipment-difficulty';
 import raidRules from './data/hans-raids.json';
 import {RAID_DIFFICULTIES} from './raid-difficulties';
 import {cardGsContribution,catalogCardVariants,raidCardId,rankCardsByGs} from './card-ranking';
@@ -250,7 +250,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0370','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
 const STAGE_ANCHORS=['#boundless-summary','#element-lookup','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
@@ -1155,7 +1155,7 @@ function DifficultyAffixGuide({options}:{options:DifficultyAffix[]}){
    </section>)}
   </div>}
   <details className="combat-details difficulty-affix-reference">
-   <summary>地獄至地獄Ⅳ · T8～T10 數值對照（地獄Ⅴ更高，倍率由伺服器設定）</summary>
+   <summary>地獄至地獄Ⅳ · T8～T10 數值對照（地獄Ⅴ整件 ×1.65）</summary>
    <p>區間從副本 T8 到 T10。穿透率只適用於可出該詞綴的部位。</p>
    <div className="difficulty-affix-ranges">
     {HELL_AFFIX_RANGES.map(({name,stats})=><section className="difficulty-affix-group" key={name} aria-label={name+'數值範圍'}>
@@ -1213,7 +1213,7 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
    <h3 className="sheet-section">取得方式</h3><DropRoutes sources={item.sources} stages={stages} monsters={monsters} openDetail={openDetail} equipment raidDifficulty={option?.raid?option.hell5?6:option.difficulty??0:undefined}/>
    {difficulty&&<section className="stage-lap-note difficulty-affix-preview" aria-label="額外難度詞綴">
     <h3>額外難度詞綴</h3>
-    <p className="difficulty-affix-version">{option?raidVersionName(option):difficulty.name} · 整件 ×{difficulty.multiplier}{option?.hell5&&' 以上'} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
+    <p className="difficulty-affix-version">{option?raidVersionName(option):difficulty.name} · 整件 ×{gearDifficultyMultiplier(option)} · 額外詞綴 ×{difficulty.affixMultiplier}</p>
     <p>隨機附帶 1 條（固定不可洗鍊），已套用難度倍率。{option?.hell5&&HELL5_GEAR_NOTE+'。'}</p>
     <DifficultyAffixGuide options={extraChoices}/>
    </section>}

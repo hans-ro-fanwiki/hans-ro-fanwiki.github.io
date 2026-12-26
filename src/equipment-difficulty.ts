@@ -1,4 +1,5 @@
 import data from './data/hans-equipment-difficulty.json' with {type:'json'};
+import v0370 from './data/hans-v0370.json' with {type:'json'};
 import {CHAPTER4_LIVE} from './chapter4-live.ts';
 import type {GearTierOption} from './tier.ts';
 import type {Stage} from './types';
@@ -13,7 +14,8 @@ export const isBoundlessStage=(stageId:string)=>BOUNDLESS_ENHANCED.stages.includ
 export const GEAR_DIFFICULTIES=data.difficulty;
 export const raidGearDifficulty=(id?:number)=>GEAR_DIFFICULTIES.find(d=>d.id===id);
 const enhancedInfo=(option:GearTierOption)=>option.enhancedChapter===60?BOUNDLESS_ENHANCED:option.enhancedChapter===5?CHAPTER5_ENHANCED:CHAPTER4_ENHANCED;
-export const gearDifficultyMultiplier=(option?:GearTierOption)=>option?.enhanced?enhancedInfo(option).multiplier:option?.raid?raidGearDifficulty(option.difficulty)?.multiplier??1:1;
+export const HELL5_MULTIPLIER=v0370.hell5Multipliers.hell5.after;
+export const gearDifficultyMultiplier=(option?:GearTierOption)=>option?.enhanced?enhancedInfo(option).multiplier:option?.raid?(option.hell5?HELL5_MULTIPLIER:raidGearDifficulty(option.difficulty)?.multiplier??1):1;
 // Enhanced preview follows the rg=1 branch used by the client for its special suffix.
 export const gearEffectiveTier=(option:GearTierOption)=>option.tier+(option.raid||option.enhanced?1:0);
 export const CHAPTER4_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:4};
@@ -73,8 +75,8 @@ export function chapter4GearTierText(stage:Stage,lap:number,filter:string):strin
  const p=isChapter4FestivalStage(stage.id)?undefined:CHAPTER4_LOOT.loot[lap-1]?.t10?.p;
  return (isChapter4FestivalStage(stage.id)?'四章節慶 ':'四章 ')+tiers.map(t=>'T'+t+(t===10&&p?'（'+percent(p)+'）':'')).join('／');
 }
-/** 地獄Ⅴ裝與地獄Ⅳ裝是兩種版本（V0.34.0）；地獄Ⅴ的整件倍率由伺服器提高，這裡以提高前的倍率當最低值。 */
-export const HELL5_GEAR_NOTE='地獄Ⅴ裝整件數值已提高，倍率由伺服器設定，實際會比這裡高';
+/** 地獄Ⅴ裝與地獄Ⅳ裝是兩種版本；V0.37.0 公告確認地獄Ⅴ整件倍率為 ×1.65（原 ×1.36）。 */
+export const HELL5_GEAR_NOTE='地獄Ⅴ裝整件倍率為 ×'+HELL5_MULTIPLIER+'（PvP／公會戰／主戰場／世界王依原規則減半）';
 export const raidVersionName=(x:GearTierOption)=>x.hell5?'地獄Ⅴ':raidGearDifficulty(x.difficulty)?.name??'普通';
 export const gearVersionKey=(x:GearTierOption)=>x.enhanced?(x.enhancedChapter===60?'bd1:10:6':x.enhancedChapter===5?'c5:10:6':'c4:10:6'):(x.raid?'raid:':'normal:')+x.tier+(x.hell5?':6':x.raid&&x.difficulty?':'+x.difficulty:'');
 /** 舊連結把地獄Ⅴ寫成 rd=6&gv=raid:T:5；在地獄Ⅴ清單裡刻意選地獄Ⅳ時，網址改寫成 raid:T:5:4 以便區分。 */

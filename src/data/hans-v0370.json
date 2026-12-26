@@ -1,0 +1,88 @@
+{
+  "version": "0.37.0",
+  "date": "2026-12-26",
+  "neutralFallback": {
+    "enabled": true,
+    "summary": "無際篇章中，武器屬性打到屬性不利（0%）的怪物時，會自動改用無屬性傷害（不吃鍛造加成），屬性不會讓你變弱。"
+  },
+  "wardrobe": {
+    "total": 61,
+    "byType": [
+      {
+        "type": "單手劍",
+        "count": 12
+      },
+      {
+        "type": "雙手斧",
+        "count": 9
+      },
+      {
+        "type": "雙手矛",
+        "count": 9
+      },
+      {
+        "type": "鈍器",
+        "count": 5
+      },
+      {
+        "type": "雙手劍",
+        "count": 7
+      },
+      {
+        "type": "杖",
+        "count": 4
+      },
+      {
+        "type": "短劍",
+        "count": 5
+      },
+      {
+        "type": "單手矛",
+        "count": 1
+      },
+      {
+        "type": "弓",
+        "count": 5
+      },
+      {
+        "type": "書",
+        "count": 1
+      },
+      {
+        "type": "拳套",
+        "count": 1
+      },
+      {
+        "type": "鞭",
+        "count": 1
+      },
+      {
+        "type": "步槍",
+        "count": 1
+      }
+    ]
+  },
+  "itemSource": {
+    "kindCount": 18
+  },
+  "hell5Multipliers": {
+    "hell5": {
+      "before": 1.36,
+      "after": 1.65
+    },
+    "t11Hell5": {
+      "before": 1.64,
+      "after": 1.94
+    },
+    "gachaT11": {
+      "before": 1.96,
+      "after": 2.44
+    },
+    "pvpHalvedModes": [
+      "PvP",
+      "公會戰",
+      "主戰場",
+      "世界王"
+    ]
+  }
+}

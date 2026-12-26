@@ -40,7 +40,8 @@ function ElementLookup(){
     <div className="ele-pills">{hits.map(target=><span className="ele-pill" data-kind={group.kind} key={target.name}>{target.name} {target.rate}%</span>)}</div>
    </div>;
   })}</div>
-  <p className="boundless-note element-lookup-note">沒列出的是 100%。這裡以怪物屬性 Lv{bd1.elementRates.level} 計算，各關實際倍率、推薦屬性與王戰機制，請點各關的「⚠ 注意」。</p>
+  <p className="boundless-note element-lookup-note">沒列出的是 100%，以怪物屬性 Lv{bd1.elementRates.level} 計算。</p>
+  <p className="boundless-note element-lookup-note"><strong>無際篇章</strong>：會比較武器屬性與無屬性的實際傷害，無屬性較高時自動切換，不套用鍛造屬性加成（無屬性本身也無效時例外）。各關實際倍率與王戰機制請點「⚠ 注意」。</p>
  </section>;
 }
 
@@ -75,7 +76,7 @@ export function BoundlessSummary(){
     <tbody>{bd1.regions.map(region=>{
      const hidden=hiddenByRegion.get(region.id);
      return <tr key={region.id}>
-      <th scope="row" data-label="區域"><strong>{region.name}</strong><span className="boundless-ele">{region.elementNames.join('／')}</span></th>
+      <th scope="row" data-label="區域"><strong>{region.name}</strong><span className="boundless-ele">{('hintElementNames' in region&&region.hintElementNames?region.hintElementNames:region.elementNames).join('／')}</span></th>
       <td data-label="屬性石">{region.drops.map(drop=>drop.name+'（'+(stoneById.get(drop.id)?.elementName??drop.element)+'）').join('、')}</td>
       <td data-label="鑰匙">{region.keyName} → {regionName.get(region.helps)??region.helps}</td>
       <td data-label="隱藏王">{hidden?hidden.name:'—'}</td>
@@ -90,7 +91,7 @@ export function BoundlessSummary(){
      <li>消耗上方 {bd1.eleForge.stones.length} 種屬性石替武器賦予屬性，可升到 <strong>+{upgrade.maxLevel}</strong>，同屬性傷害最高 <strong>+{pct(upgrade.maxBonus)}</strong>，也會提升戰力。失敗只扣屬性石和卡普拉點數，不降級、不損壞。</li>
      <li><strong>手別倍率 ×{upgrade.handMultiplier}</strong>：雙手武器（含弓、拳刃、樂器、鞭子），以及副手空著或拿盾牌的單手武器，+{upgrade.maxLevel} 為 +{pct(upgrade.maxBonus*upgrade.handMultiplier)}。雙刀兩把屬性相同時相加，+{upgrade.maxLevel} 兩把為 +{pct(upgrade.maxBonus*2)}。</li>
      <li><strong>生效範圍</strong>：無際篇章，以及第一～五章一般關、英雄關、每日個人王與試煉洞窟（{upgrade.chapterElements.join('、')} {upgrade.chapterElements.length} 種）。副本、世界王、公會戰、主戰場、PVP、無限之塔不算。</li>
-     <li>攻擊屬性要和鍛造屬性相同才有加成。在無際篇章開了轉換器，會自動用「轉換器」和「鍛造」中比較痛的屬性；用到鍛造屬性時照樣有加成。第一～五章不受轉換器與屬性相剋影響。</li>
+     <li>攻擊屬性要和鍛造屬性相同才有加成。在無際篇章開了轉換器，會自動用「轉換器」和「鍛造」中比較痛的屬性；用到鍛造屬性時照樣有加成。<strong>V0.37.0 起</strong>，無際篇章會比較武器屬性與無屬性的實際傷害，無屬性較高時自動切換，不套用鍛造屬性加成（無屬性本身也無效時例外）。第一～五章不受轉換器與屬性相剋影響。</li>
      <li><strong>魔法鍛造加成（V0.34.0）</strong>：法術不分屬性都吃武器鍛造加成，最多 ×1.75，武器沒鍛造就沒有；生效範圍同上。
       <ul>
        <li>魔法師、巫師、賢者、咒術士、元素使：火箭術、冰箭術、雷擊術</li>
@@ -166,7 +167,7 @@ export function BoundlessStageElementNote({stageId,inline=false,detailOpen,onTog
    <div className="ele-pills">{goodPills.map(pill=><span className="ele-pill" data-kind={pill.kind} key={pill.text}>{pill.text}</span>)}</div>
   </div>}
   {info.avoidZero.length>0&&<div className="ele-row">
-   <span className="ele-row-label" data-tone="avoid">別用 0%</span>
+   <span className="ele-row-label" data-tone="avoid">原始 0%</span>
    <div className="ele-pills">
     {bossAvoid.map(entry=><span className="ele-pill" data-kind="avoid" key={entry.id}>{avoidText(entry)}</span>)}
     {mobAvoid.map(entry=><span className="ele-pill" data-kind="avoid-mob" key={entry.id}>{avoidText(entry)}·小怪</span>)}
@@ -251,7 +252,7 @@ export function BoundlessChapterNote({stages,monsterName}:{stages:Stage[];monste
    const hidden=hiddenByRegion.get(region.id);
    const host=hosts[region.stages[0]];
    return <li key={region.id}>
-    <strong>{region.name}</strong>（{region.elementNames.join('／')}・{region.stages.length} 關）
+    <strong>{region.name}</strong>（{('hintElementNames' in region&&region.hintElementNames?region.hintElementNames:region.elementNames).join('／')}・{region.stages.length} 關）
     {host&&<> · 宿主怪：{host.ids.map(monsterName).join('、')}（同時最多 {host.maxAlive} 隻）</>}
     {finalBoss&&<> · 區域王 {monsterName(region.regionBoss)} {clock(finalBoss.seconds)}</>}
     {hidden&&<> · 隱藏王 {hidden.name} {clock(hidden.at)}（{pct(hidden.chance)}，{hidden.pity} 次保底）</>}

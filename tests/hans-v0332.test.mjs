@@ -13,7 +13,7 @@ import {findLookupResults} from '../src/site-lookup.ts';
 const read=file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
 
 test('V0.33.2 來源鏈與四版公告',()=>{
- const cur=audit.mechanicsLatest.previous.previous.previous;
+ const cur=audit.mechanicsLatest.previous.previous.previous.previous;
  const at=balance.releases.findIndex(r=>r.version==='0.33.2'),releases=balance.releases.slice(at,at+5);
  assert.deepEqual([cur.version,cur.date,cur.directory],['0.33.2','2026-12-23','hans-20261223']);
  for(const key of ['main','soul','manifest'])assert.deepEqual(cur[key],source[key]);

@@ -1,8 +1,16 @@
 [
   {
     "date": "2026-12-26",
-    "title": "修正副本卡加成與特技上限提示",
+    "title": "同步 V0.37.0 與副本卡數值修正",
     "items": [
+      {
+        "text": "同步 V0.37.0 衣帽間、物品來源、地獄Ⅴ強化與傭兵背包說明",
+        "href": "?page=events#v0370"
+      },
+      {
+        "text": "更新無際篇章屬性自動轉無屬性規則與馬來亞區屬性提示",
+        "href": "?page=stages&ch=60#element-lookup"
+      },
       {
         "text": "補齊獸人英雄副本系列最大 HP 詞條 ×1.5 加成",
         "href": "?page=cards&detail=card:34004143"

@@ -6,7 +6,7 @@ export const RAID_DIFFICULTIES = [
  {id:3,name:'地獄Ⅱ',suffix:'・地獄Ⅱ',cardMultiplier:10.5,idOffset:32,gearMultiplier:1.09,affixMultiplier:1.5},
  {id:4,name:'地獄Ⅲ',suffix:'・地獄Ⅲ',cardMultiplier:12.6,idOffset:33,gearMultiplier:1.11,affixMultiplier:1.9},
  {id:5,name:'地獄Ⅳ',suffix:'・地獄Ⅳ',cardMultiplier:14,idOffset:34,gearMultiplier:1.13,affixMultiplier:2.3},
- {id:6,name:'地獄Ⅴ',suffix:'・地獄Ⅴ',english:'Hell V',ord:10.2,cardMultiplier:16.8,idOffset:35,gearMultiplier:1.13,affixMultiplier:2.3},
+ {id:6,name:'地獄Ⅴ',suffix:'・地獄Ⅴ',english:'Hell V',ord:10.2,cardMultiplier:16.8,idOffset:35,gearMultiplier:1.65,affixMultiplier:2.3},
 ] as const;
 
 export function cardAbilityLevel(lap:number,difficulty=0,plus=0,raid=false):number {

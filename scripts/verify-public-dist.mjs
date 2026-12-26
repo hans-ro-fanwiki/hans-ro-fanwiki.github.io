@@ -56,18 +56,23 @@ assert.equal(balance.checkedAt,audited.mechanicsLatest.date,'Balance and mechani
 const latestBalance=balance.releases.find(r=>r.families.some(f=>f.jobs.some(j=>j.boost)));
 const v0350=JSON.parse(readFileSync('docs/HANS_V0350_SOURCE.json','utf8'));
 const v0360=JSON.parse(readFileSync('docs/HANS_V0360_SOURCE.json','utf8'));
+const v0370=JSON.parse(readFileSync('docs/HANS_V0370_SOURCE.json','utf8'));
 const current=audited.mechanicsLatest;
-assert.equal(current.version,'0.36.0');
-assert.equal(current.date,v0360.date);
-assert.equal(balance.releases[0].version,v0360.version);
-assert.equal(balance.releases[0].notes.length,v0360.notes);
-assert.equal(current.previous.version,'0.35.0');
-assert.equal(balance.releases[1].version,v0350.version);
+assert.equal(current.version,'0.37.0');
+assert.equal(current.date,v0370.date);
+assert.equal(balance.releases[0].version,v0370.version);
+assert.equal(balance.releases[0].notes.length,v0370.notes);
+assert.equal(current.previous.version,'0.36.0');
+assert.equal(balance.releases[1].version,v0360.version);
+assert.equal(balance.releases[1].notes.length,v0360.notes);
+assert.equal(current.previous.previous.version,'0.35.0');
+assert.equal(balance.releases[2].version,v0350.version);
 for(const source of ['main','soul','manifest']){
- assert.deepEqual(current[source],v0360[source],'V0.36.0 source hash drift');
- assert.deepEqual(current.previous[source],v0350[source],'V0.35.0 source hash drift');
+ assert.deepEqual(current[source],v0370[source],'V0.37.0 source hash drift');
+ assert.deepEqual(current.previous[source],v0360[source],'V0.36.0 source hash drift');
+ assert.deepEqual(current.previous.previous[source],v0350[source],'V0.35.0 source hash drift');
 }
-const prior=current.previous.previous;
+const prior=current.previous.previous.previous;
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
 assert.equal(prior.version,'0.34.0');
 for(const source of ['main','soul'])assert.deepEqual(prior[source],v0340[source],'V0.34.0 source hash drift');

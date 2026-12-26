@@ -42,7 +42,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
         return <tr key={d.id}>
          <th scope="row">{d.name}</th>
          <td>×{d.cardMultiplier}</td>
-         <td>{d.gearMultiplier ? '×' + d.gearMultiplier + (d.id === 6 ? ' 以上' : '') : '原始'}</td>
+         <td>{d.gearMultiplier ? '×' + d.gearMultiplier : '原始'}</td>
          <td>{d.affixMultiplier ? '×' + d.affixMultiplier : '—'}</td>
          <td>{hardIdx >= 0 ? raidMultiplierText(R.minionHp[hardIdx]) : '原始'}</td>
          <td>{hardIdx >= 0 ? raidMultiplierText(R.damage[hardIdx]) : '原始'}</td>

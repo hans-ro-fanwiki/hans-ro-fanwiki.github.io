@@ -154,8 +154,8 @@
           "card": 4141
         },
         {
-          "ele": "water",
-          "card": 4089
+          "ele": "wind",
+          "card": 4098
         }
       ],
       "defense": [
@@ -179,7 +179,19 @@
         "sleepSecKey": 0.8
       },
       "gearSet": "south_sea",
-      "cardSets": []
+      "cardSets": [],
+      "hintElements": [
+        "shadow",
+        "earth",
+        "wind",
+        "water"
+      ],
+      "hintElementNames": [
+        "暗",
+        "地",
+        "風",
+        "水"
+      ]
     },
     {
       "id": "b1_lava",

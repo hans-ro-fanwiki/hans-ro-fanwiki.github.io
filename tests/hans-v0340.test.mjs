@@ -20,13 +20,13 @@ const jobs=new Map(latest.families.flatMap(f=>f.jobs).map(j=>[j.id,j]));
 const rowOf=(job,skill)=>jobs.get(job).boost.rows.find(r=>r.skills.some(s=>s.id===skill));
 
 test('V0.34.0 來源鏈與公告',()=>{
- const cur=audit.mechanicsLatest.previous.previous;
+ const cur=audit.mechanicsLatest.previous.previous.previous;
  assert.deepEqual([cur.version,cur.date,cur.directory,cur.previous.version],['0.34.0','2026-12-24','hans-20261224','0.33.2']);
  for(const key of ['main','soul'])assert.deepEqual(cur[key],source[key]);
  // 同日稍後只有圖檔清單再更新，核對紀錄以後來的為準。
  assert.deepEqual(cur.manifest,{file:source.manifest.file,sha256:source.manifestFollowUp.sha256});
  for(const id of source.manifestFollowUp.renamedIcons)assert.deepEqual([byId.get(id).icon.officialPath,byId.get(id).image.officialPath],['items/'+id+'_v2.png','items/'+id+'_v2_art.png']);
- assert.deepEqual(balance.releases.slice(2,6).map(r=>[r.version,r.date,r.notes.length]),[['0.34.0','2026-12-24',22],['2026-12-24','2026-12-24',30],['2026-12-23','2026-12-23',10],['0.33.2','2026-12-23',7]]);
+ assert.deepEqual(balance.releases.slice(3,7).map(r=>[r.version,r.date,r.notes.length]),[['0.34.0','2026-12-24',22],['2026-12-24','2026-12-24',30],['2026-12-23','2026-12-23',10],['0.33.2','2026-12-23',7]]);
  assert.ok(latest.notes.every(n=>!n.startsWith('#')));
 });
 

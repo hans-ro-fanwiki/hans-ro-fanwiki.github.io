@@ -152,10 +152,10 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
      assert.equal(await note.locator('.ele-note-details').count(),0,stageId+' detail list must be removed after collapse');
     }
    };
-   await checkStageEle('bd1_lava_b',[/水 100–200%/,/別用 0%/,/地/,/火/,/風/,/半血前用水打/]);
-   await checkStageEle('bd1_relic_b',[/無 100%/,/別用 0%/,/暗（對不死屬）·小怪/,/不死·小怪/,/審判/],[/84%/,/伺服器/],[/墮落女武神/,/真實傷害/,/暗 200%/,/不死 175%/,/皮影魔/]);
-   await checkStageEle('bd1_ma_lake',[/剋制/,/風 打水屬怪/,/聖 打暗屬怪/,/地 75–200%/,/別用 0%/,/讓特 暗 Lv2：聖 150%/],[/全屬性 100%/],[/巴科納瓦/,/讓特/]);
-   await checkStageEle('bd1_phant_b',[/別用 0%/,/無/,/念（對無屬）/,/虛無斬/],[/時間超越套裝/],[/虛無斬/,/幻影分身/,/25%/,/聖遺物碎片/,/折磨救贖者/]);
+   await checkStageEle('bd1_lava_b',[/水 100–200%/,/原始 0%/,/地/,/火/,/風/,/半血前用水打/]);
+   await checkStageEle('bd1_relic_b',[/無 100%/,/原始 0%/,/暗（對不死屬）·小怪/,/不死·小怪/,/審判/],[/84%/,/伺服器/],[/墮落女武神/,/真實傷害/,/暗 200%/,/不死 175%/,/皮影魔/]);
+   await checkStageEle('bd1_ma_lake',[/剋制/,/風 打水屬怪/,/聖 打暗屬怪/,/地 75–200%/,/原始 0%/,/讓特 暗 Lv2：聖 150%/],[/全屬性 100%/],[/巴科納瓦/,/讓特/]);
+   await checkStageEle('bd1_phant_b',[/原始 0%/,/無/,/念（對無屬）/,/虛無斬/],[/時間超越套裝/],[/虛無斬/,/幻影分身/,/25%/,/聖遺物碎片/,/折磨救贖者/]);
 
    // 2. Deep link opens the summary at the forge anchor.
    await go('?page=stages&ch=60#element-forge');

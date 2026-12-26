@@ -7,6 +7,7 @@ import {CHAPTER4_V0220_TEXT,FESTIVAL_V0220_TEXT} from './v0220';
 import {rulesUpdate,mercenary,guildUpgrades} from './data/hans-v02824.json';
 import v0260 from './data/hans-v0260.json';
 import v0270 from './data/hans-v0270.json';
+import v0370 from './data/hans-v0370.json';
 import twoHanded from './data/hans-two-handed.json';
 import shieldRules from './data/hans-shield-onehand.json';
 import fusionRules from './data/hans-card-fusion.json';
@@ -139,8 +140,32 @@ function PlayTopics(){
 }
 
 function VersionTopics(){
+ const wardrobePairs=Array.from({length:Math.ceil(v0370.wardrobe.byType.length/2)},(_,i)=>[v0370.wardrobe.byType[i*2],v0370.wardrobe.byType[i*2+1]] as const);
+ const h5=v0370.hell5Multipliers;
  return <TopicGroup id="events-versions" title="版本更新">
-  <Topic id="v0360" icon={Sparkles} title="V0.36.0（12/25）" pills={[['good','副本卡加強'],'鍛造發光','新坐騎']} open>
+  <Topic id="v0370" icon={Sparkles} title="V0.37.0（12/26）" pills={[['good','衣帽間'],'無際屬性','地獄Ⅴ強化','傭兵背包']} open>
+   <Points>
+    <Point title="衣帽間（武器時裝熔鑄）" pills={[`${v0370.wardrobe.total} 款武器外觀`,'消耗原武器',['warn','不可復原']]}>
+     <p><strong>操作方式</strong>　從外觀面板武器列「衣帽間」或鍛造「熔鑄」分頁進入，可把擁有的武器熔鑄成外觀，隨時套用、換下或隱藏，不影響手上真正武器。</p>
+     <p><strong>熔鑄與顯示限制</strong>　會消耗原武器（鍛造／精煉／詞綴一併消失），不可重複熔鑄，已熔鑄的武器無法登錄套裝圖鑑。發光仍照真武器；雙刀、騎乘或沒拿武器時不顯示；超初、忍者系、武僧系多數外觀無法套用。</p>
+     <details className="combat-details">
+      <summary>查看 {v0370.wardrobe.byType.length} 種武器分類（共 {v0370.wardrobe.total} 款）</summary>
+      <table className="wiki-mini-table" aria-label="衣帽間武器外觀分類統計">
+       <thead><tr><th scope="col">武器</th><th scope="col">款數</th><th scope="col">武器</th><th scope="col">款數</th></tr></thead>
+       <tbody>{wardrobePairs.map(([a,b])=><tr key={a.type}>
+        <th scope="row">{a.type}</th><td>{a.count}</td>
+        <th scope="row">{b?b.type:'—'}</th><td>{b?b.count:'—'}</td>
+       </tr>)}</tbody>
+      </table>
+     </details>
+    </Point>
+    <Point title="無際篇章屬性自動切換" pills={[['good','自動選較高傷害'],'不吃鍛造加成']} link={<a href="?page=stages&ch=60#element-lookup">看無際屬性倍率與提示</a>}>無際篇章會比較武器屬性與無屬性的實際傷害，無屬性較高時自動切換，不套用鍛造屬性加成（無屬性本身也無效時例外）；各關與馬來亞區屬性提示同步更新。</Point>
+    <Point title="地獄Ⅴ與 T11 裝備強化" pills={[`地獄Ⅴ ×${h5.hell5.after}`,`T11・地獄Ⅴ ×${h5.t11Hell5.after}`,`轉蛋 T11 ×${h5.gachaT11.after}`]} link={<a href="?page=items&tier=11">看轉蛋 T11 說明</a>}>「・地獄Ⅴ」整件倍率 {h5.hell5.before}→{h5.hell5.after}、「T11・地獄Ⅴ」{h5.t11Hell5.before}→{h5.t11Hell5.after}、轉蛋「T11」{h5.gachaT11.before}→{h5.gachaT11.after}，已持有裝備立即生效（{h5.pvpHalvedModes.join('／')}依原規則減半）。</Point>
+    <Point title="傭兵背包（採集）正式開放" pills={['自動撿裝與卡','Lv2 含磁鐵','Lv3 含寶箱']} link={<a href="?page=combat&merc=1#newsys">看傭兵養成</a>}>買過背包等級的傭兵會自動撿取附近掉落的裝備與卡片，等級越高撿越遠、一次撿越多；購買後下一場開始生效。</Point>
+    <Point title="物品來源與地獄Ⅴ標示修正" pills={[`${v0370.itemSource.kindCount} 種來源標示`,'・地獄Ⅴ修正']} link={<a href="?page=notes">看公告原文</a>}>裝備說明名稱下方新增「來源：…」行（章節、副本、難度、轉蛋、世界王等）；修正地獄Ⅴ副本掉落與套裝標示為「・地獄Ⅴ」，並進行伺服器記憶體與卡頓優化。</Point>
+   </Points>
+  </Topic>
+  <Topic id="v0360" icon={Sparkles} title="V0.36.0（12/25）" pills={[['good','副本卡加強'],'鍛造發光','新坐騎']}>
    <Points>
     <Point title="副本卡片加強" pills={['地獄Ⅴ','約 1.25 倍']} link={<a href="?page=cards">查卡片效果與傭兵適用性</a>}>地獄Ⅴ副本卡的基礎素質與特技上限大幅提升，約為無際篇章 6 周目卡片的 1.25 倍。地獄Ⅳ以下依難度遞減。遊戲會標示已達上限的數值，傭兵身上的副本卡維持舊數值。</Point>
     <Point title="鍛造武器發光正式開放" pills={['+7 起疊加','+10 最華麗']}>站立或攻擊時，其他玩家也看得到發光。+7 起光暈與光點層層疊加。已修正人多時發光消失的問題，請重新整理頁面。</Point>

@@ -1,0 +1,24 @@
+{
+  "version": "0.37.0",
+  "date": "2026-12-26",
+  "directory": "hans-20261226",
+  "main": {
+    "file": "main-BNOcv2PN.hzbe6adb74.js",
+    "sha256": "4f6d3a65d91fa819c6bd57c2776694c527b7078031ba80f5cbc7af52806b7d8c"
+  },
+  "soul": {
+    "file": "soul_linker-DllBVIRO.hz7e75c61c.js",
+    "sha256": "aeb7d202edb1a1701474d101a2061bd045f3fd27c181203672ddc761a1c22aff"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "sha256": "cae913cbd2517bbb79cd2751b7bcfebcfd60bd5dd26cd59302a4cf80fd86d678"
+  },
+  "news": {
+    "file": "hans-news.json",
+    "sha256": "687427fac771b8a9b12dd8c36cd4d83598d2913edc38463b0e47b39efab69b55"
+  },
+  "wardrobeCount": 61,
+  "sourceKindCount": 18,
+  "notes": 10
+}

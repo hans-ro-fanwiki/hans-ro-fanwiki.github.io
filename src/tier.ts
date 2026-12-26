@@ -10,7 +10,7 @@ export const DROP_TIER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
 ];
 export const GACHA_T11='11',T11_GRADE='t11eq',STARTER_GEAR='starter',UNKNOWN_TIER='unknown';
 export const TIER_FILTER_OPTIONS:ReadonlyArray<readonly [string,string]>=[
- ...DROP_TIER_OPTIONS,[T11_GRADE,'T11 級（精良品）'],[GACHA_T11,'T11（轉蛋限定）'],[STARTER_GEAR,'初始／活動裝備']
+ ...DROP_TIER_OPTIONS,[T11_GRADE,'T11 級（精良品）'],[GACHA_T11,'T11（轉蛋／神話）'],[STARTER_GEAR,'初始／活動裝備']
 ];
 /** 舊網址 tier=unknown 仍要列出所有等級未確認的裝備；選單只在網址帶入時顯示這一項。 */
 const UNKNOWN_OPTION=[UNKNOWN_TIER,'等級未確認'] as const;

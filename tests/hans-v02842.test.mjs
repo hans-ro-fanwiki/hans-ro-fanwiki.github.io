@@ -23,7 +23,7 @@ const HEROES=['4969','4970','4971','4972','4973','4974','4975','4976','4977','49
 const LOWER_IS_BETTER=new Set(['cd','every','n']);
 
 test('V0.28.42 source chain keeps the 12/22 snapshot as previous under BD1',()=>{
- const cur=audit.mechanicsLatest.previous.previous.previous.previous;
+ const cur=audit.mechanicsLatest.previous.previous.previous.previous.previous;
  assert.deepEqual([cur.version,cur.date,cur.directory],['0.28.42','2026-12-22','hans-20261222b']);
  const m=cur.previous;
  assert.deepEqual([m.version,m.date,m.directory],['0.28.42','2026-12-22','hans-20261222']);
@@ -32,7 +32,7 @@ test('V0.28.42 source chain keeps the 12/22 snapshot as previous under BD1',()=>
  assert.equal(m.manifest.sha256,'22ac636682196ffc6688231657c82e705f95e65a7032db364df1f71b36187fd0');
  assert.equal(m.previous.version,'0.28.40');
  assert.equal(m.previous.main.sha256,'9eb4ccc144cae94ece3fb61cfa59483aa0663725d0cd7b1d12797b467fa2c6ad');
- assert.equal(descriptions.soulSha256,audit.mechanicsLatest.soul.sha256);
+ assert.equal(descriptions.soulSha256,audit.mechanicsLatest.previous.soul.sha256);
  const at=balance.releases.findIndex(r=>r.version==='0.28.42');
  assert.deepEqual(balance.releases.slice(at,at+3).map(r=>r.version),['0.28.42','0.28.41','0.28.40']);
  assert.match(balance.releases[at+1].notes.join(''),/實際扣掉的血量.*傭兵現在會使用你一部分的護甲.*・副本／難度版效果低於原卡/);
