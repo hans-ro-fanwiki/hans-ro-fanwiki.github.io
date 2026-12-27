@@ -115,7 +115,17 @@ export function HeroModeGuide(){
   </Topic>
   <HeroPressure/>
 
+  <Topic id="hero-gear" icon={Medal} title="英雄裝備加強" pills={['T9、T10','既有裝備也適用','PvP 加成減半']}>
+   <p>V0.38.0 於 12/27 16:05 起加強英雄關掉落的第 9、10 階英雄裝備。下表列出公告範圍，個別裝備以遊戲內說明為準。</p>
+   <table className="wiki-mini-table" aria-label="英雄裝備倍率範圍">
+    <thead><tr><th scope="col">來源</th><th scope="col">一般倍率</th><th scope="col">PvP 試算</th></tr></thead>
+    <tbody><tr><th scope="row">第四章</th><td>×1.08～1.18</td><td>×1.04～1.09</td></tr>
+    <tr><th scope="row">第五章</th><td>×1.15～1.55</td><td>×1.075～1.275</td></tr></tbody>
+   </table>
+   <p>PvP 以超過 1 的加成減半推算。裝備頁的一般精良品預覽不套用英雄倍率。</p>
+  </Topic>
   <Topic id="hero-cards" icon={WalletCards} title="英雄卡" pills={['第四、五章英雄關卡',...v0260.heroCards.map(c=>c.kind.replace(/^英雄\s*/,'')+' '+c.count+' 張')]}>
+  <p>V0.38.0 起英雄小王卡效果 ×1.65、精英卡 ×1.5、第四章英雄王卡 ×1.5。第五章英雄王卡維持原倍率。</p>
   <table className="wiki-mini-table" aria-label="英雄卡機率">
    <thead><tr><td/><th scope="col">張數</th>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
    <tbody>{v0260.heroCards.map(card=><tr key={card.kind}><th scope="row">{card.kind}<br/><small>{card.scope}</small></th><td>{card.count}</td>{card.rates.map((rate,i)=><td key={i} style={{whiteSpace:'nowrap'}}>{rate}%</td>)}</tr>)}</tbody>
@@ -123,7 +133,7 @@ export function HeroModeGuide(){
   <ul>
    <li>英雄 MVP 卡的機制跟原卡相同、數值高一階；跟原卡一起裝只算較強的那張。主戰場、世界王、PVP 以原卡參數計算。</li>
    <li>都由伺服器擲骰、寄到信箱。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
-   <li>可以在卡片合成師合成；一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
+   <li>合成師會將伺服器指定的英雄卡列為不可合成，請以當下清單為準。一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
   </ul>
   <p><a href="?page=cards&q=英雄&hc=1&mode=gs">查看英雄卡的效果與 GS</a></p>
   </Topic>

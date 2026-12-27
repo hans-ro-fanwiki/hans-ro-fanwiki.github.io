@@ -1,8 +1,20 @@
 [
   {
     "date": "2026-12-27",
-    "title": "同名裝備對照",
+    "title": "V0.38.0 英雄卡與異●卡戰力、同名裝備對照",
     "items": [
+      {
+        "text": "同步英雄卡與第五章節慶卡倍率，更新英雄卡戰力",
+        "href": "?page=cards&hc=1&q=英雄&mode=gs"
+      },
+      {
+        "text": "新增異●卡疊加表與鬼牌爆擊率試算",
+        "href": "?page=events#card-stack"
+      },
+      {
+        "text": "補充英雄裝備、合成保護、特效與衣帽間說明",
+        "href": "?page=events#v0380"
+      },
       {
         "text": "裝備詳情新增同名裝備對照，列出固定詞綴與取得地點",
         "href": "?page=items&detail=item:2331"

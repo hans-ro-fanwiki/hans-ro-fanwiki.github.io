@@ -1,3 +1,5 @@
+import {chapter4CardClass} from '../chapter4-live';
+import {stack} from '../card-stack';
 import {useLayoutEffect,useMemo,useRef} from 'react';
 import type {ReactNode} from 'react';
 import type {Card,LapRules} from '../types';
@@ -96,6 +98,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   <h3 className="sheet-section">{raid?'副本卡片效果（×'+Math.round(mult*100)/100+'）':plus?'改⁵＋'+plus+' 卡片效果':'此週目卡片效果'}</h3>
   <div className="bonus-list">{cardEffects(card,rules,lap,mult).map((value,index)=><span key={index}>{value}</span>)}{(overflow||raid&&plus>0)&&pending()}</div>
   <section className="card-gs-section card-score-overview">
+   {stack.six.includes(baseId)&&<p className="card-gs-note"><a href="?page=events#card-stack">同卡 2 張起可額外加分，查看疊加表與鬼牌爆擊率試算</a></p>}
    <div className="card-gs-title"><h3>卡片 GS 貢獻</h3><strong>{score===null?'尚未確認':scoreText(score)}</strong>{(score===null||baseId===4988||overflow||baseId===4144&&!raid&&osirisPlusEstimated(plus))&&pending()}</div>
    <div className="card-class-bars" role="group" aria-label="GS 計算類型">
     {classes.map(row=><button key={row.id} type="button" aria-label={row.label+' '+scoreSpeech(row.score)} aria-pressed={row.id===group} onClick={()=>setGsJob(row.job)}>
@@ -115,6 +118,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    </div>:null}
    {(card.equipSlot==='weapon'||card.equipSlot==='shield')&&<p className="card-gs-note">V0.28.0／V0.28.1：{card.equipSlot==='shield'?`鑲在盾牌上（且不是拿雙手武器）時卡片效果 ×${shieldRules.shield.cardMultiplier}（V0.28.1 由 ×${shieldRules.shieldCardMultiplierBefore} 調整），盾牌戰力 ×${shieldRules.shield.gsMultiplier}`:`鑲在單手武器上時卡片效果 ×${shieldRules.oneHandWithShield.cardMultiplier}（拿不拿盾牌都算），拿盾牌時武器戰力另 ×${shieldRules.oneHandWithShield.gsMultiplier}；雙手武器與左手武器（雙刀）不加成`}。上方 GS 是卡片本身的分數，未含這項加成。</p>}
   </section>
+  {/^c[45]h_/.test(chapter4CardClass(baseId)??'')&&<p className="card-gs-note">英雄卡的合成數值僅供預覽。若合成師將這張卡列為不可合成，請以遊戲內清單為準。</p>}
   <CardAbilityPanel card={card} lap={lap} baseId={baseId} plus={plus}/>
   {chapterSets.filter(set=>set.members.includes(baseId)).map(set=>
    <details key={set.id} className="combat-details">

@@ -251,7 +251,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0370','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0380','#card-stack','#hero-gear','#v0370','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
 const STAGE_ANCHORS=['#boundless-summary','#element-lookup','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
@@ -1205,6 +1205,7 @@ function EquipmentDetail({item,items,rules,lap,tierFilter,raidDifficulty,gearPre
   </section>}
   <section className="equipment-preview">
    <h3 className="sheet-section">裝備能力預覽</h3>
+   {(hasChapter4||hasChapter5)&&option&&!option.raid&&[9,10].includes(option.tier)&&<p className="tier-note">此預覽不含英雄加成，僅英雄關掉落的 T9、T10 英雄裝備適用。<a href="?page=events#hero-gear">查看英雄裝備倍率範圍</a></p>}
    {options.length>0&&!record?.starter&&<div className="stage-controls equipment-preview-controls">
     <CatalogSelect label="裝備版本" value={option?gearVersionKey(option):''} options={previews.map(x=>[gearVersionKey(x),gearVersionLabel(x)])} onChange={v=>{trackUsage(['equip:preview']);onGearPreview(v);}}/>
     <CatalogSelect label="裝備品質" value={String(quality)} options={EQUIPMENT_QUALITIES.map((label,index)=>[String(index),label])} onChange={v=>{trackUsage(['equip:preview']);setQuality(Number(v));}}/>

@@ -1,3 +1,4 @@
+import {StackGuide} from './StackGuide';
 import {Anvil,Dices,FlaskConical,Gift,Hammer,Map as MapIcon,MessagesSquare,PartyPopper,ScrollText,Shield,Siren,Skull,Snowflake,Sparkles,Swords,TowerControl,Users,Wrench} from 'lucide-react';
 import {Point,Points,Topic,TopicGroup,TopicPage} from './TopicCards';
 import {CHAPTER4_T10_TEXT,CHAPTER4_ENHANCED_TEXT,CHAPTER5_T10_TEXT} from './equipment-difficulty';
@@ -143,11 +144,21 @@ function VersionTopics(){
  const wardrobePairs=Array.from({length:Math.ceil(v0370.wardrobe.byType.length/2)},(_,i)=>[v0370.wardrobe.byType[i*2],v0370.wardrobe.byType[i*2+1]] as const);
  const h5=v0370.hell5Multipliers;
  return <TopicGroup id="events-versions" title="版本更新">
-  <Topic id="v0370" icon={Sparkles} title="V0.37.0（12/26）" pills={[['good','衣帽間'],'無際屬性','地獄Ⅴ強化','傭兵背包']} open>
+  <Topic id="v0380" icon={Sparkles} title="V0.38.0（12/27）" pills={['英雄卡加強','公會留言板','特效調整']} open>
+   <Points>
+    <Point title="英雄卡與第五章節慶卡" pills={['小王 ×1.65','精英 ×1.5','第四章英雄王 ×1.5']} link={<><a href="?page=cards&hc=1&q=英雄&mode=gs">查英雄卡 GS</a><a href="#hero-gear">看英雄裝備倍率</a><a href="#card-stack">試算異●卡疊加</a></>}>第四、五章英雄小王與精英卡加強，第五章英雄王卡倍率維持原值。第五章節慶卡依公告強化至原本的 2.7～3.7 倍，各階數值依卡片分類計算。{card(4376,'嗒妮小姐')}、{card(4462,'硬石猛瑪')}、{card(4463,'藤獅')}、{card(4996,'不死的柯謝伊')}、{card(4997,'讓特')}、{card(4998,'新年娃娃')}</Point>
+    <Point title="卡片合成防誤合" link={<a href="?page=combat&fusion=1#newsys">看合成說明</a>}>遊戲無法辨識名稱、只顯示原卡號的卡片會從合成清單隱藏，待資料補齊再顯示。另有英雄卡限制，伺服器指定的英雄卡會留在清單中，但無法點選合成。可合成項目、費用和上限以合成師視窗為準。</Point>
+    <Point title="技能特效與武器發光" pills={['可分開設定']}>武器發光選低時會保留自己與隊友的發光，其他玩家只顯示最近幾位。技能特效關閉後仍保留傳送門與王的攻擊預告。</Point>
+    <Point title="公會留言板與公開聊天">公會視窗新增留言板分頁。公開聊天減少一般字詞誤擋，仍會過濾聯絡方式。</Point>
+    <Point title="副本傷害與連線修正" link={<a href="?page=notes">看公告原文</a>}>超大傷害改用簡寫，修正副本傷害超過約 21 億時的計算錯誤、開副本卡頓、公會戰結算卡住及重開後誤封。</Point>
+   </Points>
+  </Topic>
+  <Topic id="card-stack" icon={Sparkles} title="異●卡片戰力疊加" pills={['6 張卡','鬼牌爆擊率試算','只影響 GS']}><StackGuide/></Topic>
+  <Topic id="v0370" icon={Sparkles} title="V0.37.0（12/26）" pills={[['good','衣帽間'],'無際屬性','地獄Ⅴ強化','傭兵背包']}>
    <Points>
     <Point title="衣帽間（武器時裝熔鑄）" pills={[`${v0370.wardrobe.total} 款武器外觀`,'消耗原武器',['warn','不可復原']]}>
      <p><strong>操作方式</strong>　從外觀面板武器列「衣帽間」或鍛造「熔鑄」分頁進入，可把擁有的武器熔鑄成外觀，隨時套用、換下或隱藏，不影響手上真正武器。</p>
-     <p><strong>熔鑄與顯示限制</strong>　會消耗原武器（鍛造／精煉／詞綴一併消失），不可重複熔鑄，已熔鑄的武器無法登錄套裝圖鑑。發光仍照真武器；雙刀、騎乘或沒拿武器時不顯示；超初、忍者系、武僧系多數外觀無法套用。</p>
+     <p><strong>熔鑄與顯示限制</strong>　會消耗原武器（鍛造／精煉／詞綴一併消失），不可重複熔鑄，已熔鑄的武器無法登錄套裝圖鑑。發光仍照真武器；可勾選「只看看得到的」篩選外觀，沒有可熔鑄武器時可查看「未取得」。雙持、騎乘或沒拿武器時不顯示時裝武器，雙持時可卸下副手改為單手顯示；超初、忍者系、武僧系多數外觀無法套用。</p>
      <details className="combat-details">
       <summary>查看 {v0370.wardrobe.byType.length} 種武器分類（共 {v0370.wardrobe.total} 款）</summary>
       <table className="wiki-mini-table" aria-label="衣帽間武器外觀分類統計">
@@ -159,6 +170,8 @@ function VersionTopics(){
       </table>
      </details>
     </Point>
+    <Point title="跳過洗鍊、鍛造、精煉確認" pills={['每台裝置分開記憶',['warn','精煉失敗仍會消失']]}>在確認視窗勾選後，下次會直接執行。點「已跳過確認」即可恢復。鍛造重置、換石頭和移除鍛造仍須確認。</Point>
+    <Point title="圖鑑紅點與地獄Ⅴ套裝">背包或倉庫有可登錄裝備時，圖鑑按鈕會出現紅點。副本入口的地獄Ⅴ說明可展開查看三套地獄套裝效果。</Point>
     <Point title="無際篇章屬性自動切換" pills={[['good','自動選較高傷害'],'不吃鍛造加成']} link={<a href="?page=stages&ch=60#element-lookup">看無際屬性倍率與提示</a>}>無際篇章會比較武器屬性與無屬性的實際傷害，無屬性較高時自動切換，不套用鍛造屬性加成（無屬性本身也無效時例外）；各關與馬來亞區屬性提示同步更新。</Point>
     <Point title="地獄Ⅴ與 T11 裝備強化" pills={[`地獄Ⅴ ×${h5.hell5.after}`,`T11・地獄Ⅴ ×${h5.t11Hell5.after}`,`轉蛋 T11 ×${h5.gachaT11.after}`]} link={<a href="?page=items&tier=11">看轉蛋 T11 說明</a>}>「・地獄Ⅴ」整件倍率 {h5.hell5.before}→{h5.hell5.after}、「T11・地獄Ⅴ」{h5.t11Hell5.before}→{h5.t11Hell5.after}、轉蛋「T11」{h5.gachaT11.before}→{h5.gachaT11.after}，已持有裝備立即生效（{h5.pvpHalvedModes.join('／')}依原規則減半）。</Point>
     <Point title="傭兵背包（採集）正式開放" pills={['自動撿裝與卡','Lv2 含磁鐵','Lv3 含寶箱']} link={<a href="?page=combat&merc=1#newsys">看傭兵養成</a>}>買過背包等級的傭兵會自動撿取附近掉落的裝備與卡片，等級越高撿越遠、一次撿越多；購買後下一場開始生效。</Point>

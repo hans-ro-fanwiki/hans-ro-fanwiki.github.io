@@ -1,0 +1,11 @@
+.stack-guide{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+.stack-guide h3{margin:8px 0 0;font-size:1rem}
+.stack-scroll{overflow:auto;border-radius:10px;background:#101c2a}
+.stack-scroll table{border-spacing:2px;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:#eaf7ff}
+.stack-scroll :is(th,td){text-align:center;padding:6px 9px;border-radius:4px}
+.stack-scroll th{background:#192e42;color:#adcee5}
+.stack-scroll th:first-child{position:sticky;left:0}
+.stack-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;background:#152535;border-radius:12px}
+.stack-controls label{flex:1 1 150px;font-variant-numeric:tabular-nums}
+.stack-controls input{display:block;width:100%;min-height:34px;accent-color:var(--wiki-accent)}
+.stack-controls output{color:var(--wiki-accent);font-size:1.15rem;font-weight:700;min-width:8em}

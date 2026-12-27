@@ -71,13 +71,13 @@ test('八張王卡地獄Ⅴ與副本合成＋5 特技參數、官方說明及卡
 });
 
 test('V0.36.0 來源、公告標題與 11 行正文',()=>{
- const cur=audit.mechanicsLatest.previous;
+ const cur=audit.mechanicsLatest.previous.previous;
  assert.deepEqual([cur.version,cur.date,cur.directory,cur.previous.version],['0.36.0','2026-12-25','hans-20261225','0.35.0']);
  for(const key of ['main','soul','manifest','version','directory','date'])assert.deepEqual(cur[key],source[key]);
  assert.deepEqual([descriptions.version,descriptions.reviewedAt,descriptions.soulSha256],[cur.version,cur.date,cur.soul.sha256]);
- assert.deepEqual(balance.releases[1],releases.releases[1]);
+ assert.deepEqual(balance.releases[2],releases.releases[2]);
  for(const doc of [balance,releases]){
-  const r=doc.releases[1];
+  const r=doc.releases[2];
   assert.deepEqual([r.version,r.date,r.notes.length,r.notes[0]],[cur.version,cur.date,12,'更新內容']);
   assert.equal(doc.releases.filter(x=>x.version===cur.version).length,1);
   assert.match(r.notes.join(' '),/傭兵身上的副本卡維持原本數值/);

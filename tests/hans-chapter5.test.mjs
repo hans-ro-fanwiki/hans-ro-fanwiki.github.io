@@ -74,7 +74,7 @@ test('Chapter 5 equipment (8 new items), T10・第五章 enhanced preview, and S
 });
 
 test('Chapter 5 41 cards, c5_* multipliers, 7 MVP abilities, Demon Body set, pets, and V0.25.0 release',()=>{
- const c5Cards=Object.entries(CHAPTER4_LIVE.cards.classes).filter(([,cls])=>cls.startsWith('c5_'));
+ const c5Cards=Object.entries(CHAPTER4_LIVE.cards.classes).filter(([id,cls])=>cls.startsWith('c5_')&&![4376,4462,4463,4996,4997,4998].includes(+id));
  assert.equal(c5Cards.length,41);
  const expectedFusion={c5_normal:'normal',c5_mini:'mini',c5_mvp:'mvp',c5_hidden:'hidden'};
  for(const [idStr,cls] of c5Cards){
