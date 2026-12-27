@@ -32,7 +32,7 @@ import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {equipmentBaseStats,fixedEquipmentEffects,fixedAffixes,equipmentOtherEffects,equipmentAffixPools,difficultyAffixOptions,gearRecord,isOneHandedGear,type OneHandGrip,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
 import type {DifficultyAffix} from './equipment-stats';
-import {sameNameGear} from './same-name-gear';
+import {gearPlacesText,sameNameGear} from './same-name-gear';
 import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
 import {thornsStageNote} from './thorns-bosses';
@@ -380,7 +380,10 @@ function App(){
    navigate({...EMPTY,page:'stages',stage:String(id),stageChapter:String(stages.get(String(id))?.chapter||'all') as StageChapter,lap:state.lap,gsJob:state.gsJob},true);
    return;
   }
-  navigate({detail:(kind==='card'&&showRaids&&cards.get(Number(id))&&!cards.get(Number(id))?.raidVariant?'card-base':kind) +':'+id,plus,gearPreview,...(plus?{lap:catalog?.lapRules.max??6}:{})});
+  // 同名裝備互相切換視為同一層，關閉後按返回不會再跳出前一件。
+  const current=state.detail?.startsWith('item:')?items.get(Number(state.detail.slice(5))):undefined;
+  const sameNameItem=kind==='item'&&!!current&&current.name===items.get(Number(id))?.name;
+  navigate({detail:(kind==='card'&&showRaids&&cards.get(Number(id))&&!cards.get(Number(id))?.raidVariant?'card-base':kind) +':'+id,plus,gearPreview,...(plus?{lap:catalog?.lapRules.max??6}:{})},false,sameNameItem);
  };
  const closeDetail=()=>{
   if(isCardDetail(state.detail)&&history.state?.detailParent){history.back();return;}
@@ -1194,9 +1197,9 @@ function EquipmentDetail({item,items,rules,lap,tierFilter,raidDifficulty,gearPre
   {item.slot==='weapon'&&weaponLabel(item)==='短劍'&&/拳刃/.test(item.name)&&<p className="card-gs-note">此武器名稱為拳刃，但遊戲內歸類為短劍，所以篩選請選「短劍」，拳刃分類裡找不到。</p>}
   {sameName.length>0&&<section aria-label="同名裝備">
    <h3 className="sheet-section">同名裝備</h3>
-   <p className="tier-note">有 {sameName.length} 件裝備同名，請對照 ★ 固定詞綴與掉落地點。</p>
+   <p className="tier-note">有 {sameName.length} 件裝備同名，請對照 ★ 固定詞綴與取得地點。</p>
    <div className="sub-list same-name-gear">{sameName.map(({item:other,affixes:names,places})=><button type="button" key={other.id} disabled={other.id===item.id} onClick={()=>openDetail('item',other.id)}>
-    <span><strong>{names.length?'★ '+names.join('、'):'無固定詞綴'}</strong>{' · '+(places.length?places.slice(0,3).join('、')+(places.length>3?' 等':''):'取得方式待確認')}{other.id===item.id?'（目前這件）':''}</span>
+    <span><strong>{names.length?'★ '+names.join('、'):'無固定詞綴'}</strong>{' · '+gearPlacesText(places)}{other.id===item.id?'（目前這件）':''}</span>
     {other.id!==item.id&&<ChevronRight size={16} aria-hidden="true"/>}
    </button>)}</div>
   </section>}

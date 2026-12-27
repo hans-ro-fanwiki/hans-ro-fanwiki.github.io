@@ -5,14 +5,15 @@ import descriptions from '../src/data/hans-mvp-descriptions.json' with {type:'js
 import {cardAbilityText} from '../src/card-abilities.ts';
 import {catalogCardVariants} from '../src/card-ranking.ts';
 import {cardEffects,cardScore} from '../src/laps.ts';
-import {sameNameGear} from '../src/same-name-gear.ts';
+import {addRaidSources} from '../src/raids.ts';
+import {gearPlacesText,sameNameGear} from '../src/same-name-gear.ts';
 
 const stages=new Map(catalog.stages.map(s=>[s.id,s]));
 const item=id=>catalog.items.find(i=>i.id===id);
 const rules=catalog.lapRules;
 const jobs=['swordsman','mage','archer'];
 
-test('同名的緊身便衣以固定詞綴與掉落地點區分',()=>{
+test('同名的緊身便衣以固定詞綴與取得地點區分',()=>{
  for(const id of [2330,2331])assert.deepEqual(sameNameGear(item(id),catalog.items,stages).map(g=>[g.item.id,g.affixes,g.places]),[
   [2330,['閃避'],['夢羅克金字塔']],
   [2331,['DEX'],['吉芬地下迷宮']],
@@ -20,6 +21,15 @@ test('同名的緊身便衣以固定詞綴與掉落地點區分',()=>{
  const unique=catalog.items.find(i=>catalog.items.filter(o=>o.name===i.name).length===1);
  assert.deepEqual(sameNameGear(unique,catalog.items,stages),[]);
  assert.deepEqual(sameNameGear(item(1250),catalog.items,stages),[],'分不出差別就不列');
+});
+
+test('列出的同名裝備，畫面文字每件都不同',()=>{
+ const full=addRaidSources(structuredClone(catalog));
+ for(const i of full.items){
+  const rows=sameNameGear(i,full.items,stages).map(g=>g.affixes.join()+'|'+gearPlacesText(g.places));
+  assert.equal(new Set(rows).size,rows.length,i.name);
+ }
+ assert.equal(gearPlacesText(['甲','乙','丙','丁']),'甲、乙、丙 等 4 處');
 });
 
 test('死神 安庫卡片 22 階收割倍率與官方說明一致',()=>{
