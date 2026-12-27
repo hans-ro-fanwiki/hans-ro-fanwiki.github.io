@@ -56,7 +56,7 @@ test('八張王卡地獄Ⅴ與副本合成＋5 特技參數、官方說明及卡
   4601:['per',.1067,.2547,'10.67%','25.47%','25.47%'],
   4980:['mult',1.3312,2,'133.12%','200%','200%'],
   4983:['heal',.0533,.1,'5.33%','10%','10%'],
-  4985:['mult',6.3333,13.736,'6.33','13.74','13.736'],
+  4985:['mult',6.3333,13.736,'6.33','13.74','13.74'],
  };
  assert.deepEqual(source.abilityIds,Object.keys(limits).map(Number));
  const high=cardAbilityLevel(7,6,0,true),plus=cardAbilityLevel(7,0,5,true);

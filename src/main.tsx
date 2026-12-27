@@ -32,6 +32,7 @@ import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {equipmentBaseStats,fixedEquipmentEffects,fixedAffixes,equipmentOtherEffects,equipmentAffixPools,difficultyAffixOptions,gearRecord,isOneHandedGear,type OneHandGrip,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
 import type {DifficultyAffix} from './equipment-stats';
+import {gearPlacesText,sameNameGear} from './same-name-gear';
 import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
 import {thornsStageNote} from './thorns-bosses';
@@ -379,7 +380,10 @@ function App(){
    navigate({...EMPTY,page:'stages',stage:String(id),stageChapter:String(stages.get(String(id))?.chapter||'all') as StageChapter,lap:state.lap,gsJob:state.gsJob},true);
    return;
   }
-  navigate({detail:(kind==='card'&&showRaids&&cards.get(Number(id))&&!cards.get(Number(id))?.raidVariant?'card-base':kind) +':'+id,plus,gearPreview,...(plus?{lap:catalog?.lapRules.max??6}:{})});
+  // 同名裝備互相切換視為同一層，關閉後按返回不會再跳出前一件。
+  const current=state.detail?.startsWith('item:')?items.get(Number(state.detail.slice(5))):undefined;
+  const sameNameItem=kind==='item'&&!!current&&current.name===items.get(Number(id))?.name;
+  navigate({detail:(kind==='card'&&showRaids&&cards.get(Number(id))&&!cards.get(Number(id))?.raidVariant?'card-base':kind) +':'+id,plus,gearPreview,...(plus?{lap:catalog?.lapRules.max??6}:{})},false,sameNameItem);
  };
  const closeDetail=()=>{
   if(isCardDetail(state.detail)&&history.state?.detailParent){history.back();return;}
@@ -723,7 +727,7 @@ function App(){
    <section className={isCardDetail(modalDetail)?'sheet card-sheet':'sheet'} role="dialog" aria-modal="true" aria-label="詳細資訊"><div className="sheet-grab"/>
     <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div>
     <div className="sheet-body">
-     {selectedItem&&<EquipmentDetail key={selectedItem.id} item={selectedItem} rules={catalog.lapRules} lap={state.lap} tierFilter={state.page==='items'?state.tier:'all'} raidDifficulty={state.raidDifficulty} gearPreview={state.gearPreview} onGearPreview={gearPreview=>navigate({gearPreview},false,true)} stages={stages} monsters={monsters} openDetail={openDetail}/>}
+     {selectedItem&&<EquipmentDetail key={selectedItem.id} item={selectedItem} items={catalog.items} rules={catalog.lapRules} lap={state.lap} tierFilter={state.page==='items'?state.tier:'all'} raidDifficulty={state.raidDifficulty} gearPreview={state.gearPreview} onGearPreview={gearPreview=>navigate({gearPreview},false,true)} stages={stages} monsters={monsters} openDetail={openDetail}/>}
      {selectedCard&&renderCardDetail(selectedCard)}
      {selectedMonster&&<MonsterDetail monster={selectedMonster} data={catalog} lap={state.lap} gsJob={state.gsJob} stages={stages} openDetail={openDetail}/>}
       {!selectedItem&&!selectedCard&&!selectedMonster&&<EmptyState>找不到這筆資料</EmptyState>}
@@ -1169,7 +1173,7 @@ function DifficultyAffixGuide({options}:{options:DifficultyAffix[]}){
   </details>
  </>;
 }
-function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,onGearPreview,stages,monsters,openDetail}:{item:Equipment;rules:LapRules;lap:number;tierFilter:string;raidDifficulty:string;gearPreview:string;onGearPreview:(key:string)=>void;stages:Map<string,Stage>;monsters:Map<string,Monster>;openDetail:(kind:Kind,id:string|number)=>void}){
+function EquipmentDetail({item,items,rules,lap,tierFilter,raidDifficulty,gearPreview,onGearPreview,stages,monsters,openDetail}:{item:Equipment;items:readonly Equipment[];rules:LapRules;lap:number;tierFilter:string;raidDifficulty:string;gearPreview:string;onGearPreview:(key:string)=>void;stages:Map<string,Stage>;monsters:Map<string,Monster>;openDetail:(kind:Kind,id:string|number)=>void}){
  const tier=equipmentTier(item,stages),record=gearRecord(item);
  const options=equipmentVersionOptions(item,stages);
  const hasChapter4=item.sources.some(s=>s.sourceType==='monsterDrop'&&s.verificationState==='official'&&s.stageRefs.some(r=>r.verified&&CHAPTER4_LOOT.stages.includes(r.stageId)));
@@ -1188,8 +1192,17 @@ function EquipmentDetail({item,rules,lap,tierFilter,raidDifficulty,gearPreview,o
  const base=option?equipmentBaseStats(item,option,quality):[];
  const affixes=equipmentAffixPools(item,option,grip);
  const oneHand=isOneHandedGear(item);
+ const sameName=useMemo(()=>sameNameGear(item,items,stages),[item,items,stages]);
  return <><DetailHero kind="item" entry={item} title={item.name+(option?.raid||option?.enhanced?gearVersionSuffix(option):'')} sub={(weaponLabel(item)||SLOTS[item.slot]||item.slot)+' · '+tier.text}/>
   {item.slot==='weapon'&&weaponLabel(item)==='短劍'&&/拳刃/.test(item.name)&&<p className="card-gs-note">此武器名稱為拳刃，但遊戲內歸類為短劍，所以篩選請選「短劍」，拳刃分類裡找不到。</p>}
+  {sameName.length>0&&<section aria-label="同名裝備">
+   <h3 className="sheet-section">同名裝備</h3>
+   <p className="tier-note">有 {sameName.length} 件裝備同名，請對照 ★ 固定詞綴與取得地點。</p>
+   <div className="sub-list same-name-gear">{sameName.map(({item:other,affixes:names,places})=><button type="button" key={other.id} disabled={other.id===item.id} onClick={()=>openDetail('item',other.id)}>
+    <span><strong>{names.length?'★ '+names.join('、'):'無固定詞綴'}</strong>{' · '+gearPlacesText(places)}{other.id===item.id?'（目前這件）':''}</span>
+    {other.id!==item.id&&<ChevronRight size={16} aria-hidden="true"/>}
+   </button>)}</div>
+  </section>}
   <section className="equipment-preview">
    <h3 className="sheet-section">裝備能力預覽</h3>
    {options.length>0&&!record?.starter&&<div className="stage-controls equipment-preview-controls">
