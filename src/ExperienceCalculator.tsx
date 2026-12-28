@@ -57,7 +57,7 @@ export function ExperienceCalculator(){
       <label>目前 Base Lv<input type="number" min={1} max={99} placeholder="輸入 1–99" value={level} onChange={event=>setLevel(event.target.value)} /></label>
       <label>目前戰力 GS（選填）<input type="number" min={0} placeholder="選填，篩選門檻" value={gs} onChange={event=>setGs(event.target.value)} /></label>
       <label>已解鎖的最高週目<select value={options.maxLap} onChange={event=>update('maxLap',Number(event.target.value))}>
-        {laps.map((lap,index)=><option key={lap} value={index+1}>{lap}周目</option>)}
+        {laps.map((lap,index)=><option key={lap} value={index+1}>{lap}週目</option>)}
       </select></label>
       {target==='job'&&<>
         <label>目前職業階段<select value={options.advancement} onChange={event=>update('advancement',event.target.value as ExperienceOptions['advancement'])}>
@@ -108,7 +108,7 @@ export function ExperienceCalculator(){
         </li>)}
       </ol>
       {grouped.length>5&&<button className="xp-return" type="button" onClick={()=>setAll(current=>!current)}>{all?'只顯示前五名':`顯示全部 ${grouped.length} 個不同收益選項`}</button>}
-    </div>:<p className="xp-hint">{baseLevel===undefined?'輸入目前 Base Lv，查看可刷關卡的經驗排名。':'目前 GS 和周目設定下沒有符合的關卡。'}</p>}
+    </div>:<p className="xp-hint">{baseLevel===undefined?'輸入目前 Base Lv，查看可刷關卡的經驗排名。':'目前 GS 和週目設定下沒有符合的關卡。'}</p>}
     <p className="xp-hint">單刷理論試算，不含清怪速度與死亡影響，實際以通關結算為準。</p>
     <ExperienceCalibration options={model}/>
     <ExperienceFormula baseLevel={baseLevel}/>

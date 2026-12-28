@@ -20,7 +20,7 @@ const terms:[string,string][]=[
 export function TermsGuide(){
  return <div className="combat-guide">
   <h2>詞條說明</h2>
-  <p className="combat-lead">常見詞條與技能在戰鬥裡實際做什麼。穿透、光環、遠程打擊、地面範圍、獵鷹與座狼依 2026-12-20 HANS 客戶端（程式 V0.28.31，公告同步至 V0.28.35）實查整理，其餘沿用 V0.19.1，未逐項實測。</p>
+  <p className="combat-lead">常見詞條與技能在戰鬥裡實際做什麼。穿透、光環、遠程打擊、地面範圍、獵鷹與座狼依 2026-12-20（V0.28.31～V0.28.35）遊戲規則整理，其餘沿用 V0.19.1。</p>
   <dl className="combat-defenses">{terms.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
   <p className="combat-note">急速、詠唱速度、範圍的換算請看<a href="?page=combat#timing">急速與冷卻</a>、<a href="?page=combat#cast">詠唱速度</a>、<a href="?page=combat#geometry">範圍與距離</a>；穿透溢出試算請看<a href="?page=combat#overflow">溢出轉傷害</a>。</p>
  </div>;

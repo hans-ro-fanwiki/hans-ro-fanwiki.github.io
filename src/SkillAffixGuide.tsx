@@ -213,7 +213,7 @@ export function ReforgeAffixGuide(){
     <li><strong>特殊職業</strong>：忍者與神槍手無二轉，T3 以上維持一轉技，轉三轉（影狼／朧、叛亂者）後再加自身三轉技；<strong>超級初心者</strong>固定從六大一轉職業的可出傷害技抽選。</li>
     <li><strong>固定排除</strong>：冰凍術不會出現；雙手武器類（{TWO_HAND_LABELS}）不出需盾牌技能（盾擊、迴旋盾擊、盾牌衝鋒）；盾牌不出弓箭手、獵人、神槍手技能；限定武器技能（神聖打擊限鈍器、拳套、書本）僅出現在對應武器上。</li>
    </ul>
-   <p className="combat-note">來源：HANS 2026-12-10 客戶端靜態規則（HZAF）與遊戲內圖書館；實際洗鍊結果以遊戲內為準。</p>
+   <p className="combat-note">來源：HANS 2026-12-10 遊戲規則與遊戲內圖書館；實際洗鍊結果以遊戲內為準。</p>
   </details>
  </div>;
 }

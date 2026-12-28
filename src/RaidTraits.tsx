@@ -11,4 +11,4 @@ export function traitKind(text:string):Kind{
 export function TraitChips({traits,className=''}:{traits:readonly string[];className?:string}){
  return <span className={'raid-traits '+className}>{traits.map(text=><span key={text} className={'raid-trait raid-trait-'+traitKind(text)}>{text}</span>)}</span>;
 }
-export function raidFeeText(announced:number){return money(announced);}
+export function raidFeeText(announced:number){return money(announced)+' Zeny（原價）';}

@@ -141,7 +141,7 @@ export function OverflowDamageGuide(){
     </li>
    </ul>
    <p className="combat-note">
-    <strong>傷害乘區與開關說明</strong>：未暴擊時直接乘 <code>1 + 溢出倍率</code>；暴擊時直接加進暴擊倍率（<code>暴傷 + 暴擊溢出 + 溢出倍率</code>），PVP／公會戰減半。此機制由伺服器開關控制，實際是否啟用、即時換算係數與總上限以遊戲角色面板顯示為準（預設係數取自 2026-12-10 客戶端 <code>RO_SCAP</code>）。
+    <strong>傷害乘區與開關說明</strong>：未暴擊時直接乘 <code>1 + 溢出倍率</code>；暴擊時直接加進暴擊倍率（<code>暴傷 + 暴擊溢出 + 溢出倍率</code>），PVP／公會戰減半。實際是否啟用、即時換算係數與總上限以遊戲角色面板顯示為準（參考係數依 2026-12-10 遊戲規則整理）。
    </p>
   </section>
  </div>;

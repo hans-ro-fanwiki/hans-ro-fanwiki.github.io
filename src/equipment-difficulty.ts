@@ -21,11 +21,11 @@ export const gearEffectiveTier=(option:GearTierOption)=>option.tier+(option.raid
 export const CHAPTER4_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:4};
 export const CHAPTER5_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:5};
 export const BOUNDLESS_ENHANCED_PREVIEW:GearTierOption={tier:10,raid:false,enhanced:true,enhancedChapter:60};
-export const CHAPTER4_ENHANCED_TEXT='第四章強化 T10：五／六週目公告有機會強化，設定機率 0.25%／0.5%，整件 ×1.08、額外詞綴 ×1.3。當前客戶端開關關閉，實際取得待確認。';
+export const CHAPTER4_ENHANCED_TEXT='第四章強化 T10：五／六週目公告有機會強化，設定機率 0.25%／0.5%，整件 ×1.08、額外詞綴 ×1.3；目前尚未確認開放，實際取得待確認。';
 export const isChapter5Festival=(stageId:string)=>stageId.startsWith('c5f_');
-export const CHAPTER5_FESTIVAL_T10_TEXT='第五章節慶關卡六個週目皆掉落 T10 裝備；四週目起，撿取裝備於伺服器認領後有機會升級為「T10・第五章」，機率由伺服器設定。';
-export const CHAPTER5_T10_TEXT='第五章六個週目皆掉落 T10 裝備，撿取裝備於伺服器認領後有小機率升級為「T10・第五章」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率由伺服器設定，未開放時遊戲會顯示「目前沒有開放」）。第五章專屬套裝「沙之王朝套裝」僅採計「T10・第五章」精良品。';
-export const CHAPTER5_ENHANCED_TEXT='T10・第五章（T11 級精良品）：撿取的第五章裝備由伺服器認領後有機會升級，整件 ×1.08、額外詞綴 ×1.3、有效 Tier 11，機率與每日上限依伺服器即時設定為準；「沙之王朝套裝」僅計算此精良品。';
+export const CHAPTER5_FESTIVAL_T10_TEXT='第五章節慶關卡六個週目皆掉落 T10 裝備；四週目起，撿取裝備有機會升級為「T10・第五章」，機率以遊戲內為準。';
+export const CHAPTER5_T10_TEXT='第五章六個週目皆掉落 T10 裝備，撿取裝備有小機率升級為「T10・第五章」（有效 Tier 11、整件 ×1.08、額外詞綴 ×1.3，每日件數上限與機率以遊戲內為準，未開放時遊戲會顯示「目前沒有開放」）。第五章專屬套裝「沙之王朝套裝」僅採計「T10・第五章」精良品。';
+export const CHAPTER5_ENHANCED_TEXT='T10・第五章（T11 級精良品）：撿取的第五章裝備有機會升級，整件 ×1.08、額外詞綴 ×1.3、有效 Tier 11，機率與每日上限以遊戲內為準；「沙之王朝套裝」僅計算此精良品。';
 const percent=(p:number)=>Number((100*p).toFixed(4))+'%';
 export function stageEquipmentTiers(stage:Stage,lap?:number):number[]{
  const tiers=(lap===undefined?stage.lapTiers:[stage.lapTiers[lap-1]]).filter((tier):tier is number=>Number.isInteger(tier)&&Number(tier)>0);
@@ -57,7 +57,7 @@ export function chapter5LapLootText(lap:number,stageId?:string):string{
  const mapK=stageId?(CHAPTER5_LOOT.mapK as Record<string,number>)[stageId]??1:1;
  const effectiveCount=Number((baseCount*mapK).toFixed(4));
  const countDesc=mapK!==1?`怪量 ×${effectiveCount}（週目 ×${baseCount} × 地圖 ×${mapK}）`:`怪量 ×${effectiveCount}`;
- return `掉落 T${tier}（撿取後於伺服器認領有機會升級為「T10・第五章」，機率與每日上限由伺服器設定）；進階精煉材料 ×${CHAPTER5_LOOT.advancedMaterialMultiplier}；${countDesc}。`;
+ return `掉落 T${tier}（撿取後有機會升級為「T10・第五章」，機率與每日上限以遊戲內為準）；進階精煉材料 ×${CHAPTER5_LOOT.advancedMaterialMultiplier}；${countDesc}。`;
 }
 export function chapter5StageMechanics(stageId:string):string[]{
  const stages=CHAPTER5_LOOT.bossMechanics.stages as Record<string,{mech:string;duo:{ids:string[];heal:number;r:number}|null}>;

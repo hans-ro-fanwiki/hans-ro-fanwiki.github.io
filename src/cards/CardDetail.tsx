@@ -153,12 +153,12 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   </details>}
   <details className="combat-details card-source-notes" id={notesId} ref={notes}>
    <summary>資料來源與待確認說明</summary>
-   <p>GS 依 HANS 客戶端與已核對的遊戲樣本試算，尚未與遊戲面板逐張比對。</p>
+   <p>GS 依 HANS 遊戲規則與已核對的樣本試算，尚未與遊戲面板逐張比對。</p>
    {card.fieldProvenance.name==='candidate'&&<p>卡名暫依 HANS 的怪物譯名顯示。卡片原圖待核對。</p>}
    {baseId===4988&&<p>闇●神射手的庇護卡片的倍率與 GS 係數尚未證實，上面的 GS 只是試算；玩家截圖的 GS 是近戰職業的顯示值，遠程職業可能不同。取得方式為玩家回報掉在第四章最後一關，尚未經官方或實測確認。</p>}
    {card.id===4144&&<><p>此卡的復活次數隨週目增加；GS 依官方特殊公式，每提升一週目增加基礎 GS 的 30%。</p><p>玩家實測：改⁵＋1 為 240 GS、＋2 為 330 GS（三系相同）。＋3～＋5 依實測每級＋90 GS 推算為 420／510／600（試算），遊戲內數字不同請回報。</p></>}
    {raid&&<p>副本卡片的 GS 為效果換算分數與該卡專屬保底兩者較高值，不受一般週目選擇影響。</p>}
-   {raid&&maxPlus>0&&<p>副本卡＋N 的倍率取自公開客戶端的副本合成預設值。V0.36.0 強化後的普通副本卡合成 GS 為試算，待遊戲內核對。高難度卡能否合成＋N、倍率是否直接相乘，都沒有遊戲內佐證，不顯示 GS。</p>}
+   {raid&&maxPlus>0&&<p>副本卡＋N 的倍率依副本合成參考規則試算。V0.36.0 強化後的普通副本卡合成 GS 為試算，待遊戲內核對。高難度卡能否合成＋N、倍率是否直接相乘皆尚未確認，不顯示 GS。</p>}
    {(overflow||upgradeLevels.some(level=>level>0&&hpPenaltyOverflow(card,cardPlusMultiplier(card,rules,level),rules)))&&<p>負面效果和正面一樣會被放大（遊戲實測：闇●騎士領主 賽依連卡片 改⁵＋1 的最大 HP −34.6%）。放大後最大 HP 減幅超過 100%，遊戲怎麼顯示、怎麼算 GS 沒有實測，這裡的數字與 GS 僅供參考。</p>}
    {maxPlus>0&&<p>哪一級的數字和遊戲對不上、或你有實測？歡迎回報，感謝。</p>}
   </details>
@@ -221,6 +221,6 @@ function CardUpgradeTable({card,rules,gsJob,lap,plus,isHero,levels,onLap,onLevel
     })}</tbody>
    </table>
   </div>
-  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見<a href="?page=combat&fusion=1#newsys">遊戲機制「卡片合成師」</a>）。{feeMultiplierPending(tier)&&<><PendingBadge/> 這個倍率只在用戶端程式註解看到，尚未在遊戲內核對。</>}</p>}
+  {costs&&feeMultiplier(tier)!==1&&<p className="card-upgrade-note">手續費已套用卡片合成師的{TIER_LABELS[tier]}卡倍率 ×{feeMultiplier(tier)}（原價見<a href="?page=combat&fusion=1#newsys">遊戲機制「卡片合成師」</a>）。{feeMultiplierPending(tier)&&<><PendingBadge/> 此為參考倍率，尚未在遊戲內實測核對。</>}</p>}
  </section>;
 }

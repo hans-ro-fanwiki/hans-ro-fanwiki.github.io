@@ -21,7 +21,7 @@ export function AdvancedThirdGuide(){
    <li><strong>更換</strong>：新開的格子第一次填免費，之後每次更換 {sig.changeCost} 遠征勳章、冷卻 {sig.cooldownHours} 小時，下一局生效。</li>
    <li>不算進戰力，對人戰鬥不加成；沒選過的角色照舊用原本的招牌技能（下表）。</li>
   </ul>
-  <p className="combat-note">各技能自選後的倍率尚未從用戶端核對，以遊戲內顯示為準。</p>
+  <p className="combat-note">各技能自選後的倍率尚未核對，以遊戲內顯示為準。</p>
   <details className="combat-details">
    <summary>各職業原本的招牌技能倍率</summary>
    <table className="wiki-mini-table" aria-label="進階三轉招牌技能倍率">

@@ -30,7 +30,7 @@ const times=(value:number)=>'×'+value.toFixed(value<10?2:1);
 export function DamageGuide(){
  return <div className="combat-guide">
   <h2>傷害公式</h2>
-  <p className="combat-lead">直接攻擊的傷害是下面各段<strong>相乘</strong>。依 HANS V0.19.2 客戶端核對。</p>
+  <p className="combat-lead">直接攻擊的傷害是下面各段<strong>相乘</strong>（依 HANS V0.19.2 遊戲規則核對）。</p>
   <dl className="combat-defenses">{layers.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
   <p className="combat-note">另有怪物狀態（防禦姿態、標記、冰凍石化等）以及天賦、卡片、裝備的特殊條件倍率，這裡沒有全列。持續傷害分開計算。職業倍率看<a href="?page=balance">職業平衡</a>，受到的傷害看<a href="?page=combat#defense">承傷與減傷</a>。</p>
 
@@ -49,7 +49,7 @@ export function DamageGuide(){
   <h3>每 1 點素質</h3>
   <dl className="combat-defenses">{stats.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
   <p className="combat-note">自己配點超過 99 的 STR／INT／DEX，對 ATK／MATK 的貢獻減半。ATK 另外包含裝備。</p>
-  <p className="combat-note">V0.26.0 新增的 VIT、LUK 效果依公告整理：不算進戰力，對人戰也有效；在傷害公式中屬於哪一段尚未從用戶端核對。同版起，在關卡、節慶、無限之塔、世界王撿到的裝備（副本、對人戰除外），第一條六圍詞綴有一半機率換成職業主屬性（近戰 STR、法系 INT、遠程 DEX）。</p>
+  <p className="combat-note">V0.26.0 新增的 VIT、LUK 效果依公告整理：不算進戰力，對人戰也有效；在傷害公式中屬於哪一段尚未核對。同版起，在關卡、節慶、無限之塔、世界王撿到的裝備（副本、對人戰除外），第一條六圍詞綴有一半機率換成職業主屬性（近戰 STR、法系 INT、遠程 DEX）。</p>
 
   <h3>ATK／MATK 換算威力</h3>
   <p>威力不是直線成長：ATK 越高，每多 1 點的效果越大。</p>

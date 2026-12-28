@@ -40,7 +40,7 @@ function ReleaseCard({release,open,query}:{release:Release;open:boolean;query:st
     <ul className="topic-points">{group.notes.map((note,index)=><NoteItem key={index} note={note} showKind={!group.kind} query={query}/>)}</ul>
    </section>)}
    {!!release.pending?.length&&<aside className="pending-note" aria-label="待驗證項目"><strong>待驗證</strong><ul>{release.pending.map(item=><li key={item}>{item}</li>)}</ul></aside>}
-   {release.snapshots&&<p className="balance-source">客戶端快照 {release.snapshots.join(' → ')}</p>}
+   {release.snapshots&&<p className="balance-source">核對版本 {release.snapshots.join(' → ')}</p>}
    {hasBalance&&<p className="balance-source"><a className="topic-link" href={'?page=balance&v='+encodeURIComponent(release.version)}>看這版的職業平衡</a></p>}
   </div>
  </details>;

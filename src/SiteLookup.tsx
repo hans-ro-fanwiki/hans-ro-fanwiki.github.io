@@ -19,6 +19,7 @@ export function SiteLookup({index,error,blocked,onSelect}:{
  const input=useRef<HTMLInputElement>(null);
  const directory=useRef<HTMLDetailsElement>(null);
  const resultsArea=useRef<HTMLDivElement>(null);
+ const prevFocus=useRef<HTMLElement|null>(null);
  const [query,setQuery]=useState('');
  const [kind,setKind]=useState<LookupFilter>('all');
  const [limit,setLimit]=useState(batchSize);
@@ -48,6 +49,7 @@ export function SiteLookup({index,error,blocked,onSelect}:{
  };
  const open=()=>{
   if(!dialog.current||dialog.current.open)return;
+  prevFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
   setQuery('');
   setKind('all');
   if(directory.current)directory.current.open=false;
@@ -57,7 +59,9 @@ export function SiteLookup({index,error,blocked,onSelect}:{
  };
  const close=()=>{
   dialog.current?.close();
-  trigger.current?.focus({preventScroll:true});
+  const target=prevFocus.current?.isConnected?prevFocus.current:trigger.current;
+  prevFocus.current=null;
+  target?.focus({preventScroll:true});
  };
  const select=(result:LookupResult)=>{
   close();

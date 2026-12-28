@@ -273,6 +273,8 @@ function App(){
  const [showFilters,setShowFilters]=useState(false);
  const [gearFiltersOpen,setGearFiltersOpen]=useState(false);
  const [previewStage,setPreviewStage]=useState<{key:string;lap:number;plus:number}|null>(null);
+ const [compareItems,setCompareItems]=useState<CompareItem[]>([]);
+ const [compareOpen,setCompareOpen]=useState(false);
  const detailTriggerRef=useRef<HTMLElement|null>(null);
  const detailCloseRef=useRef<HTMLButtonElement|null>(null);
  const listRef=useRef<HTMLDivElement>(null);
@@ -281,6 +283,7 @@ function App(){
  const cardPage=state.page==='cards';
  const inlineCard=cardPage&&desktop&&isCardDetail(state.detail);
  const modalDetail=state.detail&&!inlineCard?state.detail:null;
+ const activeModalDetail=modalDetail&&!compareOpen?modalDetail:null;
  const focusedStage=state.stage;
  const currentDetail=useRef(state.detail);
  useEffect(()=>{currentDetail.current=state.detail},[state.detail]);
@@ -314,20 +317,20 @@ function App(){
   };
   window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);
  },[]);
- useEffect(()=>modalDetail?lockPageScroll():undefined,[modalDetail]);
+ useEffect(()=>activeModalDetail?lockPageScroll():undefined,[activeModalDetail]);
  const usagePrev=useRef<View|null>(null);
  useEffect(()=>{trackUsage(usageEvents(usagePrev.current,state));usagePrev.current=state;},[state]);
  useEffect(()=>setShowFilters(false),[state.page]);
  const {minGs,allLaps,includePlus}=state;
  const minGsValue=Math.max(0,Number(minGs)||0);
- const navigate=useCallback((patch:Partial<View>,top=false,replace=false)=>{
+ const navigate=useCallback((patch:Partial<View>,top=false,replace=false,skipCardQuick=false)=>{
   const next={...state,...patch};
   if(next.page!=='sets')next.setId=null;
   // 查卡片已併入卡片列表（mode=gs）；裝備頁的 list 不受影響。
   if(next.page==='cards'&&next.mode==='list')next.mode='gs';
   if(next.page!=='cards'||next.mode!=='gs')next.merc='all';
   if('attr' in patch&&!('sort' in patch))next.sort='auto';
-  if(next.page==='cards'&&next.mode!=='stages'&&(state.page!==next.page||state.mode!==next.mode))Object.assign(next,loadCardQuick());
+  if(!skipCardQuick&&next.page==='cards'&&next.mode!=='stages'&&(state.page!==next.page||state.mode!==next.mode))Object.assign(next,loadCardQuick());
   if(next.page==='cards'&&next.mode==='stages'&&state.mode!=='stages')next.raidDifficulty='all';
   if(next.page==='cards'&&next.mode!=='stages'&&state.page===next.page&&state.mode===next.mode&&CARD_QUICK_KEYS.some(key=>key in patch))saveCardQuick(next);
   const switchingCard=isCardDetail(state.detail)&&isCardDetail(next.detail);
@@ -397,7 +400,7 @@ function App(){
   if(isCardDetail(state.detail))detailTriggerRef.current?.focus({preventScroll:true});
  };
  useEffect(()=>{
-  if(!inlineCard)return;
+  if(!inlineCard||compareOpen)return;
   const onEscape=(event:KeyboardEvent)=>{
    if(event.key!=='Escape'||event.defaultPrevented||document.querySelector('#wiki-lookup[open]'))return;
    event.preventDefault();
@@ -406,7 +409,7 @@ function App(){
   };
   document.addEventListener('keydown',onEscape);
   return ()=>document.removeEventListener('keydown',onEscape);
- },[inlineCard,navigate]);
+ },[inlineCard,compareOpen,navigate]);
  useEffect(()=>{
   if(state.page!=='events'||!EVENT_ANCHORS.includes(location.hash))return;
   const frame=requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
@@ -414,7 +417,7 @@ function App(){
  },[catalog,state.page]);
  const backFromDetail=()=>{if(history.state?.detailParent)history.back();else closeDetail();};
  useEffect(()=>{
-  if(!modalDetail||!catalog)return;
+  if(!activeModalDetail||!catalog)return;
   const sheet=document.querySelector<HTMLElement>('.sheet');
   if(!sheet)return;
   if(!sheet.contains(document.activeElement))detailCloseRef.current?.focus({preventScroll:true});
@@ -439,7 +442,7 @@ function App(){
    if(!document.querySelector('.sheet')&&detailTriggerRef.current?.isConnected)
     detailTriggerRef.current.focus({preventScroll:true});
   };
- },[modalDetail,catalog]);
+ },[activeModalDetail,catalog]);
  useEffect(()=>{
   const oldStage=state.detail?.match(/^stage:(.+)$/);
   if(oldStage&&catalog){
@@ -570,8 +573,6 @@ function App(){
   const kind=showRaids&&!card.raidVariant?'card-base':'card';
   navigate({detail:kind+':'+card.id,lap,plus,gearPreview:''});
  };
- const [compareItems,setCompareItems]=useState<CompareItem[]>([]);
- const [compareOpen,setCompareOpen]=useState(false);
  useEffect(()=>{
   if(!catalog)return;
   if(!state.cmp){setCompareOpen(false);return;}
@@ -788,15 +789,15 @@ function App(){
         lap={state.lap} onOpen={openDetail} source={sourceLine(entry)}
         tier={'slot'in entry?equipmentTier(entry,stages).text:undefined}
         score={'slot'in entry?undefined:cardGsContribution(entry,catalog.lapRules,state.lap,state.gsJob)}/>)}
-       {otherResults.length>40&&<button className="load-more" type="button" onClick={()=>{const next:Page=state.page==='items'?'cards':'items';navigate({page:next,mode:next==='cards'?'gs':'list',slot:'all',job:'all',lap:lapForPage(next,state.page,state.lap)},true);}}>查看更多{state.page==='items'?'卡片':'裝備'}</button>}</div>
+       {otherResults.length>40&&<button className="load-more" type="button" onClick={()=>{const next:Page=state.page==='items'?'cards':'items';navigate({...EMPTY,page:next,mode:next==='cards'?'gs':'list',query:state.query,attr:state.attr,gsJob:state.gsJob,lap:lapForPage(next,state.page,state.lap)},true,false,true);}}>查看更多{state.page==='items'?'卡片':'裝備'}</button>}</div>
       </details>}
     </>}
     </>}
    </section>
   </main>
   <SiteFooter publicMode={PUBLIC_MODE}/>
-  {modalDetail&&catalog&&<div className="sheet-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}>
-   <section className={isCardDetail(modalDetail)?'sheet card-sheet':'sheet'} role="dialog" aria-modal="true" aria-label="詳細資訊"><div className="sheet-grab"/>
+  {activeModalDetail&&catalog&&<div className="sheet-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}>
+   <section className={isCardDetail(activeModalDetail)?'sheet card-sheet':'sheet'} role="dialog" aria-modal="true" aria-label="詳細資訊"><div className="sheet-grab"/>
     <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div>
     <div className="sheet-body">
      {selectedItem&&<EquipmentDetail key={selectedItem.id} item={selectedItem} items={catalog.items} rules={catalog.lapRules} lap={state.lap} tierFilter={state.page==='items'?state.tier:'all'} raidDifficulty={state.raidDifficulty} gearPreview={state.gearPreview} onGearPreview={gearPreview=>navigate({gearPreview},false,true)} stages={stages} monsters={monsters} openDetail={openDetail}/>}
@@ -1067,14 +1068,14 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
    <div className="chips">{([['all','全部章節'],['60','無際篇章'],['5','第五章'],['4','第四章'],['3','第三章'],['2','第二章'],['1','第一章']] as [StageChapter,string][]).map(([value,label])=>
     <Chip key={value} active={stageChapter===value} onClick={()=>onChapterChange(value)}>{label}<span className="stage-chip-count">（{value==='all'?data.stages.length:data.stages.filter(stage=>String(stage.chapter)===value).length}）</span></Chip>)}</div>
   </div>
+  <LapPicker rules={data.lapRules} lap={lap} setLap={setLap}/>
   <details className="stage-secondary">
-   <summary><strong>關卡類別與週目</strong><small>{STAGE_TYPES.find(([id])=>id===stageType)?.[1]} · {data.lapRules.labels[lap-1]}</small></summary>
+   <summary><strong>關卡類別</strong><small>{STAGE_TYPES.find(([id])=>id===stageType)?.[1]}</small></summary>
    <div className="stage-secondary-options">
     <div className="stage-type-picker" role="group" aria-label="關卡類別">
      <span className="filter-label">關卡類別</span>
      <div className="chips">{STAGE_TYPES.map(([value,label])=><Chip key={value} active={stageType===value} onClick={()=>onStageTypeChange(value)}>{label}</Chip>)}</div>
     </div>
-    <LapPicker rules={data.lapRules} lap={lap} setLap={setLap}/>
    </div>
   </details></div>
   <div className="stage-view-toolbar"><span className="search-hint" role="status">目前顯示 {visible.length} 個關卡</span>{visible.length>0&&<div className="stage-expansion-actions"><button type="button" className="search-more" onClick={()=>setExpanded(new Set(visible.map(s=>s.id)))}>全部展開</button><button type="button" className="search-more" onClick={()=>{setExpanded(new Set());setExpandedQuick(new Set());setExpandedNotes(new Set());}}>全部收合</button></div>}</div>
@@ -1095,8 +1096,8 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
      <details className="stage-notes"><summary>關卡說明<small>{stageLapInfo(stage,lap)?['掉落與門檻',stage.lapHp&&'怪物倍率',stage.runLengthSeconds!==undefined&&'時間',stage.unlockAfterStageId&&'前置條件',(isChapter4FestivalStage(stage.id)||isChapter5Festival(stage.id))&&'活動流程'].filter(Boolean).join('・'):'此週目無遠征設定'}</small></summary>
      <p className="stage-lap-note">{stageLapInfo(stage,lap)?'第'+lap+'週目：'+stageTierLabel(stage,lap)+(stage.chapter===1?data.lapRules.suffix[lap-1]:'')+' 裝備'+(isChapter4FestivalStage(stage.id)||isChapter5Festival(stage.id)?'；MVP 與闖入 Boss 掉落'+data.lapRules.suffix[lap-1]+'專屬節慶卡（伺服器擲骰寄信箱），通關另累積節慶點數至節慶司儀抽獎':'、'+data.lapRules.suffix[lap-1]+'卡片')+'。GS '+stageLapInfo(stage,lap)!.gs+' 為入場門檻；實際裝備品質、詞綴與精煉仍為隨機。':'此關卡沒有該週目的遠征設定，不能將下列掉落當作該週目可取得。'}</p>
      {stage.lapHp&&stage.lapDamage&&<p className="stage-lap-note">怪物 HP ×{stage.lapHp[lap-1]} · 傷害 ×{stage.lapDamage[lap-1]}</p>}
-     {stage.chapter===4&&<p className="stage-lap-note">{chapter4LapLootText(lap,stage.id)}{!isChapter4FestivalStage(stage.id)&&lap>=5?' '+CHAPTER4_ENHANCED_TEXT:''} 客戶端未登錄固定通關裝備。</p>}
-     {stage.chapter===5&&<p className="stage-lap-note">{isChapter5Festival(stage.id)?CHAPTER5_FESTIVAL_T10_TEXT:chapter5LapLootText(lap,stage.id)} 客戶端未登錄固定通關裝備。</p>}
+     {stage.chapter===4&&<p className="stage-lap-note">{chapter4LapLootText(lap,stage.id)}{!isChapter4FestivalStage(stage.id)&&lap>=5?' '+CHAPTER4_ENHANCED_TEXT:''} 尚未確認有固定通關裝備。</p>}
+     {stage.chapter===5&&<p className="stage-lap-note">{isChapter5Festival(stage.id)?CHAPTER5_FESTIVAL_T10_TEXT:chapter5LapLootText(lap,stage.id)} 尚未確認有固定通關裝備。</p>}
      {stage.chapter===5&&chapter5StageMechanics(stage.id).map((line,idx)=><p className="stage-lap-note" key={idx}>{line}</p>)}
      {thornsStageNote(stage.id)&&<p className="stage-lap-note"><strong>反傷小王（V0.28.2）</strong>：{thornsStageNote(stage.id)}</p>}
      {stage.runLengthSeconds!==undefined&&<p className="stage-lap-note">局內設定時間：{Math.floor(stage.runLengthSeconds/60)} 分 {stage.runLengthSeconds%60} 秒。{stage.unlockAfterStageId&&<>前置條件：{stage.id==='c5_sograt'&&lap>1?'通過第五章上一週目的「次元裂縫・魔王甦醒」（組隊時每位隊員皆須解鎖）':stage.id==='c5_sograt'?'通過第四章六週目「'+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+'」且戰力達 13,000 以上（組隊時每位隊員皆須解鎖第五章）':isChapter4FestivalStage(stage.id)?'與第四章最後一關（'+(stageMap.get('c4_biolab3')?.name??'生體工學研究所・最深處')+'）相同：擊敗同週目 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP（冬至與新年不互鎖）':isChapter5Festival(stage.id)?'可打的週目與第五章最後一關相同（兩個節慶關卡不互鎖）':'擊敗 '+(stageMap.get(stage.unlockAfterStageId)?.name??stage.unlockAfterStageId)+' 的 MVP'}。</>}</p>}
@@ -1323,7 +1324,7 @@ function MonsterDetail({monster,data,lap,gsJob,stages,openDetail}:{monster:Monst
  const results=[...data.items,...data.cards].flatMap(entry=>
   entry.sources.filter(source=>source.monsterId===monster.id).map(source=>({entry,source})));
  return <><DetailHero kind="monster" entry={monster} title={monster.name} sub={monster.bossRank==='mvp'?'MVP':monster.bossRank==='mini'?'小王':monster.boss?'Boss':'怪物'}/>
-  {monster.stats&&<div className="combat-details"><strong>V0.21.0 怪物基礎資料</strong><p>Lv {monster.stats.level} · HP {monster.stats.hp.toLocaleString('zh-TW')} · 傷害 {monster.stats.damage.toLocaleString('zh-TW')} · 原始 EXP {monster.stats.exp.toLocaleString('zh-TW')}</p><small className="combat-note">客戶端登錄值，未套用周目、難度或局內倍率。</small></div>}
+  {monster.stats&&<div className="combat-details"><strong>基礎數值</strong><p>Lv {monster.stats.level} · HP {monster.stats.hp.toLocaleString('zh-TW')} · 傷害 {monster.stats.damage.toLocaleString('zh-TW')} · 原始 EXP {monster.stats.exp.toLocaleString('zh-TW')}</p><small className="combat-note">未套用週目、難度或局內倍率。</small></div>}
   <h3 className="sheet-section">出現關卡</h3><div className="sub-list">{monster.stages.length===0&&<p className="source-detail">一般遠征的出現關卡尚未登錄。</p>}{monster.stages.map(s=><button key={s.id} onClick={()=>openDetail('stage',s.id)}><MapIcon size={18}/><span>{stages.get(s.id)?.name||s.id}{s.boss?' · Boss':''}{stages.get(s.id)?.chapter===4&&stages.get(s.id)?.planned?' · 開放待確認':''}</span><ChevronRight size={16}/></button>)}</div>
   <h3 className="sheet-section">裝備掉落與卡片關聯</h3>
   <div className="stage-loot-list">{results.map(({entry,source},i)=><LootResult key={entry.id+'-'+i} entry={entry}

@@ -52,28 +52,43 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
  const [copyState,setCopyState]=useState<'idle'|'ok'|'fail'>('idle');
  const dialogRef=useRef<HTMLElement>(null);
  const closeBtnRef=useRef<HTMLButtonElement>(null);
+ const onCloseRef=useRef(onClose);
+ useEffect(()=>{onCloseRef.current=onClose;},[onClose]);
 
  useEffect(()=>{
   if(!open)return;
   const prev=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const unlock=lockPageScroll();
-  requestAnimationFrame(()=>closeBtnRef.current?.focus({preventScroll:true}));
+  const raf=requestAnimationFrame(()=>closeBtnRef.current?.focus({preventScroll:true}));
   const onKey=(e:KeyboardEvent)=>{
-   if(e.key==='Escape'){e.preventDefault();onClose();return;}
+   if(e.key==='Escape'){
+    if(e.defaultPrevented||document.querySelector('#wiki-lookup[open]'))return;
+    e.preventDefault();
+    onCloseRef.current();
+    return;
+   }
    if(e.key!=='Tab'||!dialogRef.current)return;
    const focusable=[...dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]),select:not([disabled]),input:not([disabled]),summary,a[href],[tabindex]:not([tabindex="-1"])')];
    if(!focusable.length)return;
-   const first=focusable[0],last=focusable[focusable.length-1];
-   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+   const first=focusable[0],last=focusable[focusable.length-1],current=document.activeElement;
+   if(e.shiftKey&&(current===first||!dialogRef.current.contains(current))){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&(current===last||!dialogRef.current.contains(current))){e.preventDefault();first.focus();}
   };
   document.addEventListener('keydown',onKey);
   return ()=>{
+   cancelAnimationFrame(raf);
    document.removeEventListener('keydown',onKey);
    unlock();
    if(prev?.isConnected)prev.focus({preventScroll:true});
   };
- },[open,onClose]);
+ },[open]);
+
+ useEffect(()=>{
+  if(!open||!dialogRef.current)return;
+  if(!dialogRef.current.contains(document.activeElement)){
+   closeBtnRef.current?.focus({preventScroll:true});
+  }
+ },[open,items.length]);
 
  const model=useMemo(()=>buildCompareModel(items,cards,rules,gsJob),[items,cards,rules,gsJob]);
  const foundBase=baseId===null?-1:model.resolved.findIndex(r=>r.card.id===baseId);

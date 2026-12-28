@@ -45,7 +45,7 @@ function HeroPressure(){
     <thead><tr><th scope="col">壓力</th>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
     <tbody>{pressureRows.map(r=><tr key={r.level}><th scope="row">{r.level}</th>{r.tiers.map((t,i)=><td key={i}>{decimal(t.warning)}／{decimal(t.quality)}</td>)}</tr>)}</tbody>
    </table>
-   <p>一般怪另有 HP ×{defaults.mobHp}、經驗 ×{defaults.exp}。精英上限 {defaults.eliteMax} 隻，王上限 {defaults.bossMax} 隻。以上為客戶端預設，實際開放與數值以遊戲內為準。</p>
+   <p>一般怪另有 HP ×{defaults.mobHp}、經驗 ×{defaults.exp}。精英上限 {defaults.eliteMax} 隻，王上限 {defaults.bossMax} 隻。以上為參考設定，實際開放與數值以遊戲內為準。</p>
   </details>
  </Topic>;
 }
@@ -115,7 +115,7 @@ export function HeroModeGuide(){
    <li><strong>通關獎勵</strong>：同一級四關全通送稱號和上表時裝，並有通關時間排行榜。</li>
    {thornsStageNote('c5h1_sograt')&&<li><strong>反傷小王（V0.28.2，索格拉特沙漠・沙暴）</strong>：{thornsStageNote('c5h1_sograt')}</li>}
   </ul>
-  <p className="combat-note">各關戰力門檻與復活次數為客戶端預設值，英雄詞綴及實際設定以遊戲內為準。</p>
+  <p className="combat-note">各關戰力門檻與復活次數為參考值，英雄詞綴及實際設定以遊戲內為準。</p>
   </Topic>
   <HeroPressure/>
 

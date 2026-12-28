@@ -10,7 +10,7 @@ export function ExperienceFormula({baseLevel}:{baseLevel?:number}){
   return <details className="xp-advanced xp-formula" id="xp-formula">
     <summary><span>計算依據與公式</span><small>HANS V{experienceData.source.version} · 點擊展開</small></summary>
     <div className="xp-formula-body">
-      <p className="xp-hint">依 HANS 客戶端的怪物經驗、週目設定與結算規則重建。下列倍率是逐隻怪物的計算依據，不是每場實際獲得的保證經驗。</p>
+      <p className="xp-hint">依 HANS 遊戲內的怪物經驗、週目設定與結算規則重建。下列倍率是逐隻怪物的計算依據，不是每場實際獲得的保證經驗。</p>
       {baseLevel!==undefined&&<p className="xp-formula-focus">你目前輸入 Base Lv {baseLevel}：{baseLevel<lap.minLv
         ? `第二、三章同地圖的一至六週目 Base 加成各自相同；達到 Lv ${lap.minLv} 才開始使用對應週目倍率。`
         : '第二章一、二、三週目 Base 週目加成逐步增加，三至六週目相同。第三章六個週目皆使用同一倍率。'}若在單場中升等，計算機會從升等時起套用新等級。</p>}

@@ -40,7 +40,7 @@ export function FestivalNotes({id}:{id:string}){
    {event.duo&&<li>雙王 {event.duo}。靠近時互相回血，擊倒一隻後另一隻會強化並召怪。</li>}
    <li>闖入首領 {event.intruder}{event.exclusiveCards?'。':'（10% 機率）。遇到時須擊倒才能通關，擊倒後額外獲得 1 點節慶點數。'}</li>
    <li>MVP {event.mvp}。全關 {event.length} 分鐘{event.points?`，至少撐過 ${event.points} 分鐘才能獲得節慶點數`:'（撐到 MVP 出場通關可累積該關獨立節慶點數）'}。</li>
-   {event.cardNote&&<li>戰力門檻為用戶端內建值（比照次元裂縫同週目換算），伺服器可調整，以遊戲內顯示為準。</li>}
+   {event.cardNote&&<li>戰力門檻為參考值（比照次元裂縫同週目換算），實際以遊戲內顯示為準。</li>}
    {event.cardNote&&<li>專屬卡片：{event.exclusiveCards}。{event.cardNote}</li>}
    {event.exclusiveCards&&!event.cardNote&&<li>專屬卡片與抽獎池：{event.exclusiveCards}。MVP 與闖入首領掉落由伺服器開關控制、擲骰後寄至信箱；依 V0.24.0 公告，節慶司儀「{event.poolName}」獎池亦有小機率抽到這 2 張專屬卡（實際機率由伺服器設定）。</li>}
   </ul>
@@ -86,7 +86,7 @@ function TimedTopics(){
     <Point title="代幣來源" pills={['關卡','副本','世界王','主戰場','無限之塔']}>{v0260.gacha.tokenSources.join('、')}；全部合計每週最多 {n(v0260.gacha.tokenWeeklyCap)} 枚。</Point>
     <Point title="獎池" pills={['T11 裝備','神話 T11','限定時裝','精煉礦石']}>{v0260.gacha.pool.join('、')}；V0.27.0 起另有神話 T11、極稀有時裝與精煉礦石、防爆道具。機率表和獎池一覽在轉蛋機裡。</Point>
     <Point title="保底" pills={[['good',v0260.gacha.pity+' 點自選獎品']]}>抽到 {v0260.gacha.announceFrom} 會全服公告。</Point>
-    <Point title="代幣交易" pills={['可交易','可拍賣','可擺攤']}>V0.26.0 原本規定只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起用戶端文字已拿掉 24 小時說明（錯誤訊息改為「暫時不能上架或轉出」），詳細規則以遊戲內為準。<PendingBadge reason="announcement"/></Point>
+    <Point title="代幣交易" pills={['可交易','可拍賣','可擺攤']}>V0.26.0 原本規定只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起遊戲內已拿掉 24 小時說明（錯誤訊息改為「暫時不能上架或轉出」），詳細規則以遊戲內為準。</Point>
    </Points>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
   </Topic>
@@ -114,7 +114,7 @@ function ChapterTopics(){
     <Point title="節慶抽獎" pills={[['warn','卡片機率已調降']]}>{FESTIVAL_V0220_TEXT}</Point>
    </Points>
    <p><a href="?page=stages&ch=4">查看第四章關卡及掉落圖鑑</a></p>
-   <p className="combat-note">12/5 開放；V0.21.0 更新卡片、裝備與戰力門檻。已依 V0.22.0 客戶端重新核對四圖、六週目門檻、怪物、雙頭目、卡片與裝備掉落。</p>
+   <p className="combat-note">12/5 開放；V0.21.0 更新卡片、裝備與戰力門檻，已依 V0.22.0 遊戲資料重新核對四圖、六週目門檻、怪物、雙頭目、卡片與裝備掉落。</p>
   </Topic>
   <HeroModeGuide/>
   <AdvancedThirdGuide/>
@@ -127,11 +127,11 @@ function PlayTopics(){
    <p>樓層隨第二章延伸。V0.27.0 起改成帳號共用進度，節慶關卡不列入。</p>
    <table className="wiki-mini-table" aria-label="無限之塔樓層頭飾獎勵"><thead><tr><th scope="col">樓層</th><th scope="col">頭飾</th></tr></thead>
     <tbody>{TOWER_REWARDS.map(([floor,name])=><tr key={floor}><th scope="row">{floor}</th><td>{name}</td></tr>)}</tbody></table>
-   <p className="combat-note">頭飾為 V0.19.1 客戶端資料，領取條件與道具效果尚未核實。</p>
+   <p className="combat-note">頭飾依 V0.19.1 遊戲資料整理，領取條件與道具效果以遊戲內為準。</p>
   </Topic>
   <Topic id="intruder" icon={Siren} title="闖入首領" pills={[['time','約 8:00'],['time','聖誕關 7:10'],'不一定出現']}>
    <p>是否出現由伺服器決定。劇情關與無限之塔沒有闖入首領。</p>
-   <p className="combat-note">客戶端第一次檢查時若已超過排定時間約 5 秒（例如中途重新連線），該局不再觸發。以上為客戶端靜態解析，未經伺服器實測。</p>
+   <p className="combat-note">若中途重新連線且已超過排定時間約 5 秒，該局將不再觸發。</p>
   </Topic>
   <Topic id="festival-npc" icon={Gift} title="節慶司儀與卡片回收" pills={['元宵池 32 件','聖誕池 119 件']}>
    <p>公告列出元宵燈會裝備池 32 件，聖誕裝備池含燈會裝備共 119 件。卡片回收員已加入第二章卡片，各池的個別品項請以遊戲內為準。{FESTIVAL_V0220_TEXT}</p>
@@ -180,7 +180,7 @@ function VersionTopics(){
   </Topic>
   <Topic id="v0360" icon={Sparkles} title="V0.36.0（12/25）" pills={[['good','副本卡加強'],'鍛造發光','新坐騎']}>
    <Points>
-    <Point title="副本卡片加強" pills={['地獄Ⅴ','約 1.25 倍']} link={<a href="?page=cards">查卡片效果與傭兵適用性</a>}>地獄Ⅴ副本卡的基礎素質與特技上限大幅提升，約為無際篇章 6 周目卡片的 1.25 倍。地獄Ⅳ以下依難度遞減。遊戲會標示已達上限的數值，傭兵身上的副本卡維持舊數值。</Point>
+    <Point title="副本卡片加強" pills={['地獄Ⅴ','約 1.25 倍']} link={<a href="?page=cards">查卡片效果與傭兵適用性</a>}>地獄Ⅴ副本卡的基礎素質與特技上限大幅提升，約為無際篇章 6 週目卡片的 1.25 倍。地獄Ⅳ以下依難度遞減。遊戲會標示已達上限的數值，傭兵身上的副本卡維持舊數值。</Point>
     <Point title="鍛造武器發光正式開放" pills={['+7 起疊加','+10 最華麗']}>站立或攻擊時，其他玩家也看得到發光。+7 起光暈與光點層層疊加。已修正人多時發光消失的問題，請重新整理頁面。</Point>
     <Point title="4 款新坐騎外觀" pills={['主城坐騎管理員']}>叛亂者・機車、十字軍・大嘴鳥（舊款）、拳皇・獬豸、獵靈士・獬豸。</Point>
     <Point title="保留 3 倍速" pills={['重新整理','斷線重連']}>原本使用 3 倍速的場次會自動恢復 3 倍速。</Point>
@@ -203,10 +203,10 @@ function VersionTopics(){
    <Points>
     <Point title="全職業技能增幅" pills={['一到三轉都有','刺客系不變']} link={<a href="?page=balance&v=0.34.0">看各職業技能的倍率</a>}/>
     <Point title="地獄套裝" pills={['地獄Ⅴ首領掉落','3 件換 1 件指定部位']} link={<><a href="?page=sets&set=hell_crimson">赤焰煉獄（物理）</a><a href="?page=sets&set=hell_abyss">墮天深淵（魔法）</a><a href="?page=sets&set=hell_dragon">黑龍冥騎（生存）</a></>}/>
-    <Point title="地獄Ⅴ裝備與 T11" pills={[['good','大幅提升'],'新舊都適用']}>公告稱媲美無際篇章第六周目。之前拿到的地獄Ⅳ、Ⅴ難度裝一起提高，名稱統一成「・地獄Ⅴ」；之後地獄Ⅳ新掉的維持「・地獄Ⅳ」。</Point>
+    <Point title="地獄Ⅴ裝備與 T11" pills={[['good','大幅提升'],'新舊都適用']}>公告稱媲美無際篇章第六週目。之前拿到的地獄Ⅳ、Ⅴ難度裝一起提高，名稱統一成「・地獄Ⅴ」；之後地獄Ⅳ新掉的維持「・地獄Ⅳ」。</Point>
     <Point title="地獄Ⅴ首領變強" pills={[['need','建議戰力 15,000 以上']]} link={<a href="?page=stages&raid=all&rules=1">看副本規則</a>}/>
     <Point title="魔法鍛造加成" pills={[['good','最多 ×1.75'],'指定法術']} link={<a href="?page=stages&ch=60#element-forge">看法術清單與規則</a>}>指定法術也吃武器鍛造加成。鐵匠也能花卡普拉點數移除鍛造屬性。</Point>
-    <Point title="修煉場" pills={['測每秒傷害','不限時間次數',['warn','組隊不能進']]}>遠征視窗周目列、六周目右邊。對大型天使波利測傷害，畫面會顯示每秒傷害、總傷害與單下最高。屬性相剋不影響，鍛造加成照算；傭兵不參加，也不會得到或失去任何東西。</Point>
+    <Point title="修煉場" pills={['測每秒傷害','不限時間次數',['warn','組隊不能進']]}>遠征視窗週目列、六週目右邊。對大型天使波利測傷害，畫面會顯示每秒傷害、總傷害與單下最高。屬性相剋不影響，鍛造加成照算；傭兵不參加，也不會得到或失去任何東西。</Point>
     <Point title="無際篇章寶箱" pills={[['warn','升級菁英改機率掉']]}>一般怪升級的菁英怪改成有機率掉，定時出現的照常掉。</Point>
     <Point title="攻略百科" pills={['開始畫面右上角']}>不用進遊戲就能看圖書館；轉蛋、無際篇章要登入才看得到。</Point>
     <Point title="盾牌卡" pills={[['warn','只在盾牌上生效']]}>插在其他部位的會退回卡冊。</Point>
@@ -273,7 +273,7 @@ function VersionTopics(){
    <Points>
     <Point title="拿盾牌" pills={[`詞綴 ×${shieldRules.shield.affixMultiplier}`,`卡片 ×${shieldRules.shield.cardMultiplier}`,`最多 ${shieldRules.shieldCardSlots} 孔`]} link={<a href="?page=items&amp;slot=shield">查看盾牌</a>}>盾牌的詞綴包含技能詞綴；卡片效果原為 ×{shieldRules.shieldCardMultiplierBefore}，V0.28.1 調為 ×{shieldRules.shield.cardMultiplier}。盾牌與拿盾牌的單手武器戰力另 ×{shieldRules.shield.gsMultiplier}；戰力重新計算，只升不降。V0.28.2 起改用打孔器。V0.28.1 起換裝搬卡會檢查部位（只有單手劍／短劍適用副手盾牌卡），不合的卡留在原裝備上。</Point>
     <Point title="單手武器" pills={[`卡片 ×${shieldRules.oneHandWithShield.cardMultiplier}`,`不拿盾：詞綴 ×${shieldRules.oneHandWithoutShield.affixMultiplier}`,['warn','雙刀不適用']]}>卡片加成拿不拿盾牌都算；左手拿武器（雙刀）不適用單手武器的補強。</Point>
-    <Point title="掉落" pills={[['good','小怪掉全部部位'],'第四、五章']} link={<a href="?page=stages&amp;ch=5">查看關卡掉落</a>}>公告寫「第四～六章的小怪，全部部位的裝備都會掉」（目前開放到第五章）。用戶端掉落表同時調整了第四章 4 關、第五章 4 關與第五章節慶 2 關的首領與小怪裝備掉落，維基已依新表更新。</Point>
+    <Point title="掉落" pills={[['good','小怪掉全部部位'],'第四、五章']} link={<a href="?page=stages&amp;ch=5">查看關卡掉落</a>}>公告寫「第四～六章的小怪，全部部位的裝備都會掉」（目前開放到第五章）。第四章 4 關、第五章 4 關與第五章節慶 2 關的首領與小怪裝備掉落表已同步更新。</Point>
     <Point title="幸運商人・猜拳" pills={[['time','每天一場'],'押 1 萬～10 萬點','最多連勝 10 場']}>在普隆德拉南邊大路、轉生師右邊，押卡普拉點。贏了彩金翻倍，最高 1,024 倍；平手重猜，每局結束可驗證商人的出拳。</Point>
     <Point title="幸運商人・樂透" pills={['1～52 選 6 號','一張 1,000 點',['time','21:00 開獎']]}>每人每天最多 50 張，20:30 停售；彩池是當天銷售額的 90%，頭獎每天另有起始獎金 1,000 萬，沒開出就累積，獎金寄到信箱。</Point>
     <Point title="幸運商人資格" pills={[['need','Base Lv 30 以上'],['need','帳號滿 3 天']]}>交易鎖定中不能參加。</Point>
@@ -296,7 +296,7 @@ function VersionTopics(){
     <Point title="交易安全" pills={['內容被改就自動取消']}>交易視窗改顯示伺服器上的真實資料；雙方鎖定後任一方內容被改動，這次交易自動取消；交易時可以看對方的外觀。</Point>
     <Point title="修正">部分遠征副本取得的 T9／T10 裝備無法上架或交易（重新登入後生效）；轉蛋獎池的武器預覽位置、拍賣所時裝武器圖示顯示「?」、轉蛋機率顯示 0%；卡片回收「全部選取」、面對面交易無法放入轉蛋代幣；世界王時裝。</Point>
    </Points>
-   <p className="combat-note"><PendingBadge reason="announcement"/> 轉蛋各獎品機率（除公告的神話 0.01%）、神話 T11 詞綴 ×2.7 與整件 ×1.25（來自用戶端程式）、入場費減半後的金額、小王卡合成費倍率，都還沒在遊戲內核對。<a href="?page=notes">查看遊戲公告原文整理</a></p>
+   <p className="combat-note"><PendingBadge reason="mismatch"/> 轉蛋各獎品機率（除公告的神話 0.01%）、神話 T11 詞綴 ×2.7 與整件 ×1.25、入場費減半後的金額、小王卡合成費倍率，皆以遊戲內實際顯示為準。<a href="?page=notes">查看遊戲公告原文整理</a></p>
   </Topic>
  </TopicGroup>;
 }

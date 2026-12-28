@@ -86,7 +86,7 @@ export function PetGuide(){
    <ul className="combat-key-points">
     <li>已有低週目寵物時，更高週目的同種蛋先做 {petData.upgradeEligibility*100}% 的資格判定，再按本來的掉落機率抽選。每場同種蛋最多掉一次。</li>
     <li>改造、親密度與飾品倍率相乘，同時作用於出戰效果與寵物 GS。首次裝備飾品需親密度 750。</li>
-    <li>12/10 新增 8 隻稀有寵物（小巴風特、伊希斯、聖誕哥布靈、小青、邪骸浪人、小惡魔、傀儡娃娃、銀月魔女）均無飾品；客戶端預設掉蛋倍率 {petData.rareEggMultiplier}×，且一般關卡普通怪掉蛋會再除以難度綜合倍率。</li>
+    <li>12/10 新增 8 隻稀有寵物（小巴風特、伊希斯、聖誕哥布靈、小青、邪骸浪人、小惡魔、傀儡娃娃、銀月魔女）均無飾品；參考掉蛋倍率 {petData.rareEggMultiplier}×，且一般關卡普通怪掉蛋會再除以難度綜合倍率。</li>
    </ul>
    <div className="card-upgrade-scroll" role="region" aria-label="全部寵物一覽表" tabIndex={0}>
     <table className="combat-table">

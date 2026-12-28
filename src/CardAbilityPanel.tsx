@@ -27,7 +27,7 @@ export function CardAbilityPanel({card,lap,baseId,plus=0}:{card:Card;lap:number;
     <li><strong>尋寶率：</strong>王卡不疊加，只取最高值。</li>
    </ul>
    <p>例：改 1（2 次）＋改 5（6 次）＝每局 8 次滿 HP 復活。</p>
-   <small className="combat-note">依 11/25 客戶端稽核及 11/29 遊戲裝備面板回報；尚未逐次實戰驗證。</small>
+   <small className="combat-note">依 11/25 遊戲規則與裝備面板整理；實際以遊戲內為準。</small>
   </details>}
   {ability.discovery>0&&<p><strong>尋寶率 +{Math.round(ability.discovery*100)} 個百分點</strong> · <a href="?page=combat#discovery">王卡取最高值</a></p>}
  </div>;

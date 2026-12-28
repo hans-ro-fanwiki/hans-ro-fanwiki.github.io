@@ -36,7 +36,7 @@ function BossDropCalculator(){
   <div className="combat-tool-heading"><h3>首領卡／蛋掉落率計算機</h3><p>直接拉動六項難度滑桿即可試算（與遊戲難度視窗相同）。</p></div>
   <div className="combat-tool-results discovery-boss-results" aria-live="polite">
    <div className="combat-tool-result"><span>每次擊殺機率</span><strong>{fmtBoss(result.chance)}</strong><small>基礎 0.1% ×{result.multiplier.toFixed(2)} · 期望約 {expectedKills} 隻</small></div>
-   <div className="combat-tool-result"><span>幾何平均難度</span><strong>{result.average.toFixed(2)} 倍</strong><small>{result.official?'官方公告值':'客戶端公式'}</small></div>
+   <div className="combat-tool-result"><span>幾何平均難度</span><strong>{result.average.toFixed(2)} 倍</strong><small>{result.official?'官方公告值':'遊戲公式試算'}</small></div>
   </div>
   <div className="combat-jump">{BOSS_DROP_PRESETS.map(p=><button type="button" key={p.label} aria-pressed={isPresetActive(p.values)} onClick={()=>applyPreset(p.values)}>{p.label}</button>)}</div>
   <div className="discovery-diff-list">
@@ -82,7 +82,7 @@ function BossDropCalculator(){
     </div>)}</dl>
    </Curve>
    <p>六項滑桿（前五項 % ÷ 100 與刷關等級 Lv 1～20）取幾何平均 G。G ≤ 5 依各滑桿舊倍率計算（各滑桿分配不均時可能低於 2%）；5 &lt; G ≤ 10 為 20 + 30 × log₂(G ÷ 5)；10 &lt; G ≤ 20 為 50 + 25 × log₂(G ÷ 10)，上限 75 倍（7.5%）。</p>
-   <p className="discovery-cap">劇情關與無限之塔不掉裝備、卡片；登入狀態下 MVP 卡由伺服器結算擲骰，此處依客戶端公式試算，非每張卡的保證機率。</p>
+   <p className="discovery-cap">劇情關與無限之塔不掉裝備、卡片；登入狀態下 MVP 卡由系統結算擲骰，此處依遊戲公式試算，非每張卡的保證機率。</p>
   </details>
  </div>;
 }
@@ -129,6 +129,6 @@ export function DiscoveryGuide(){
    </dl>
    <p className="discovery-cap">首領裝備、卡片與寵物蛋另計。</p>
   </details>
-  <details className="combat-details"><summary>王卡加成與來源</summary><p>一般特殊王卡 +3 個百分點，封印王卡 +5 個百分點；多張只取最高，改造不改變加成。</p><p className="combat-note">來源：品質權重、難度倍率與拾取上限依 HANS 客戶端靜態核對，伺服器實際掉落以遊戲為準。<a href="https://github.com/hans-ro-fanwiki/hans-ro-fanwiki.github.io/blob/main/docs/HANS_DISCOVERY_20261127.md" target="_blank" rel="noopener noreferrer">查看來源與適用範圍</a>。</p></details>
+  <details className="combat-details"><summary>王卡加成與來源</summary><p>一般特殊王卡 +3 個百分點，封印王卡 +5 個百分點；多張只取最高，改造不改變加成。</p><p className="combat-note">來源：品質權重、難度倍率與拾取上限依 HANS 遊戲規則核對，實際掉落以遊戲為準。<a href="https://github.com/hans-ro-fanwiki/hans-ro-fanwiki.github.io/blob/main/docs/HANS_DISCOVERY_20261127.md" target="_blank" rel="noopener noreferrer">查看來源與適用範圍</a>。</p></details>
  </>;
 }

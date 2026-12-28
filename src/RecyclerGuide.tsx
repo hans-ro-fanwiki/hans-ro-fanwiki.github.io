@@ -50,6 +50,6 @@ export function RecyclerGuide(){
       <li><strong>限制</strong>：節慶卡可回收換點數但不可抽中；「・改⁵+N」與「・副本+N」合成卡不可回收；・副本卡與難度卡回收換「副本點數」，僅抽副本卡池。實際卡池與即時機率以伺服器設定為準。</li>
      </ul>
     </details>
-    <p className="combat-note">資料依據：HANS 圖書館與 2026-12-10 靜態客戶端（RO_CR）、V0.32.0 公告；自行輸入機率的試算區塊僅供參考。</p>
+    <p className="combat-note">資料依據：HANS 圖書館、2026-12-10 遊戲規則與 V0.32.0 公告；自行輸入機率的試算區塊僅供參考。</p>
   </div>;
 }

@@ -17,7 +17,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
    <small>人數・次數・入場費・難度倍率・8 關王血總表・擲骰與刻印</small>
   </summary>
   <div className="raid-rules-body">
-   <p>到廣場找「遠征副本管理員」。每團 {rulesData.v0270.minPlayers.normal}～{rulesData.v0270.minPlayers.max} 人（人數下限依難度：普通 {rulesData.v0270.minPlayers.normal}、惡夢 {rulesData.v0270.minPlayers.nightmare}、地獄 {rulesData.v0270.minPlayers.hell} 人；V0.27.0 前一律 6 人。配對池湊滿 {rulesData.v0270.matchmakingAutoStart} 人才自動開團，{rulesData.v0270.minPlayers.normal}～{rulesData.v0270.matchmakingAutoStart-1} 人要手動開團）<PendingBadge/>，須 Base Lv 50 且達到該關個人 GS。普通每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
+   <p>到廣場找「遠征副本管理員」。每團 {rulesData.v0270.minPlayers.normal}～{rulesData.v0270.minPlayers.max} 人（人數下限依難度：普通 {rulesData.v0270.minPlayers.normal}、惡夢 {rulesData.v0270.minPlayers.nightmare}、地獄 {rulesData.v0270.minPlayers.hell} 人；V0.27.0 前一律 6 人。配對池湊滿 {rulesData.v0270.matchmakingAutoStart} 人才自動開團，{rulesData.v0270.minPlayers.normal}～{rulesData.v0270.matchmakingAutoStart-1} 人要手動開團），須 Base Lv 50 且達到該關個人 GS。普通每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
    <p><strong>每日次數</strong>　{R.dailyNote}</p>
    <p><strong>邀請公會</strong>　團長每 {R.roll.inviteCooldown} 秒可邀請一次，最多 {R.roll.inviteLimit} 位在線且符合副本資格的公會成員。</p>
    <p><strong>擲骰結算</strong>　每件物品列出全員選擇與點數，包含放棄者，並標出得主。打倒首領且擲骰結束後，{R.roll.autoSeconds} 秒自動結算。<a href="?page=combat#reforge">地獄Ⅲ～Ⅴ洗鍊礦石</a></p>
@@ -30,7 +30,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
    <details className="raid-rules-sub">
     <summary>各難度倍率與 8 副本王血總表</summary>
     {R.hell5 && <p>{R.hell5}</p>}
-    <p>下表裝備倍率為客戶端預覽，難度裝備附加 1 條隨機難度詞綴。</p>
+    <p>下表為各難度裝備倍率預覽，難度裝備附加 1 條隨機難度詞綴。</p>
     <div className="table-scroll">
      <table className="combat-table">
       <thead>
@@ -73,7 +73,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
       </tbody>
      </table>
     </div>
-    <p>入場費：首次通關前免費；惡夢 ×{R.feeMultiplier.nightmare}、地獄以上 ×{R.feeMultiplier.hell}（一場最多 {R.feeMultiplier.maxFee.toLocaleString('zh-TW')} 點）。{R.unlock}{R.firstDrop}</p>
+    <p>入場費：首次通關前免費；惡夢 ×{R.feeMultiplier.nightmare}、地獄以上 ×{R.feeMultiplier.hell}（一場最多 {R.feeMultiplier.maxFee.toLocaleString('zh-TW')} Zeny）。{R.unlock}{R.firstDrop}</p>
     <p className="raid-detail-meta">來源：遊戲內遠征副本管理員視窗（{R.verifiedAt}），地獄Ⅴ依 V0.28.37 公告與 V0.28.40 機制提示。V0.34.0 公告地獄Ⅴ首領變強，實際王血以遊戲內視窗為準。</p>
    </details>
    <details className="raid-rules-sub">
@@ -89,7 +89,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
      <li>遠征勳章可兌換材料、刻印、副本品級裝備箱及卡片。卡片須首通對應副本。裝備箱須首通任一副本，依最高首通副本決定 Tier，可自選部位。</li>
      <li>V0.28.2 起「兌換」分頁有「{v0282.holePunch.name}」：每個 {v0282.holePunch.medalPrice} 枚遠征勳章，不限每週次數（一次 {v0282.holePunch.perPurchase.join('～')} 個，直接入帳），打 1 孔用 1 個。</li>
      <li>通關可獲遠征刻印（第 1～3 關每次 1 顆，後面的副本較多），第 4 關起首通另有加發。傳說裝備可二選一追加職業適用詞條，之後可重洗，刻印後裝備綁定帳號（V0.18.9：刻印裝無法交易，解除刻印且沒有其他綁定原因才解除）。副本首通拿到的裝備永久綁定。</li>
-     <li>隊長分配已在 11/30 維修後移除，改回一般擲骰分配（公告、客戶端設定已關閉）。</li>
+     <li>隊長分配已在 11/30 維修後移除，改回一般擲骰分配。</li>
      <li>解除刻印：花 12 顆遠征刻印可拿掉裝備上的刻印詞綴（公告）。</li>
      <li>遊戲介面說明首通勳章為 3 倍，加發部分不計入每週上限。實際兌換價格、每週限額與伺服器調整以遊戲內為準。</li>
     </ul>

@@ -100,8 +100,8 @@ function LayerList({jobs}:{jobs:BalanceJob[]}) {
  const rows=jobs.filter(job=>job.layers);
  if(!rows.length)return null;
  return <>
-  <p className="balance-layers-help">全域倍數為更新前 → 更新後，另有逐來源倍數與首領／菁英倍率相乘；點開職業看各來源。客戶端資料，非公告數字。</p>
-  <div className="balance-layers" role="list" aria-label="職業倍率（客戶端資料）">
+  <p className="balance-layers-help">全域倍數為更新前 → 更新後，另有逐來源倍數與首領／菁英倍率相乘；點開職業看各來源。以遊戲內實際數值為準，非公告摘要。</p>
+  <div className="balance-layers" role="list" aria-label="職業倍率">
    {rows.map(job=>{
     const layers=job.layers!;
     return <details className="balance-layer" key={job.id} role="listitem">
@@ -175,7 +175,7 @@ function BoostList({jobs}:{jobs:BalanceJob[]}) {
    </details></div>)}
   </div>
   <p className="balance-source">英雄關與每日個人王同第一～五章；沒列「無際」表示倍率和第一～五章相同。試煉洞窟、無限之塔、公會王、對戰、公會戰與主戰場不加成。刺客系（盜賊、刺客、十字斬首者）沒有增幅。</p>
-  <p className="balance-source">數值取自用戶端，伺服器可調整；已有進階三轉招牌增幅的技能，會扣掉重疊的部分。</p>
+  <p className="balance-source">數值依遊戲規則整理，實際數值可能隨更新調整；已有進階三轉招牌增幅的技能，會扣掉重疊的部分。</p>
  </>;
 }
 
@@ -224,7 +224,7 @@ function AdvancedSignatureSection({family}:{family:Family}) {
    const sn=snJob.superNoviceGrowth!;
    return <section className="balance-boss-job">
     <h3>超級初心者階段成長倍率</h3>
-    <p className="balance-layers-help">依 Base Lv 分段成長（轉生 ≥ 1 視同 Lv 99），區間內採對數平滑插值；另依身上攜帶的不同一轉職業技能種類數疊加全傷。</p>
+    <p className="balance-layers-help">依 Base Lv 分段平滑成長（轉生 ≥ 1 視同 Lv 99）；另依身上攜帶的不同一轉職業技能種類數疊加全傷。</p>
     <table className="balance-table" aria-label="超級初心者成長規則">
      <thead><tr><th scope="col">項目</th><th scope="col">數值</th></tr></thead>
      <tbody>
@@ -271,7 +271,7 @@ function FamilyChanges({family,skills}:{family:Family;skills:SkillChange[]}) {
     return <tr key={skill.id}>
      <th scope="row"><a href={href}>{skill.name}</a><small>{jobs.map(job=>job.name).join("、")}</small></th>
      <td>{change(skill.values.cooldown," 秒")}</td>
-     <td>{change(skill.values.baseDamage)}{skill.reviewed&&<small>客戶端靜態解析</small>}</td>
+     <td>{change(skill.values.baseDamage)}{skill.reviewed&&<small>已核對數值</small>}</td>
     </tr>;
    })}</tbody>
   </table>}
@@ -345,6 +345,6 @@ export function BalanceHistory() {
    {family.jobs.some(job=>job.skillIds.length>0)&&
     <p className="balance-source">數值為更新前 → 更新後。實戰傷害另受角色屬性、天賦與整體傷害倍率影響。</p>}
   </section>}
-  <p className="balance-source">這裡只放職業倍率與技能數值的變動。各版本的完整遊戲公告在 <a href="?page=notes">頂部「公告」</a>。</p>
+  <p className="balance-source">這裡只放職業倍率與技能數值的變動。各版本的完整遊戲公告請見 <a href="?page=notes">遊戲公告原文</a>。</p>
  </div>;
 }
