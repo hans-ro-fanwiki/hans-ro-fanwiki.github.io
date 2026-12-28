@@ -114,18 +114,18 @@ function effectDisplayValue(card:Card,rules:LapRules,stat:string,mult:number):{v
 }
 
 function fusionSummary(card:Card,item:CompareItem):string{
- if(card.raidVariant)return item.plus>0?`副本＋${item.plus}`:'未合成';
+ if(card.raidVariant)return item.plus>0?`副本＋${item.plus}（費用見遊戲內）`:'免合成（副本原卡）';
  if(!canFuse(card))return '不可合成';
  const tier=fusionTier(card);
  if(item.plus>0){
   const c=levelCost(item.plus,tier,card.id);
-  return `改⁵×${c.cards.toLocaleString('zh-TW')} · ${formatFee(c.fee)}`;
+  return `需 ${c.cards.toLocaleString('zh-TW')} 張改⁵ · 手續費 ${formatFee(c.fee)}`;
  }
  if(item.lap>1){
   const c=lapFusionCost(item.lap,tier);
-  return `改0×${c.cards.toLocaleString('zh-TW')} · ${formatFee(c.fee)}`;
+  return `需 ${c.cards.toLocaleString('zh-TW')} 張改0 · 手續費 ${formatFee(c.fee)}`;
  }
- return '原卡';
+ return '免合成（原卡）';
 }
 
 export function buildCompareModel(items:readonly CompareItem[],cards:Map<number,Card>,rules:LapRules,gsJob:string){
