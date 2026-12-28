@@ -42,7 +42,7 @@ await withPreview({live},async (browser,base)=>{
       const details=sourceNote.locator('..');
       assert.equal(await details.evaluate(element=>element.open),false);
       await sourceNote.click();
-      assert.match(await details.innerText(),/伺服器結算與遊戲內操作仍待實測/);
+      assert.match(await details.innerText(),/實戰 DPS 與遊戲內結算仍以實測為準/);
       await visit('?page=combat#party');
       const party=page.locator('#party');
       await party.waitFor();

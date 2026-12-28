@@ -106,6 +106,11 @@
 .stage-filters {display:grid;grid-template-columns:1fr;padding:.55rem .75rem;gap:.25rem;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-panel)}
 .stage-filters :is(.stage-chapter-picker,.stage-type-picker,.lap-picker) {align-content:start;padding:0;border:0;background:none}
 .stage-filters .chip {padding:.4rem .6rem;font-size:.8125rem;min-height:44px}
+.stage-filters > .lap-picker {display:flex;align-items:center;gap:.35rem;padding:.3rem .5rem}
+.stage-filters > .lap-picker .filter-label {flex:0 0 auto;white-space:nowrap}
+.stage-filters > .lap-picker .chips {flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.stage-filters > .lap-picker .chips::-webkit-scrollbar {display:none}
+.stage-filters > .lap-picker .chip {flex:0 0 auto;white-space:nowrap;min-height:36px;padding:.25rem .55rem}
 .stage-expansion-actions .search-more,.stage-monster-chips button {min-height:44px}
 .stage-chapter-heading {padding-inline:0}
 .stage-body {background:var(--wiki-surface)}
@@ -175,6 +180,11 @@
   .catalog-actions .card-view-tabs {flex:1 1 100%}
   .catalog-actions>.search-filter-row {gap:.35rem}
   .stage-filters :is(.stage-chapter-picker,.stage-type-picker,.lap-picker) {gap:.2rem}
+  .stage-filters > .stage-chapter-picker {display:flex;align-items:center;gap:.35rem}
+  .stage-filters > .stage-chapter-picker .filter-label {flex:0 0 auto;white-space:nowrap}
+  .stage-filters > .stage-chapter-picker .chips {flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .stage-filters > .stage-chapter-picker .chips::-webkit-scrollbar {display:none}
+  .stage-filters > .stage-chapter-picker .chip {flex:0 0 auto;white-space:nowrap;min-height:36px;padding:.25rem .55rem}
   .stage-view-toolbar {margin-block:0;align-items:center}
 }
 @media(max-width:360px) {

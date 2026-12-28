@@ -49,7 +49,8 @@ export function SiteLookup({index,error,blocked,onSelect}:{
  };
  const open=()=>{
   if(!dialog.current||dialog.current.open)return;
-  prevFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const active=document.activeElement;
+  prevFocus.current=active instanceof HTMLElement&&active!==document.body&&active.closest('[role="dialog"]')?active:null;
   setQuery('');
   setKind('all');
   if(directory.current)directory.current.open=false;
