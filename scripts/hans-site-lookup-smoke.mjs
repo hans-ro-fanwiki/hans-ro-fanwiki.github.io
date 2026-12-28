@@ -67,9 +67,9 @@ await withPreview({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFO
    await input.fill('Ｐｏｒｉｎｇ　Ｃａｒｄ');
    await card.waitFor();
    await input.press('Enter');
-   await cardDetail.getByRole('heading',{name:'波利卡片'}).waitFor();
+   await cardDetail.getByRole('heading',{name:/^波利(?:・改⁵)?卡片$/}).waitFor();
    await page.reload({waitUntil:'domcontentloaded'});
-   await cardDetail.getByRole('heading',{name:'波利卡片'}).waitFor();
+   await cardDetail.getByRole('heading',{name:/^波利(?:・改⁵)?卡片$/}).waitFor();
    await page.keyboard.press('Escape');
    await cardDetail.waitFor({state:'hidden'});
 

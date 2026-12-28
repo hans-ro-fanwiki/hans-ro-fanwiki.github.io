@@ -56,9 +56,10 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    const combo=cardSets[1];
    const partner=cards.find(card=>card.id===combo.partner);
    const entry=sets.locator('.card-set-entry').filter({has:page.getByRole('heading',{name:combo.name,exact:true})});
-   await entry.getByRole('button',{name:new RegExp(partner.name)}).click();
+   const partnerPattern=new RegExp(partner.name.replace(/卡片$/,'(?:・改⁵)?卡片'));
+   await entry.getByRole('button',{name:partnerPattern}).click();
    const detail=width>=1024?page.locator('.card-workbench-detail .card-inspector'):page.getByRole('dialog',{name:'詳細資訊',exact:true}).locator('.card-inspector');
-   assert.equal(await detail.getByRole('heading',{name:partner.name,exact:true}).innerText(),partner.name);
+   assert.match(await detail.getByRole('heading',{name:partnerPattern}).innerText(),partnerPattern);
    assert.deepEqual(errors,[]);
    console.log('PASS '+width+'px: both links, calculator, FAQ, existing tab and card-set deep link');
   }finally{await ctx.close();}

@@ -10,8 +10,8 @@ await withPreview({live},async (browser,base)=>{
    const rows=page.locator('.cards-list .result-card');await rows.first().waitFor();
    // 開場觸發：波利卡片（開場技能）與闇●神射手的庇護卡片（開場無敵）。
    const startNames=(await rows.allInnerTexts()).join('\n');
-   assert.match(startNames,/波利卡片/);assert.match(startNames,/闇●神射手的庇護卡片/);
-   await rows.filter({hasText:'波利卡片'}).first().click();
+   assert.match(startNames,/波利(?:・改⁵)?卡片/);assert.match(startNames,/闇●神射手的庇護(?:・改⁵)?卡片/);
+   await rows.filter({hasText:/波利(?:・改⁵)?卡片/}).first().click();
    const dialog=width<1024?page.getByRole('dialog',{name:'詳細資訊'}):page.getByRole('complementary',{name:'卡片詳情'});
    await dialog.waitFor();
    await dialog.getByText('固定能力說明',{exact:true}).click();
@@ -19,7 +19,7 @@ await withPreview({live},async (browser,base)=>{
    assert.match(await dialog.innerText(),/最多 2 次/);assert.match(await dialog.innerText(),/不提供王卡尋寶率/);
    assert.doesNotMatch(await dialog.innerText(),/尋寶率 \+\d/);
    await page.goto(base+'?page=cards&attr='+encodeURIComponent('開場技能選擇'),{waitUntil:'domcontentloaded'});
-   await rows.first().waitFor();assert.equal(await rows.count(),1);assert.match(await rows.first().innerText(),/波利卡片/);
+   await rows.first().waitFor();assert.equal(await rows.count(),1);assert.match(await rows.first().innerText(),/波利(?:・改⁵)?卡片/);
    await page.goto(base+'?page=combat#abilities',{waitUntil:'domcontentloaded'});
    const abilities=page.locator('#abilities');await abilities.waitFor();assert.match(await abilities.innerText(),/10 轉以上＋波利卡[\s\S]*\+2 次/);
    await page.goto(base+'?page=combat#trading',{waitUntil:'domcontentloaded'});

@@ -63,21 +63,21 @@ await withPreview({live},async (browser,base)=>{
       await visit('?page=cards&detail=card:4993');
       if(width<1024){
         await page.getByRole('dialog').waitFor();
-        assert.match(await page.getByRole('dialog').innerText(),/冬至・冰暴騎士卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
+        assert.match(await page.getByRole('dialog').innerText(),/冬至・冰暴騎士(?:・改⁵)?卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
         await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
       }else{
-        await page.getByRole('heading',{name:'冬至・冰暴騎士卡片'}).waitFor();
-        assert.match(await page.locator('main').innerText(),/冬至・冰暴騎士卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
+        await page.getByRole('heading',{name:/^冬至・冰暴騎士(?:・改⁵)?卡片$/}).waitFor();
+        assert.match(await page.locator('main').innerText(),/冬至・冰暴騎士(?:・改⁵)?卡片[\s\S]*冬至・晝長[\s\S]*尋寶率 \+5 個百分點[\s\S]*冬至長夜/);
         if(shotsDir)await page.screenshot({path:path.join(shotsDir,'v0240-c4f-card-1280.png'),fullPage:false});
       }
       await visit('?page=cards&detail=card:4324');
       if(width<960){
         await page.getByRole('dialog').waitFor();
-        assert.match(await page.getByRole('dialog').innerText(),/卡崙卡片[\s\S]*\+5/);
+        assert.match(await page.getByRole('dialog').innerText(),/卡崙(?:・改⁵)?卡片[\s\S]*\+5/);
         await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
       }else{
-        await page.getByRole('heading',{name:'卡崙卡片'}).waitFor();
-        assert.match(await page.locator('main').innerText(),/卡崙卡片[\s\S]*\+5/);
+        await page.getByRole('heading',{name:/^卡崙(?:・改⁵)?卡片$/}).waitFor();
+        assert.match(await page.locator('main').innerText(),/卡崙(?:・改⁵)?卡片[\s\S]*\+5/);
       }
 
       // 3b. Card detail fusion table for Hatii #4324 must show 625 / 3125 cards for +4 / +5
@@ -234,11 +234,11 @@ await withPreview({live},async (browser,base)=>{
       await visit('?page=cards&detail=card:4991');
       if(width<1024){
         await page.getByRole('dialog').waitFor();
-        assert.match(await page.getByRole('dialog').innerText(),/魔王莫洛克卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
+        assert.match(await page.getByRole('dialog').innerText(),/魔王莫洛克(?:・改⁵)?卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
         await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
       }else{
-        await page.getByRole('heading',{name:'魔王莫洛克卡片'}).waitFor();
-        assert.match(await page.locator('main').innerText(),/魔王莫洛克卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
+        await page.getByRole('heading',{name:/^魔王莫洛克(?:・改⁵)?卡片$/}).waitFor();
+        assert.match(await page.locator('main').innerText(),/魔王莫洛克(?:・改⁵)?卡片[\s\S]*魔王降臨[\s\S]*尋寶率 \+5 個百分點[\s\S]*魔王之軀/);
         if(shotsDir)await page.screenshot({path:path.join(shotsDir,'v0250-card-4991-1280.png'),fullPage:false});
       }
       await fits('card-4991');
