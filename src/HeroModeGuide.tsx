@@ -2,6 +2,10 @@ import hero from './data/hans-hero.json';
 import v0260 from './data/hans-v0260.json';
 import {heroTiers,pressureRows} from './hero-pressure';
 import {thornsStageNote} from './thorns-bosses';
+import {CHAPTER4_LIVE} from './chapter4-live';
+import {FUSION_RULES,feeMultiplier,feeMultiplierPending,plusMax} from './card-fusion';
+import type {FusionTier} from './card-fusion';
+import {PendingBadge} from './PendingBadge';
 import {Crown,Flame,Medal,WalletCards} from 'lucide-react';
 import {Topic} from './TopicCards';
 
@@ -130,12 +134,35 @@ export function HeroModeGuide(){
    <thead><tr><td/><th scope="col">張數</th>{hero.tiers.map(t=><th scope="col" key={t.tier}>{t.name}</th>)}</tr></thead>
    <tbody>{v0260.heroCards.map(card=><tr key={card.kind}><th scope="row">{card.kind}<br/><small>{card.scope}</small></th><td>{card.count}</td>{card.rates.map((rate,i)=><td key={i} style={{whiteSpace:'nowrap'}}>{rate}%</td>)}</tr>)}</tbody>
   </table>
+  <h4>合成規格與各階倍率</h4>
+  <table className="wiki-mini-table" aria-label="英雄卡合成規格與倍率">
+   <thead><tr><th scope="col">分類</th><th scope="col">張數／上限</th><th scope="col">手續費</th><th scope="col">改0 → 改⁵ → 最高</th></tr></thead>
+   <tbody>{([
+    ['第四章 MVP','c4h_mvp','mvp'],
+    ['第五章 MVP','c5h_mvp','mvp'],
+    ['第四章小王','c4h_mini','mini'],
+    ['第五章小王','c5h_mini','mini'],
+    ['第四章精英','c4h_elite','mini'],
+    ['第五章精英','c5h_elite','mini'],
+   ] as const satisfies ReadonlyArray<readonly [string,keyof typeof CHAPTER4_LIVE.cards.multipliers,FusionTier]>).map(([label,cls,tier])=>{
+    const m=CHAPTER4_LIVE.cards.multipliers[cls];
+    const cap=plusMax(tier);
+    const need=FUSION_RULES.need[tier];
+    const mul=feeMultiplier(tier);
+    return <tr key={cls}>
+     <th scope="row">{label}</th>
+     <td>{need} 張／改⁵+{cap}</td>
+     <td>{mul===1?'原價':<>原價 ×{mul}{feeMultiplierPending(tier)&&<> <PendingBadge/></>}</>}</td>
+     <td>×{m[0]} → ×{m[5]} → ×{m[6+cap]}</td>
+    </tr>;
+   })}</tbody>
+  </table>
   <ul>
    <li>英雄 MVP 卡的機制跟原卡相同、數值高一階；跟原卡一起裝只算較強的那張。主戰場、世界王、PVP 以原卡參數計算。</li>
-   <li>都由伺服器擲骰、寄到信箱。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
-   <li>合成師會將伺服器指定的英雄卡列為不可合成，請以當下清單為準。一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
+   <li>都由伺服器擲骰、寄到信箱，掉落改造等級以伺服器實發為準。組隊時每位隊員各自擲卡，機率依隊伍人數平分（跟王卡相同）。</li>
+   <li>合成師會將伺服器指定的英雄卡列為不可合成，請以當下清單為準。點卡片詳情可查看從改 0 合成到改⁵ 及改⁵+N 的各階張數與手續費。一般卡片回收員不收英雄卡（公告說「英雄回收」即將開放）。</li>
   </ul>
-  <p><a href="?page=cards&q=英雄&hc=1&mode=gs">查看英雄卡的效果與 GS</a></p>
+  <p><a href="?page=cards&cv=none&rm=none&hc=1&mode=gs">查看全部 41 張英雄卡的效果與 GS</a></p>
   </Topic>
  </>;
 }

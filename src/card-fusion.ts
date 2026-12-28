@@ -84,6 +84,19 @@ export function levelCost(level:number,tier:FusionTier,cardId?:number):{cards:nu
   return {cards,fee};
 }
 
+/** Base (改0, lap 1) cards and fee points needed to reach one card at `lap` (1=改0, 2=改¹ … 6=改⁵). */
+export function lapFusionCost(lap:number,tier:FusionTier):{cards:number;fee:number}{
+  const need=fusion.need[tier];
+  const steps=Math.max(0,Math.min(lap-1,fusion.fees.length));
+  let cards=1;
+  let fee=0;
+  for(let step=1;step<=steps;step++){
+    cards*=need;
+    fee=fee*need+scaleFee(fusion.fees[step-1],tier);
+  }
+  return {cards,fee};
+}
+
 function round(value:number):number{
   return Math.round((value+Number.EPSILON)*100)/100;
 }

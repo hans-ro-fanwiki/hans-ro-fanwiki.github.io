@@ -7,7 +7,7 @@ import {cardEffects,cardId,cardMultiplier,cardName,cardPlusLimit,cardPlusMultipl
 import {cardGsContribution,rankCardsByGs} from '../card-ranking';
 import {baseCardId,highestCardVersions} from '../card-quick-filters';
 import {matchesMerc} from '../card-merc';
-import {canFuse,feeMultiplier,feeMultiplierPending,formatFee,fusionTier,levelCost,plusMax,TIER_LABELS} from '../card-fusion';
+import {FUSION_RULES,canFuse,feeMultiplier,feeMultiplierPending,formatFee,fusionTier,lapFusionCost,levelCost,plusMax,TIER_LABELS} from '../card-fusion';
 import {PendingBadge} from '../PendingBadge';
 import {chapterSets,cardSets,cardSetEffect} from '../card-abilities';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from '../raid-difficulties';
@@ -81,13 +81,19 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const pending=()=> <button type="button" className="card-pending" aria-controls={notesId} aria-label="待確認：展開資料來源與待確認說明" onClick={showNotes}>待確認</button>;
  const raidRank=RAID_GS_RULES[baseId]?.rank;
  const tier=raid&&raidRank?raidRank:fusionTier(card);
+ const heroClass=chapter4CardClass(baseId);
+ const heroMeta=heroClass?.startsWith('c4h_')||heroClass?.startsWith('c5h_')?{
+  chapter:heroClass.startsWith('c4h_')?'第四章':'第五章',
+  kind:heroClass.endsWith('_mvp')?'英雄 MVP 卡':heroClass.endsWith('_elite')?'英雄精英卡':'英雄小王卡',
+  isMvp:heroClass.endsWith('_mvp'),
+ }:null;
  const sets=cardSets.filter(set=>set.sealed===baseId||set.partner===baseId);
  const upgradeLevels=[0,...plusLevels(maxPlus)];
  const costs=canFuse(card);
  const hasUpgradeTable=costs||maxPlus>0;
  const title=cardName(card,rules,lap)+(plus?'+'+plus:'');
  return <article className="card-inspector" ref={root}>
-  <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {TIER_LABELS[tier]}</p></div></div>
+  <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</p></div></div>
   {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
   {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':'選擇週目與合成等級'}>
    {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}
@@ -118,7 +124,10 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    </div>:null}
    {(card.equipSlot==='weapon'||card.equipSlot==='shield')&&<p className="card-gs-note">V0.28.0／V0.28.1：{card.equipSlot==='shield'?`鑲在盾牌上（且不是拿雙手武器）時卡片效果 ×${shieldRules.shield.cardMultiplier}（V0.28.1 由 ×${shieldRules.shieldCardMultiplierBefore} 調整），盾牌戰力 ×${shieldRules.shield.gsMultiplier}`:`鑲在單手武器上時卡片效果 ×${shieldRules.oneHandWithShield.cardMultiplier}（拿不拿盾牌都算），拿盾牌時武器戰力另 ×${shieldRules.oneHandWithShield.gsMultiplier}；雙手武器與左手武器（雙刀）不加成`}。上方 GS 是卡片本身的分數，未含這項加成。</p>}
   </section>
-  {/^c[45]h_/.test(chapter4CardClass(baseId)??'')&&<p className="card-gs-note">英雄卡的合成數值僅供預覽。若合成師將這張卡列為不可合成，請以遊戲內清單為準。</p>}
+  {heroMeta&&<div className="card-gs-note card-hero-note">
+   <p>{heroMeta.isMvp?'與原卡同時裝備只算較強的那張；主戰場、世界王、PVP 以原卡參數計算。':''}由伺服器擲骰寄到信箱，掉落改造等級以伺服器實發為準；一般卡片回收員不收。</p>
+   <p>合成每升 1 階需 {FUSION_RULES.need[tier]} 張同卡同階，最高改⁵＋{plusMax(tier,baseId)}。下方合成數值僅供預覽，若合成師將這張卡列為不可合成，請以遊戲內清單為準。<a href="?page=events#hero-cards">英雄卡規則與倍率</a></p>
+  </div>}
   <CardAbilityPanel card={card} lap={lap} baseId={baseId} plus={plus}/>
   {chapterSets.filter(set=>set.members.includes(baseId)).map(set=>
    <details key={set.id} className="combat-details">
@@ -136,7 +145,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   </section>}
   <h3 className="sheet-section">取得方式</h3>
   {routes}
-  {hasUpgradeTable&&<CardUpgradeTable key={card.id} card={card} rules={rules} gsJob={gsJob} plus={plus} levels={upgradeLevels} onLevel={setPlus} pending={pending}/>}
+  {hasUpgradeTable&&<CardUpgradeTable key={card.id} card={card} rules={rules} gsJob={gsJob} lap={lap} plus={plus} isHero={!!heroMeta} levels={upgradeLevels} onLap={setLap} onLevel={setPlus} pending={pending}/>}
   {raid&&raidRank&&<details className="combat-details card-raid-fusion">
    <summary>副本難度升階</summary>
    <RaidDifficultyFusion kind={raidRank}/>
@@ -155,8 +164,8 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  </article>;
 }
 
-function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
- card:Card;rules:LapRules;gsJob:string;plus:number;levels:number[];onLevel:(plus:number)=>void;pending:()=>ReactNode;
+function CardUpgradeTable({card,rules,gsJob,lap,plus,isHero,levels,onLap,onLevel,pending}:{
+ card:Card;rules:LapRules;gsJob:string;lap:number;plus:number;isHero:boolean;levels:number[];onLap:(lap:number)=>void;onLevel:(plus:number)=>void;pending:()=>ReactNode;
 }){
  const {prices,setPrice}=useFusionPrices();
  const raid=!!card.raidVariant;
@@ -166,8 +175,31 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
  const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
  const cardMaxPlus=plusMax(tier,baseId);
  const rows=costs?Array.from({length:Math.max(levels.length,cardMaxPlus+1)},(_,index)=>index):levels;
+ const lapLabels=['改0','改¹','改²','改³','改⁴','改⁵'];
  return <section className="card-upgrades">
   <h3 className="sheet-section">{raid?'副本合成':'合成'}</h3>
+  {isHero&&costs&&<details className="combat-details card-hero-lap-fusion" open>
+   <summary>從改 0 合成到改⁵（每階 {FUSION_RULES.need[tier]} 張）</summary>
+   <div className="card-upgrade-scroll" role="region" aria-label="英雄卡改 0 到改 5 合成費用" tabIndex={0}>
+    <table className="card-upgrade-table">
+     <thead><tr><th>等級</th><th>效果</th><th>GS</th><th>累計改 0 張數</th><th>累計手續費</th></tr></thead>
+     <tbody>{lapLabels.map((label,index)=>{
+      const targetLap=index+1;
+      const mult=cardMultiplier(card,rules,targetLap);
+      const gs=scoreFor(card,rules,targetLap,0,gsJob);
+      const cost=lapFusionCost(targetLap,tier);
+      const active=!plus&&lap===targetLap;
+      return <tr key={targetLap} className={'plus-row'+(active?' is-active':'')}>
+       <th scope="row"><button type="button" className="chip" aria-pressed={active} onClick={()=>onLap(targetLap)}>{label}</button></th>
+       <td>{cardEffects(card,rules,targetLap,mult).join(' · ')}{(hpPenaltyOverflow(card,mult,rules)||gs===null)&&pending()}</td>
+       <td>{scoreText(gs)}</td>
+       <td>{cost.cards.toLocaleString('zh-TW')}</td>
+       <td>{cost.fee?formatFee(cost.fee):'—'}</td>
+      </tr>;
+     })}</tbody>
+    </table>
+   </div>
+  </details>}
   {costs&&<label className="combat-field">單張改⁵價格（卡普拉點數）
    <input inputMode="numeric" placeholder="選填" value={price?String(price):''} onChange={event=>setPrice(card.id,event.target.value)}/>
   </label>}
@@ -180,8 +212,9 @@ function CardUpgradeTable({card,rules,gsJob,plus,levels,onLevel,pending}:{
      const gs=preview?scoreFor(card,rules,rules.max,level,gsJob):null;
      const cost=costs&&level<=cardMaxPlus?levelCost(level,tier,baseId):null;
      const label=level?'＋'+level:raid?'副本':'改⁵';
-     return <tr key={level} className={'plus-row'+(plus===level?' is-active':'')}>
-      <th scope="row">{preview?<button type="button" className="chip" aria-pressed={plus===level} onClick={()=>onLevel(level)}>{label}</button>:label}</th>
+     const rowActive=level===0&&!raid?plus===0&&lap===rules.max:plus===level;
+     return <tr key={level} className={'plus-row'+(rowActive?' is-active':'')}>
+      <th scope="row">{preview?<button type="button" className="chip" aria-pressed={rowActive} onClick={()=>onLevel(level)}>{label}</button>:label}</th>
       <td>{preview?cardEffects(card,rules,rules.max,mult).join(' · '):'—'}{preview&&(hpPenaltyOverflow(card,mult,rules)||gs===null)&&pending()}</td><td>{scoreText(gs)}{card.id===4144&&preview&&osirisPlusEstimated(level)&&<PendingBadge/>}</td>
       {costs&&<><td>{cost?.cards??'—'}</td><td>{cost?formatFee(cost.fee):'—'}</td>{price>0&&<td>{cost?formatFee(cost.cards*price+cost.fee):'—'}</td>}</>}
      </tr>;

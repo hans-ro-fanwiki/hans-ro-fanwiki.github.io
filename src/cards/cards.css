@@ -238,3 +238,9 @@ html:has(.card-zoom[open]) {overflow:hidden}
  .card-pill-row .card-filter-trigger svg {display:none}
  .card-pill-row .card-filter-trigger {padding-inline:.6rem}
 }
+.card-hero-only {padding-inline:.7rem;white-space:nowrap}
+.card-hero-shortcuts {display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.card-toolbar.is-compact .card-hero-shortcuts .chip {min-height:40px;padding-inline:.75rem;font-size:.8125rem}
+.card-hero-note {display:grid;gap:.35rem}
+.card-hero-note p {margin:0}
+.card-hero-lap-fusion {margin-bottom:.75rem}

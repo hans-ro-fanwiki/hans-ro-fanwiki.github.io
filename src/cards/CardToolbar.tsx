@@ -6,7 +6,7 @@ import {ATTRIBUTE_GROUPS,toggleAttribute} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
 import type {CardSource} from '../card-sources';
-import {RAID_MAX_VALUES,quickFilterChips} from '../card-quick-filters';
+import {RAID_MAX_VALUES,exitOnlyHeroPatch,isOnlyHeroQuick,onlyHeroPatch,quickFilterChips} from '../card-quick-filters';
 import type {CardQuickFilters,CardRaidMax,CardRank} from '../card-quick-filters';
 import {effectiveCardSort} from '../card-sort';
 import type {CardSort} from '../card-sort';
@@ -18,8 +18,9 @@ import {CARD_SLOTS,CatalogSelect,Chip,GsClassPicker} from './controls';
 
 const raidMaxLabel=(value:CardRaidMax)=>value==='none'?'不顯示':value==='0'?'普通':RAID_DIFFICULTIES[Number(value)].name+'以下';
 /** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。副本卡選「某難度以下」時列出普通到該難度的每個版本。 */
-function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void}){
+function CardQuickBar({filters,onChange,showHeroOnly=false}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void;showHeroOnly?:boolean}){
  const ranks:ReadonlyArray<readonly [CardRank,string]>=[['all','全部'],['normal','小怪'],['mini','小王'],['mvp','MVP']];
+ const onlyHero=isOnlyHeroQuick(filters);
  const choice=(key:string,label:string,checked:boolean,change:(checked:boolean)=>void)=><label key={key} className={'card-quick-choice'+(checked?' selected':'')}>
   <input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/><span>{label}</span>
  </label>;
@@ -27,6 +28,7 @@ function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(pat
   <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">
    {choice('normal','一般卡片',filters.cardNormal,checked=>onChange({cardNormal:checked}))}
    {choice('hero','英雄卡',!filters.cardNoHero,checked=>onChange({cardNoHero:!checked}))}
+   {showHeroOnly&&<button type="button" className={'chip card-hero-only'+(onlyHero?' selected':'')} aria-pressed={onlyHero} onClick={()=>onChange(onlyHero?exitOnlyHeroPatch():onlyHeroPatch())}>只看英雄</button>}
    <div className="card-quick-raid"><CatalogSelect label="副本卡" value={filters.cardRaidMax} options={RAID_MAX_VALUES.map(value=>[value,raidMaxLabel(value)] as const)} onChange={value=>onChange({cardRaidMax:value as CardRaidMax})}/></div>
   </div>
   <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
@@ -106,7 +108,11 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
    {sortSelect}
    {filterButton}
   </div>}
-  {!locations&&!compact&&<CardQuickBar filters={view} onChange={onChange}/>}
+  {compact&&!locations&&<div className="card-hero-shortcuts" role="group" aria-label="英雄卡快速切換">
+   <button type="button" className={'chip'+(!view.cardNoHero?' selected':'')} aria-pressed={!view.cardNoHero} onClick={()=>onChange(!view.cardNoHero&&isOnlyHeroQuick(view)?exitOnlyHeroPatch():{cardNoHero:!view.cardNoHero})}>{view.cardNoHero?'顯示英雄卡':'含英雄卡'}</button>
+   <button type="button" className={'chip'+(isOnlyHeroQuick(view)?' selected':'')} aria-pressed={isOnlyHeroQuick(view)} onClick={()=>onChange(isOnlyHeroQuick(view)?exitOnlyHeroPatch():onlyHeroPatch())}>只看英雄卡</button>
+  </div>}
+  {!locations&&!compact&&<CardQuickBar filters={view} onChange={onChange} showHeroOnly/>}
   {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，GS 維持原分數。卡片列會標出實際採用的等級。</p>}
   <div className="card-toolbar-status">
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>

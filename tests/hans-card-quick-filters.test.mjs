@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalogCardVariants,rankCardsByGs} from '../src/card-ranking.ts';
-import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard,cardRankOf,loadCardQuick} from '../src/card-quick-filters.ts';
+import {defaultCardQuick,readCardQuick,writeCardQuick,matchesCardQuick,cardVersion,highestCardVersions,baseCardId,isHeroCard,isOnlyHeroQuick,onlyHeroPatch,exitOnlyHeroPatch,cardRankOf,loadCardQuick} from '../src/card-quick-filters.ts';
+import {lapFusionCost} from '../src/card-fusion.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/data/catalog.json',import.meta.url),'utf8'));
 const rules=catalog.lapRules,cards=catalogCardVariants(catalog.cards,rules);
 const base={cardNormal:true,cardRaidMax:'0',cardRank:'all',cardUnique:false,cardNoHero:true};
@@ -56,9 +57,20 @@ test('deduplicate only after filters and sorting, using base IDs across versions
 test('Hero cards follow their own toggle, independent of 一般卡片',()=>{
  const heroes=cards.filter(c=>/^英雄(精英)?・/.test(c.name));
  assert.equal(heroes.length,41);
- const onlyHero={...base,cardNormal:false,cardRaidMax:'none',cardNoHero:false};
+ const onlyHero={...base,...onlyHeroPatch()};
+ assert.equal(isOnlyHeroQuick(base),false);
+ assert.equal(isOnlyHeroQuick(onlyHero),true);
+ assert.deepEqual({...onlyHero,...exitOnlyHeroPatch()},base);
  assert.deepEqual(cards.filter(c=>matchesCardQuick(c,onlyHero)).map(c=>c.id).sort(),heroes.map(c=>c.id).sort());
  assert.ok(cards.filter(c=>matchesCardQuick(c,{...base,cardRaidMax:'5'})).every(c=>!isHeroCard(c.id)));
+});
+test('lapFusionCost computes cumulative 改0 cards and fees up to 改⁵',()=>{
+ assert.deepEqual(lapFusionCost(1,'mvp'),{cards:1,fee:0});
+ assert.deepEqual(lapFusionCost(2,'mvp'),{cards:3,fee:50000});
+ assert.deepEqual(lapFusionCost(6,'mvp'),{cards:243,fee:10350000});
+ assert.deepEqual(lapFusionCost(1,'mini'),{cards:1,fee:0});
+ assert.deepEqual(lapFusionCost(2,'mini'),{cards:5,fee:10000});
+ assert.deepEqual(lapFusionCost(6,'mini'),{cards:3125,fee:10270000});
 });
 test('URL roundtrip; explicit settings override stored preference',()=>{
  const saved={cardNormal:false,cardRaidMax:'5',cardRank:'mvp',cardUnique:true,cardNoHero:false};

@@ -58,6 +58,12 @@ export function cardRankOf(card:Card):Exclude<CardRank,'all'>{
  return RANK_MVP.has(id)?'mvp':RANK_MINI.has(id)?'mini':card.bossRank==='mini'||card.bossRank==='mvp'?card.bossRank:'normal';
 }
 export const isHeroCard=(id:number):boolean=>/^c[45]h_/.test(chapter4CardClass(id)??'');
+export const isOnlyHeroQuick=(f:CardQuickFilters):boolean=>!f.cardNoHero&&!f.cardNormal&&f.cardRaidMax==='none';
+export const onlyHeroPatch=():Partial<CardQuickFilters>=>({cardNoHero:false,cardNormal:false,cardRaidMax:'none'});
+export const exitOnlyHeroPatch=():Partial<CardQuickFilters>=>{
+ const d=defaultCardQuick();
+ return {cardNoHero:d.cardNoHero,cardNormal:d.cardNormal,cardRaidMax:d.cardRaidMax};
+};
 /** 英雄卡自成一個開關：開著就顯示（不受「一般卡片」影響），關著就整批藏起來。副本卡列出所選難度以下的每個版本。 */
 export function matchesCardQuick(card:Card,filters:CardQuickFilters):boolean{
  const hero=isHeroCard(card.id);
