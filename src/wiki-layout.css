@@ -158,6 +158,8 @@
 @media(min-width:761px) {
   .sheet-backdrop {align-items:center;padding:22px}
   .sheet {max-width:680px;max-height:min(90dvh,920px);border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-panel)}
+  .sheet.item-sheet {width:min(920px,calc(100vw - 2rem));max-width:none}
+  .sheet.monster-sheet {width:min(860px,calc(100vw - 2rem));max-width:none}
   .sheet-grab {display:none}
 }
 @media(max-width:960px) {

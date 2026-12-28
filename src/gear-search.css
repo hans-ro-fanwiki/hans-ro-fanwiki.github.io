@@ -14,6 +14,12 @@
 .loot-pills{display:flex;flex-wrap:wrap;gap:4px}
 .loot-pill{padding:0 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-text);font-size:.78rem;line-height:1.6}
 .loot-pill-tier.is-top{border-color:var(--wiki-pending-border);background:var(--wiki-pending-soft);color:var(--wiki-pending)}
+.gear-result-right{display:flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.gear-stat-badge{padding:2px 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-muted);font-size:.76rem;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.gear-stat-badge.is-hit{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent);font-weight:600}
+.equipment-summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
+.equipment-summary-pills .loot-pill{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.equipment-summary-pills .loot-pill-set{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent);font-weight:600}
 .sr-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .result-place>svg{margin-inline-end:3px;vertical-align:-2px}
 @media(max-width:1023px){

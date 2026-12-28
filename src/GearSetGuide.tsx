@@ -74,10 +74,31 @@ function PieceIcon({src}:{src?:string|null}){
 }
 const bonusPills=(set:GearSet):Pill[]=>summarizeSetBonuses(set.bonuses).split('・').map(text=>/^(傷害|頭目) /.test(text)?['good',text] as const:text);
 
-export function GearSetGuide({target,items,imageUrl}:{target?:string|null;items?:readonly Equipment[];imageUrl:(icon:ImageEvidence|null|undefined)=>string|null}){
+const VALID_SET_TIERS=new Set<string>(tiers.map(([value])=>value));
+function readSetUrl(){
+ if(typeof location==='undefined')return {q:'',tier:'all'};
+ const p=new URLSearchParams(location.search);
+ const t=p.get('st')||'all';
+ return {q:p.get('sq')||'',tier:VALID_SET_TIERS.has(t)?t:'all'};
+}
+
+export function GearSetGuide({target,items,imageUrl,openDetail}:{target?:string|null;items?:readonly Equipment[];imageUrl:(icon:ImageEvidence|null|undefined)=>string|null;openDetail?:(kind:'item'|'card'|'monster'|'stage',id:string|number)=>void}){
  const icons=useMemo(()=>new Map((items??[]).map(item=>[item.id,imageUrl(item.icon)])),[items,imageUrl]);
- const [query,setQuery]=useState('');
- const [tier,setTier]=useState('all');
+ const [query,setQuery]=useState(()=>readSetUrl().q);
+ const [tier,setTier]=useState(()=>readSetUrl().tier);
+ const syncUrl=(nextQ:string,nextTier:string)=>{
+  if(typeof location==='undefined')return;
+  const u=new URL(location.href);
+  if(nextQ.trim())u.searchParams.set('sq',nextQ.trim());else u.searchParams.delete('sq');
+  if(nextTier!=='all')u.searchParams.set('st',nextTier);else u.searchParams.delete('st');
+  const nextHref=u.pathname+(u.searchParams.size?'?'+u.searchParams.toString():'')+u.hash;
+  if(nextHref!==location.pathname+location.search+location.hash)history.replaceState(history.state,'',nextHref);
+ };
+ useEffect(()=>{
+  const onPop=()=>{const s=readSetUrl();setQuery(s.q);setTier(s.tier);};
+  window.addEventListener('popstate',onPop);
+  return ()=>window.removeEventListener('popstate',onPop);
+ },[]);
  const shown=filterSets(query,tier);
  const selected=useRef<HTMLDetailsElement>(null);
  useEffect(()=>{
@@ -89,13 +110,13 @@ export function GearSetGuide({target,items,imageUrl}:{target?:string|null;items?
  },[target]);
  return <div className="combat-guide gear-guide">
   <div className="gear-set-tools">
-   <input type="search" aria-label="搜尋套裝或裝備名稱" placeholder="套裝或裝備名稱" value={query} onChange={event=>setQuery(event.target.value)}/>
+   <input type="search" aria-label="搜尋套裝或裝備名稱" placeholder="套裝或裝備名稱" value={query} onChange={event=>{const v=event.target.value;setQuery(v);syncUrl(v,tier);}}/>
    <div className="gear-filters" role="group" aria-label="套裝 Tier">
-    {tiers.map(([value,label])=><button type="button" key={value} className={'chip'+(tier===value?' selected':'')} aria-pressed={tier===value} onClick={()=>setTier(value)}>{label}</button>)}
+    {tiers.map(([value,label])=><button type="button" key={value} className={'chip'+(tier===value?' selected':'')} aria-pressed={tier===value} onClick={()=>{setTier(value);syncUrl(query,value);}}>{label}</button>)}
     <span className="gear-set-count" role="status">共 {shown.length} 套</span>
    </div>
   </div>
-  {!shown.length&&<div className="empty-inline"><p>沒有符合的套裝。</p><button type="button" className="search-more" onClick={()=>{setQuery('');setTier('all')}}>清除搜尋與篩選</button></div>}
+  {!shown.length&&<div className="empty-inline"><p>沒有符合的套裝。</p><button type="button" className="search-more" onClick={()=>{setQuery('');setTier('all');syncUrl('','all');}}>清除搜尋與篩選</button></div>}
   <div className="gear-set-list">
    {shown.map(set=><details className="combat-details gear-set" key={set.id} id={'gear-set-'+set.id} ref={target===set.id?selected:null}>
     <summary>
@@ -112,7 +133,7 @@ export function GearSetGuide({target,items,imageUrl}:{target?:string|null;items?
      {set.pieces.map(options=><li key={options[0].id}>
       <PieceIcon src={icons.get(options[0].id)}/>
       <span className="gear-pill">{slotLabels[options[0].slot]}</span>
-      <div>{options.map((item,i)=><Fragment key={item.id}>{i>0&&'／'}<a href={'?page=items&detail=item:'+item.id}>{item.name}</a></Fragment>)}
+      <div>{options.map((item,i)=><Fragment key={item.id}>{i>0&&'／'}<a href={'?page=items&detail=item:'+item.id} onClick={event=>{if(!openDetail||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();openDetail('item',item.id);}}>{item.name}</a></Fragment>)}
        {options.length>1&&<strong className="gear-hint">同部位任選一件即可，不重複計件</strong>}
       </div>
      </li>)}
