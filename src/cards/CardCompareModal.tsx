@@ -90,12 +90,22 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
   });
  };
 
+ const sharedStats=model.stats.filter(s=>s.shared);
+ const uniqueStats=model.stats.filter(s=>!s.shared);
+ const sheetSize=model.resolved.length===2?' is-2':model.resolved.length===3?' is-3':'';
+
  return <div className="sheet-backdrop compare-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-  <section ref={dialogRef} className="sheet compare-sheet" role="dialog" aria-modal="true" aria-label="卡片對比">
+  <section ref={dialogRef} className={'sheet compare-sheet'+sheetSize} role="dialog" aria-modal="true" aria-label="卡片對比">
    <div className="compare-head">
-    <div className="compare-title">
-     <h2>卡片對比</h2>
-     <span className="compare-count">{model.resolved.length}/{MAX_COMPARE_CARDS}</span>
+    <div className="compare-head-top">
+     <div className="compare-title">
+      <h2>卡片對比</h2>
+      <span className="compare-count">{model.resolved.length}/{MAX_COMPARE_CARDS}</span>
+     </div>
+     <div className="compare-head-actions">
+      <button type="button" className="search-more compare-copy" onClick={copy}>{copyState==='ok'?<><Check size={14} aria-hidden="true"/>已複製</>:copyState==='fail'?'複製失敗':<><Link2 size={14} aria-hidden="true"/>分享</>}</button>
+      <button ref={closeBtnRef} type="button" className="icon-button compare-close" aria-label="關閉對比" onClick={onClose}><X size={18}/></button>
+     </div>
     </div>
     <div className="compare-controls">
      <div className="segment compare-job-seg" role="group" aria-label="GS 計算類型">
@@ -105,12 +115,89 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
       })}
      </div>
      <label className="compare-diff-toggle"><input type="checkbox" checked={showDiff} onChange={e=>setShowDiff(e.target.checked)}/>差值</label>
-     <button type="button" className="search-more compare-copy" onClick={copy}>{copyState==='ok'?<><Check size={14} aria-hidden="true"/>已複製</>:copyState==='fail'?'複製失敗':<><Link2 size={14} aria-hidden="true"/>分享</>}</button>
-     <button ref={closeBtnRef} type="button" className="icon-button" aria-label="關閉對比" onClick={onClose}><X size={19}/></button>
     </div>
    </div>
 
    <div className="compare-body">
+    <div className="compare-mobile-wrap" role="region" aria-label="卡片數值對比">
+     <div className={'compare-m-grid'+(model.resolved.length>2?' is-scroll':'')} style={{'--cmp-cols':model.resolved.length} as Record<string,number>}>
+      <div className="compare-m-cards">
+       {model.resolved.map((r,idx)=>{
+        const opts=compareLevelOptions(r.card,rules);
+        const lvKey=compareLevelKey(r.item.lap,r.item.plus);
+        const isBase=idx===safeBase;
+        return <div key={r.card.id} className={'compare-m-card'+(isBase?' is-base':'')}>
+         <div className="compare-card-top">
+          <div className="compare-card-art">{artwork(r.card)}</div>
+          <div className="compare-card-meta">
+           <strong title={r.card.name}>{r.card.name.replace(/卡片$/,'')}</strong>
+           <span>{cardSlot(r.card)}{r.isHero?' · 英雄':''}</span>
+          </div>
+          {model.resolved.length>2&&<button type="button" className="compare-rm" aria-label={'移除 '+r.card.name} onClick={()=>onRemove(r.card.id)}><X size={14}/></button>}
+         </div>
+         <div className="compare-card-bar">
+          <select aria-label={r.card.name+' 等級'} value={lvKey} onChange={e=>{
+           const next=parseCompareLevelKey(e.target.value,rules,r.card);
+           onUpdateItem(idx,{id:r.card.id,lap:next.lap,plus:next.plus});
+          }}>{opts.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}</select>
+          <button type="button" className={'compare-base-btn'+(isBase?' is-on':'')} aria-pressed={isBase} onClick={()=>setBaseId(r.card.id)}>{isBase?'基準':'設基準'}</button>
+         </div>
+        </div>;
+       })}
+      </div>
+
+      <div className="compare-m-row">
+       <div className="compare-m-label">GS</div>
+       <div className="compare-m-vals">
+        {model.resolved.map((r,idx)=>{
+         const win=model.gsBest!==null&&r.gs===model.gsBest;
+         const pct=r.gs!==null&&model.gsMax>0?Math.max(0,r.gs)/model.gsMax*100:0;
+         const diff=showDiff&&idx!==safeBase&&r.gs!==null&&base?.gs!==null?formatCompareDiff(r.gs,base.gs,''):null;
+         return <div key={r.card.id} className={'compare-cell'+(win?' is-win':'')}>
+          <div className="compare-val-row">
+           <strong>{r.gs===null?'—':'+'+r.gs}{r.gsPending&&<span className="compare-est" title="試算或待確認">試算</span>}</strong>
+           {diff&&<span className={'compare-diff '+(diff.sign>0?'is-pos':'is-neg')}>{diff.text}</span>}
+          </div>
+          {r.gs!==null&&<div className="compare-bar" aria-hidden="true"><i style={{width:pct+'%'}}/></div>}
+         </div>;
+        })}
+       </div>
+      </div>
+
+      {sharedStats.map(row=>{
+       const baseVal=row.values[safeBase]??null;
+       return <div key={row.stat} className="compare-m-row">
+        <div className="compare-m-label">{row.label}</div>
+        <div className="compare-m-vals">
+         {row.values.map((val,idx)=>{
+          const win=row.bestValue!==null&&val===row.bestValue;
+          const pct=val!==null&&row.maxAbs>0?Math.min(100,Math.abs(val)/row.maxAbs*100):0;
+          const diff=showDiff&&idx!==safeBase&&val!==null&&baseVal!==null?formatCompareDiff(val,baseVal,row.unit):null;
+          return <div key={model.resolved[idx].card.id} className={'compare-cell'+(win?' is-win':'')+(val===null?' is-empty':'')}>
+           <div className="compare-val-row">
+            <strong>{formatCompareValue(val,row.unit)}{val!==null&&model.resolved[idx].effectPending&&<span className="compare-est" title="試算或待確認">試算</span>}</strong>
+            {diff&&<span className={'compare-diff '+(diff.sign>0?'is-pos':'is-neg')}>{diff.text}</span>}
+           </div>
+           {val!==null&&row.maxAbs>0&&<div className={'compare-bar'+(val<0?' is-neg':'')} aria-hidden="true"><i style={{width:pct+'%'}}/></div>}
+          </div>;
+         })}
+        </div>
+       </div>;
+      })}
+      {uniqueStats.length>0&&<div className="compare-m-divider">各自獨有屬性</div>}
+      {uniqueStats.map(row=><div key={row.stat} className="compare-m-row is-unique">
+       <div className="compare-m-label">{row.label}</div>
+       <div className="compare-m-vals">
+        {row.values.map((val,idx)=><div key={model.resolved[idx].card.id} className={'compare-cell'+(val===null?' is-empty':'')}>
+         <div className="compare-val-row">
+          <strong>{formatCompareValue(val,row.unit)}{val!==null&&model.resolved[idx].effectPending&&<span className="compare-est" title="試算或待確認">試算</span>}</strong>
+         </div>
+        </div>)}
+       </div>
+      </div>)}
+     </div>
+    </div>
+
     <div className="compare-table-wrap" role="region" aria-label="卡片數值對比表" tabIndex={0}>
      <table className="compare-table">
       <thead>
@@ -156,7 +243,7 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
          </td>;
         })}
        </tr>
-       {model.stats.map(row=>{
+       {sharedStats.map(row=>{
         const baseVal=row.values[safeBase]??null;
         return <tr key={row.stat}>
          <th scope="row" className="compare-sticky-col">
@@ -165,7 +252,7 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
          {row.values.map((val,idx)=>{
           const win=row.bestValue!==null&&val===row.bestValue;
           const pct=val!==null&&row.maxAbs>0?Math.min(100,Math.abs(val)/row.maxAbs*100):0;
-          const diff=showDiff&&idx!==safeBase?formatCompareDiff(val,baseVal,row.unit):null;
+          const diff=showDiff&&idx!==safeBase&&val!==null&&baseVal!==null?formatCompareDiff(val,baseVal,row.unit):null;
           return <td key={model.resolved[idx].card.id} className={'compare-cell'+(win?' is-win':'')+(val===null?' is-empty':'')}>
            <div className="compare-val-row">
             <strong>{formatCompareValue(val,row.unit)}{val!==null&&model.resolved[idx].effectPending&&<span className="compare-est" title="試算或待確認">試算</span>}</strong>
@@ -176,6 +263,15 @@ export function CardCompareModal({open,items,cards,rules,gsJob,artwork,onChangeG
          })}
         </tr>;
        })}
+       {uniqueStats.length>0&&<tr className="compare-section-row"><th colSpan={model.resolved.length+1}>各自獨有屬性</th></tr>}
+       {uniqueStats.map(row=><tr key={row.stat} className="compare-unique-row">
+        <th scope="row" className="compare-sticky-col"><span>{row.label}</span></th>
+        {row.values.map((val,idx)=><td key={model.resolved[idx].card.id} className={'compare-cell'+(val===null?' is-empty':'')}>
+         <div className="compare-val-row">
+          <strong>{formatCompareValue(val,row.unit)}{val!==null&&model.resolved[idx].effectPending&&<span className="compare-est" title="試算或待確認">試算</span>}</strong>
+         </div>
+        </td>)}
+       </tr>)}
       </tbody>
      </table>
     </div>
