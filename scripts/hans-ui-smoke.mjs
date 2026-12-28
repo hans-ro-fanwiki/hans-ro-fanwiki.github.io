@@ -79,7 +79,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  assert.equal(await page.getByRole('dialog').count(),0,'Escape closes detail dialog');
  await page.goto(base+'?page=cards&q=波利',{waitUntil:'networkidle'});
  assert.equal(await readCardCount(),cards.filter(card=>queryMatches(card,'波利')).length);
- await page.goto(base+'?detail=card:4001&page=cards',{waitUntil:'networkidle'});
+ await page.goto(base+'?detail=card:4001&page=cards&lap=1',{waitUntil:'networkidle'});
  assert.ok((await page.getByRole('dialog').innerText()).includes('閃避 +3%'));
  // 波利卡的 GS 包含閃避與暴擊率。
  assert.equal(await page.getByRole('dialog').locator('.card-gs-title strong').innerText(),'+14 GS','First-lap card GS comes from HANS weights');
@@ -169,13 +169,13 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  const defaultCooldown=await readCardCount();
  await page.goto(base+'?page=cards&effect=cooldown',{waitUntil:'networkidle'});
  assert.equal(await readCardCount(),defaultCooldown,'Old card effect URL still works');
- assert.equal(await page.getByRole('list',{name:'已套用篩選'}).innerText(),'急速','Collapsed filters show their active labels');
+ assert.equal(await page.getByRole('group',{name:'熱門屬性快篩'}).getByRole('button',{name:'急速',exact:true}).getAttribute('aria-pressed'),'true','Hot attribute strip shows active filter');
  await page.getByRole('textbox',{name:'搜尋卡片或屬性'}).fill('不存在的卡片abc123');
  assert.equal(await readCardCount(),0);
  await page.getByRole('button',{name:'清除搜尋與篩選'}).click();
  assert.equal(await readCardCount(),defaultCardCount,'Empty result offers immediate recovery');
  assert.equal(await page.getByRole('list',{name:'已套用篩選'}).count(),0,'Reset clears hidden advanced filters');
- await page.getByRole('button',{name:'依關卡看'}).click();
+ await page.goto(base+'?page=cards&mode=stages',{waitUntil:'networkidle'});
  await page.getByRole('button',{name:'全部展開'}).click();
  assert.ok(await page.locator('.stage-body .loot-result').count()>0,'Expanded stages list their drops');
  assert.equal(await page.getByRole('combobox',{name:'關卡部位'}).count(),0);

@@ -51,7 +51,7 @@ export const LOOKUP_DIRECTORY=[
   route('無際卡片套裝','?page=cards&mode=sets','無際卡片','無際套裝卡'),
   route('無際裝備套裝','?page=sets','T10・無際','無際精良品',...boundlessGearSets),
   route('世界王・'+lostDragon.name,'?page=events#world-boss-lost-dragon','失落之龍',lostDragon.name,lostDragon.headgear.name,lostDragon.headgear.lookName,'黃龍'),
-  route('副本卡片','?page=cards&mode=stages&raid=all','副本卡','團本卡'),
+  route('副本卡片','?page=cards&cv=none&rm=6&hc=0&mode=gs','副本卡','團本卡'),
  ]},
  {label:'角色',routes:[
   route('技能','?page=skills','技能圖鑑','超級初心者'),

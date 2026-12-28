@@ -74,7 +74,7 @@ await withPreview({live},async (browser,base)=>{
   await page.goto(url+'&cv=normal,raid&cr=all&cu=0',{waitUntil:'domcontentloaded'});await openFilters();
   assert.equal(await menuValue(raidMax),'0');assert.equal(await unique.isChecked(),false);
   await closeFilters();
-  await page.getByRole('button',{name:'依關卡看',exact:true}).click();
+  await page.getByRole('button',{name:'卡片套裝',exact:true}).click();
   await page.getByRole('button',{name:'卡片列表',exact:true}).click();
   await openFilters();
   assert.equal(await menuValue(raidMax),'5','switching views restores the saved choice');assert.equal(await unique.isChecked(),true);

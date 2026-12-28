@@ -103,6 +103,7 @@ const LABELS:Record<Page,string>={items:'裝備',cards:'卡片',stages:'關卡',
 // the public repository and Pages artifact never contain game image files.
 const PUBLIC_MODE=import.meta.env.VITE_PUBLIC_MODE==='1';
 const ASSET_ROOT='https://ro.hans-webgametw.com/assets/';
+const lapForPage=(nextPage:Page,curPage:Page,curLap:number)=>nextPage===curPage?curLap:nextPage==='cards'?6:(curPage==='cards'?1:curLap);
 const EMPTY:View={...resetMerc,...defaultCardQuick(),sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
 function readLocation(allowAutoJob=false):View{
  let q=new URLSearchParams(location.search);
@@ -128,8 +129,9 @@ function readLocation(allowAutoJob=false):View{
  const isBd1New=resolvedPage==='items'&&source==='bd1new';
  const normalizedRd=isBd1New?'all':raidDifficulty;
  const stageChapter=isBd1New||(resolvedPage==='items'&&mode==='list'&&normalizedRd!=='all')?'all':parseStageChapter(q.get('ch'));
+ const defaultLap=resolvedPage==='cards'?6:1;
  return {...quick,sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,setId:resolvedPage==='sets'?parseSetId(q):null,slot:q.get('slot')||'all',job:urlJob??restoredJob,
- merc:page==='cards'&&mode==='gs'?parseMerc(q.get('merc')):'all',tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||1)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:parseGearPreview(q.get('gv')||'',normalizedRd),plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
+ merc:page==='cards'&&mode==='gs'?parseMerc(q.get('merc')):'all',tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||defaultLap)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:parseGearPreview(q.get('gv')||'',normalizedRd),plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
 }
 function pathFor(v:View){
  const q=new URLSearchParams();
@@ -153,7 +155,7 @@ function pathFor(v:View){
  if(v.page==='cards'&&v.mode==='gs'&&v.sort!=='auto')q.set('sort',v.sort);
  if(v.stageType!=='all')q.set('sg',v.stageType);
  if(v.stageChapter!=='all')q.set('ch',v.stageChapter);
- if(v.lap!==1)q.set('lap',String(v.lap));
+ if(v.page==='cards'?v.lap!==6:v.lap!==1)q.set('lap',String(v.lap));
  if(v.gsJob!=='swordsman')q.set('gsjob',v.gsJob);
  if(v.showUnknown)q.set('unknown','1');
  if(v.page==='cards'&&!v.detail&&v.plus)q.set('plus',String(v.plus));
@@ -352,13 +354,13 @@ function App(){
  const lookupIndex=useMemo(()=>catalog?buildLookupIndex(catalog,cardVariants,raids.map(raid=>({...raid,href:raidUrl(raid.id)}))):null,[catalog,cardVariants]);
  const selectLookupResult=(result:LookupResult,trigger:HTMLButtonElement|null)=>{
   if(result.kind==='raid'){
-   navigate({...EMPTY,page:'stages',raid:result.id,lap:state.lap,gsJob:state.gsJob},true);
+   navigate({...EMPTY,page:'stages',raid:result.id,lap:lapForPage('stages',state.page,state.lap),gsJob:state.gsJob},true);
    return;
   }
   if(result.kind==='stage'){
    const headingId='stage-heading-'+result.id;
    const alreadySelected=state.page==='stages'&&state.stage===result.id&&!state.raid;
-   navigate({...EMPTY,page:'stages',stage:result.id,stageChapter:String(result.chapter) as StageChapter,lap:state.lap,gsJob:state.gsJob},true);
+   navigate({...EMPTY,page:'stages',stage:result.id,stageChapter:String(result.chapter) as StageChapter,lap:lapForPage('stages',state.page,state.lap),gsJob:state.gsJob},true);
    requestAnimationFrame(()=>{
     const heading=document.getElementById(headingId);
     if(alreadySelected&&heading?.getAttribute('aria-expanded')==='false')heading.click();
@@ -370,14 +372,14 @@ function App(){
   if(!state.detail)detailTriggerRef.current=trigger;
   const page=result.kind==='item'?'items':result.kind==='card'?'cards':'stages';
   // 保留已儲存的卡片篩選：同頁開啟搜尋結果時不可用預設值覆寫。
-  navigate({...EMPTY,...(page==='cards'?loadCardQuick():{}),page,lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
+  navigate({...EMPTY,...(page==='cards'?loadCardQuick():{}),page,lap:lapForPage(page,state.page,state.lap),gsJob:state.gsJob,showUnknown:state.showUnknown,detail:result.kind+':'+result.id},true);
   if(desktop&&result.kind==='card')requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
  };
  const openDetail=(kind:Kind,id:string|number,plus=0,gearPreview='')=>{
   if(kind!=='stage'&&!state.detail&&document.activeElement instanceof HTMLElement&&!document.activeElement.closest('.sheet,.card-workbench-detail'))
    detailTriggerRef.current=document.activeElement;
   if(kind==='stage'){
-   navigate({...EMPTY,page:'stages',stage:String(id),stageChapter:String(stages.get(String(id))?.chapter||'all') as StageChapter,lap:state.lap,gsJob:state.gsJob},true);
+   navigate({...EMPTY,page:'stages',stage:String(id),stageChapter:String(stages.get(String(id))?.chapter||'all') as StageChapter,lap:lapForPage('stages',state.page,state.lap),gsJob:state.gsJob},true);
    return;
   }
   // 同名裝備互相切換視為同一層，關閉後按返回不會再跳出前一件。
@@ -437,7 +439,7 @@ function App(){
  useEffect(()=>{
   const oldStage=state.detail?.match(/^stage:(.+)$/);
   if(oldStage&&catalog){
-   navigate({...EMPTY,page:'stages',stage:oldStage[1],lap:state.lap,gsJob:state.gsJob},true,true);
+   navigate({...EMPTY,page:'stages',stage:oldStage[1],lap:lapForPage('stages',state.page,state.lap),gsJob:state.gsJob},true,true);
   }
  },[state.detail,catalog,stages,navigate]);
  const selectedEquipmentSlot=useMemo(()=>catalog?normalizeEquipmentSlot(state.slot,state.job,catalog.items):state.slot,[catalog,state.slot,state.job]);
@@ -591,7 +593,7 @@ function App(){
  const categoryNav=(placement:string)=><nav className={'bottom-nav '+placement} aria-label="主要分類">
   {([['items',Shield,'裝備'],['cards',BookOpen,'卡片'],['stages',MapIcon,'關卡'],['skills',WandSparkles,'職業'],['combat',SlidersHorizontal,'遊戲機制']] as const).map(([page,Icon,label])=>{
    const group=NAV_GROUP[state.page]??state.page,on=group===page;
-   return <button type="button" key={page} className={on?'active':''} onClick={()=>{if(!on)navigate({...EMPTY,page,job:autoJobFor(page,null),lap:state.lap,gsJob:state.gsJob,showUnknown:state.showUnknown},true)}} aria-current={on?'page':undefined}><Icon size={21}/><span>{label}</span></button>;})}
+   return <button type="button" key={page} className={on?'active':''} onClick={()=>{if(!on)navigate({...EMPTY,page,job:autoJobFor(page,null),lap:lapForPage(page,state.page,state.lap),gsJob:state.gsJob,showUnknown:state.showUnknown},true)}} aria-current={on?'page':undefined}><Icon size={21}/><span>{label}</span></button>;})}
  </nav>;
  return <>
   <a className="wiki-skip" href="#wiki-main">跳到主要內容</a>
@@ -632,7 +634,7 @@ function App(){
        list={state.mode==='stages'?<>
         {raidSwitch}{showRaids?renderRaid():renderStages()}
        </>:state.mode==='sets'?<CardSetsView cards={cards} lap={state.lap} query={state.query} active={inspectedCard?.id} open={(id,keyboard)=>{openDetail('card',id);if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));}}/>
-       :<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'&&effectiveCardSort(state.sort,state.attr)==='gs'}
+       :<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'&&effectiveCardSort(state.sort,state.attr)==='gs'} attr={state.attr} sortMode={effectiveCardSort(state.sort,state.attr)}
         active={inspectedCard?{id:inspectedCard.id,lap:preview?.lap??state.lap,plus:preview?.plus??state.plus}:undefined} onOpen={(row,trigger,keyboard)=>{
          chooseCard(row.card,row.lap,allLaps?row.plus:state.plus,trigger);
          if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
@@ -716,7 +718,7 @@ function App(){
         lap={state.lap} onOpen={openDetail} source={sourceLine(entry)}
         tier={'slot'in entry?equipmentTier(entry,stages).text:undefined}
         score={'slot'in entry?undefined:cardGsContribution(entry,catalog.lapRules,state.lap,state.gsJob)}/>)}
-       {otherResults.length>40&&<button className="load-more" type="button" onClick={()=>navigate({page:state.page==='items'?'cards':'items',mode:'list',slot:'all',job:'all'},true)}>查看更多{state.page==='items'?'卡片':'裝備'}</button>}</div>
+       {otherResults.length>40&&<button className="load-more" type="button" onClick={()=>{const next:Page=state.page==='items'?'cards':'items';navigate({page:next,mode:next==='cards'?'gs':'list',slot:'all',job:'all',lap:lapForPage(next,state.page,state.lap)},true);}}>查看更多{state.page==='items'?'卡片':'裝備'}</button>}</div>
       </details>}
     </>}
     </>}

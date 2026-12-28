@@ -3,7 +3,7 @@ import {stack} from '../card-stack';
 import {useLayoutEffect,useMemo,useRef} from 'react';
 import type {ReactNode} from 'react';
 import type {Card,LapRules} from '../types';
-import {cardEffects,cardId,cardMultiplier,cardName,cardPlusLimit,cardPlusMultiplier,gsRepresentativeJob,gsScalingForJob,GS_SCALING_LABELS,hpPenaltyOverflow,plusCardScore} from '../laps';
+import {HERO_LAP_LABELS,cardEffects,cardId,cardLapLabel,cardMultiplier,cardName,cardPlusLimit,cardPlusMultiplier,gsRepresentativeJob,gsScalingForJob,GS_SCALING_LABELS,hpPenaltyOverflow,plusCardScore} from '../laps';
 import {cardGsContribution,rankCardsByGs} from '../card-ranking';
 import {baseCardId,highestCardVersions} from '../card-quick-filters';
 import {matchesMerc} from '../card-merc';
@@ -56,8 +56,14 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const exactPeer=peers.findIndex(row=>row.card.id===card.id);
  const place=score===null||!peers.length?0:exactPeer>=0?exactPeer+1:
   1+peers.filter(row=>baseCardId(row.card,rules)!==baseId&&row.score>score).length;
+ const heroClass=chapter4CardClass(baseId);
+ const heroMeta=heroClass?.startsWith('c4h_')||heroClass?.startsWith('c5h_')?{
+  chapter:heroClass.startsWith('c4h_')?'第四章':'第五章',
+  kind:heroClass.endsWith('_mvp')?'英雄 MVP 卡':heroClass.endsWith('_elite')?'英雄精英卡':'英雄小王卡',
+  isMvp:heroClass.endsWith('_mvp'),
+ }:null;
  const rankLabel=classes.find(row=>row.id===group)?.label;
- const stageLabel=raid?versionLabel(card)+(plus?'＋'+plus:''):plus?'改⁵＋'+plus:rules.labels[lap-1];
+ const stageLabel=raid?versionLabel(card)+(plus?'＋'+plus:''):plus?'改⁵＋'+plus:cardLapLabel(!!heroMeta,rules,lap);
  const overflow=hpPenaltyOverflow(card,mult,rules);
  const root=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{
@@ -81,12 +87,6 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const pending=()=> <button type="button" className="card-pending" aria-controls={notesId} aria-label="待確認：展開資料來源與待確認說明" onClick={showNotes}>待確認</button>;
  const raidRank=RAID_GS_RULES[baseId]?.rank;
  const tier=raid&&raidRank?raidRank:fusionTier(card);
- const heroClass=chapter4CardClass(baseId);
- const heroMeta=heroClass?.startsWith('c4h_')||heroClass?.startsWith('c5h_')?{
-  chapter:heroClass.startsWith('c4h_')?'第四章':'第五章',
-  kind:heroClass.endsWith('_mvp')?'英雄 MVP 卡':heroClass.endsWith('_elite')?'英雄精英卡':'英雄小王卡',
-  isMvp:heroClass.endsWith('_mvp'),
- }:null;
  const sets=cardSets.filter(set=>set.sealed===baseId||set.partner===baseId);
  const upgradeLevels=[0,...plusLevels(maxPlus)];
  const costs=canFuse(card);
@@ -95,13 +95,13 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  return <article className="card-inspector" ref={root}>
   <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</p></div></div>
   {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
-  {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':'選擇週目與合成等級'}>
-   {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}
+  {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':heroMeta?'選擇改造與合成等級':'選擇週目與合成等級'}>
+   {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:heroMeta?HERO_LAP_LABELS.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{index===0?'改0（原卡）':label}</Chip>):rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}
    {plusLevels(maxPlus).map(level=><Chip key={level} active={plus===level} onClick={()=>setPlus(level)}>＋{level}</Chip>)}
   </div>}
   {raid&&<p className="card-gs-note">{matchesMerc(baseId,'unusable')?'此卡不適用傭兵。':'傭兵身上的副本卡維持 V0.36.0 強化前舊數值。'}</p>}
   <div className="lap-meta">卡片 ID：{!raid&&plus?baseId+(6+plus)*rules.cardStep:cardId(card,rules,lap)} · 效果倍率 ×{mult}</div>
-  <h3 className="sheet-section">{raid?'副本卡片效果（×'+Math.round(mult*100)/100+'）':plus?'改⁵＋'+plus+' 卡片效果':'此週目卡片效果'}</h3>
+  <h3 className="sheet-section">{raid?'副本卡片效果（×'+Math.round(mult*100)/100+'）':plus?'改⁵＋'+plus+' 卡片效果':heroMeta?cardLapLabel(true,rules,lap)+' 卡片效果':'此週目卡片效果'}</h3>
   <div className="bonus-list">{cardEffects(card,rules,lap,mult).map((value,index)=><span key={index}>{value}</span>)}{(overflow||raid&&plus>0)&&pending()}</div>
   <section className="card-gs-section card-score-overview">
    {stack.six.includes(baseId)&&<p className="card-gs-note"><a href="?page=events#card-stack">同卡 2 張起可額外加分，查看疊加表與鬼牌爆擊率試算</a></p>}
@@ -175,7 +175,6 @@ function CardUpgradeTable({card,rules,gsJob,lap,plus,isHero,levels,onLap,onLevel
  const baseId=card.raidVariant?card.id%rules.cardStep:card.id;
  const cardMaxPlus=plusMax(tier,baseId);
  const rows=costs?Array.from({length:Math.max(levels.length,cardMaxPlus+1)},(_,index)=>index):levels;
- const lapLabels=['改0','改¹','改²','改³','改⁴','改⁵'];
  return <section className="card-upgrades">
   <h3 className="sheet-section">{raid?'副本合成':'合成'}</h3>
   {isHero&&costs&&<details className="combat-details card-hero-lap-fusion" open>
@@ -183,7 +182,7 @@ function CardUpgradeTable({card,rules,gsJob,lap,plus,isHero,levels,onLap,onLevel
    <div className="card-upgrade-scroll" role="region" aria-label="英雄卡改 0 到改 5 合成費用" tabIndex={0}>
     <table className="card-upgrade-table">
      <thead><tr><th>等級</th><th>效果</th><th>GS</th><th>累計改 0 張數</th><th>累計手續費</th></tr></thead>
-     <tbody>{lapLabels.map((label,index)=>{
+     <tbody>{HERO_LAP_LABELS.map((label,index)=>{
       const targetLap=index+1;
       const mult=cardMultiplier(card,rules,targetLap);
       const gs=scoreFor(card,rules,targetLap,0,gsJob);

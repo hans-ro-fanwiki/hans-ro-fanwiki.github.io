@@ -6,7 +6,7 @@ import {ATTRIBUTE_GROUPS,toggleAttribute} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
 import type {CardSource} from '../card-sources';
-import {RAID_MAX_VALUES,exitOnlyHeroPatch,isOnlyHeroQuick,onlyHeroPatch,quickFilterChips} from '../card-quick-filters';
+import {CARD_PRESETS,RAID_MAX_VALUES,activeCardPreset,cardPresetPatch,quickFilterChips} from '../card-quick-filters';
 import type {CardQuickFilters,CardRaidMax,CardRank} from '../card-quick-filters';
 import {effectiveCardSort} from '../card-sort';
 import type {CardSort} from '../card-sort';
@@ -17,21 +17,30 @@ import {GS_SCALING_LABELS,gsRepresentativeJob,gsScalingForJob} from '../laps';
 import {CARD_SLOTS,CatalogSelect,Chip,GsClassPicker} from './controls';
 
 const raidMaxLabel=(value:CardRaidMax)=>value==='none'?'不顯示':value==='0'?'普通':RAID_DIFFICULTIES[Number(value)].name+'以下';
+const HOT_CARD_ATTRS:ReadonlyArray<readonly [string,string]>=[
+ ['boss','頭目傷'],
+ ['critChance','暴擊率'],
+ ['critMult','暴傷'],
+ ['damageMult','傷害%'],
+ ['pierceChance','穿透'],
+ ['maxHpPct','最大 HP%'],
+ ['pickupRadius','拾取範圍'],
+ ['cooldown','急速'],
+ ['special','有特殊能力'],
+];
 /** 常用的卡片版本、英雄卡與類型：直接放在列表上方，不收進「篩選」面板。副本卡選「某難度以下」時列出普通到該難度的每個版本。 */
-function CardQuickBar({filters,onChange,showHeroOnly=false}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>)=>void;showHeroOnly?:boolean}){
+function CardQuickBar({filters,onChange}:{filters:CardQuickFilters;onChange:(patch:Partial<CardQuickFilters>,replace?:boolean)=>void}){
  const ranks:ReadonlyArray<readonly [CardRank,string]>=[['all','全部'],['normal','小怪'],['mini','小王'],['mvp','MVP']];
- const onlyHero=isOnlyHeroQuick(filters);
  const choice=(key:string,label:string,checked:boolean,change:(checked:boolean)=>void)=><label key={key} className={'card-quick-choice'+(checked?' selected':'')}>
   <input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/><span>{label}</span>
  </label>;
  return <section className="card-quick-bar" aria-label="卡片快速篩選">
   <div className="card-quick-versions" role="group" aria-label="卡片版本篩選">
-   {choice('normal','一般卡片',filters.cardNormal,checked=>onChange({cardNormal:checked}))}
-   {choice('hero','英雄卡',!filters.cardNoHero,checked=>onChange({cardNoHero:!checked}))}
-   {showHeroOnly&&<button type="button" className={'chip card-hero-only'+(onlyHero?' selected':'')} aria-pressed={onlyHero} onClick={()=>onChange(onlyHero?exitOnlyHeroPatch():onlyHeroPatch())}>只看英雄</button>}
-   <div className="card-quick-raid"><CatalogSelect label="副本卡" value={filters.cardRaidMax} options={RAID_MAX_VALUES.map(value=>[value,raidMaxLabel(value)] as const)} onChange={value=>onChange({cardRaidMax:value as CardRaidMax})}/></div>
+   {choice('normal','一般卡片',filters.cardNormal,checked=>onChange({cardNormal:checked},true))}
+   {choice('hero','英雄卡',!filters.cardNoHero,checked=>onChange({cardNoHero:!checked},true))}
+   <div className="card-quick-raid"><CatalogSelect label="副本卡" value={filters.cardRaidMax} options={RAID_MAX_VALUES.map(value=>[value,raidMaxLabel(value)] as const)} onChange={value=>onChange({cardRaidMax:value as CardRaidMax},true)}/></div>
   </div>
-  <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id})}>{label}</button>)}</div>
+  <div className="segment card-quick-ranks" role="group" aria-label="卡片類型">{ranks.map(([id,label])=><button key={id} type="button" className={filters.cardRank===id?'on':''} aria-pressed={filters.cardRank===id} onClick={()=>onChange({cardRank:id},true)}>{label}</button>)}</div>
  </section>;
 }
 
@@ -48,7 +57,7 @@ type ToolbarState=CardQuickFilters&{
  merc:MercFilter;query:string;mode:CardMode;sort:CardSort;raidDifficulty:string;slot:string;lap:number;gsJob:string;attr:string;source:string;
  cardSources:readonly CardSource[];plus:number;minGs:string;allLaps:boolean;includePlus:boolean;stage:string|null;
 };
-const MODES:ReadonlyArray<readonly [CardMode,string]>=[['gs','卡片列表'],['stages','依關卡看'],['sets','卡片套裝']];
+const MODES:ReadonlyArray<readonly [CardMode,string]>=[['gs','卡片列表'],['sets','卡片套裝']];
 
 export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
  view:ToolbarState;rules:LapRules;count:number;sources:Record<string,string>;
@@ -59,11 +68,14 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
  const locations=view.mode==='stages', sets=view.mode==='sets', gs=view.mode==='gs';
  const sortable=sortStatsFor(view.attr)!==null;
  const difficultyName=RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name;
- const attributeName=ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
+ const attributeName=HOT_CARD_ATTRS.find(([id])=>id===view.attr)?.[1]
+  ??ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
   ??(view.attr==='special'?'有特殊能力':Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
+ const isHotAttr=HOT_CARD_ATTRS.some(([id])=>id===view.attr);
+ const preset=activeCardPreset(view);
  const applied:{label:string;patch:Partial<ToolbarState>}[]=[
   ...(view.slot!=='all'?[{label:CARD_SLOTS[view.slot]??view.slot,patch:{slot:'all'}}]:[]),
-  ...(view.attr!=='all'?[{label:attributeName,patch:{attr:'all'}}]:[]),
+  ...(view.attr!=='all'&&!(gs&&isHotAttr)?[{label:attributeName,patch:{attr:'all'}}]:[]),
   ...(view.source!=='all'?[{label:sources[view.source]??view.source,patch:{source:'all'}}]:[]),
   ...(!locations&&view.cardSources.length!==CARD_SOURCES.length?[{label:'取得方式：'+(view.cardSources.map(s=>sources[s]).join('、')||'未選取'),patch:{cardSources:CARD_SOURCES}}]:[]),
   ...(locations&&difficultyName?[{label:difficultyName,patch:{raidDifficulty:'all'}}]:[]),
@@ -71,9 +83,9 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
   ...(gs&&view.allLaps?[{label:'全週目',patch:{allLaps:false,includePlus:false}}]:[]),
   ...(gs&&view.allLaps&&view.includePlus?[{label:'加列合成',patch:{includePlus:false}}]:[]),
  ];
- // 手機版快篩收進篩選面板，與預設不同時在首屏顯示可清除的膠囊。
+ // 手機版快篩收進篩選面板；已由首屏來源四快切表達的預設組合不再重複列出。
  if(!locations&&view.merc!=='all')applied.push({label:mercOptions.find(([key])=>key===view.merc)![1],patch:resetMerc});
- if(compact&&!locations)applied.push(...quickFilterChips(view,raidMaxLabel).map(({label,patch})=>({label,patch})));
+ if(compact&&!locations)applied.push(...quickFilterChips(view,raidMaxLabel,true).map(({label,patch})=>({label,patch})));
  const lapSelect=<CatalogSelect label="週目" showLabel={!compact} value={view.plus&&!locations&&!(gs&&view.allLaps)?'p'+view.plus:String(view.lap)} options={[...rules.labels.map((label,i)=>[String(i+1),label] as const),...(locations||gs&&view.allLaps?[]:[1,2,3,4,5].map(n=>['p'+n,'改⁵＋'+n+' 以下'] as const))]} onChange={value=>onChange(value.startsWith('p')?{plus:Number(value.slice(1)),lap:rules.max}:{lap:Number(value),plus:0})}/>;
  const sortSelect=gs&&<CatalogSelect label="排序" showLabel={!compact} value={effectiveCardSort(view.sort,view.attr)} options={[['gs','GS 高→低'],['gs-asc','GS 低→高'],...(sortable?[['attr',attributeName+' 高→低'],['attr-asc',attributeName+' 低→高']] as const:[])]} onChange={value=>onChange({sort:value as CardSort})}/>;
  const uniqueToggle=gs&&<label className="card-quick-unique"><input type="checkbox" checked={view.cardUnique} onChange={e=>onChange({cardUnique:e.target.checked})}/><span className="unique-long">同卡片僅顯示最高 GS 版本</span><span className="unique-short">同卡只留最高 GS</span></label>;
@@ -108,11 +120,18 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
    {sortSelect}
    {filterButton}
   </div>}
-  {compact&&!locations&&<div className="card-hero-shortcuts" role="group" aria-label="英雄卡快速切換">
-   <button type="button" className={'chip'+(!view.cardNoHero?' selected':'')} aria-pressed={!view.cardNoHero} onClick={()=>onChange(!view.cardNoHero&&isOnlyHeroQuick(view)?exitOnlyHeroPatch():{cardNoHero:!view.cardNoHero})}>{view.cardNoHero?'顯示英雄卡':'含英雄卡'}</button>
-   <button type="button" className={'chip'+(isOnlyHeroQuick(view)?' selected':'')} aria-pressed={isOnlyHeroQuick(view)} onClick={()=>onChange(isOnlyHeroQuick(view)?exitOnlyHeroPatch():onlyHeroPatch())}>只看英雄卡</button>
+  {compact&&!locations&&<div className="card-preset-row" role="group" aria-label="卡片來源快切">
+   {CARD_PRESETS.map(([id,label])=><button key={id} type="button" className={'chip'+(preset===id?' selected':'')} aria-pressed={preset===id} onClick={()=>onChange(cardPresetPatch(id),true)}>{label}</button>)}
   </div>}
-  {!locations&&!compact&&<CardQuickBar filters={view} onChange={onChange} showHeroOnly/>}
+  {!locations&&!compact&&<div className="card-desktop-presets">
+   <div className="card-preset-row" role="group" aria-label="卡片來源快切">
+    {CARD_PRESETS.map(([id,label])=><button key={id} type="button" className={'chip'+(preset===id?' selected':'')} aria-pressed={preset===id} onClick={()=>onChange(cardPresetPatch(id),true)}>{label}</button>)}
+   </div>
+   <CardQuickBar filters={view} onChange={onChange}/>
+  </div>}
+  {gs&&<div className="card-hot-attrs" role="group" aria-label="熱門屬性快篩">
+   {HOT_CARD_ATTRS.map(([key,label])=><button key={key} type="button" className={'chip'+(view.attr===key?' selected':'')} aria-pressed={view.attr===key} onClick={()=>onChange({attr:toggleAttribute(view.attr,key)},true)}>{label}</button>)}
+  </div>}
   {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，GS 維持原分數。卡片列會標出實際採用的等級。</p>}
   <div className="card-toolbar-status">
    <div className="card-quick-status" role="status"><strong>{count.toLocaleString('zh-TW')} 筆結果</strong></div>

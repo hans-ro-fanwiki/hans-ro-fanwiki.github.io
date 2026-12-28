@@ -75,11 +75,11 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await list.waitFor({state:'detached'});
    await page.waitForFunction(el=>document.activeElement===el,await lap.elementHandle());
 
-   // 觸控點背景關閉：點在背景後方的控制項（依關卡看；畫面較矮時改點頁首的全站搜尋），只關閉選單、不會點穿。
-   const stagesTab=page.getByRole('group',{name:'瀏覽方式'}).getByRole('button',{name:'依關卡看',exact:true});
+   // 觸控點背景關閉：點在背景後方的控制項（卡片套裝；畫面較矮時改點頁首的全站搜尋），只關閉選單、不會點穿。
+   const setsTab=page.getByRole('group',{name:'瀏覽方式'}).getByRole('button',{name:'卡片套裝',exact:true});
    const siteSearch=page.getByRole('button',{name:/全站搜尋/}).first();
    const centers=[];
-   for(const el of [stagesTab,siteSearch]){const box=await el.boundingBox();if(box&&box.y>=0)centers.push([el,box.x+box.width/2,box.y+box.height/2]);}
+   for(const el of [setsTab,siteSearch]){const box=await el.boundingBox();if(box&&box.y>=0)centers.push([el,box.x+box.width/2,box.y+box.height/2]);}
    await lap.click();await list.waitFor();
    const sheetTop=(await sheet.boundingBox()).y;
    const target=centers.find(([,,y])=>y<sheetTop-8);
@@ -88,7 +88,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await page.touchscreen.tap(target[1],target[2]);
    await list.waitFor({state:'detached'});
    await page.waitForTimeout(400);
-   assert.equal(await stagesTab.getAttribute('aria-pressed'),'false','backdrop tap must not reach 依關卡看');
+   assert.equal(await setsTab.getAttribute('aria-pressed'),'false','backdrop tap must not reach 卡片套裝');
    assert.equal(await page.getByRole('dialog').count(),dialogs-1,'backdrop tap must not open site search');
    assert.equal(page.url(),startUrl);
 
@@ -128,7 +128,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await page.goBack();
    await page.waitForFunction(()=>new URL(location.href).searchParams.get('lap')!=='4');
    await page.waitForTimeout(300);
-   const urlLap=params().get('lap')??'1';
+   const urlLap=params().get('lap')??'6';
    assert.equal(await menuValue(lap),urlLap,'trigger value follows the URL after going back');
    assert.equal(await menuValue(lap),lapBefore);
 

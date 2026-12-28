@@ -58,12 +58,24 @@ export function cardRankOf(card:Card):Exclude<CardRank,'all'>{
  return RANK_MVP.has(id)?'mvp':RANK_MINI.has(id)?'mini':card.bossRank==='mini'||card.bossRank==='mvp'?card.bossRank:'normal';
 }
 export const isHeroCard=(id:number):boolean=>/^c[45]h_/.test(chapter4CardClass(id)??'');
-export const isOnlyHeroQuick=(f:CardQuickFilters):boolean=>!f.cardNoHero&&!f.cardNormal&&f.cardRaidMax==='none';
-export const onlyHeroPatch=():Partial<CardQuickFilters>=>({cardNoHero:false,cardNormal:false,cardRaidMax:'none'});
-export const exitOnlyHeroPatch=():Partial<CardQuickFilters>=>{
- const d=defaultCardQuick();
- return {cardNoHero:d.cardNoHero,cardNormal:d.cardNormal,cardRaidMax:d.cardRaidMax};
-};
+export type CardPreset='common'|'hero'|'raid'|'all';
+export const CARD_PRESETS:ReadonlyArray<readonly [CardPreset,string]>=[['common','常用'],['hero','英雄卡'],['raid','副本卡'],['all','全部']];
+export function activeCardPreset(f:CardQuickFilters):CardPreset|null{
+ if(f.cardNormal&&f.cardRaidMax==='0'&&f.cardNoHero)return 'common';
+ if(!f.cardNormal&&f.cardRaidMax==='none'&&!f.cardNoHero)return 'hero';
+ if(!f.cardNormal&&f.cardRaidMax==='6'&&f.cardNoHero)return 'raid';
+ if(f.cardNormal&&f.cardRaidMax==='6'&&!f.cardNoHero)return 'all';
+ return null;
+}
+export function cardPresetPatch(preset:CardPreset):Partial<CardQuickFilters>{
+ if(preset==='hero')return {cardNormal:false,cardRaidMax:'none',cardNoHero:false};
+ if(preset==='raid')return {cardNormal:false,cardRaidMax:'6',cardNoHero:true};
+ if(preset==='all')return {cardNormal:true,cardRaidMax:'6',cardNoHero:false};
+ return {cardNormal:true,cardRaidMax:'0',cardNoHero:true};
+}
+export const isOnlyHeroQuick=(f:CardQuickFilters):boolean=>activeCardPreset(f)==='hero';
+export const onlyHeroPatch=():Partial<CardQuickFilters>=>cardPresetPatch('hero');
+export const exitOnlyHeroPatch=():Partial<CardQuickFilters>=>cardPresetPatch('common');
 /** 英雄卡自成一個開關：開著就顯示（不受「一般卡片」影響），關著就整批藏起來。副本卡列出所選難度以下的每個版本。 */
 export function matchesCardQuick(card:Card,filters:CardQuickFilters):boolean{
  const hero=isHeroCard(card.id);
@@ -95,14 +107,15 @@ export function saveCardQuick(filters:CardQuickFilters){
  try{const q=new URLSearchParams();writeCardQuick(q,filters);localStorage.setItem(STORAGE_KEY,q.toString())}catch{}
 }
 export const CARD_QUICK_KEYS=['cardNormal','cardRaidMax','cardRank','cardUnique','cardNoHero'] as const;
-/** 手機版把版本、類型與「同卡只留最高 GS」收進篩選面板；與預設不同的條件在首屏列成可清除的膠囊。 */
-export function quickFilterChips(f:CardQuickFilters,raidLabel:(value:CardRaidMax)=>string):{key:string;label:string;patch:Partial<CardQuickFilters>}[]{
+/** 手機版把版本、類型與「同卡只留最高 GS」收進篩選面板；與預設不同的條件在首屏列成可清除的膠囊（已由首屏來源四快切表達的預設組合不再重複列出）。 */
+export function quickFilterChips(f:CardQuickFilters,raidLabel:(value:CardRaidMax)=>string,omitPreset=false):{key:string;label:string;patch:Partial<CardQuickFilters>}[]{
  const d=defaultCardQuick();
  const ranks:Record<CardRank,string>={all:'全部',normal:'小怪',mini:'小王',mvp:'MVP'};
+ const skipVersions=omitPreset&&activeCardPreset(f)!==null;
  return [
-  ...(f.cardNormal!==d.cardNormal?[{key:'normal',label:'不含一般卡片',patch:{cardNormal:d.cardNormal}}]:[]),
-  ...(f.cardNoHero!==d.cardNoHero?[{key:'hero',label:'含英雄卡',patch:{cardNoHero:d.cardNoHero}}]:[]),
-  ...(f.cardRaidMax!==d.cardRaidMax?[{key:'raid',label:'副本卡：'+raidLabel(f.cardRaidMax),patch:{cardRaidMax:d.cardRaidMax}}]:[]),
+  ...(!skipVersions&&f.cardNormal!==d.cardNormal?[{key:'normal',label:'不含一般卡片',patch:{cardNormal:d.cardNormal}}]:[]),
+  ...(!skipVersions&&f.cardNoHero!==d.cardNoHero?[{key:'hero',label:'含英雄卡',patch:{cardNoHero:d.cardNoHero}}]:[]),
+  ...(!skipVersions&&f.cardRaidMax!==d.cardRaidMax?[{key:'raid',label:'副本卡：'+raidLabel(f.cardRaidMax),patch:{cardRaidMax:d.cardRaidMax}}]:[]),
   ...(f.cardRank!==d.cardRank?[{key:'rank',label:'類型：'+ranks[f.cardRank],patch:{cardRank:d.cardRank}}]:[]),
   ...(f.cardUnique!==d.cardUnique?[{key:'unique',label:'同卡只留最高 GS',patch:{cardUnique:d.cardUnique}}]:[]),
  ];

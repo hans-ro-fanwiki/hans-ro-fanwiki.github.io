@@ -238,9 +238,14 @@ html:has(.card-zoom[open]) {overflow:hidden}
  .card-pill-row .card-filter-trigger svg {display:none}
  .card-pill-row .card-filter-trigger {padding-inline:.6rem}
 }
-.card-hero-only {padding-inline:.7rem;white-space:nowrap}
-.card-hero-shortcuts {display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
-.card-toolbar.is-compact .card-hero-shortcuts .chip {min-height:40px;padding-inline:.75rem;font-size:.8125rem}
+.card-desktop-presets {display:grid;gap:.45rem}
+.card-preset-row,.card-hot-attrs {display:flex;gap:.35rem;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-block:1px}
+.card-preset-row::-webkit-scrollbar,.card-hot-attrs::-webkit-scrollbar {display:none}
+.card-preset-row .chip,.card-hot-attrs .chip {flex:none;white-space:nowrap;padding-inline:.75rem;font-size:.8125rem}
+.card-toolbar.is-compact .card-preset-row .chip,.card-toolbar.is-compact .card-hot-attrs .chip {min-height:40px}
+.card-effect-hit {background:var(--wiki-accent-soft);color:var(--wiki-text);padding:0 .25rem;border-radius:4px;font-weight:700}
+.ranking-attr-val {display:block;font-size:.95rem;font-weight:800;line-height:1.15}
+.ranking-gs-sub {display:block;font-size:.7rem;color:var(--wiki-muted);margin-top:.1rem}
 .card-hero-note {display:grid;gap:.35rem}
 .card-hero-note p {margin:0}
 .card-hero-lap-fusion {margin-bottom:.75rem}

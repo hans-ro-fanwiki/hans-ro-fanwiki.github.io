@@ -14,6 +14,11 @@ export function raidEffectFactor(card:Card,rules:LapRules,stat:string):number{
  return raidStatFactors[String(baseId)]?.[stat]??1;
 }
 
+export const HERO_LAP_LABELS=['改0','改¹','改²','改³','改⁴','改⁵'] as const;
+export function cardLapLabel(isHero:boolean,rules:LapRules,lap:number):string{
+ const index=clampLap(lap,rules.max)-1;
+ return isHero?HERO_LAP_LABELS[index]??rules.labels[index]:rules.labels[index];
+}
 export function clampLap(value:number,max=6):number{
  return Number.isInteger(value)&&value>=1&&value<=max?value:1;
 }

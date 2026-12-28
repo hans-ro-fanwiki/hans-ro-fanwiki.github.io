@@ -17,7 +17,7 @@ await withPreview({live:process.env.WIKI_SMOKE_URL},async (browser,base)=>{
    await go('?page=cards&mode=sets');
    const tabs=page.getByRole('group',{name:'瀏覽方式'});
    await tabs.getByRole('button',{name:'卡片套裝'}).waitFor();
-   assert.deepEqual(await tabs.getByRole('button').allInnerTexts(),['卡片列表','依關卡看','卡片套裝']);
+   assert.deepEqual(await tabs.getByRole('button').allInnerTexts(),['卡片列表','卡片套裝']);
    assert.equal(await tabs.getByRole('button',{name:'卡片套裝'}).getAttribute('aria-pressed'),'true');
    const view=page.locator('#card-sets');
    await view.getByRole('heading',{name:/^多卡套裝/}).waitFor();
