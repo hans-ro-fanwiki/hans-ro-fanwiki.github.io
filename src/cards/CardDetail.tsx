@@ -26,10 +26,11 @@ const plusLevels=(max:number)=>Array.from({length:max},(_,index)=>index+1);
 // The detail remounts per card id, so a version switch carries its focus target across the remount.
 let versionFocus:{group:string;id:number}|null=null;
 
-export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setPlus,setLap,setGsJob,setVersion,artwork,routes,onRelated}:{
+export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setPlus,setLap,setGsJob,setVersion,artwork,routes,onRelated,inCompare,compareFull,onToggleCompare}:{
  card:Card;allCards:Card[];rules:LapRules;lap:number;plus:number;gsJob:string;
  setPlus:(plus:number)=>void;setLap:(lap:number)=>void;setGsJob:(job:string)=>void;setVersion:(card:Card)=>void;
  artwork:ReactNode;routes:ReactNode;onRelated:(id:number)=>void;
+ inCompare?:boolean;compareFull?:boolean;onToggleCompare?:()=>void;
 }){
  const raid=!!card.raidVariant;
  const maxPlus=cardPlusLimit(card,rules);
@@ -93,7 +94,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const hasUpgradeTable=costs||maxPlus>0;
  const title=cardName(card,rules,lap)+(plus?'+'+plus:'');
  return <article className="card-inspector" ref={root}>
-  <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</p></div></div>
+  <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</p>{onToggleCompare&&<button type="button" className={'chip detail-cmp-btn'+(inCompare?' selected':'')} aria-pressed={!!inCompare} disabled={!inCompare&&!!compareFull} onClick={onToggleCompare}>{inCompare?'✓ 已加入對比':'+ 加入對比'}</button>}</div></div>
   {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
   {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':heroMeta?'選擇改造與合成等級':'選擇週目與合成等級'}>
    {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:heroMeta?HERO_LAP_LABELS.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{index===0?'改0（原卡）':label}</Chip>):rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}

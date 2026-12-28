@@ -35,8 +35,9 @@ function formatAttrBadge(card:Card,effects:string[],hitIdx:number,value:number|n
  return (num>=0?'+':'')+num+(pct?'%':'');
 }
 
-export function CardList({rows,count,total,rules,ranked,attr,sortMode,active,onOpen,artwork,onMore,empty}:{
+export function CardList({rows,count,total,rules,ranked,attr,sortMode,active,compareIds,compareFull,onToggleCompare,onOpen,artwork,onMore,empty}:{
  rows:CardRow[];count:number;total:number;rules:LapRules;ranked:boolean;attr?:string;sortMode?:Exclude<CardSort,'auto'>;active?:{id:number;lap:number;plus:number};
+ compareIds?:ReadonlySet<number>;compareFull?:boolean;onToggleCompare?:(row:CardRow)=>void;
  onOpen:(row:CardRow,trigger:HTMLButtonElement,keyboard:boolean)=>void;artwork:(card:Card)=>ReactNode;onMore:()=>void;empty:ReactNode;
 }){
  const attrSort=(sortMode==='attr'||sortMode==='attr-asc')&&!!attr&&attr!=='all';
@@ -57,21 +58,28 @@ export function CardList({rows,count,total,rules,ranked,attr,sortMode,active,onO
    const visibleEffects=ordered.slice(0,3);
    const attrVal=attrValues?attrValues[index]:null;
    const attrBadge=attrSort?formatAttrBadge(card,effects,hitIdx,attrVal):null;
-   return <button type="button" id={'card-row-'+key} key={key} className="result-card loot-result card-with-gs card-result"
-    data-card-row={key} aria-current={active?.id===card.id&&active.lap===lap&&active.plus===plus||undefined} onClick={event=>onOpen(row,event.currentTarget,event.detail===0)}>
-    {ranked&&<span className="card-result-rank"><span aria-hidden="true">{index+1}</span><span className="card-sr-only">第 {index+1} 名</span></span>}
-    {artwork(card)}
-    <span className="result-main">
-     <strong>{cardName(card,rules,lap)}{plus>0&&'+'+plus}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
-     <span className="card-result-slot">{cardSlot(card)}{cardSetsOf(card.id%1000000).map(set=><span key={set.id} className="card-set-tag" title={'卡片套裝【'+set.name+'】'}>套裝・{set.name}</span>)}</span>
-     <span className="card-result-effects" title={ordered.join(' · ')}>{visibleEffects.map((line,i)=><span key={i}>{i>0?' · ':''}{i===0&&hasHit?<mark className="card-effect-hit">{line}</mark>:line}</span>)}</span>
-    </span>
-    <span className="ranking-score">{attrSort?<><span className="ranking-attr-val">{attrBadge??'—'}</span><small className="ranking-gs-sub">{score===null?'—':'+'+score} GS</small>
-     {attrBadge!==null&&<span className="card-score-track" aria-hidden="true"><span style={{width:(Math.min(1,Math.abs(attrVal??0)/scale)*100)+'%'}}/></span>}</>
-     :<>{score===null?<><span aria-hidden="true">—</span><span className="card-sr-only">GS 尚未確認</span></>:'+'+score}<small aria-hidden={score===null||undefined}>GS</small>
-     {score!==null&&<span className="card-score-track" aria-hidden="true"><span style={{width:(Math.max(0,score)/scale*100)+'%'}}/></span>}</>}
-    </span>
-   </button>;
+   const isCurrent=active?.id===card.id&&active.lap===lap&&active.plus===plus;
+   const inCompare=!!compareIds?.has(card.id);
+   return <div key={key} className={'result-card loot-result card-with-gs card-result'+(isCurrent?' is-current':'')}>
+    <button type="button" id={'card-row-'+key} className="card-result-open"
+     data-card-row={key} aria-current={isCurrent||undefined} onClick={event=>onOpen(row,event.currentTarget,event.detail===0)}>
+     {ranked&&<span className="card-result-rank"><span aria-hidden="true">{index+1}</span><span className="card-sr-only">第 {index+1} 名</span></span>}
+     {artwork(card)}
+     <span className="result-main">
+      <strong>{cardName(card,rules,lap)}{plus>0&&'+'+plus}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
+      <span className="card-result-slot">{cardSlot(card)}{cardSetsOf(card.id%1000000).map(set=><span key={set.id} className="card-set-tag" title={'卡片套裝【'+set.name+'】'}>套裝・{set.name}</span>)}</span>
+      <span className="card-result-effects" title={ordered.join(' · ')}>{visibleEffects.map((line,i)=><span key={i}>{i>0?' · ':''}{i===0&&hasHit?<mark className="card-effect-hit">{line}</mark>:line}</span>)}</span>
+     </span>
+     <span className="ranking-score">{attrSort?<><span className="ranking-attr-val">{attrBadge??'—'}</span><small className="ranking-gs-sub">{score===null?'—':'+'+score} GS</small>
+      {attrBadge!==null&&<span className="card-score-track" aria-hidden="true"><span style={{width:(Math.min(1,Math.abs(attrVal??0)/scale)*100)+'%'}}/></span>}</>
+      :<>{score===null?<><span aria-hidden="true">—</span><span className="card-sr-only">GS 尚未確認</span></>:'+'+score}<small aria-hidden={score===null||undefined}>GS</small>
+      {score!==null&&<span className="card-score-track" aria-hidden="true"><span style={{width:(Math.max(0,score)/scale*100)+'%'}}/></span>}</>}
+     </span>
+    </button>
+    {onToggleCompare&&<button type="button" className={'card-cmp-btn'+(inCompare?' is-on':'')} aria-pressed={inCompare}
+     disabled={!inCompare&&!!compareFull} title={!inCompare&&compareFull?'最多同時對比 4 張卡片':inCompare?'從對比移除':'加入對比'}
+     aria-label={(inCompare?'從對比移除 ':'加入對比 ')+card.name} onClick={()=>onToggleCompare(row)}>{inCompare?'✓':'+比'}</button>}
+   </div>;
   })}
   {total>count&&<button type="button" className="load-more" onClick={onMore}>顯示更多（還有 {total-count} 件）</button>}
   {!total&&empty}

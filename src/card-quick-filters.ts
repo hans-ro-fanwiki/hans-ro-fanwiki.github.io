@@ -107,6 +107,46 @@ export function saveCardQuick(filters:CardQuickFilters){
  try{const q=new URLSearchParams();writeCardQuick(q,filters);localStorage.setItem(STORAGE_KEY,q.toString())}catch{}
 }
 export const CARD_QUICK_KEYS=['cardNormal','cardRaidMax','cardRank','cardUnique','cardNoHero'] as const;
+const RECENT_ATTRS_KEY='hans-card-recent-attrs-v1';
+const RECENT_ATTRS_MAX=3;
+export function loadRecentAttrs(allowed:ReadonlySet<string>):string[]{
+ try{
+  const raw=localStorage.getItem(RECENT_ATTRS_KEY);
+  if(!raw)return [];
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed))return [];
+  const out:string[]=[];
+  for(const item of parsed){
+   if(typeof item==='string'&&allowed.has(item)&&!out.includes(item))out.push(item);
+   if(out.length>=RECENT_ATTRS_MAX)break;
+  }
+  return out;
+ }catch{return [];}
+}
+export function recordRecentAttr(attr:string,allowed:ReadonlySet<string>){
+ if(!attr||attr==='all'||!allowed.has(attr))return;
+ try{
+  const prev=loadRecentAttrs(allowed).filter(item=>item!==attr);
+  localStorage.setItem(RECENT_ATTRS_KEY,JSON.stringify([attr,...prev].slice(0,RECENT_ATTRS_MAX)));
+ }catch{}
+}
+export function orderedHotAttrs(
+ base:ReadonlyArray<readonly [string,string]>,
+ recent:readonly string[],
+ labelOf:(id:string)=>string|undefined,
+):ReadonlyArray<readonly [string,string]>{
+ const baseMap=new Map(base);
+ const out:Array<readonly [string,string]>=[];
+ const seen=new Set<string>();
+ for(const id of recent){
+  const label=baseMap.get(id)??labelOf(id);
+  if(label&&!seen.has(id)){seen.add(id);out.push([id,label]);}
+ }
+ for(const pair of base){
+  if(!seen.has(pair[0])){seen.add(pair[0]);out.push(pair);}
+ }
+ return out;
+}
 /** 手機版把版本、類型與「同卡只留最高 GS」收進篩選面板；與預設不同的條件在首屏列成可清除的膠囊（已由首屏來源四快切表達的預設組合不再重複列出）。 */
 export function quickFilterChips(f:CardQuickFilters,raidLabel:(value:CardRaidMax)=>string,omitPreset=false):{key:string;label:string;patch:Partial<CardQuickFilters>}[]{
  const d=defaultCardQuick();

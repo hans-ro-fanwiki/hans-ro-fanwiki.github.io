@@ -79,10 +79,13 @@ import {CardImageZoom} from './cards/CardImageZoom';
 import {CardToolbar} from './cards/CardToolbar';
 import {CardList,CardWorkbench,cardRowKey} from './cards/CardWorkbench';
 import type {CardRow} from './cards/CardWorkbench';
+import {CardCompareBar,CardCompareModal} from './cards/CardCompareModal';
+import {MAX_COMPARE_CARDS,normalizeCompareItem,parseCompareParam,writeCompareParam} from './card-compare';
+import type {CompareItem} from './card-compare';
 import {CatalogSelect,Chip,cardSlot,GsClassPicker,CARD_SLOTS} from './cards/controls';
 
 
-type View=CardQuickFilters&{merc:MercFilter;setId?:string|null;sort:CardSort;minGs:string;allLaps:boolean;includePlus:boolean;page:Page;slot:string;job:string;tier:string;source:string;cardSources:readonly CardSource[];query:string;attr:string;mode:'list'|'stages'|'gs'|'sets';stageType:StageType;stageChapter:StageChapter;lap:number;gsJob:string;showUnknown:boolean;detail:string|null;stage:string|null;raid:string|null;raidDifficulty:string;gearPreview:string;plus:number;tj:string;tb:string;t:string;skillJob:string;skillRank:number;skillId:string|null};
+type View=CardQuickFilters&{merc:MercFilter;setId?:string|null;cmp:string;sort:CardSort;minGs:string;allLaps:boolean;includePlus:boolean;page:Page;slot:string;job:string;tier:string;source:string;cardSources:readonly CardSource[];query:string;attr:string;mode:'list'|'stages'|'gs'|'sets';stageType:StageType;stageChapter:StageChapter;lap:number;gsJob:string;showUnknown:boolean;detail:string|null;stage:string|null;raid:string|null;raidDifficulty:string;gearPreview:string;plus:number;tj:string;tb:string;t:string;skillJob:string;skillRank:number;skillId:string|null};
 type GameEntry=Equipment|Card;
 const SLOTS:Record<string,string>={weapon:'武器',head_top:'頭飾（上）',head_mid:'頭飾（中）',head_low:'頭飾（下）',armor:'衣服',shield:'盾牌',garment:'披肩',shoes:'鞋子',acc:'飾品'};
 const STAGE_TYPES:[StageType,string][]=[['all','全部'],['normal','一般遠征'],['event','活動關卡'],['story','劇情關卡']];
@@ -104,7 +107,7 @@ const LABELS:Record<Page,string>={items:'裝備',cards:'卡片',stages:'關卡',
 const PUBLIC_MODE=import.meta.env.VITE_PUBLIC_MODE==='1';
 const ASSET_ROOT='https://ro.hans-webgametw.com/assets/';
 const lapForPage=(nextPage:Page,curPage:Page,curLap:number)=>nextPage===curPage?curLap:nextPage==='cards'?6:(curPage==='cards'?1:curLap);
-const EMPTY:View={...resetMerc,...defaultCardQuick(),sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
+const EMPTY:View={...resetMerc,...defaultCardQuick(),cmp:'',sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
 function readLocation(allowAutoJob=false):View{
  let q=new URLSearchParams(location.search);
  const destination=legacyDestination(q.get('page'),location.hash);
@@ -130,7 +133,7 @@ function readLocation(allowAutoJob=false):View{
  const normalizedRd=isBd1New?'all':raidDifficulty;
  const stageChapter=isBd1New||(resolvedPage==='items'&&mode==='list'&&normalizedRd!=='all')?'all':parseStageChapter(q.get('ch'));
  const defaultLap=resolvedPage==='cards'?6:1;
- return {...quick,sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,setId:resolvedPage==='sets'?parseSetId(q):null,slot:q.get('slot')||'all',job:urlJob??restoredJob,
+ return {...quick,cmp:resolvedPage==='cards'?q.get('cmp')||'':'',sort:parseCardSort(q.get('sort')),minGs:q.get('minGs')&&Number(q.get('minGs'))>0?String(Number(q.get('minGs'))):'',allLaps:q.get('allLaps')==='1',includePlus:q.get('allLaps')==='1'&&q.get('includePlus')==='1',page:resolvedPage,setId:resolvedPage==='sets'?parseSetId(q):null,slot:q.get('slot')||'all',job:urlJob??restoredJob,
  merc:page==='cards'&&mode==='gs'?parseMerc(q.get('merc')):'all',tier:parseTierFilter(q.get('tier')),source:page==='cards'&&q.get('mode')!=='stages'?'all':source,cardSources:page==='cards'?readCardSources(q.get('sources'),source,q.has('cv')?'all':normalizedRd):CARD_SOURCES,query:q.get('q')||'',attr:q.get('attr')||legacyEffect[q.get('effect')||'']||'all',mode,stageType:parseStageType(q.get('sg'),q.get('open')),stageChapter,lap:clampLap(Number(q.get('lap')||defaultLap)),gsJob:q.get('gsjob')||'swordsman',showUnknown:q.get('unknown')==='1',detail:q.get('detail')||null,stage:q.get('stage')||null,raid:parsedRaid,raidDifficulty:page==='cards'&&q.get('mode')!=='stages'?'all':normalizedRd,gearPreview:parseGearPreview(q.get('gv')||'',normalizedRd),plus:[1,2,3,4,5].includes(Number(q.get('plus')))?Number(q.get('plus')):0,tj:q.get('tj')||'swordsman',tb:q.get('tb')||'',t:q.get('t')||'',skillJob:q.get('sj')||'all',skillRank:[0,1,2,3].includes(Number(q.get('sr')))?Number(q.get('sr')):0,skillId:q.get('sk')||null};
 }
 function pathFor(v:View){
@@ -153,6 +156,7 @@ function pathFor(v:View){
  if(v.mode==='stages')q.set('mode','stages');
  if(v.page==='cards'&&v.mode==='sets')q.set('mode','sets');
  if(v.page==='cards'&&v.mode==='gs'&&v.sort!=='auto')q.set('sort',v.sort);
+ if(v.page==='cards'&&v.cmp)q.set('cmp',v.cmp);
  if(v.stageType!=='all')q.set('sg',v.stageType);
  if(v.stageChapter!=='all')q.set('ch',v.stageChapter);
  if(v.page==='cards'?v.lap!==6:v.lap!==1)q.set('lap',String(v.lap));
@@ -566,6 +570,64 @@ function App(){
   const kind=showRaids&&!card.raidVariant?'card-base':'card';
   navigate({detail:kind+':'+card.id,lap,plus,gearPreview:''});
  };
+ const [compareItems,setCompareItems]=useState<CompareItem[]>([]);
+ const [compareOpen,setCompareOpen]=useState(false);
+ useEffect(()=>{
+  if(!catalog)return;
+  if(!state.cmp){setCompareOpen(false);return;}
+  const parsed=parseCompareParam(state.cmp,cards,catalog.lapRules);
+  if(parsed.length>=2){setCompareItems(parsed);setCompareOpen(true);}
+  else setCompareOpen(false);
+ },[catalog,state.cmp,cards]);
+ const compareIds=useMemo(()=>new Set(compareItems.map(i=>i.id)),[compareItems]);
+ const compareFull=compareItems.length>=MAX_COMPARE_CARDS;
+ const syncCompareUrl=(next:CompareItem[],open:boolean)=>{
+  const cmp=open&&next.length>=2?writeCompareParam(next):'';
+  if(state.cmp!==cmp)navigate({cmp},false,true);
+ };
+ const toggleCompare=(item:CompareItem)=>{
+  if(!catalog)return;
+  setCompareItems(prev=>{
+   if(prev.some(x=>x.id===item.id)){
+    const next=prev.filter(x=>x.id!==item.id);
+    if(next.length<2){setCompareOpen(false);syncCompareUrl(next,false);}
+    else syncCompareUrl(next,compareOpen);
+    return next;
+   }
+   if(prev.length>=MAX_COMPARE_CARDS)return prev;
+   const norm=normalizeCompareItem(item,cards,catalog.lapRules);
+   if(!norm)return prev;
+   const next=[...prev,norm];
+   if(compareOpen)syncCompareUrl(next,true);
+   return next;
+  });
+ };
+ const removeCompare=(id:number)=>{
+  setCompareItems(prev=>{
+   const next=prev.filter(x=>x.id!==id);
+   if(next.length<2){setCompareOpen(false);syncCompareUrl(next,false);}
+   else syncCompareUrl(next,compareOpen);
+   return next;
+  });
+ };
+ const updateCompareItem=(index:number,nextItem:CompareItem)=>{
+  setCompareItems(prev=>{
+   const next=prev.map((x,i)=>i===index?nextItem:x);
+   syncCompareUrl(next,compareOpen);
+   return next;
+  });
+ };
+ const clearCompare=()=>{setCompareItems([]);setCompareOpen(false);syncCompareUrl([],false);};
+ const openCompare=()=>{if(compareItems.length>=2){setCompareOpen(true);syncCompareUrl(compareItems,true);}};
+ const closeCompare=()=>{setCompareOpen(false);syncCompareUrl(compareItems,false);};
+ const copyCompareLink=async():Promise<boolean>=>{
+  const q=new URLSearchParams();
+  q.set('page','cards');q.set('mode','gs');q.set('cmp',writeCompareParam(compareItems));
+  if(state.gsJob!=='swordsman')q.set('gsjob',state.gsJob);
+  const url=location.origin+location.pathname+'?'+q.toString();
+  if(!navigator.clipboard?.writeText)return false;
+  try{await navigator.clipboard.writeText(url);return true;}catch{return false;}
+ };
  const renderCardDetail=(card:Card,row?:CardRow)=>{
   if(!catalog)return null;
   const rules=catalog.lapRules;
@@ -576,11 +638,14 @@ function App(){
    }
    navigate(patch,false,true);
   };
-  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={(row&&previewSelection?.lap)??row?.lap??state.lap} plus={(row&&previewSelection?.plus)??row?.plus??(state.plus&&!allLaps&&state.mode!=='stages'?cappedPlus(card,rules,state.plus,state.gsJob,state.mode==='gs'):state.plus)}
+  const detailLap=(row&&previewSelection?.lap)??row?.lap??state.lap;
+  const detailPlus=(row&&previewSelection?.plus)??row?.plus??(state.plus&&!allLaps&&state.mode!=='stages'?cappedPlus(card,rules,state.plus,state.gsJob,state.mode==='gs'):state.plus);
+  return <CardDetail key={card.id} card={card} allCards={cardVariants} rules={rules} lap={detailLap} plus={detailPlus}
    setPlus={plus=>update({plus,lap:rules.max})} setLap={lap=>update({lap,plus:0})} gsJob={state.gsJob} setGsJob={gsJob=>update({gsJob})}
    setVersion={version=>{if(version.id!==card.id)chooseCard(version)}} artwork={<Artwork kind="card" entity={card} large/>}
    routes={<DropRoutes sources={card.sources} stages={stages} monsters={monsters} openDetail={openDetail} raidDifficulty={card.raidDifficulty}/>}
-   onRelated={id=>openDetail('card',id)}/>;
+   onRelated={id=>openDetail('card',id)}
+   inCompare={compareIds.has(card.id)} compareFull={compareFull} onToggleCompare={()=>toggleCompare({id:card.id,lap:detailLap,plus:detailPlus})}/>;
  };
  const renderStages=()=>catalog&&<StageBrowser key={state.page} data={catalog} initialKind={cardPage?'card':'item'} query={state.query} attr={state.attr} stageType={state.stageType} stageChapter={state.stageChapter} onChapterChange={stageChapter=>navigate({stageChapter,stage:null})} onStageTypeChange={stageType=>navigate({stageType,stage:null})} focusedStage={focusedStage} openDetail={openDetail} slot={state.slot} job={cardPage?'all':state.job} onGearChange={cardPage?undefined:(slot,job)=>navigate({slot,job})} tierFilter={cardPage?'all':dropTierFilter(state.tier)} source={state.source} showUnknown={state.showUnknown} gsJob={state.gsJob} lap={state.lap} setLap={lap=>navigate({lap})}/>;
  const raidSwitch=<div className="segment raid-view-switch" role="group" aria-label="關卡瀏覽方式">
@@ -635,6 +700,7 @@ function App(){
         {raidSwitch}{showRaids?renderRaid():renderStages()}
        </>:state.mode==='sets'?<CardSetsView cards={cards} lap={state.lap} query={state.query} active={inspectedCard?.id} open={(id,keyboard)=>{openDetail('card',id);if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));}}/>
        :<CardList rows={cardRows} count={visibleCount} total={cardCount} rules={catalog.lapRules} ranked={state.mode==='gs'&&effectiveCardSort(state.sort,state.attr)==='gs'} attr={state.attr} sortMode={effectiveCardSort(state.sort,state.attr)}
+        compareIds={compareIds} compareFull={compareFull} onToggleCompare={row=>toggleCompare({id:row.card.id,lap:row.lap,plus:row.plus})}
         active={inspectedCard?{id:inspectedCard.id,lap:preview?.lap??state.lap,plus:preview?.plus??state.plus}:undefined} onOpen={(row,trigger,keyboard)=>{
          chooseCard(row.card,row.lap,allLaps?row.plus:state.plus,trigger);
          if(desktop&&keyboard)requestAnimationFrame(()=>inspectorRef.current?.focus({preventScroll:true}));
@@ -646,6 +712,10 @@ function App(){
        footer={<div className="card-list-links">
         <a href="?page=combat#discovery" className="search-more">尋寶率與掉落</a>
        </div>}/>
+      {state.mode==='gs'&&!modalDetail&&<CardCompareBar items={compareItems} cards={cards} onOpen={openCompare} onRemove={removeCompare} onClear={clearCompare}/>}
+      <CardCompareModal open={compareOpen} items={compareItems} cards={cards} rules={catalog.lapRules} gsJob={state.gsJob}
+       artwork={card=><Artwork kind="card" entity={card}/>} onChangeGsJob={gsJob=>navigate({gsJob},false,true)}
+       onUpdateItem={updateCompareItem} onRemove={removeCompare} onClear={clearCompare} onClose={closeCompare} onCopyLink={copyCompareLink}/>
      </>:<>
      {browseLocations&&raidSwitch}
      {showRaids?renderRaid():<>

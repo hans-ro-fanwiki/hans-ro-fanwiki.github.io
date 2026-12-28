@@ -6,7 +6,7 @@ import {ATTRIBUTE_GROUPS,toggleAttribute} from '../search';
 import {abilityTags,abilityTriggers} from '../card-abilities';
 import {CARD_SOURCES} from '../card-sources';
 import type {CardSource} from '../card-sources';
-import {CARD_PRESETS,RAID_MAX_VALUES,activeCardPreset,cardPresetPatch,quickFilterChips} from '../card-quick-filters';
+import {CARD_PRESETS,RAID_MAX_VALUES,activeCardPreset,cardPresetPatch,loadRecentAttrs,orderedHotAttrs,quickFilterChips,recordRecentAttr} from '../card-quick-filters';
 import type {CardQuickFilters,CardRaidMax,CardRank} from '../card-quick-filters';
 import {effectiveCardSort} from '../card-sort';
 import type {CardSort} from '../card-sort';
@@ -68,10 +68,19 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
  const locations=view.mode==='stages', sets=view.mode==='sets', gs=view.mode==='gs';
  const sortable=sortStatsFor(view.attr)!==null;
  const difficultyName=RAID_DIFFICULTIES.find(d=>String(d.id)===view.raidDifficulty)?.name;
- const attributeName=HOT_CARD_ATTRS.find(([id])=>id===view.attr)?.[1]
-  ??ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options).find(([id])=>id===view.attr)?.[1]
-  ??(view.attr==='special'?'有特殊能力':Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
- const isHotAttr=HOT_CARD_ATTRS.some(([id])=>id===view.attr);
+ const allAttrLabels=new Map<string,string>([
+  ...HOT_CARD_ATTRS,
+  ...ATTRIBUTE_GROUPS.flatMap<readonly [string,string]>(group=>group.options),
+  ['special','有特殊能力'],
+ ]);
+ const [hotAttrs]=useState(()=>orderedHotAttrs(HOT_CARD_ATTRS,loadRecentAttrs(new Set(allAttrLabels.keys())),id=>allAttrLabels.get(id)));
+ const pickAttr=(next:string,replace=true)=>{
+  if(next!=='all')recordRecentAttr(next,new Set(allAttrLabels.keys()));
+  onChange({attr:next},replace);
+ };
+ const attributeName=allAttrLabels.get(view.attr)
+  ??(Object.entries(abilityTriggers).find(([id])=>view.attr==='trigger:'+id)?.[1]??view.attr);
+ const isHotAttr=hotAttrs.some(([id])=>id===view.attr);
  const preset=activeCardPreset(view);
  const applied:{label:string;patch:Partial<ToolbarState>}[]=[
   ...(view.slot!=='all'?[{label:CARD_SLOTS[view.slot]??view.slot,patch:{slot:'all'}}]:[]),
@@ -130,7 +139,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
    <CardQuickBar filters={view} onChange={onChange}/>
   </div>}
   {gs&&<div className="card-hot-attrs" role="group" aria-label="熱門屬性快篩">
-   {HOT_CARD_ATTRS.map(([key,label])=><button key={key} type="button" className={'chip'+(view.attr===key?' selected':'')} aria-pressed={view.attr===key} onClick={()=>onChange({attr:toggleAttribute(view.attr,key)},true)}>{label}</button>)}
+   {hotAttrs.map(([key,label])=><button key={key} type="button" className={'chip'+(view.attr===key?' selected':'')} aria-pressed={view.attr===key} onClick={()=>pickAttr(toggleAttribute(view.attr,key),true)}>{label}</button>)}
   </div>}
   {!locations&&view.plus>0&&!(gs&&view.allLaps)&&<p className="card-gs-note card-plus-note">每張卡取能合到的最高等級，最多改⁵＋{view.plus}：一般卡、小王卡最高＋3（卡崙卡片＋5），王卡、隱藏王最高＋5，普通副本卡首領＋5、精英＋3；惡夢以上能否合成＋N 未證實，GS 維持原分數。卡片列會標出實際採用的等級。</p>}
   <div className="card-toolbar-status">
@@ -145,7 +154,7 @@ export function CardToolbar({view,rules,count,sources,onChange,onClear}:{
   </div>
   <FilterSheet id="card-advanced-filters" triggerId="card-filter-trigger" open={expanded} count={count} onClose={()=>setExpanded(false)} onClear={onClear}>
    {compact&&!locations&&<div className="filter-block card-sheet-quick"><div className="filter-label">卡片版本與類型</div><CardQuickBar filters={view} onChange={onChange}/>{uniqueToggle}</div>}
-   {ATTRIBUTE_GROUPS.map(group=><div key={group.label} className="filter-block"><div className="filter-label">{group.label}</div><div className="chips">{group.options.map(([attr,label])=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:toggleAttribute(view.attr,attr)})}>{label}</Chip>)}</div></div>)}
+   {ATTRIBUTE_GROUPS.map(group=><div key={group.label} className="filter-block"><div className="filter-label">{group.label}</div><div className="chips">{group.options.map(([attr,label])=><Chip key={attr} active={view.attr===attr} onClick={()=>pickAttr(toggleAttribute(view.attr,attr),false)}>{label}</Chip>)}</div></div>)}
    <div className="filter-block"><div className="filter-label">卡片特殊效果</div><div className="chips">{Object.values(abilityTags).map(attr=><Chip key={attr} active={view.attr===attr} onClick={()=>onChange({attr:view.attr===attr?'all':attr})}>{attr}</Chip>)}</div></div>
    {!locations&&<>
     <CatalogSelect label="特殊能力" value={view.attr==='special'||view.attr.startsWith('trigger:')?view.attr:'all'} options={[['all','全部卡片'],['special','有特殊能力'],...Object.entries(abilityTriggers).map(([id,label]):[string,string]=>['trigger:'+id,label])]} onChange={attr=>onChange({attr})}/>
