@@ -83,7 +83,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
  assert.ok((await page.getByRole('dialog').innerText()).includes('閃避 +3%'));
  // 波利卡的 GS 包含閃避與暴擊率。
  assert.equal(await page.getByRole('dialog').locator('.card-gs-title strong').innerText(),'+14 GS','First-lap card GS comes from HANS weights');
- await page.getByRole('dialog').getByRole('group',{name:'選擇週目與合成等級'}).getByRole('button',{name:'二周目',exact:true}).click();
+ await page.getByRole('dialog').getByRole('group',{name:'選擇改造與合成等級'}).getByRole('button',{name:'改¹',exact:true}).click();
  assert.ok((await page.getByRole('dialog').innerText()).includes('閃避 +4.5%'));
  assert.ok((await page.getByRole('dialog').innerText()).includes('暴擊率 +3%'));
  assert.equal(await page.getByRole('dialog').locator('.card-gs-title strong').innerText(),'+21 GS');
@@ -102,7 +102,7 @@ await withPreview({args:['--disable-extensions','--no-first-run','--no-default-b
   assert.equal(new URL(page.url()).searchParams.get('page'),'cards');
   await page.goto(base+'?detail=card:4330&page=cards',{waitUntil:'networkidle'});
   assert.match(await page.getByRole('dialog').innerText(),/Boss 掉落/);
-  await page.getByRole('dialog').getByRole('group',{name:'選擇週目與合成等級'}).getByRole('button',{name:'二周目',exact:true}).click();
+  await page.getByRole('dialog').getByRole('group',{name:'選擇改造與合成等級'}).getByRole('button',{name:'改¹',exact:true}).click();
   const gsPicker=page.getByRole('dialog').getByRole('group',{name:'GS 計算類型'});
   assert.equal(await gsPicker.locator('button').count(),3,'Card GS uses only three HANS scoring profiles');
   assert.equal(await gsPicker.getByRole('button',{name:'近戰系'}).getAttribute('aria-pressed'),'true');

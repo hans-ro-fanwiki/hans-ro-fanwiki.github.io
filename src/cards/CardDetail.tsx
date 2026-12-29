@@ -18,8 +18,11 @@ import {CardAbilityPanel,ChapterSet} from '../CardAbilityPanel';
 import {cardSlot,Chip} from './controls';
 import shieldRules from '../data/hans-shield-onehand.json';
 
+const CARD_UPGRADE_LABELS=['原卡','改¹','改²','改³','改⁴','改⁵'] as const;
+const GS_SHORT_LABELS:Record<string,string>={melee:'近戰',ranged:'遠程',magic:'魔法'};
 const versionLabel=(card:Card)=>card.raidVariant?(RAID_DIFFICULTIES.find(d=>d.id===card.raidDifficulty)?.name??'普通')+'團本':'一般卡片';
 const scoreText=(score:number|null)=>score===null?'—':'+'+score+' GS';
+const scoreCompact=(score:number|null)=>score===null?'—':'+'+score;
 const scoreSpeech=(score:number|null)=>score===null?'尚未確認':'+'+score+' GS';
 const scoreFor=(card:Card,rules:LapRules,lap:number,plus:number,job:string)=>plus?plusCardScore(card,rules,plus,job):cardGsContribution(card,rules,lap,job);
 const plusLevels=(max:number)=>Array.from({length:max},(_,index)=>index+1);
@@ -44,7 +47,6 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   return job?[{id,label,job,score:scoreFor(card,rules,lap,plus,job)}]:[];
  });
  const group=gsScalingForJob(rules,gsJob);
- const maxClass=Math.max(1,...classes.map(row=>row.score??0));
  const peers=useMemo(()=>{
   if(!card.equipSlot)return [];
   const sameSlot=allCards.filter(candidate=>candidate.equipSlot===card.equipSlot);
@@ -64,7 +66,8 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   isMvp:heroClass.endsWith('_mvp'),
  }:null;
  const rankLabel=classes.find(row=>row.id===group)?.label;
- const stageLabel=raid?versionLabel(card)+(plus?'＋'+plus:''):plus?'改⁵＋'+plus:cardLapLabel(!!heroMeta,rules,lap);
+ const rankShort=group?GS_SHORT_LABELS[group]??rankLabel:rankLabel;
+ const stageLabel=raid?versionLabel(card)+(plus?'+'+plus:''):plus?'改⁵+'+plus:CARD_UPGRADE_LABELS[lap-1]??cardLapLabel(!!heroMeta,rules,lap);
  const overflow=hpPenaltyOverflow(card,mult,rules);
  const root=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{
@@ -72,7 +75,9 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
   versionFocus=null;
   if(target?.id!==card.id)return;
   const active=(group:string)=>root.current?.querySelector<HTMLButtonElement>('[data-focus-group="'+group+'"] [aria-pressed="true"]');
-  (active(target.group)??active('versions'))?.focus({preventScroll:true});
+  const btn=active(target.group)??active('versions');
+  btn?.scrollIntoView({block:'nearest',inline:'nearest'});
+  btn?.focus({preventScroll:true});
  },[card.id]);
  const pickVersion=(group:string,version:Card)=>{
   if(version.id!==card.id)versionFocus={group,id:version.id};
@@ -93,29 +98,53 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
  const costs=canFuse(card);
  const hasUpgradeTable=costs||maxPlus>0;
  const title=cardName(card,rules,lap)+(plus?'+'+plus:'');
+ const displayCardId=!raid&&plus?baseId+(6+plus)*rules.cardStep:cardId(card,rules,lap);
+ const multLabel='×'+mult;
  return <article className="card-inspector" ref={root}>
-  <div className="detail-hero">{artwork}<div className="hero-info"><h2>{title}</h2><p>鑲嵌部位：{cardSlot(card)} · {heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</p>{onToggleCompare&&<button type="button" className={'chip detail-cmp-btn'+(inCompare?' selected':'')} aria-pressed={!!inCompare} disabled={!inCompare&&!!compareFull} onClick={onToggleCompare}>{inCompare?'✓ 已加入對比':'+ 加入對比'}</button>}</div></div>
-  {versions.length>1&&<div className="card-detail-controls" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
-  {(!raid||maxPlus>0)&&<div className="card-detail-controls" role="group" aria-label={raid?'副本合成等級':heroMeta?'選擇改造與合成等級':'選擇週目與合成等級'}>
-   {raid?<Chip active={!plus} onClick={()=>setPlus(0)}>未合成</Chip>:heroMeta?HERO_LAP_LABELS.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{index===0?'改0（原卡）':label}</Chip>):rules.labels.map((label,index)=><Chip key={label} active={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}{index+1===rules.max?' · 改⁵':''}</Chip>)}
-   {plusLevels(maxPlus).map(level=><Chip key={level} active={plus===level} onClick={()=>setPlus(level)}>＋{level}</Chip>)}
+  <div className="detail-hero card-dossier-head">
+   {artwork}
+   <div className="hero-info">
+    <div className="card-dossier-title-row">
+     <h2>{title}</h2>
+     {onToggleCompare&&<button type="button" className={'chip detail-cmp-btn'+(inCompare?' selected':'')} aria-pressed={!!inCompare} disabled={!inCompare&&!!compareFull} onClick={onToggleCompare}>{inCompare?'✓ 已對比':'+ 對比'}</button>}
+    </div>
+    <p className="card-dossier-meta">
+     <span className="card-slot-pill">{cardSlot(card)}</span>
+     <span>{heroMeta?`${heroMeta.chapter}${heroMeta.kind}`:TIER_LABELS[tier]}</span>
+     <span aria-hidden="true">·</span>
+     <span className="card-meta-id">#{displayCardId}</span>
+     <span aria-hidden="true">·</span>
+     <span className="card-meta-mult">{multLabel}</span>
+    </p>
+   </div>
+  </div>
+  {versions.length>1&&<div className="card-detail-controls card-version-strip" role="group" aria-label="卡片版本" data-focus-group="versions">{versions.map(version=><Chip key={version.id} active={version.id===card.id} onClick={()=>pickVersion('versions',version)}>{versionLabel(version)}</Chip>)}</div>}
+  {(!raid||maxPlus>0)&&<div className="card-stepper" role="group" aria-label={raid?'副本合成等級':'選擇改造與合成等級'}>
+   <div className="card-stepper-group">
+    {raid?<button type="button" className={'card-step-btn'+(!plus?' is-on':'')} aria-pressed={!plus} onClick={()=>setPlus(0)}>未合成</button>
+    :CARD_UPGRADE_LABELS.map((label,index)=><button key={label} type="button" className={'card-step-btn'+(!plus&&index+1===lap?' is-on':'')} aria-pressed={!plus&&index+1===lap} onClick={()=>setLap(index+1)}>{label}</button>)}
+   </div>
+   {maxPlus>0&&<div className="card-stepper-group is-plus">
+    {plusLevels(maxPlus).map(level=><button key={level} type="button" className={'card-step-btn'+(plus===level?' is-on':'')} aria-pressed={plus===level} onClick={()=>setPlus(level)}>+{level}</button>)}
+   </div>}
   </div>}
-  {raid&&<p className="card-gs-note">{matchesMerc(baseId,'unusable')?'此卡不適用傭兵。':'傭兵身上的副本卡維持 V0.36.0 強化前舊數值。'}</p>}
-  <div className="lap-meta">卡片 ID：{!raid&&plus?baseId+(6+plus)*rules.cardStep:cardId(card,rules,lap)} · 效果倍率 ×{mult}</div>
-  <h3 className="sheet-section">{raid?'副本卡片效果（×'+Math.round(mult*100)/100+'）':plus?'改⁵＋'+plus+' 卡片效果':heroMeta?cardLapLabel(true,rules,lap)+' 卡片效果':'此週目卡片效果'}</h3>
-  <div className="bonus-list">{cardEffects(card,rules,lap,mult).map((value,index)=><span key={index}>{value}</span>)}{(overflow||raid&&plus>0)&&pending()}</div>
   <section className="card-gs-section card-score-overview">
-   {stack.six.includes(baseId)&&<p className="card-gs-note"><a href="?page=events#card-stack">同卡 2 張起可額外加分，查看疊加表與鬼牌爆擊率試算</a></p>}
-   <div className="card-gs-title"><h3>卡片 GS 貢獻</h3><strong>{score===null?'尚未確認':scoreText(score)}</strong>{(score===null||baseId===4988||overflow||baseId===4144&&!raid&&osirisPlusEstimated(plus))&&pending()}</div>
+   <div className="card-gs-title">
+    <h3>卡片 GS</h3>
+    <div className="card-gs-title-val">
+     <strong>{score===null?'尚未確認':scoreText(score)}</strong>
+     {(score===null||baseId===4988||overflow||baseId===4144&&!raid&&osirisPlusEstimated(plus))&&pending()}
+    </div>
+   </div>
    <div className="card-class-bars" role="group" aria-label="GS 計算類型">
     {classes.map(row=><button key={row.id} type="button" aria-label={row.label+' '+scoreSpeech(row.score)} aria-pressed={row.id===group} onClick={()=>setGsJob(row.job)}>
-     <span>{row.label}</span>
-     <span className="card-score-track" aria-hidden="true">{row.score!==null&&<span style={{width:(Math.max(0,row.score)/maxClass*100)+'%'}}/>}</span>
-     <strong>{scoreText(row.score)}</strong>
+     <span className="card-class-lbl">{GS_SHORT_LABELS[row.id]??row.label} GS</span>
+     <strong className="card-class-val">{scoreCompact(row.score)}</strong>
     </button>)}
    </div>
    {!group&&<p className="gs-unknown">請重新選擇計算類型。</p>}
-   {place>0&&<div className="card-slot-rank"><strong>同部位第 {place}／{peers.length}</strong> <small>（{stageLabel}{rankLabel?'・'+rankLabel:''}）</small>
+   {place>0&&<div className="card-slot-rank">
+    <span>同部位 <strong>第 {place}／{peers.length}</strong><small>（{stageLabel}{rankShort?'・'+rankShort:''}）</small></span>
     <span className="card-rank-track" aria-hidden="true"><i style={{left:(peers.length===1?0:(place-1)/(peers.length-1)*100)+'%'}}/></span>
    </div>}
    {raid?<div className="card-raid-score" role="group" aria-label="副本難度 GS 對照" data-focus-group="raid">
@@ -123,13 +152,21 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
      <span>{versionLabel(version)}</span><strong>{scoreText(scoreFor(version,rules,lap,plus,gsJob))}</strong>
     </button>)}
    </div>:null}
-   {(card.equipSlot==='weapon'||card.equipSlot==='shield')&&<p className="card-gs-note">V0.28.0／V0.28.1：{card.equipSlot==='shield'?`鑲在盾牌上（且不是拿雙手武器）時卡片效果 ×${shieldRules.shield.cardMultiplier}（V0.28.1 由 ×${shieldRules.shieldCardMultiplierBefore} 調整），盾牌戰力 ×${shieldRules.shield.gsMultiplier}`:`鑲在單手武器上時卡片效果 ×${shieldRules.oneHandWithShield.cardMultiplier}（拿不拿盾牌都算），拿盾牌時武器戰力另 ×${shieldRules.oneHandWithShield.gsMultiplier}；雙手武器與左手武器（雙刀）不加成`}。上方 GS 是卡片本身的分數，未含這項加成。</p>}
   </section>
+  <section className="card-dossier-body">
+   <div className="card-dossier-effects">
+    <h3 className="card-effects-label">{raid?'副本效果':'效果'}</h3>
+    <div className="bonus-list">{cardEffects(card,rules,lap,mult).map((value,index)=><span key={index}>{value}</span>)}{(overflow||raid&&plus>0)&&pending()}</div>
+   </div>
+   <CardAbilityPanel card={card} lap={lap} baseId={baseId} plus={plus} embedded/>
+  </section>
+  {raid&&<p className="card-gs-note">{matchesMerc(baseId,'unusable')?'此卡不適用傭兵。':'傭兵身上的副本卡維持 V0.36.0 強化前舊數值。'}</p>}
+  {stack.six.includes(baseId)&&<p className="card-gs-note"><a href="?page=events#card-stack">同卡 2 張起可額外加分，查看疊加表與鬼牌爆擊率試算</a></p>}
+  {(card.equipSlot==='weapon'||card.equipSlot==='shield')&&<p className="card-gs-note">V0.28.0／V0.28.1：{card.equipSlot==='shield'?`鑲在盾牌上（且不是拿雙手武器）時卡片效果 ×${shieldRules.shield.cardMultiplier}（V0.28.1 由 ×${shieldRules.shieldCardMultiplierBefore} 調整），盾牌戰力 ×${shieldRules.shield.gsMultiplier}`:`鑲在單手武器上時卡片效果 ×${shieldRules.oneHandWithShield.cardMultiplier}（拿不拿盾牌都算），拿盾牌時武器戰力另 ×${shieldRules.oneHandWithShield.gsMultiplier}；雙手武器與左手武器（雙刀）不加成`}。上方 GS 是卡片本身的分數，未含這項加成。</p>}
   {heroMeta&&<div className="card-gs-note card-hero-note">
    <p>{heroMeta.isMvp?'與原卡同時裝備只算較強的那張；主戰場、世界王、PVP 以原卡參數計算。':''}由伺服器擲骰寄到信箱，掉落改造等級以伺服器實發為準；一般卡片回收員不收。</p>
    <p>合成每升 1 階需 {FUSION_RULES.need[tier]} 張同卡同階，最高改⁵＋{plusMax(tier,baseId)}。下方合成數值僅供預覽，若合成師將這張卡列為不可合成，請以遊戲內清單為準。<a href="?page=events#hero-cards">英雄卡規則與倍率</a></p>
   </div>}
-  <CardAbilityPanel card={card} lap={lap} baseId={baseId} plus={plus}/>
   {chapterSets.filter(set=>set.members.includes(baseId)).map(set=>
    <details key={set.id} className="combat-details">
     <summary>套裝【{set.name}】 · {set.tiers.join('／')}{set.pairs?' 對':' 件'}</summary>
@@ -144,7 +181,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
     <button type="button" className="search-more" onClick={()=>onRelated(set.sealed===baseId?set.partner:set.sealed)}>{allCards.find(c=>c.id===(set.sealed===baseId?set.partner:set.sealed))?.name??'查看搭配卡片'}</button>
    </details>)}
   </section>}
-  <h3 className="sheet-section">取得方式</h3>
+  <h3 className="sheet-section card-routes-heading">取得方式</h3>
   {routes}
   {hasUpgradeTable&&<CardUpgradeTable key={card.id} card={card} rules={rules} gsJob={gsJob} lap={lap} plus={plus} isHero={!!heroMeta} levels={upgradeLevels} onLap={setLap} onLevel={setPlus} pending={pending}/>}
   {raid&&raidRank&&<details className="combat-details card-raid-fusion">

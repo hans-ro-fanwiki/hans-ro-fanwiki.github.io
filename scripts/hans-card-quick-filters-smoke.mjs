@@ -104,7 +104,7 @@ await withPreview({live},async (browser,base)=>{
   await page.waitForURL(u=>new URL(u).searchParams.has('detail'));
   assert.equal(new URL(page.url()).searchParams.get('plus'),'5','opening a capped card keeps the 「＋5 以下」 choice');
   const detail=width<1024?page.getByRole('dialog',{name:'詳細資訊'}):page.getByRole('complementary',{name:'卡片詳情'});
-  assert.equal(await detail.getByRole('group',{name:'選擇週目與合成等級'}).getByRole('button',{name:'＋3',exact:true}).getAttribute('aria-pressed'),'true','detail shows the card’s own cap');
+  assert.equal(await detail.getByRole('group',{name:'選擇改造與合成等級'}).getByRole('button',{name:'+3',exact:true}).getAttribute('aria-pressed'),'true','detail shows the card’s own cap');
   assert.deepEqual(errors,[]);
   console.log('PASS',width,'px: defaults, independent filters, difficulty, dedup, detail, URL, persistence, view switching');
   await context.close();
