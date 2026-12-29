@@ -34,9 +34,9 @@ await withPreview({live},async (browser,base)=>{
       // 1. Items: 10 families incl. Super Novice + item #1187 Glorious Claymore
       await visit('?page=items&detail=item:1187');
       await page.getByRole('dialog').waitFor();
-      assert.match(await page.getByRole('dialog').innerText(),/勇士十字巨劍[\s\S]*對頭目與不死系傷害 \+27%[\s\S]*賽依連/);
-      await choose(page.getByRole('dialog').getByRole('combobox',{name:'裝備版本',exact:true}),{label:'T10'});
-      assert.match(await page.getByRole('dialog').innerText(),/對頭目與不死系傷害 \+30%/);
+      assert.match(await page.getByRole('dialog').innerText(),/勇士十字巨劍[\s\S]*對頭目與不死系傷害 \+30%[\s\S]*賽依連/);
+      await choose(page.getByRole('dialog').getByRole('combobox',{name:'裝備版本',exact:true}),{label:'T9'});
+      assert.match(await page.getByRole('dialog').innerText(),/對頭目與不死系傷害 \+27%/);
       await page.getByRole('dialog').getByText('查看可出現的隨機詞綴').click();
       await page.getByRole('dialog').getByRole('group',{name:'預覽洗鍊角色職業'}).getByRole('button',{name:'盧恩騎士'}).click();
       assert.match(await page.getByRole('dialog').innerText(),/龍息[\s\S]*點火爆破[\s\S]*雙手武器/);
