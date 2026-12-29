@@ -42,3 +42,88 @@
 .gacha-t11 h2{margin:0;font-size:1.1rem}
 .gacha-t11 .tier-note{margin:0}
 .gacha-t11-links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 裝備詳情：一屏戰報卡（比照卡片詳情） */
+.equip-inspector{display:grid;gap:.6rem;min-width:0}
+.equip-inspector>*{margin:0;min-width:0}
+.equip-inspector .equipment-preview{display:grid;gap:.55rem;min-width:0}
+.equip-inspector .equipment-preview>*{margin:0;min-width:0}
+.equip-inspector .detail-hero.equip-dossier-head{align-items:center;gap:.65rem;padding:0;border-bottom:0}
+.equip-inspector .art.item.large{width:56px;height:56px;flex-basis:56px;border-radius:10px}
+.equip-inspector .art.item.large img.art-icon-image{width:38px;height:38px}
+.equip-dossier-head .hero-info h2{font-size:1.05rem;line-height:1.28;letter-spacing:-.02em;margin:0}
+.equip-dossier-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .38rem;margin-top:.28rem;font-size:.76rem;color:var(--wiki-muted)}
+.equip-slot-pill{display:inline-flex;align-items:center;padding:.08rem .42rem;border-radius:6px;background:#223937;border:1px solid #3a6257;color:#a9e8ca;font-size:.72rem;font-weight:700}
+.equip-meta-tier{color:#c9ddd5;font-weight:600}
+.equip-meta-id{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem}
+.equip-set-pill{display:inline-flex;align-items:center;padding:.06rem .45rem;font-size:.72rem;line-height:1.35;text-decoration:none}
+/* 同名裝備單行切換 */
+.equip-same-name{display:flex;align-items:center;gap:.4rem;min-width:0}
+.equip-same-name-label{flex:none;font-size:.72rem;font-weight:700;color:var(--wiki-muted);white-space:nowrap}
+.equip-same-name-strip{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.3rem;padding-block:2px}
+.equip-same-name-strip::-webkit-scrollbar{display:none}
+.equip-inspector .equip-same-name-chip{flex:none;display:inline-flex;align-items:baseline;gap:.3rem;min-height:32px;padding:.2rem .55rem;border-radius:8px;font-size:.75rem;line-height:1.2;white-space:nowrap}
+.equip-inspector .equip-same-name-chip:focus-visible{outline-offset:-3px}
+.equip-same-name-chip strong{font-weight:700;color:inherit}
+.equip-same-name-chip small{font-size:.7rem;color:var(--wiki-muted)}
+.equip-same-name-chip.selected{box-shadow:inset 0 -2px 0 var(--wiki-accent);opacity:1;cursor:default}
+.equip-same-name-chip.selected small{color:#a9e8ca}
+/* 版本／品質／盾牌單排控制列 */
+.equip-controls-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:.35rem;min-width:0}
+.equip-controls-row.has-grip{grid-template-columns:minmax(0,1.35fr) minmax(0,.78fr) minmax(0,.92fr)}
+.equip-controls-row .catalog-select{gap:.16rem;font-size:.7rem;font-weight:700}
+.equip-controls-row .catalog-select :is(select,.select-trigger){min-height:36px;padding:.28rem 1.55rem .28rem .5rem;font-size:.82rem;border-radius:9px}
+.equip-controls-row .catalog-select>svg{right:.42rem;bottom:10px;width:14px;height:14px}
+.equip-inline-note{margin:0;font-size:.74rem;line-height:1.4;color:var(--wiki-muted)}
+.equip-inline-note a{color:var(--wiki-accent);text-underline-offset:.2em}
+/* 基礎＋固定能力＋屬性鍛造合一框 */
+.equip-dossier-body{background:var(--wiki-field);border:1px solid var(--wiki-border);border-radius:11px;overflow:hidden}
+.equip-dossier-row{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;padding:.46rem .65rem}
+.equip-dossier-row:not(:last-child){border-bottom:1px solid var(--wiki-border)}
+.equip-dossier-row.is-base{background:rgba(41,70,60,.22)}
+.equip-row-label{margin:0;font-size:.74rem;font-weight:700;color:var(--wiki-muted);white-space:nowrap}
+.equip-dossier-row .bonus-list{gap:.3rem}
+.equip-dossier-row .bonus-list span{padding:.18rem .52rem;border-radius:7px;font-size:.8rem;font-weight:600;line-height:1.3}
+.equip-row-empty{margin:0;font-size:.78rem;color:var(--wiki-muted)}
+.equip-row-note{flex:1 1 100%;margin:0;font-size:.74rem;line-height:1.4;color:var(--wiki-muted)}
+.equip-dossier-row.is-forge{display:block;padding:0}
+.equip-dossier-row.is-forge .weapon-forge-note{margin:0;padding:.42rem .65rem;border:0;border-radius:0;background:transparent;font-size:.76rem;line-height:1.45}
+.equip-dossier-row.is-forge .weapon-forge-note p{margin:0}
+.equip-dossier-row.is-forge .weapon-forge-stones{margin-top:.2rem}
+.equip-dossier-row.is-forge .weapon-forge-stones summary{min-height:28px;font-size:.74rem;color:var(--wiki-accent)}
+.equip-dossier-note{margin:0;padding:.38rem .65rem;font-size:.74rem;line-height:1.4;color:var(--wiki-muted);background:rgba(15,25,29,.45)}
+/* 三系基礎 GS 指標帶 */
+.equip-inspector .equip-gs-band{padding:0;gap:0;overflow:hidden;border-radius:11px;border:1px solid #355752;background:linear-gradient(180deg,rgba(46,91,77,.2) 0%,rgba(21,34,38,.92) 100%)}
+.equip-gs-band .card-gs-title{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;padding:.36rem .65rem .28rem;border-bottom:1px solid rgba(139,224,188,.12)}
+.equip-gs-band .card-gs-title h3{margin:0;font-size:.75rem;font-weight:700;color:var(--wiki-muted);letter-spacing:.03em}
+.equip-gs-sub{font-size:.72rem;color:#b8dcd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.equip-gs-band .equipment-gs-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;text-align:center}
+.equip-gs-band .equipment-gs-list>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.06rem;padding:.38rem .35rem .42rem}
+.equip-gs-band .equipment-gs-list>div+div{border-left:1px solid rgba(139,224,188,.14)}
+.equip-gs-band .equipment-gs-list dt{font-size:.7rem;color:var(--wiki-muted);line-height:1.15}
+.equip-gs-band .equipment-gs-list dd{margin:0;font-size:1.05rem;font-weight:800;line-height:1.2;color:var(--wiki-accent);font-variant-numeric:tabular-nums}
+.equip-gs-band .card-gs-note{margin:0;padding:.3rem .65rem;background:rgba(15,25,29,.62);border-top:1px solid rgba(139,224,188,.12);font-size:.72rem;line-height:1.4;color:var(--wiki-muted)}
+/* 裝備詳情緊湊區塊標題與橫向取得方式膠囊 */
+.equip-section-heading{margin:.2rem 0 -.15rem;font-size:.82rem;font-weight:700;color:var(--wiki-muted)}
+.equip-inspector .route-list{gap:.4rem}
+.equip-inspector .route{padding:.5rem .65rem;border-radius:11px;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.equip-inspector .route-top{flex:1 1 100%;margin:0;gap:.4rem}
+.equip-inspector .route-top strong{font-size:.78rem;white-space:nowrap}
+.equip-inspector .route-top small{flex:0 0 auto;font-size:.72rem;white-space:nowrap}
+.equip-inspector .route .source-detail{flex:1 1 100%;margin:0;font-size:.74rem;line-height:1.4;color:var(--wiki-muted)}
+.equip-inspector .route>small{flex:1 1 100%;font-size:.74rem}
+.equip-inspector .route button,.equip-inspector .route .raid-route{width:auto;flex:0 1 auto;display:inline-flex;align-items:center;gap:.3rem;min-height:34px;padding:.25rem .55rem;border:1px solid #355258;border-radius:8px;background:#253a3f;color:var(--wiki-accent);font-size:.78rem;line-height:1.25;text-decoration:none}
+.equip-inspector .route button:hover,.equip-inspector .route .raid-route:hover{border-color:var(--wiki-accent);background:#2c474d}
+.equip-inspector .route button span{flex:0 1 auto}
+.equip-inspector .route button svg:last-child,.equip-inspector .route .raid-route svg:last-child{margin-left:0}
+.equip-inspector .route-list>.combat-details{margin:0}
+.equip-affixes-section,.equip-jobs-section,.equip-sets-section{display:grid;gap:.4rem;min-width:0}
+.equip-affixes-section .affix-order{margin:0}
+.equip-affixes-section .search-extra{margin:0}
+.equip-jobs-section .bonus-list{gap:.3rem}
+.equip-jobs-section .bonus-list span{padding:.22rem .55rem;border-radius:7px;font-size:.78rem}
+.equip-sets-section .gear-set{margin:0}
+@media(max-width:360px){
+ .equip-controls-row.has-grip .catalog-select :is(select,.select-trigger){padding:.26rem 1.25rem .26rem .38rem;font-size:.76rem}
+ .equip-controls-row.has-grip .catalog-select>svg{right:.3rem;width:12px;height:12px}
+}

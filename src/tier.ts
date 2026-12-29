@@ -57,6 +57,14 @@ export const formatT11Grade=(versions:GearTierOption[])=>versions.map(v=>gearVer
 export function equipmentVersionOptions(item:Equipment,stages:Map<string,Stage>,lap?:number,sourceFilter:(s:Source)=>boolean=()=>true,difficulty='all'):GearTierOption[]{
  return expandGearVersions(equipmentTierOptions(item,stages,lap,sourceFilter),difficulty);
 }
+/** 無篩選或網址指定時，優先選不含副本的最高階一般版本；若只有副本版，選最高階副本版。 */
+export function defaultEquipmentVersion(options:readonly GearTierOption[]):GearTierOption|undefined{
+ const normals=options.filter(x=>!x.raid);
+ if(normals.length)return normals.reduce((best,x)=>x.tier>best.tier?x:best,normals[0]);
+ if(!options.length)return undefined;
+ const maxTier=Math.max(...options.map(x=>x.tier));
+ return options.find(x=>x.tier===maxTier);
+}
 export function equipmentMatchesVersion(item:Equipment,stages:Map<string,Stage>,tier:string,difficulty:string,sourceFilter:(s:Source)=>boolean=()=>true,lap?:number):boolean{
  if(difficulty==='all')return equipmentMatchesTier(item,stages,tier,sourceFilter,lap);
  const versions=equipmentVersionOptions(item,stages,lap,sourceFilter,difficulty);

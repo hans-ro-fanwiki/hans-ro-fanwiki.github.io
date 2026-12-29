@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {CHAPTER4_LOOT,CHAPTER5_ENHANCED_PREVIEW,GEAR_DIFFICULTIES,GEAR_DIFFICULTY_SOURCE,stageEquipmentTiers,gearVersionKey,gearSetPieceEligible} from '../src/equipment-difficulty.ts';
-import {equipmentVersionOptions,equipmentMatchesVersion} from '../src/tier.ts';
+import {defaultEquipmentVersion,equipmentVersionOptions,equipmentMatchesVersion} from '../src/tier.ts';
 import {equipmentBaseStats,fixedEquipmentEffects,equipmentAffixPools,difficultyAffixOptions,gearRecord} from '../src/equipment-stats.ts';
 import {equipmentBaseGs} from '../src/equipment-gs.ts';
 import {equipmentChapterSuffix} from '../src/equipment-name.ts';
@@ -90,4 +90,11 @@ test('sets use minimum displayed tier and item identity rather than difficulty',
  assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,rg:1,dg:5},false,false),'・副本T10・地獄Ⅴ');
  assert.equal(equipmentChapterSuffix({itemId:1202,tier:10,rg:1,dg:9},false,false),'・副本T10・地獄Ⅳ');
  assert.equal(GEAR_DIFFICULTY_SOURCE.coverage.gearRecords,784);
+});
+test('defaultEquipmentVersion prefers highest normal tier and falls back to highest raid tier',()=>{
+ assert.deepEqual(defaultEquipmentVersion([normal(6),normal(8),raid(8,0),raid(8,5),raid(10,0)]),normal(8));
+ assert.deepEqual(defaultEquipmentVersion([normal(2),normal(5),normal(7)]),normal(7));
+ assert.deepEqual(defaultEquipmentVersion([raid(6,0),raid(6,5),raid(9,0),raid(10,0),raid(10,6)]),raid(10,0));
+ assert.deepEqual(defaultEquipmentVersion([raid(10,6)]),raid(10,6));
+ assert.equal(defaultEquipmentVersion([]),undefined);
 });

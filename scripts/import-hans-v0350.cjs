@@ -149,7 +149,7 @@ const newCards = newIds.map((id) => {
   });
   return {
     id, name: '異●' + base.name + '卡片', originalName, monsterId: base.id, equipSlot: slot,
-    bonuses: effects.map(formatEffect), effects, bossRank: 'mini', gsFloorRank: 'mini', tags: [],
+    bonuses: effects.map(formatEffect), effects, bossRank: 'mini', gsFloorRank: 'normal', tags: [],
     sources: [{
       sourceType: 'monsterDrop', monsterId: base.id,
       stageRefs: refs.map((s) => ({ stageId: s.id, boss: false, verified: true, verificationState: 'official' })),

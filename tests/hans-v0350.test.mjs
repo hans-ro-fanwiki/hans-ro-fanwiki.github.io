@@ -47,9 +47,11 @@ test('15 張異●卡片：對應一般怪、部位、合成分級與未公開�
   assert.equal(card.effects.length,card.bonuses.length);
   assert.match(card.sources[0].detail,/機率未公開/);
   assert.equal(fusionTier(card),'mini');
+  assert.equal(card.gsFloorRank,'normal');
   assert.equal(plusMax('mini'),3);
   assert.match(cardAbilityText(id,1),/不適用傭兵/);
  }
+ assert.equal(cardScore(cards.get(4699),catalog.lapRules,6,'swordsman'),40);
  assert.deepEqual(cards.get(4703).bonuses,['閃避 +8%','傷害減免 -4%']);
  assert.deepEqual(cards.get(4704).bonuses,['急速 +5','INT +3']);
 });
@@ -81,7 +83,7 @@ test('前面章節 15 張卡的戰力依新效果提高，異●卡片有戰力'
  assert.deepEqual([1,2,3,4,5,6].map(lap=>gs(4438,lap,'swordsman')),[17,25,33,40,47,55]);
  // 30 張 × 6 週 × 3 系的戰力，與 22 階能力參數。
  const all=[...oldIds,...newIds];
- assert.equal(sha(all.map(id=>['swordsman','archer','mage'].flatMap(job=>[1,2,3,4,5,6].map(lap=>gs(id,lap,job))))),'8991cfb005075954cc490a3ff190f5f8a196cfb47abc97a9197fe9410377b5a2');
+ assert.equal(sha(all.map(id=>['swordsman','archer','mage'].flatMap(job=>[1,2,3,4,5,6].map(lap=>gs(id,lap,job))))),'1bbadce840d5f084e5ab45bd20a1aa27f086f1421dc950ac10b84b0652fe25ae');
  assert.equal(sha(all.map(id=>abilities[id].levels)),'cb404b1a15cc4e324a8c4e9508fcccfe105be73bacc9c7e661fe423b3684049c');
 });
 
