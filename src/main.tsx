@@ -4,7 +4,7 @@ import {FilterSheet,lockPageScroll} from './FilterSheet';
 import {legacyDestination} from './combat-topics';
 import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowLeft,BookOpen,ChevronDown,ChevronRight,Gem,Map as MapIcon,MapPin,MessageSquarePlus,Search,Shield,SlidersHorizontal,Swords,Target,WandSparkles,X} from 'lucide-react';
+import {ArrowLeft,BookOpen,Check,ChevronDown,ChevronRight,Gem,Link2,Map as MapIcon,MapPin,MessageSquarePlus,Search,Shield,SlidersHorizontal,Swords,Target,WandSparkles,X} from 'lucide-react';
 import type {Card,Catalog,Equipment,ImageEvidence,Kind,Monster,Page,Source,Stage} from './types';
 import './styles.css';
 import './search.css';
@@ -32,7 +32,7 @@ import {usageEvents} from './usage-events';
 import {trackUsage} from './usage-tracker';
 import {equipmentBaseStats,fixedEquipmentEffects,fixedAffixes,equipmentOtherEffects,equipmentAffixPools,difficultyAffixOptions,gearRecord,isOneHandedGear,type OneHandGrip,EQUIPMENT_QUALITIES,HELL_AFFIX_RANGES} from './equipment-stats';
 import type {DifficultyAffix} from './equipment-stats';
-import {gearPlacesText,sameNameGear} from './same-name-gear';
+import {buildSameNameBadges,gearPlacesText,sameNameGear} from './same-name-gear';
 import {hasConfirmedAcquisition} from './acquisition';
 import {intruderLabel} from './stage-intruder';
 import {thornsStageNote} from './thorns-bosses';
@@ -657,6 +657,16 @@ function App(){
    onRelated={id=>openDetail('card',id)}
    inCompare={compareIds.has(card.id)} compareFull={compareFull} onToggleCompare={()=>toggleCompare({id:card.id,lap:detailLap,plus:detailPlus})}/>;
  };
+ const sameNameBadges=useMemo(()=>catalog?buildSameNameBadges(catalog.items,stages):new Map(),[catalog,stages]);
+ const detailTitleName=selectedItem?.name
+  ??(selectedCard&&catalog?cardName(selectedCard,catalog.lapRules,state.lap):undefined)
+  ??(inlineCard&&inspectedCard&&catalog?cardName(inspectedCard,catalog.lapRules,state.lap):undefined)
+  ??selectedMonster?.name;
+ useEffect(()=>{
+  const base='RO 倖存者 HANS 粉絲維基';
+  const pageLabel=LABELS[state.page];
+  document.title=detailTitleName?`${detailTitleName}｜${pageLabel}｜${base}`:`${pageLabel}｜${base}`;
+ },[state.page,detailTitleName]);
  const renderStages=()=>catalog&&<StageBrowser key={state.page} data={catalog} initialKind={cardPage?'card':'item'} query={state.query} attr={state.attr} stageType={state.stageType} stageChapter={state.stageChapter} onChapterChange={stageChapter=>navigate({stageChapter,stage:null})} onStageTypeChange={stageType=>navigate({stageType,stage:null})} focusedStage={focusedStage} openDetail={openDetail} slot={state.slot} job={cardPage?'all':state.job} onGearChange={cardPage?undefined:(slot,job)=>navigate({slot,job})} tierFilter={cardPage?'all':dropTierFilter(state.tier)} source={state.source} showUnknown={state.showUnknown} gsJob={state.gsJob} lap={state.lap} setLap={lap=>navigate({lap})}/>;
  const raidSwitch=<div className="segment raid-view-switch" role="group" aria-label="關卡瀏覽方式">
       <button type="button" className={!showRaids?'on':''} aria-pressed={!showRaids} onClick={()=>navigate({raid:null,raidDifficulty:state.raidDifficulty==='every'?'all':state.raidDifficulty,source:state.source==='raid'?'all':state.source,detail:null,...(state.page==='stages'?{job:'all',slot:'all'}:{})})}>一般／活動關卡</button>
@@ -703,6 +713,7 @@ function App(){
        onChange={(patch,replace)=>navigate(patch,false,replace)} onClear={clearSearchFilters}/>
       <CardWorkbench listRef={listRef} detailRef={inspectorRef}
        detail={desktop&&(inspectedCard||inlineCard)&&<>{inlineCard&&<div className="card-inspector-actions">
+        <CopyLinkButton url={location.href}/>
         <FeedbackLink href={feedbackUrl(location.href,inspectedCard?.id)}>回報資料</FeedbackLink>
         <button type="button" className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button>
        </div>}{inspectedCard?renderCardDetail(inspectedCard,preview):<EmptyState>找不到這筆資料</EmptyState>}</>}
@@ -787,6 +798,7 @@ function App(){
          onOpen={openDetail} gearPreview={filteredVersion&&chosen?gearVersionKey(chosen):undefined} source={sourceLine(entry)}
          tier={'slot'in entry?(filteredVersion&&versions.length?(state.tier===T11_GRADE?formatT11Grade(versions):formatEquipmentTiers(versions))+(state.raidDifficulty!=='all'?'・'+raidTag:''):equipmentTier(entry,stages).text):undefined}
          nameSuffix={suffix}
+         sameNameBadge={'slot'in entry?(()=>{const b=sameNameBadges.get(entry.id);return b&&(!filteredVersion||b.kind==='affix')?b.label:undefined;})():undefined}
          statBadge={statBadge}
          statHit={Boolean(hitStat)}
          affixOptions={'slot'in entry?(state.raidDifficulty!=='all'?versions:versions.filter(v=>!v.raid)):undefined}
@@ -816,7 +828,7 @@ function App(){
   <SiteFooter publicMode={PUBLIC_MODE}/>
   {activeModalDetail&&catalog&&<div className="sheet-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}>
    <section className={'sheet'+(isCardDetail(activeModalDetail)?' card-sheet':selectedItem?' item-sheet':selectedMonster?' monster-sheet':'')} role="dialog" aria-modal="true" aria-label="詳細資訊"><div className="sheet-grab"/>
-    <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div>
+    <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><div className="sheet-head-actions"><CopyLinkButton url={location.href}/><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div></div>
     <div className="sheet-body">
      {selectedItem&&<EquipmentDetail key={selectedItem.id} item={selectedItem} items={catalog.items} rules={catalog.lapRules} tierFilter={state.page==='items'?state.tier:'all'} raidDifficulty={state.raidDifficulty} gearPreview={state.gearPreview} onGearPreview={gearPreview=>navigate({gearPreview},false,true)} stages={stages} monsters={monsters} openDetail={openDetail}/>}
      {selectedCard&&renderCardDetail(selectedCard)}
@@ -829,8 +841,8 @@ function App(){
 }
 /** 文字裡最高的 T 等級，用來標出 T10 以上的裝備。 */
 const gearTopTier=(tier:string)=>Math.max(0,...[...tier.matchAll(/T(\d+)/g)].map(match=>Number(match[1])));
-function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,gearPreview,affixOptions,statBadge,statHit=false,compact=false,onOpen}:{
- entry:GameEntry;rules:LapRules;lap:number;plus?:number;source?:string;tier?:string;effect?:string;score?:number|null;nameSuffix?:string;gearPreview?:string;affixOptions?:readonly GearTierOption[];statBadge?:string;statHit?:boolean;compact?:boolean;
+function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,sameNameBadge,gearPreview,affixOptions,statBadge,statHit=false,compact=false,onOpen}:{
+ entry:GameEntry;rules:LapRules;lap:number;plus?:number;source?:string;tier?:string;effect?:string;score?:number|null;nameSuffix?:string;sameNameBadge?:string;gearPreview?:string;affixOptions?:readonly GearTierOption[];statBadge?:string;statHit?:boolean;compact?:boolean;
  onOpen:(kind:'item'|'card',id:number,plus?:number,gearPreview?:string)=>void;
 }){
  const item='slot'in entry?entry:null;
@@ -842,12 +854,28 @@ function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,
  return <button type="button" className={'result-card loot-result'+(card?' card-with-gs':'')+(compact?' loot-result-compact':'')} onClick={()=>onOpen(item?'item':'card',entry.id,plus,gearPreview)}>
   <Artwork kind={item?'item':'card'} entity={entry}/>
   <span className="result-main"><strong>{card?cardName(card,rules,lap)+(plus?'+'+plus:''):entry.name+(nameSuffix||'')}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
-   <span className="result-sub">{item?<span className="loot-pills"><span className="loot-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'loot-pill loot-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
+   <span className="result-sub">{item?<span className="loot-pills"><span className="loot-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'loot-pill loot-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}{sameNameBadge&&<><span className="sr-sep"> · </span><span className="loot-pill loot-pill-diff">{sameNameBadge}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
     {card?<span>{effect||cardEffects(card,rules,lap,plus?cardPlusMultiplier(card,rules,plus):undefined).join(' · ')}</span>:itemLine&&<span>{itemLine}</span>}</span>
    {affixes.length>0&&<span className="fixed-affixes" aria-label="固定詞綴">{affixes.map(affix=><span key={affix.key} className="fixed-affix" title="固定詞綴">★ {affix.name}{affix.value&&' '+affix.value}</span>)}</span>}
    {source&&<small className="result-place">{item&&<MapPin size={13} aria-hidden="true"/>}{source}</small>}
   </span>
   {card?<CardGsBadge score={score??null}/>:<span className="gear-result-right">{statBadge&&<span className={'gear-stat-badge'+(statHit?' is-hit':'')}>{statBadge}</span>}<ChevronRight className="list-arrow" size={18}/></span>}
+ </button>;
+}
+function CopyLinkButton({url}:{url:string}){
+ const [copied,setCopied]=useState<'idle'|'ok'|'fail'>('idle');
+ useEffect(()=>{
+  if(copied==='idle')return;
+  const timer=window.setTimeout(()=>setCopied('idle'),1800);
+  return ()=>window.clearTimeout(timer);
+ },[copied]);
+ useEffect(()=>{setCopied('idle');},[url]);
+ const copy=async()=>{
+  if(!navigator.clipboard?.writeText){setCopied('fail');return;}
+  try{await navigator.clipboard.writeText(url);setCopied('ok');}catch{setCopied('fail');}
+ };
+ return <button type="button" className={'copy-link-btn'+(copied==='ok'?' is-copied':'')} onClick={copy} aria-live="polite">
+  {copied==='ok'?<><Check size={15} aria-hidden="true"/>已複製</>:<><Link2 size={15} aria-hidden="true"/>{copied==='fail'?'複製失敗':'複製連結'}</>}
  </button>;
 }
 function FeedbackLink({href,children}:{href:string;children:React.ReactNode}){
@@ -1106,7 +1134,7 @@ function StageBrowser({data,query,attr,stageType,onStageTypeChange,stageChapter,
    return <section className="stage-entry" key={stage.id}>
     <button type="button" className="stage-heading" id={'stage-heading-'+stage.id} aria-expanded={opened} aria-controls={opened?'stage-'+stage.id:undefined} onClick={()=>setExpanded(previous=>{const next=new Set(previous);if(next.has(stage.id))next.delete(stage.id);else next.add(stage.id);return next})}>
      <StageArtwork name={stage.name} path={stage.image?.officialPath}/>
-     <span className="result-main"><strong>{stage.name}</strong><small>{stageLapInfo(stage,lap)?(stage.chapter===4?chapter4GearTierText(stage,lap,'all'):stageTierLabel(stage,lap))+' · GS '+stageLapInfo(stage,lap)!.gs+' · ':stageTierLabel(stage,lap)+' · '}Lv {stage.levels}{stage.season?' · 活動':stage.story?' · 劇情':''}{stage.chapter===4&&stage.planned?' · 開放待確認':''} · {rows.filter(r=>r.source.verificationState==='official').length} 筆掉落{rows.some(r=>r.source.verificationState!=='official')?' · '+rows.filter(r=>r.source.verificationState!=='official').length+' 筆待核關聯':''}</small></span>
+     <span className="result-main"><strong>{stage.name}</strong><small>{stageLapInfo(stage,lap)?(stage.chapter===4?chapter4GearTierText(stage,lap,'all'):stageTierLabel(stage,lap))+' · GS '+stageLapInfo(stage,lap)!.gs+' · ':stageTierLabel(stage,lap)+' · '}Lv {stage.levels}{stage.season?' · 活動':stage.story?' · 劇情':''}{stage.chapter===4&&stage.planned?' · 開放待確認':''}{(()=>{const off=rows.filter(r=>r.source.verificationState==='official').length,pend=rows.filter(r=>r.source.verificationState!=='official').length;return stage.story&&off===0&&pend===0?'（無擊殺掉落）':' · '+off+' 筆掉落'+(pend?' · '+pend+' 筆待核關聯':'');})()}</small></span>
      <ChevronDown size={20} style={{transform:opened?'rotate(180deg)':undefined}}/>
     </button>
     {stage.chapter===60&&<BoundlessStageQuickNote stageId={stage.id} stageOpen={opened} panelOpen={expandedQuick.has(stage.id)} onTogglePanel={()=>toggleQuick(stage.id)}/>}

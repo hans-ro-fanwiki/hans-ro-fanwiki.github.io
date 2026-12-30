@@ -1,3 +1,4 @@
+import {useEffect,useState} from 'react';
 import {StackGuide} from './StackGuide';
 import {Anvil,Dices,FlaskConical,Gift,Hammer,Map as MapIcon,MessagesSquare,PartyPopper,ScrollText,Shield,Siren,Skull,Snowflake,Sparkles,Swords,TowerControl,Users,Wrench} from 'lucide-react';
 import {Point,Points,Topic,TopicGroup,TopicPage} from './TopicCards';
@@ -51,24 +52,38 @@ export function FestivalNotes({id}:{id:string}){
 const n=(value:number)=>value.toLocaleString('en-US');
 const card=(id:number,name:string)=><a href={'?page=cards&detail=card:'+id}>{name}</a>;
 const GROUPS=[['events-now','限時與每日'],['events-chapters','章節與英雄'],['events-play','常駐玩法'],['events-versions','版本更新']] as const;
+const taipeiToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
 
 function TimedTopics(){
+ const [today,setToday]=useState(taipeiToday);
+ useEffect(()=>{
+  const sync=()=>setToday(prev=>{const next=taipeiToday();return next===prev?prev:next;});
+  const onVis=()=>{if(document.visibilityState==='visible')sync();};
+  const timer=window.setInterval(sync,60_000);
+  document.addEventListener('visibilitychange',onVis);
+  return ()=>{window.clearInterval(timer);document.removeEventListener('visibilitychange',onVis);};
+ },[]);
+ const xmasEnded=today>'2027-01-03';
+ const festivalC5Ended=today>'2027-03-01';
+ const xmasNode=<Topic key="xmas-city" id="xmas-city" icon={Snowflake} title="聖誕主城" pills={[xmasEnded?['warn','已結束（2027/1/3）']:['time','到 2027/1/3 晚上'],'雪景','聖誕音樂']}>
+  <p>主城換上雪景與聖誕裝飾，普隆德拉、斐揚、吉芬換聖誕音樂。</p>
+ </Topic>;
+ const festivalC5Node=<Topic key="festival-c5" id="festival-c5" icon={PartyPopper} title={v0260.festivals.map(f=>f.name).join('、')+'（節慶關卡）'} pills={[festivalC5Ended?['warn','已結束（2027/'+v0260.festivalUntil+'）']:['time','到 2027/'+v0260.festivalUntil],'第五章特殊關卡',['good',`新卡 ${v0260.festivalNewCards} 張`]]}>
+  <Points>
+   {v0260.festivals.map(f=><Point key={f.name} title={f.name} pills={['王：'+f.host,'闖入：'+f.intruder]}/>)}
+   <Point title="可打週目" pills={[['need','同第五章最後一關']]}>第五章最後一關能打到第幾週目，節慶關就能打到第幾週目，兩關互不影響。</Point>
+   <Point title="新卡片" pills={['王與闖入者掉卡','小王卡只能抽']}>王和闖入者的卡由伺服器擲骰，2 張小王卡只能在節慶 NPC 抽到；另有「{v0260.festivalSets.join('」「')}」。</Point>
+  </Points>
+  <p><a href="?page=stages&ch=5">查看節慶關卡、怪物與掉落</a> · <a href="?page=sets">查看套裝</a></p>
+ </Topic>;
+ const activeTimed=[!xmasEnded&&xmasNode,!festivalC5Ended&&festivalC5Node].filter(Boolean);
+ const endedTimed=[xmasEnded&&xmasNode,festivalC5Ended&&festivalC5Node].filter(Boolean);
  return <TopicGroup id="events-now" title="限時與每日">
-  <Topic id="xmas-city" icon={Snowflake} title="聖誕主城" pills={[['time','到 1/3 晚上'],'雪景','聖誕音樂']}>
-   <p>主城換上雪景與聖誕裝飾，普隆德拉、斐揚、吉芬換聖誕音樂。</p>
-  </Topic>
-  <Topic id="festival-c5" icon={PartyPopper} title={v0260.festivals.map(f=>f.name).join('、')+'（節慶關卡）'} pills={[['time','到 '+v0260.festivalUntil],'第五章特殊關卡',['good',`新卡 ${v0260.festivalNewCards} 張`]]}>
-   <Points>
-    {v0260.festivals.map(f=><Point key={f.name} title={f.name} pills={['王：'+f.host,'闖入：'+f.intruder]}/>)}
-    <Point title="可打週目" pills={[['need','同第五章最後一關']]}>第五章最後一關能打到第幾週目，節慶關就能打到第幾週目，兩關互不影響。</Point>
-    <Point title="新卡片" pills={['王與闖入者掉卡','小王卡只能抽']}>王和闖入者的卡由伺服器擲骰，2 張小王卡只能在節慶 NPC 抽到；另有「{v0260.festivalSets.join('」「')}」。</Point>
-   </Points>
-   <p><a href="?page=stages&ch=5">查看節慶關卡、怪物與掉落</a> · <a href="?page=sets">查看套裝</a></p>
-  </Topic>
+  {activeTimed}
   <Topic id="battlefield" icon={Swords} title="主戰場" pills={[['time','每日 21:00～22:00'],['need','參戰滿 5 分鐘'],['good','禮包']]}>
    <Points>
     <Point title="玩法" pills={['蒼鷹軍 vs 赤獅軍','搶 3 個據點']}>從第三主城進入，時間為台灣時間。</Point>
-    <Point title="首場獎勵" pills={[['good','獸人英雄卡片 ×1'],'最高改⁵']}>依 12/5 公告，活動首場入場送 1 張獸人英雄卡片。卡片等級依已通關的週目發放。</Point>
+    <Point title="首場獎勵" pills={[['good','獸人英雄卡片 ×1'],'最高改⁵']}>依 2026/12/5 公告，活動首場入場送 1 張獸人英雄卡片。卡片等級依已通關的週目發放。</Point>
     <Point title="帳號限制誤判" pills={['V0.22.1 已解除']} link={<a href="?page=notes">查看遊戲公告</a>}>V0.22.1 公告指出，主戰場誤判造成的帳號限制已解除，並改善連線。</Point>
    </Points>
   </Topic>
@@ -78,7 +93,7 @@ function TimedTopics(){
     <summary>新世界王「{lostDragon.name}」（V0.29.0）</summary>
     <p>外觀獎勵頭飾「<a href={'?page=items&detail=item:'+lostDragon.headgear.id}>{lostDragon.headgear.name}</a>」（#{lostDragon.headgear.id}，附「{lostDragon.headgear.lookName}」外觀），另有 <a href={'?page=cards&detail=card:'+lostDragon.cardId}>{lostDragon.name}卡片</a>。開放時段與獎勵機率以遊戲內為準。</p>
    </details>
-   <p className="combat-note">11/22 公告為暫停維修，當前狀態以遊戲內為準。11/21 規則為每場 10 個戰場、每個戰場 400 人，全服共 4,000 席，設參加獎與傷害排名獎。</p>
+   <p className="combat-note">2026/11/22 公告為暫停維修，當前狀態以遊戲內為準。2026/11/21 規則為每場 10 個戰場、每個戰場 400 人，全服共 4,000 席，設參加獎與傷害排名獎。</p>
   </Topic>
   <Topic id="gacha" icon={Dices} title="轉蛋機" pills={['單抽 '+v0260.gacha.single+' 枚',['good','保底 '+v0260.gacha.pity+' 點'],['time','代幣每週最多 '+n(v0260.gacha.tokenWeeklyCap)]]}>
    <Points>
@@ -90,6 +105,7 @@ function TimedTopics(){
    </Points>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
   </Topic>
+  {endedTimed}
  </TopicGroup>;
 }
 
@@ -97,7 +113,7 @@ function ChapterTopics(){
  return <TopicGroup id="events-chapters" title="章節與英雄">
   <Topic id="chapter-5" icon={MapIcon} title="第五章・沙之王朝" pills={['4 張地圖',['need','戰力 13,000 起'],['good','T10 裝備']]}>
    <Points>
-    <Point title="地圖" pills={['索格拉特沙漠','螞蟻地獄','人面獅身像','次元裂縫']}>12/10 V0.25.0 開放。第 3、4 關為雙頭目，雙王靠近時每秒各回 1.5% HP。</Point>
+    <Point title="地圖" pills={['索格拉特沙漠','螞蟻地獄','人面獅身像','次元裂縫']}>2026/12/10 V0.25.0 開放。第 3、4 關為雙頭目，雙王靠近時每秒各回 1.5% HP。</Point>
     <Point title="第一週目條件" pills={[['need','生體研究所・最深處 六週目'],['need','戰力 13,000 以上']]}>需通關第四章六週目「生體工學研究所・最深處」。各關、各週目門檻 13,000～16,600。</Point>
     <Point title="第二週目起" pills={[['need','先過上一週目次元裂縫']]}>第 1 關改需通關第五章上一週目的「次元裂縫・魔王甦醒」；同週目其餘關卡需先通關前一關。</Point>
     <Point title="闖入首領" pills={['魔王莫洛克',['time','約 8:00']]}>在次元裂縫出現，是否出現由伺服器決定。</Point>
@@ -114,7 +130,7 @@ function ChapterTopics(){
     <Point title="節慶抽獎" pills={[['warn','卡片機率已調降']]}>{FESTIVAL_V0220_TEXT}</Point>
    </Points>
    <p><a href="?page=stages&ch=4">查看第四章關卡及掉落圖鑑</a></p>
-   <p className="combat-note">12/5 開放；V0.21.0 更新卡片、裝備與戰力門檻，已依 V0.22.0 遊戲資料重新核對四圖、六週目門檻、怪物、雙頭目、卡片與裝備掉落。</p>
+   <p className="combat-note">2026/12/5 開放；V0.21.0 更新卡片、裝備與戰力門檻，已依 V0.22.0 遊戲資料重新核對四圖、六週目門檻、怪物、雙頭目、卡片與裝備掉落。</p>
   </Topic>
   <HeroModeGuide/>
   <AdvancedThirdGuide/>
@@ -144,7 +160,7 @@ function VersionTopics(){
  const wardrobePairs=Array.from({length:Math.ceil(v0370.wardrobe.byType.length/2)},(_,i)=>[v0370.wardrobe.byType[i*2],v0370.wardrobe.byType[i*2+1]] as const);
  const h5=v0370.hell5Multipliers;
  return <TopicGroup id="events-versions" title="版本更新">
-  <Topic id="v0380" icon={Sparkles} title="V0.38.0（12/27）" pills={['英雄卡加強','公會留言板','特效調整']} open>
+  <Topic id="v0380" icon={Sparkles} title="V0.38.0（2026/12/27）" pills={['英雄卡加強','公會留言板','特效調整']} open>
    <Points>
     <Point title="英雄卡與第五章節慶卡" pills={['小王 ×1.65','精英 ×1.5','第四章英雄王 ×1.5']} link={<><a href="?page=cards&hc=1&q=英雄&mode=gs">查英雄卡 GS</a><a href="#hero-gear">看英雄裝備倍率</a><a href="#card-stack">試算異●卡疊加</a></>}>第四、五章英雄小王與精英卡加強，第五章英雄王卡倍率維持原值。第五章節慶卡依公告強化至原本的 2.7～3.7 倍，各階數值依卡片分類計算。{card(4376,'嗒妮小姐')}、{card(4462,'硬石猛瑪')}、{card(4463,'藤獅')}、{card(4996,'不死的柯謝伊')}、{card(4997,'讓特')}、{card(4998,'新年娃娃')}</Point>
     <Point title="卡片合成防誤合" link={<a href="?page=combat&fusion=1#newsys">看合成說明</a>}>遊戲無法辨識名稱、只顯示原卡號的卡片會從合成清單隱藏，待資料補齊再顯示。另有英雄卡限制，伺服器指定的英雄卡會留在清單中，但無法點選合成。可合成項目、費用和上限以合成師視窗為準。</Point>
@@ -154,7 +170,7 @@ function VersionTopics(){
    </Points>
   </Topic>
   <Topic id="card-stack" icon={Sparkles} title="異●卡片戰力疊加" pills={['6 張卡','鬼牌爆擊率試算','只影響 GS']}><StackGuide/></Topic>
-  <Topic id="v0370" icon={Sparkles} title="V0.37.0（12/26）" pills={[['good','衣帽間'],'無際屬性','地獄Ⅴ強化','傭兵背包']}>
+  <Topic id="v0370" icon={Sparkles} title="V0.37.0（2026/12/26）" pills={[['good','衣帽間'],'無際屬性','地獄Ⅴ強化','傭兵背包']}>
    <Points>
     <Point title="衣帽間（武器時裝熔鑄）" pills={[`${v0370.wardrobe.total} 款武器外觀`,'消耗原武器',['warn','不可復原']]}>
      <p><strong>操作方式</strong>　從外觀面板武器列「衣帽間」或鍛造「熔鑄」分頁進入，可把擁有的武器熔鑄成外觀，隨時套用、換下或隱藏，不影響手上真正武器。</p>
@@ -178,7 +194,7 @@ function VersionTopics(){
     <Point title="物品來源與地獄Ⅴ標示修正" pills={[`${v0370.itemSource.kindCount} 種來源標示`,'・地獄Ⅴ修正']} link={<a href="?page=notes">看公告原文</a>}>裝備說明名稱下方新增「來源：…」行（章節、副本、難度、轉蛋、世界王等）；修正地獄Ⅴ副本掉落與套裝標示為「・地獄Ⅴ」，並進行伺服器記憶體與卡頓優化。</Point>
    </Points>
   </Topic>
-  <Topic id="v0360" icon={Sparkles} title="V0.36.0（12/25）" pills={[['good','副本卡加強'],'鍛造發光','新坐騎']}>
+  <Topic id="v0360" icon={Sparkles} title="V0.36.0（2026/12/25）" pills={[['good','副本卡加強'],'鍛造發光','新坐騎']}>
    <Points>
     <Point title="副本卡片加強" pills={['地獄Ⅴ','約 1.25 倍']} link={<a href="?page=cards">查卡片效果與傭兵適用性</a>}>地獄Ⅴ副本卡的基礎素質與特技上限大幅提升，約為無際篇章 6 週目卡片的 1.25 倍。地獄Ⅳ以下依難度遞減。遊戲會標示已達上限的數值，傭兵身上的副本卡維持舊數值。</Point>
     <Point title="鍛造武器發光正式開放" pills={['+7 起疊加','+10 最華麗']}>站立或攻擊時，其他玩家也看得到發光。+7 起光暈與光點層層疊加。已修正人多時發光消失的問題，請重新整理頁面。</Point>
@@ -187,7 +203,7 @@ function VersionTopics(){
     <Point title="主機升級與修正" pills={['存檔與卡頓改善']} link={<a href="?page=notes">看公告原文</a>}>修正異●卡換裝時的位置判斷，以及聖誕主城偶爾變回普通主城的問題。「反叛者」統一改名為「叛亂者」。</Point>
    </Points>
   </Topic>
-  <Topic id="v0350" icon={Sparkles} title="V0.35.0（12/24）" pills={[['good','異●卡片'],'外觀與坐騎','鍛造發光']}>
+  <Topic id="v0350" icon={Sparkles} title="V0.35.0（2026/12/24）" pills={[['good','異●卡片'],'外觀與坐騎','鍛造發光']}>
    <Points>
     <Point title="異●卡片" pills={['15 種','一般關卡怪掉落',['good','多張可疊加'],['warn','機率未公開']]} link={<a href="?page=cards&q=異●">看 15 張異●卡片</a>}>各有專屬效果，插在傭兵身上都沒有作用。合成規則和小王卡相同。</Point>
     <Point title="前面章節卡片新效果" pills={['15 張','指定卡片 25% 效果',['good','可跟原卡相加']]} link={<>{card(4019,'蜂兵')}{card(4023,'沙漠幼狼')}{card(4072,'巨石怪')}{card(4074,'大腳熊')}{card(4089,'異變魚')}{card(4106,'木乃伊')}{card(4113,'傀儡娃娃')}{card(4122,'小惡魔')}{card(4124,'米杜沙')}{card(4136,'卡利斯格')}{card(4229,'鐘塔守護者')}{card(4230,'火忍西怒畢')}{card(4299,'古鐘魔')}{card(4316,'偽天使')}{card(4438,'惡耗女妖')}</>}/>
@@ -199,7 +215,7 @@ function VersionTopics(){
     <Point title="攻略百科・最新消息" pills={['有新內容亮紅點']}/>
    </Points>
   </Topic>
-  <Topic id="v0340" icon={Sparkles} title="V0.34.0（12/24）" pills={[['good','地獄套裝'],['good','全職業技能增幅'],'修煉場']}>
+  <Topic id="v0340" icon={Sparkles} title="V0.34.0（2026/12/24）" pills={[['good','地獄套裝'],['good','全職業技能增幅'],'修煉場']}>
    <Points>
     <Point title="全職業技能增幅" pills={['一到三轉都有','刺客系不變']} link={<a href="?page=balance&v=0.34.0">看各職業技能的倍率</a>}/>
     <Point title="地獄套裝" pills={['地獄Ⅴ首領掉落','3 件換 1 件指定部位']} link={<><a href="?page=sets&set=hell_crimson">赤焰煉獄（物理）</a><a href="?page=sets&set=hell_abyss">墮天深淵（魔法）</a><a href="?page=sets&set=hell_dragon">黑龍冥騎（生存）</a></>}/>
@@ -214,7 +230,7 @@ function VersionTopics(){
     <Point title="其他" pills={['拍賣場章節篩選','世界王傷害上限放寬']}>拍賣場可依章節篩選；世界王每秒傷害上限暫時放寬。</Point>
    </Points>
   </Topic>
-  <Topic id="v0332" icon={Hammer} title="V0.29.0～V0.33.2（12/22～12/23）" pills={['屬性鍛造 +'+bd1.eleForge.upgrade.maxLevel,'暴擊核心卡','轉移卡片']}>
+  <Topic id="v0332" icon={Hammer} title="V0.29.0～V0.33.2（2026/12/22～12/23）" pills={['屬性鍛造 +'+bd1.eleForge.upgrade.maxLevel,'暴擊核心卡','轉移卡片']}>
    <Points>
     <Point title="屬性鍛造" pills={['最高 +'+bd1.eleForge.upgrade.maxLevel,['good','第一～五章也有效']]} link={<a href="?page=stages&ch=60#element-forge">看加成、手別倍率與生效範圍</a>}/>
     <Point title="暴擊系核心卡" pills={['依暴擊率加成',['good','單隻王也有傷害'],['warn','傭兵沒有新加成']]} link={<>{card(4430,'烈焰之魂')}{card(4147,'惡魔之鐮')}{card(4487,'地獄火柱')}{card(4997,'火山爆竹')}{card(4993,'冬至・晝長')}{card(4485,'永夜')}</>}/>
@@ -227,7 +243,7 @@ function VersionTopics(){
     <Point title="世界王" pills={['每週固定輪替']} link={<a href="?page=combat#worldboss">看輪替表</a>}/>
    </Points>
   </Topic>
-  <Topic id="v02831" icon={ScrollText} title="V0.28.28～V0.28.31（12/19～12/20）" pills={['卡片套裝','積分賽','英雄壓力']}>
+  <Topic id="v02831" icon={ScrollText} title="V0.28.28～V0.28.31（2026/12/19～12/20）" pills={['卡片套裝','積分賽','英雄壓力']}>
    <Points>
     <Point title="圖鑑" link={<><a href="?page=cards&mode=sets">卡片套裝</a><a href="?page=items">第四、五章裝備</a></>}>變異的闇●劍士、電漿兩張卡只改名稱，效果不變。</Point>
     <Point title="戰鬥與積分賽" link={<><a href="?page=combat#newsys">積分賽雕像與稱號</a><a href="?page=combat#overflow">溢出加成顯示與傷害上限</a><a href="#hero-pressure">英雄壓力與大招</a></>}/>
@@ -235,7 +251,7 @@ function VersionTopics(){
     <Point title="副本、公會與主城" link={<><a href="?page=stages&raid=all&rules=1">團隊副本規則</a><a href="?page=combat&guild=1#newsys">公會戰與公會王</a><a href="?page=combat#trading">主城與回購</a></>}/>
    </Points>
   </Topic>
-  <Topic id="v02827" icon={MessagesSquare} title="V0.28.25～V0.28.27（12/16）" pills={['公開頻道','卡片掉落','對戰隱身']}>
+  <Topic id="v02827" icon={MessagesSquare} title="V0.28.25～V0.28.27（2026/12/16）" pills={['公開頻道','卡片掉落','對戰隱身']}>
    <Points>
     <Point title="公開頻道（V0.28.27）">{rulesUpdate.chat}</Point>
     <Point title="卡片掉落（V0.28.26）">{rulesUpdate.cards}</Point>
@@ -244,7 +260,7 @@ function VersionTopics(){
     <Point title="對戰隱身（V0.28.25）">{rulesUpdate.stealth}</Point>
    </Points>
   </Topic>
-  <Topic id="v02824" icon={Users} title="V0.28.3～V0.28.24（12/13～12/15）" pills={['傭兵','掛網場','個人副本','套裝圖鑑']}>
+  <Topic id="v02824" icon={Users} title="V0.28.3～V0.28.24（2026/12/13～12/15）" pills={['傭兵','掛網場','個人副本','套裝圖鑑']}>
    <Points>
     <Point title="傭兵系統" pills={['5 種職業',['good','休息中也算 30% 戰力']]} link={<a href="?page=combat&merc=1#newsys">看傭兵說明</a>}/>
     <Point title="掛網場" pills={['挖礦','釣魚',['warn','按開始才會收穫']]} link={<a href="?page=combat&idle=1#newsys">看掛網場</a>}/>
@@ -258,7 +274,7 @@ function VersionTopics(){
     <Point title="阿修羅霸凰拳" pills={['傷害數字放大 6 倍',['warn','實際傷害略降']]} link={<a href="?page=skills&sk=asura_strike">看技能</a>}>自己的喊招與傷害數字放大。</Point>
    </Points>
   </Topic>
-  <Topic id="v0282" icon={Wrench} title="V0.28.1／V0.28.2（12/13）" pills={['打孔器','能力點上限 '+v0282.statCap.after,'反傷小王']}>
+  <Topic id="v0282" icon={Wrench} title="V0.28.1／V0.28.2（2026/12/13）" pills={['打孔器','能力點上限 '+v0282.statCap.after,'反傷小王']}>
    <Points>
     <Point title="打孔器" pills={[`每孔 ${v0282.holePunch.perHole} 個`,`${v0282.holePunch.medalPrice} 勳章／個`,['good','一定成功']]} link={<a href="?page=combat#newsys">看打孔新舊價格對照</a>}>打孔改用道具「{v0282.holePunch.name}」，在背包點裝備按「打孔」，每打 1 孔消耗 {v0282.holePunch.perHole} 個（第 1～{v0282.holePunch.maxSlots.twoHand} 孔都一樣）。在遠征副本管理員「兌換」分頁購買，不限每週次數（一次 {v0282.holePunch.perPurchase.join('～')} 個，直接入帳）。可以面對面交易、上拍賣所、擺攤，不能存公會倉庫。跟以前的勳章價格比，第 1～4 孔變貴、第 5 孔相同、第 6 孔以後變便宜；已打好的孔不受影響，品質自帶的孔不用打。</Point>
     <Point title="孔數上限（不變）" pills={['一般 '+v0282.holePunch.maxSlots.other,'盾牌 '+v0282.holePunch.maxSlots.shield,'單手 '+v0282.holePunch.maxSlots.oneHand,'雙手 '+v0282.holePunch.maxSlots.twoHand]}/>
@@ -269,7 +285,7 @@ function VersionTopics(){
     <Point title="八方苦無說明更新" pills={['8 個方向','共 16 把']} link={<a href="?page=skills&amp;sk=kunai_splash">查看八方苦無</a>}>改為「向八個方向射出 16 把苦無（每個方向 2 把），每把都會貫穿一個敵人」。</Point>
    </Points>
   </Topic>
-  <Topic id="v0280" icon={Shield} title="V0.28.0（12/12）" pills={['盾牌與單手武器','幸運商人','黑暗模式']}>
+  <Topic id="v0280" icon={Shield} title="V0.28.0（2026/12/12）" pills={['盾牌與單手武器','幸運商人','黑暗模式']}>
    <Points>
     <Point title="拿盾牌" pills={[`詞綴 ×${shieldRules.shield.affixMultiplier}`,`卡片 ×${shieldRules.shield.cardMultiplier}`,`最多 ${shieldRules.shieldCardSlots} 孔`]} link={<a href="?page=items&amp;slot=shield">查看盾牌</a>}>盾牌的詞綴包含技能詞綴；卡片效果原為 ×{shieldRules.shieldCardMultiplierBefore}，V0.28.1 調為 ×{shieldRules.shield.cardMultiplier}。盾牌與拿盾牌的單手武器戰力另 ×{shieldRules.shield.gsMultiplier}；戰力重新計算，只升不降。V0.28.2 起改用打孔器。V0.28.1 起換裝搬卡會檢查部位（只有單手劍／短劍適用副手盾牌卡），不合的卡留在原裝備上。</Point>
     <Point title="單手武器" pills={[`卡片 ×${shieldRules.oneHandWithShield.cardMultiplier}`,`不拿盾：詞綴 ×${shieldRules.oneHandWithoutShield.affixMultiplier}`,['warn','雙刀不適用']]}>卡片加成拿不拿盾牌都算；左手拿武器（雙刀）不適用單手武器的補強。</Point>
@@ -283,7 +299,7 @@ function VersionTopics(){
     <Point title="介面與交易" pills={['黑暗模式','頻道開關','標示不能交易原因']}>黑暗模式在設定 → 畫面 → 外觀；聊天頻道開關是聊天列的 👁 按鈕，密語和系統公告不能關；不能交易的物品直接標示原因。財富排行超過 1 億時顯示「1 億 up」。</Point>
    </Points>
   </Topic>
-  <Topic id="v0270" icon={Anvil} title="V0.27.0／V0.27.1（12/12）" pills={['神話 T11','鐵匠的祝福','雙手武器']}>
+  <Topic id="v0270" icon={Anvil} title="V0.27.0／V0.27.1（2026/12/12）" pills={['神話 T11','鐵匠的祝福','雙手武器']}>
    <Points>
     <Point title={'轉蛋：'+v0270.gacha.mythic.name} pills={['機率 '+v0270.gacha.mythic.chancePercent+'%','全服公告',['warn','不能用保底選']]}>新增的最高等級（{v0270.gacha.mythic.difficulty}）。</Point>
     <Point title="轉蛋：一般 T11" pills={[`×${v0270.gacha.t11.previousItemMultiplier} → ×${v0270.gacha.t11.itemMultiplier}`,['good','V0.34.0 再提高']]}>整件能力倍率；V0.34.0 後的倍率由伺服器設定。</Point>

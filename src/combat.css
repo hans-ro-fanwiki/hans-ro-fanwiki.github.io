@@ -11,7 +11,7 @@
 .combat-defenses dt,.combat-compat dt {font-weight:700}
 .combat-defenses dt strong {display:block;font-size:1.25rem;margin:.2rem 0;color:var(--wiki-accent)}
 .combat-defenses dd,.combat-compat dd {margin:0}
-.combat-details {margin:.65rem 0}
+.combat-details {margin:.65rem 0;min-width:0}
 .combat-details summary {cursor:pointer;font-weight:700;min-height:1.5rem}
 .combat-formula {padding:.5rem .7rem;background:var(--wiki-accent-soft);overflow-wrap:anywhere}
 .combat-note {font-size:.82rem;color:var(--wiki-muted,inherit)}
@@ -114,6 +114,7 @@
   .combat-guide > section > .combat-guide {gap:.65rem}
   .combat-tool {padding:.8rem}
   .combat-tool-fields {gap:.65rem}
+  .combat-tool-fields .combat-field:has(input[type="search"]) {grid-column:1/-1}
   .combat-tool-results {grid-template-columns:repeat(2,minmax(0,1fr))}
   .combat-tool-results .combat-tool-result:last-child:nth-child(3) {grid-column:1/-1}
 }
@@ -146,6 +147,10 @@
 .combat-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.5rem 0}
 .combat-table th,.combat-table td{padding:.45rem .5rem;border-bottom:1px solid var(--wiki-border);text-align:left}
 .combat-table thead th{color:var(--wiki-muted);font-size:.82rem;font-weight:500}
+#library .combat-table{min-width:28rem}
+#library .combat-table th[scope="row"],#library .combat-table td:last-child{white-space:nowrap}
+#library .combat-table thead th{white-space:nowrap}
+#library .card-upgrade-scroll:has(th:nth-child(5)) .combat-table{min-width:34rem}
 .gear-set summary small{margin-inline-start:.5rem;color:var(--wiki-muted);font-weight:400}
 .gear-set-source{margin:.2rem 0 .5rem;color:var(--wiki-muted);font-size:.86rem}
 .gear-set-pieces{margin:.3rem 0 .6rem;padding-inline-start:1.2rem}

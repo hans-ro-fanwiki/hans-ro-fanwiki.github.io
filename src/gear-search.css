@@ -8,12 +8,13 @@
 .gear-filter-toggle{flex:none}
 .gear-filter-toggle[aria-expanded=true]{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent)}
 .gear-filter-count{min-width:20px;padding:0 6px;border-radius:999px;background:var(--wiki-accent);color:#10201a;font-size:.75rem;line-height:20px;text-align:center}
-.gear-slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.gear-slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;padding-inline-end:18px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent)}
 .gear-slots .chip{flex:none;min-height:44px}
 .gear-search.is-open .gear-active{display:none}
 .loot-pills{display:flex;flex-wrap:wrap;gap:4px}
 .loot-pill{padding:0 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-text);font-size:.78rem;line-height:1.6}
 .loot-pill-tier.is-top{border-color:var(--wiki-pending-border);background:var(--wiki-pending-soft);color:var(--wiki-pending)}
+.loot-pill-diff{border-color:#3a6257;background:#1e3434;color:#a9e8ca;font-weight:600}
 .gear-result-right{display:flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
 .gear-stat-badge{padding:2px 8px;border:1px solid var(--wiki-border);border-radius:999px;background:var(--wiki-field);color:var(--wiki-muted);font-size:.76rem;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 .gear-stat-badge.is-hit{border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent);font-weight:600}
@@ -25,6 +26,7 @@
 @media(max-width:1023px){
  .gear-search:not(.is-open)>.item-filters{display:none}
  .search-panel.gear-search{border:0;padding:0;background:none}
+ .gear-search .catalog-filters>.catalog-select:last-child:nth-child(even){grid-column:1/-1}
 }
 @media(max-width:760px){.sub-tabs-row{margin-bottom:12px}.sub-tabs-row .sub-tabs button{padding-inline:10px}}
 @media(max-width:360px){.sub-tabs-row{gap:4px}.sub-tabs-row .sub-tabs button{padding-inline:7px;font-size:.8125rem}}
@@ -60,7 +62,7 @@
 /* 同名裝備單行切換 */
 .equip-same-name{display:flex;align-items:center;gap:.4rem;min-width:0}
 .equip-same-name-label{flex:none;font-size:.72rem;font-weight:700;color:var(--wiki-muted);white-space:nowrap}
-.equip-same-name-strip{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.3rem;padding-block:2px}
+.equip-same-name-strip{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.3rem;padding-block:2px;padding-inline-end:16px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}
 .equip-same-name-strip::-webkit-scrollbar{display:none}
 .equip-inspector .equip-same-name-chip{flex:none;display:inline-flex;align-items:baseline;gap:.3rem;min-height:32px;padding:.2rem .55rem;border-radius:8px;font-size:.75rem;line-height:1.2;white-space:nowrap}
 .equip-inspector .equip-same-name-chip:focus-visible{outline-offset:-3px}

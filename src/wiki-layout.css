@@ -109,6 +109,13 @@
 .stage-filters > .lap-picker {display:flex;align-items:center;gap:.35rem;padding:.3rem .5rem}
 .stage-filters > .lap-picker .filter-label {flex:0 0 auto;white-space:nowrap}
 .stage-filters > .lap-picker .chips {flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media (max-width:760px) {
+ .stage-filters > .lap-picker .chips {padding-inline-end:18px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent)}
+}
+.sheet-head-actions {display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto}
+.copy-link-btn {display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border:1px solid var(--wiki-border);border-radius:var(--wiki-radius-control);background:var(--wiki-field);color:var(--wiki-text);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.copy-link-btn:hover {border-color:var(--wiki-accent);color:var(--wiki-accent)}
+.copy-link-btn.is-copied {border-color:var(--wiki-accent);background:var(--wiki-accent-soft);color:var(--wiki-accent)}
 .stage-filters > .lap-picker .chips::-webkit-scrollbar {display:none}
 .stage-filters > .lap-picker .chip {flex:0 0 auto;white-space:nowrap;min-height:36px;padding:.25rem .55rem}
 .stage-expansion-actions .search-more,.stage-monster-chips button {min-height:44px}

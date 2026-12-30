@@ -21,3 +21,30 @@ export function sameNameGear(item:Equipment,items:readonly Equipment[],stages:Ma
   .map(other=>({item:other,affixes:fixedAffixes(other).map(affix=>affix.name),places:gearPlaces(other,stages)}));
  return new Set(rows.map(row=>JSON.stringify([[...row.affixes].sort(),[...row.places].sort()]))).size>1?rows:[];
 }
+
+export interface SameNameBadge {label:string;kind:'affix'|'place'|'id'}
+
+/** 列表用同名裝備差異標籤：僅為可區分的同名組產生簡短徽章（優先顯示獨有地點，其次詞綴差異）。 */
+export function buildSameNameBadges(items:readonly Equipment[],stages:Map<string,Stage>):Map<number,SameNameBadge>{
+ const groups=new Map<string,Equipment[]>();
+ for(const item of items){
+  const list=groups.get(item.name);
+  if(list)list.push(item);else groups.set(item.name,[item]);
+ }
+ const badges=new Map<number,SameNameBadge>();
+ for(const group of groups.values()){
+  if(group.length<2)continue;
+  const rows=[...group].sort((a,b)=>a.id-b.id)
+   .map(item=>({item,affixes:fixedAffixes(item).map(affix=>affix.name),places:gearPlaces(item,stages)}));
+  if(new Set(rows.map(row=>JSON.stringify([[...row.affixes].sort(),[...row.places].sort()]))).size<=1)continue;
+  const affixesDiffer=new Set(rows.map(row=>JSON.stringify([...row.affixes].sort()))).size>1;
+  for(const row of rows){
+   const uniquePlace=row.places.find(place=>rows.some(other=>other!==row&&!other.places.includes(place)));
+   if(uniquePlace)badges.set(row.item.id,{label:uniquePlace,kind:'place'});
+   else if(affixesDiffer)badges.set(row.item.id,{label:row.affixes.length?'★ '+row.affixes[0]:'無固定詞綴',kind:'affix'});
+   else if(row.places[0])badges.set(row.item.id,{label:row.places[0],kind:'place'});
+   else badges.set(row.item.id,{label:'#'+row.item.id,kind:'id'});
+  }
+ }
+ return badges;
+}
