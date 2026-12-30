@@ -875,7 +875,7 @@ function LootResult({entry,rules,lap,plus=0,source,tier,effect,score,nameSuffix,
    <span className="result-sub">{item?<span className="loot-pills"><span className="loot-pill">{weaponLabel(item)||SLOTS[item.slot]||item.slot}</span>{tier&&<><span className="sr-sep"> · </span><span className={'loot-pill loot-pill-tier'+(gearTopTier(tier)>=10?' is-top':'')}>{tier}</span></>}{sameNameBadge&&<><span className="sr-sep"> · </span><span className="loot-pill loot-pill-diff">{sameNameBadge}</span></>}</span>:<span>{cardSlot(card!)}{tier?' · '+tier:''}</span>}
     {card?<span>{effect||cardEffects(card,rules,lap,plus?cardPlusMultiplier(card,rules,plus):undefined).join(' · ')}</span>:itemLine&&<span>{itemLine}</span>}</span>
    {affixes.length>0&&<span className="fixed-affixes" aria-label="固定詞綴">{affixes.map(affix=><span key={affix.key} className="fixed-affix" title="固定詞綴">★ {affix.name}{affix.value&&' '+affix.value}</span>)}</span>}
-   {source&&<small className="result-place">{item&&<MapPin size={13} aria-hidden="true"/>}{source}</small>}
+   {source&&source!==sameNameBadge&&<small className="result-place">{item&&<MapPin size={13} aria-hidden="true"/>}{source}</small>}
   </span>
   {card?<CardGsBadge score={score??null}/>:<span className="gear-result-right">{statBadge&&<span className={'gear-stat-badge'+(statHit?' is-hit':'')}>{statBadge}</span>}<ChevronRight className="list-arrow" size={18}/></span>}
  </button>;
