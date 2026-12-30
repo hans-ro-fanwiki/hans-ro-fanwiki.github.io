@@ -109,6 +109,12 @@ const PUBLIC_MODE=import.meta.env.VITE_PUBLIC_MODE==='1';
 const ASSET_ROOT='https://ro.hans-webgametw.com/assets/';
 const lapForPage=(nextPage:Page,curPage:Page,curLap:number)=>nextPage===curPage?curLap:nextPage==='cards'?6:(curPage==='cards'?1:curLap);
 const EMPTY:View={...resetMerc,...defaultCardQuick(),cmp:'',sort:'auto',minGs:'',allLaps:false,includePlus:false,page:'items',slot:'all',job:'all',tier:'all',source:'all',cardSources:CARD_SOURCES,query:'',attr:'all',mode:'list',stageType:'all',stageChapter:'all',lap:1,gsJob:'swordsman',showUnknown:false,detail:null,stage:null,raid:null,raidKind:'',raidDifficulty:'all',gearPreview:'',plus:0,tj:'swordsman',tb:'',t:'',skillJob:'all',skillRank:0,skillId:null};
+function readInvalidPage(search:string,hash:string):string|null{
+ const q=new URLSearchParams(search);
+ const raw=q.get('page');
+ if(!raw||raw==='fusion'||legacyDestination(raw,hash)||Object.prototype.hasOwnProperty.call(LABELS,raw))return null;
+ return raw.length>40?raw.slice(0,40)+'…':raw;
+}
 function readLocation(allowAutoJob=false):View{
  let q=new URLSearchParams(location.search);
  const destination=legacyDestination(q.get('page'),location.hash);
@@ -273,6 +279,7 @@ const pageHash=(page:Page,stageChapter?:StageChapter)=>{
 function App(){
  const [catalog,setCatalog]=useState<Catalog|null>(null);
  const [error,setError]=useState('');
+ const [invalidPage,setInvalidPage]=useState<string|null>(()=>readInvalidPage(location.search,location.hash));
  const [state,setState]=useState<View>(()=>readLocation(true));
  const [visibleCount,setVisibleCount]=useState(40);
  const [showFilters,setShowFilters]=useState(false);
@@ -304,12 +311,18 @@ function App(){
   return ()=>ac.abort();
  },[]);
  useEffect(()=>{
-  const syncedUrl=state.job!=='all'&&!new URLSearchParams(location.search).has('job')?pathFor(state)+pageHash(state.page,state.stageChapter):location.href;
+  const curParams=new URLSearchParams(location.search);
+  const rawPage=curParams.get('page');
+  const hasInvalidPage=!!rawPage&&rawPage!=='fusion'&&!Object.prototype.hasOwnProperty.call(LABELS,rawPage);
+  const syncedUrl=(hasInvalidPage||(state.job!=='all'&&!curParams.has('job')))?pathFor(state)+pageHash(state.page,state.stageChapter):location.href;
   if(!history.state||syncedUrl!==location.href)history.replaceState(history.state??{scroll:0},'',syncedUrl);
   const pop=()=>{
    const saved=history.state;
    const fromCard=isCardDetail(currentDetail.current);
+   const bad=readInvalidPage(location.search,location.hash);
    const next=readLocation(false);
+   if(bad)history.replaceState(saved??{scroll:0},'',pathFor(next)+pageHash(next.page,next.stageChapter));
+   setInvalidPage(bad);
    setVisibleCount(saved?.visibleCount??40);
    setState(next);
    requestAnimationFrame(()=>{
@@ -355,6 +368,7 @@ function App(){
    setVisibleCount(40);
    if(listRef.current)listRef.current.scrollTop=0;
   }
+  setInvalidPage(null);
   setState(next);
   if(top)scrollTo({top:0,behavior:'instant'});
  },[state,visibleCount]);
@@ -687,12 +701,16 @@ function App(){
    <div className="top-inner">
     <span className="brand-mark" aria-hidden="true">H</span>
     <span className="brand-names"><strong>RO 倖存者｜HANS 粉絲維基</strong><small>非官方玩家製作{PUBLIC_MODE?'':' · 開發預覽'}</small></span>
-    <SiteLookup index={lookupIndex} error={error} blocked={!!modalDetail} onSelect={selectLookupResult}/>
+    <SiteLookup index={lookupIndex} error={error} blocked={compareOpen} onBeforeOpen={modalDetail?()=>navigate({detail:null},false,true):undefined} onSelect={selectLookupResult}/>
     {categoryNav('bottom-nav-desktop')}
    </div>
   </header>
   {categoryNav('bottom-nav-mobile')}
   <main className="container" id="wiki-main" tabIndex={-1}>
+   {invalidPage&&<div className="invalid-page-notice" role="status">
+    <span>找不到頁面「{invalidPage}」，已為您切回裝備頁。</span>
+    <button type="button" className="icon-button" aria-label="關閉提示" onClick={()=>setInvalidPage(null)}><X size={16} aria-hidden="true"/></button>
+   </div>}
    <section className={cardPage?'content-section card-page':'content-section'}>
     <div className="section-heading"><div className="section-title"><h1>{LABELS[state.page]}</h1>{!cardPage&&state.page!=='talents'&&state.page!=='skills'&&state.page!=='balance'&&state.page!=='sets'&&state.page!=='events'&&state.page!=='experience'&&state.page!=='notes'&&state.page!=='combat'&&!(state.page==='stages'&&state.query.trim())&&!(itemList&&state.tier===GACHA_T11)&&<span className="heading-count">
       {state.page==='items'?equip.length:showRaids?raids.length:catalog?.stages.filter(stage=>matchesStageType(stage,state.stageType)&&(state.stageChapter==='all'||String(stage.chapter)===state.stageChapter)).length||0}
@@ -755,7 +773,7 @@ function App(){
       <div className="item-filters" id={state.page==='items'?'item-filters':undefined}>
       {state.page!=='stages'&&<div className="primary-filters catalog-filters">
         <EquipmentJobPicker label="職業" value={state.job} onChange={job=>navigate({job,slot:normalizeEquipmentSlot(state.slot,job,catalog.items)})}/>
-        <EquipmentSlotSelect label="裝備部位" items={catalog.items} job={state.job} value={state.slot} onChange={slot=>navigate({slot})}/>
+        <EquipmentSlotSelect label="部位／武器細類" items={catalog.items} job={state.job} value={state.slot} onChange={slot=>navigate({slot})}/>
         <CatalogSelect label="裝備等級" value={itemList?state.tier:dropTierFilter(state.tier)} options={itemList?tierFilterOptions(state.tier):DROP_TIER_OPTIONS} onChange={tier=>navigate({tier})}/>
         {itemList&&<CatalogSelect label="掉落來源" value={dropValue}
          options={dropValue==='raid'?[...dropOptions,['raid','副本・不限難度']]:dropOptions}
@@ -828,7 +846,7 @@ function App(){
   <SiteFooter publicMode={PUBLIC_MODE}/>
   {activeModalDetail&&catalog&&<div className="sheet-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}>
    <section className={'sheet'+(isCardDetail(activeModalDetail)?' card-sheet':selectedItem?' item-sheet':selectedMonster?' monster-sheet':'')} role="dialog" aria-modal="true" aria-label="詳細資訊"><div className="sheet-grab"/>
-    <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><div className="sheet-head-actions"><CopyLinkButton url={location.href}/><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div></div>
+    <div className="sheet-head"><button className="back-button" onClick={backFromDetail}><ArrowLeft size={19}/>返回</button><div className="sheet-head-actions"><button type="button" className="icon-button" aria-label="全站搜尋" title="全站搜尋（Ctrl+K）" onClick={()=>document.querySelector<HTMLButtonElement>('.lookup-trigger')?.click()}><Search size={18} aria-hidden="true"/></button><CopyLinkButton url={location.href}/><FeedbackLink href={feedbackUrl(location.href,selectedCard?.id)}>回報資料</FeedbackLink><button ref={detailCloseRef} className="icon-button" aria-label="關閉" onClick={closeDetail}><X size={19}/></button></div></div>
     <div className="sheet-body">
      {selectedItem&&<EquipmentDetail key={selectedItem.id} item={selectedItem} items={catalog.items} rules={catalog.lapRules} tierFilter={state.page==='items'?state.tier:'all'} raidDifficulty={state.raidDifficulty} gearPreview={state.gearPreview} onGearPreview={gearPreview=>navigate({gearPreview},false,true)} stages={stages} monsters={monsters} openDetail={openDetail}/>}
      {selectedCard&&renderCardDetail(selectedCard)}

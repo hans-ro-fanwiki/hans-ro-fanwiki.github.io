@@ -11,8 +11,8 @@ const modifiedClick=(event:{metaKey:boolean;ctrlKey:boolean;altKey:boolean;shift
  event.metaKey||event.ctrlKey||event.altKey||event.shiftKey;
 const batchSize=24;
 
-export function SiteLookup({index,error,blocked,onSelect}:{
- index:readonly LookupResult[]|null;error:string;blocked:boolean;onSelect:(result:LookupResult,trigger:HTMLButtonElement|null)=>void;
+export function SiteLookup({index,error,blocked,onBeforeOpen,onSelect}:{
+ index:readonly LookupResult[]|null;error:string;blocked:boolean;onBeforeOpen?:()=>void;onSelect:(result:LookupResult,trigger:HTMLButtonElement|null)=>void;
 }){
  const trigger=useRef<HTMLButtonElement>(null);
  const dialog=useRef<HTMLDialogElement>(null);
@@ -49,8 +49,13 @@ export function SiteLookup({index,error,blocked,onSelect}:{
  };
  const open=()=>{
   if(!dialog.current||dialog.current.open)return;
-  const active=document.activeElement;
-  prevFocus.current=active instanceof HTMLElement&&active!==document.body&&active.closest('[role="dialog"]')?active:null;
+  if(onBeforeOpen){
+   onBeforeOpen();
+   prevFocus.current=null;
+  }else{
+   const active=document.activeElement;
+   prevFocus.current=active instanceof HTMLElement&&active!==document.body&&active.closest('[role="dialog"]')?active:null;
+  }
   setQuery('');
   setKind('all');
   if(directory.current)directory.current.open=false;

@@ -20,6 +20,10 @@
         "href": "?page=events"
       },
       {
+        "text": "詳情視窗開啟時可直接以全站搜尋或 Ctrl+K 切換查詢，無效頁面參數改為自動清理網址並提示",
+        "href": "?page=items"
+      },
+      {
         "text": "介面調整",
         "href": "?page=combat#library"
       }

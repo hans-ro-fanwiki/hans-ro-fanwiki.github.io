@@ -44,12 +44,12 @@ await withPreview({live},async (browser,base)=>{
   // 1. Equipment page: 9-family picker + weapon normalization + favorite persistence
   await page.goto(base+'?page=items',{waitUntil:'domcontentloaded'});
   await openGearFilters(page);
-  await check(page,page.getByRole('combobox',{name:'裝備部位',exact:true}),'職業');
+  await check(page,page.getByRole('combobox',{name:'部位／武器細類',exact:true}),'職業');
   assert.equal(new URL(page.url()).searchParams.get('slot'),'weapon:knuckle');
   await page.reload({waitUntil:'domcontentloaded'});
   await openGearFilters(page);
-  await page.getByRole('combobox',{name:'裝備部位',exact:true}).waitFor();
-  assert.equal(await menuValue(page.getByRole('combobox',{name:'裝備部位',exact:true})),'weapon:knuckle');
+  await page.getByRole('combobox',{name:'部位／武器細類',exact:true}).waitFor();
+  assert.equal(await menuValue(page.getByRole('combobox',{name:'部位／武器細類',exact:true})),'weapon:knuckle');
   const result=page.locator('.result-card').filter({hasText:'拳套'}).first();await result.waitFor();
   await result.click();assert.match(await page.getByRole('dialog').innerText(),/拳套/);
   await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click();
