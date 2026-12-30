@@ -9,7 +9,7 @@ import {baseCardId,highestCardVersions} from '../card-quick-filters';
 import {matchesMerc} from '../card-merc';
 import {FUSION_RULES,canFuse,feeMultiplier,feeMultiplierPending,formatFee,fusionTier,lapFusionCost,levelCost,plusMax,TIER_LABELS} from '../card-fusion';
 import {PendingBadge} from '../PendingBadge';
-import {chapterSets,cardSets,cardSetEffect} from '../card-abilities';
+import {chapterSets,cardSets,cardSetEffect,isRaidCardSet} from '../card-abilities';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from '../raid-difficulties';
 import {RAID_GS_RULES,osirisPlusEstimated} from '../card-gs-rules';
 import {RaidDifficultyFusion} from '../RaidDifficultyFusion';
@@ -167,7 +167,7 @@ export function CardDetail({card,allCards,rules,lap,plus:selectedPlus,gsJob,setP
    <p>{heroMeta.isMvp?'與原卡同時裝備只算較強的那張；主戰場、世界王、PVP 以原卡參數計算。':''}由伺服器擲骰寄到信箱，掉落改造等級以伺服器實發為準；一般卡片回收員不收。</p>
    <p>合成每升 1 階需 {FUSION_RULES.need[tier]} 張同卡同階，最高改⁵＋{plusMax(tier,baseId)}。下方合成數值僅供預覽，若合成師將這張卡列為不可合成，請以遊戲內清單為準。<a href="?page=events#hero-cards">英雄卡規則與倍率</a></p>
   </div>}
-  {chapterSets.filter(set=>set.members.includes(baseId)).map(set=>
+  {chapterSets.filter(set=>set.members.includes(baseId)&&(!isRaidCardSet(set.id)||raid)).map(set=>
    <details key={set.id} className="combat-details">
     <summary>套裝【{set.name}】 · {set.tiers.join('／')}{set.pairs?' 對':' 件'}</summary>
     <ChapterSet set={set} cards={new Map(allCards.map(c=>[c.id,c]))} open={onRelated} current={baseId}/>

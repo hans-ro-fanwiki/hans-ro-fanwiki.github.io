@@ -62,11 +62,15 @@ export function addRaidSources(catalog: Catalog): Catalog {
   for (const id of raid.cards) {
    const card=cards.get(id);
    if (!card?.raid) throw Error('Unknown HANS raid card: '+id);
-   cards.set(id,{...card,sources:[...card.sources.filter(source=>source.sourceType!=='raid'),{
-    sourceType:'raid',raidId:raid.id,monsterId:null,stageRefs:[],
-    detail:'遊戲內列為副本掉落；首通後也可用遠征勳章兌換',verificationState:'official',
-    evidence:evidence(raid.id+'.cards:'+id),
-   }]});
+   const existingRaid=card.sources.find(source=>source.sourceType==='raid');
+   const raidSource=existingRaid?.evidence?.key?.startsWith('raidUi.cards2:')
+    ? {...existingRaid,raidId:raid.id}
+    : {
+       sourceType:'raid' as const,raidId:raid.id,monsterId:null,stageRefs:[],
+       detail:'遊戲內列為副本掉落；首通後也可用遠征勳章兌換',verificationState:'official' as const,
+       evidence:evidence(raid.id+'.cards:'+id),
+      };
+   cards.set(id,{...card,sources:[...card.sources.filter(source=>source.sourceType!=='raid'),raidSource]});
   }
  }
  return {...catalog,items:[...items.values()].sort((a,b)=>a.id-b.id),cards:[...cards.values()]};

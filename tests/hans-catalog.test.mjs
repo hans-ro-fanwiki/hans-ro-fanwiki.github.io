@@ -22,7 +22,7 @@ test('wiki cannot silently serve Coffee or any non-HANS catalog',()=>{
 });
 test('HANS registered equipment, cards, stages are complete at snapshot baseline',()=>{
  assert.equal(catalog.items.length,878);
- assert.equal(catalog.cards.length,482);
+ assert.equal(catalog.cards.length,492);
  assert.equal(catalog.stages.length,46);
  assert.equal(catalog.monsters.length,487);
 });
@@ -176,7 +176,7 @@ test('HANS card socket slots are known and combat/battle filters share one sourc
  assert.equal(catalog.cards.find(c=>c.id===4001).equipSlot,'armor');
  assert.deepEqual(ATTRIBUTE_GROUPS.map(g=>g.label),['角色屬性','攻擊與戰鬥','防禦與生存']);
  assert.equal(new Set(ATTRIBUTE_GROUPS.flatMap(g=>g.options.map(([id])=>id))).size,ATTRIBUTE_GROUPS.flatMap(g=>g.options).length);
- assert.equal(catalog.cards.filter(c=>attributeMatches(c,'cooldown')).length,44+1);
+ assert.equal(catalog.cards.filter(c=>attributeMatches(c,'cooldown')).length,44+1+1);
  assert.ok(attributeMatches(catalog.cards.find(c=>c.id===4001),'crit'));
 });
 test('audited HANS lap rules cover six laps, 39 professions, and all 244 card registrations',async()=>{
@@ -205,7 +205,7 @@ test('audited HANS lap rules cover six laps, 39 professions, and all 244 card re
    }
   }
  }
- assert.equal(allIds.size,468*6);
+ assert.equal(allIds.size,475*6);
  const poring=catalog.cards.find(c=>c.id===4001);
  assert.deepEqual(cardEffects(poring,rules,2),['閃避 +4.5%','暴擊率 +3%']);
  assert.equal(cardId(poring,rules,2),1004001);
@@ -271,8 +271,8 @@ test('stage tier and gearscore are specific to chapter and selected lap',async()
 test('HANS raid cards use their own multiplier and never appear as ordinary stage drops',async()=>{
  const {cardName,cardEffects,isRaidOnlyCard}=await import('../src/laps.ts');
  const raid=catalog.cards.filter(card=>card.raid);
- assert.equal(raid.length,15);
- assert.equal(raid.filter(isRaidOnlyCard).length,14);
+ assert.equal(raid.length,18);
+ assert.equal(raid.filter(isRaidOnlyCard).length,17);
  const card=raid.find(card=>card.id===4145);
  assert.equal(cardName(card,catalog.lapRules,6),'別西卜卡片・副本');
  assert.ok(cardEffects(card,catalog.lapRules,6).includes('急速 +33.6'));

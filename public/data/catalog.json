@@ -107152,6 +107152,62 @@
       "bossRank": "normal"
     },
     {
+      "id": 4425,
+      "name": "阿特羅斯卡片・王域",
+      "originalName": "Atroce Card · Boss Domain",
+      "monsterId": "atroce",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "急速 +10",
+        "傷害 +10%",
+        "移動速度 +4.5%"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 0.1
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        },
+        {
+          "stat": "speedMult",
+          "value": 0.045
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4425"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4425",
+        "officialPath": "cards/4425.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
       "id": 4426,
       "name": "漂流浪人卡片",
       "originalName": "Byorgue Card",
@@ -107723,6 +107779,62 @@
         "effects": "official"
       },
       "bossRank": "normal"
+    },
+    {
+      "id": 4451,
+      "name": "骷髏觸角魔卡片・王域",
+      "originalName": "Entweihen Crothen Card · Boss Domain",
+      "monsterId": "entweihen_crothen",
+      "equipSlot": "headgear",
+      "bonuses": [
+        "傷害 +10%",
+        "最大 HP +10%",
+        "對頭目與菁英怪傷害 +17.3%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.1
+        },
+        {
+          "stat": "bossEliteMult",
+          "value": 0.173
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4451"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4451",
+        "officialPath": "cards/4451.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
     },
     {
       "id": 4456,
@@ -108512,6 +108624,62 @@
       }
     },
     {
+      "id": 4507,
+      "name": "聖甲蟲女王卡片・王域",
+      "originalName": "Queen Scaraba Card · Boss Domain",
+      "monsterId": "queen_scaraba",
+      "equipSlot": "garment",
+      "bonuses": [
+        "傷害減免 +8%",
+        "傷害 +10%",
+        "最大 HP +5.6%"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.08
+        },
+        {
+          "stat": "damageMult",
+          "value": 0.1
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.056
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4507"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4507",
+        "officialPath": "cards/4507.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
       "id": 4508,
       "name": "黃金甲蟲卡片",
       "originalName": "Golden Scaraba Card",
@@ -109102,6 +109270,220 @@
       "nameAliases": [
         "邪惡章魚卡片・副本"
       ]
+    },
+    {
+      "id": 4574,
+      "name": "將軍大賢卡片・王域",
+      "originalName": "General Daehyon Card · Boss Domain",
+      "monsterId": "daehyon",
+      "equipSlot": "weapon",
+      "bonuses": [
+        "傷害 +6%",
+        "暴擊率 +4.7%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.06
+        },
+        {
+          "stat": "critChance",
+          "value": 0.047
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4574"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4574",
+        "officialPath": "cards/4574.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4575,
+      "name": "衛士小賢卡片・王域",
+      "originalName": "Guard Soheon Card · Boss Domain",
+      "monsterId": "soheon",
+      "equipSlot": "shield",
+      "bonuses": [
+        "最大 HP +7%",
+        "傷害減免 +3.8%"
+      ],
+      "effects": [
+        {
+          "stat": "maxHpPct",
+          "value": 0.07
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.038
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4575"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4575",
+        "officialPath": "cards/4575.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4576,
+      "name": "喬伊亞卡片・王域",
+      "originalName": "Gioia Card · Boss Domain",
+      "monsterId": "gioia",
+      "equipSlot": "accessory",
+      "bonuses": [
+        "傷害 +12%",
+        "閃避 +8%",
+        "詠唱速度 +12.5"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        },
+        {
+          "stat": "flee",
+          "value": 0.08
+        },
+        {
+          "stat": "castHaste",
+          "value": 0.125
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4576"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4576",
+        "officialPath": "cards/4576.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
+    },
+    {
+      "id": 4580,
+      "name": "守護者卡德斯卡片・王域",
+      "originalName": "Guardian Kades Card · Boss Domain",
+      "monsterId": "kades",
+      "equipSlot": "armor",
+      "bonuses": [
+        "傷害 +12%",
+        "最大 HP +9.8%",
+        "傷害減免 +3%"
+      ],
+      "effects": [
+        {
+          "stat": "damageMult",
+          "value": 0.12
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.098
+        },
+        {
+          "stat": "damageReduction",
+          "value": 0.03
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "event",
+          "label": "王域（尚未開放）",
+          "monsterId": null,
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 遊戲資料，王域玩法尚未開放，實際掉落與合成規則以開放公告為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+            "hash": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5",
+            "kind": "hans-static-registration",
+            "key": "Me:4580"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4580",
+        "officialPath": "cards/4580.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      }
     },
     {
       "id": 4582,
@@ -109952,6 +110334,130 @@
       ]
     },
     {
+      "id": 4604,
+      "name": "闇答萊屍之靴卡片",
+      "originalName": "Amdarais Boots Card",
+      "monsterId": "mg_amdarais",
+      "equipSlot": "shoes",
+      "bonuses": [
+        "閃避 +7%",
+        "最大 HP +8%",
+        "移動中 HP 回復 +0.8 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "flee",
+          "value": 0.07
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.08
+        },
+        {
+          "stat": "regenMoving",
+          "value": 0.8
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "monsterId": "mg_amdarais",
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 副本卡片清單，實際開放、掉落與兌換以遊戲內為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "main-BNOcv2PN.hz5a6ead16.js",
+            "hash": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4",
+            "kind": "hans-static-registration",
+            "key": "raidUi.cards2:r6:4604"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4604",
+        "officialPath": "cards/4604.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      },
+      "raid": {
+        "mult": 4.2,
+        "suffix": "・副本"
+      },
+      "nameAliases": [
+        "闇答萊屍之靴卡片・副本"
+      ]
+    },
+    {
+      "id": 4605,
+      "name": "別西卜之翼卡片",
+      "originalName": "Beelzebub Wing Card",
+      "monsterId": "beelzebub",
+      "equipSlot": "garment",
+      "bonuses": [
+        "傷害減免 +7.5%",
+        "最大 HP +7%",
+        "HP 回復 +0.3 HP/s"
+      ],
+      "effects": [
+        {
+          "stat": "damageReduction",
+          "value": 0.075
+        },
+        {
+          "stat": "maxHpPct",
+          "value": 0.07
+        },
+        {
+          "stat": "regen",
+          "value": 0.3
+        }
+      ],
+      "bossRank": "mvp",
+      "gsFloorRank": "mvp",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "monsterId": "beelzebub",
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 副本卡片清單，實際開放、掉落與兌換以遊戲內為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "main-BNOcv2PN.hz5a6ead16.js",
+            "hash": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4",
+            "kind": "hans-static-registration",
+            "key": "raidUi.cards2:r8:4605"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4605",
+        "officialPath": "cards/4605.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      },
+      "raid": {
+        "mult": 4.2,
+        "suffix": "・副本"
+      },
+      "nameAliases": [
+        "別西卜之翼卡片・副本"
+      ]
+    },
+    {
       "id": 4606,
       "name": "怨恨騎士卡片",
       "originalName": "Grudge Knight Card",
@@ -110064,6 +110570,63 @@
         "name": "official",
         "effects": "official"
       }
+    },
+    {
+      "id": 4608,
+      "name": "獸人酋長卡片",
+      "originalName": "Orc Lord Card",
+      "monsterId": "orc_lord",
+      "equipSlot": "garment",
+      "bonuses": [
+        "最大 HP +4%",
+        "閃避 +2.75%"
+      ],
+      "effects": [
+        {
+          "stat": "maxHpPct",
+          "value": 0.04
+        },
+        {
+          "stat": "flee",
+          "value": 0.0275
+        }
+      ],
+      "bossRank": "mini",
+      "gsFloorRank": "mini",
+      "tags": [],
+      "sources": [
+        {
+          "sourceType": "raid",
+          "monsterId": "orc_lord",
+          "stageRefs": [],
+          "detail": "已登錄於 V0.39.0 副本卡片清單，實際開放、掉落與兌換以遊戲內為準。",
+          "verificationState": "candidate",
+          "evidence": {
+            "file": "main-BNOcv2PN.hz5a6ead16.js",
+            "hash": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4",
+            "kind": "hans-static-registration",
+            "key": "raidUi.cards2:r1:4608"
+          }
+        }
+      ],
+      "image": {
+        "assetId": "4608",
+        "officialPath": "cards/4608.png",
+        "rights": "not-cleared",
+        "renderAllowed": false
+      },
+      "fieldProvenance": {
+        "registration": "official",
+        "name": "official",
+        "effects": "official"
+      },
+      "raid": {
+        "mult": 4.2,
+        "suffix": "・副本"
+      },
+      "nameAliases": [
+        "獸人酋長卡片・副本"
+      ]
     },
     {
       "id": 4626,

@@ -52,7 +52,7 @@ export function CardList({rows,count,total,rules,ranked,attr,sortMode,active,com
    const key=cardRowKey(row);
    const effects=cardEffects(card,rules,lap,plus?cardPlusMultiplier(card,rules,plus):undefined);
    const hitIdx=hitEffectIndex(card,effects,attr);
-   const extraHit=hitIdx<0&&attr&&attr!=='all'?matchedEffect(card,'',attr):null;
+   const extraHit=hitIdx<0&&attr&&attr!=='all'?matchedEffect(card,'',attr,plus):null;
    const ordered=hitIdx>=0?[effects[hitIdx],...effects.filter((_,i)=>i!==hitIdx)]:extraHit?[extraHit,...effects]:effects;
    const hasHit=hitIdx>=0||!!extraHit;
    const visibleEffects=ordered.slice(0,3);
@@ -67,7 +67,7 @@ export function CardList({rows,count,total,rules,ranked,attr,sortMode,active,com
      {artwork(card)}
      <span className="result-main">
       <strong>{cardName(card,rules,lap)}{plus>0&&'+'+plus}{plus>0&&<small className="plus-tag"> 試算</small>}</strong>
-      <span className="card-result-slot">{cardSlot(card)}{cardSetsOf(card.id%1000000).map(set=><span key={set.id} className="card-set-tag" title={'卡片套裝【'+set.name+'】'}>套裝・{set.name}</span>)}</span>
+      <span className="card-result-slot">{cardSlot(card)}{cardSetsOf(card.id%1000000,!!card.raidVariant).map(set=><span key={set.id} className="card-set-tag" title={'卡片套裝【'+set.name+'】'}>套裝・{set.name}</span>)}</span>
       <span className="card-result-effects" title={ordered.join(' · ')}>{visibleEffects.map((line,i)=><span key={i}>{i>0?' · ':''}{i===0&&hasHit?<mark className="card-effect-hit">{line}</mark>:line}</span>)}</span>
      </span>
      <span className="ranking-score">{attrSort?<><span className="ranking-attr-val">{attrBadge??'—'}</span><small className="ranking-gs-sub">{score===null?'—':'+'+score} GS</small>

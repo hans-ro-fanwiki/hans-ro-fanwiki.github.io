@@ -12,11 +12,12 @@ import {levelMultiplier,fusionTier} from '../src/card-fusion.ts';
 import {stackExtra,stack,stackCards,stackPartners} from '../src/card-stack.ts';
 
 test('V0.38.0 來源、公告與 47 張卡片各週目、合成及三系 GS',()=>{
- const cur=audit.mechanicsLatest;
+ const cur=audit.mechanicsLatest.previous;
  for(const key of ['version','main','soul','manifest'])assert.deepEqual(cur[key],source[key]);
  assert.equal(cur.previous.version,'0.37.0');
- assert.equal(releases.releases[0].version,source.version);
- assert.match(releases.releases[0].notes.join(''),/戰力會疊加計算/);
+ const rel=releases.releases.find(r=>r.version===source.version);
+ assert.equal(rel.version,source.version);
+ assert.match(rel.notes.join(''),/戰力會疊加計算/);
  assert.equal(new Set(cur.cardIds).size,47);
  const festival={4376:'c5_mvp',4462:'c5_mvp',4463:'c5_mini',4996:'c5_hidden',4997:'c5_hidden',4998:'c5_mini'};
  const first={c4h_mini:4.8675,c4h_mvp:5.6062,c4h_elite:4.425,c5h_mini:5.5976,c5h_elite:5.0888,c5h_mvp:7.475};

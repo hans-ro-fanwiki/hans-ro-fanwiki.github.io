@@ -3,7 +3,7 @@
   "date": "2026-12-11",
   "source": "HANS 首頁「最新消息」V0.26.0 公告（2026-12-11）；用戶端檔尚未匯入",
   "gacha": {
-    "tokenWeeklyCap": 1500,
+    "tokenWeeklyCap": 15000,
     "single": 100,
     "ten": 1000,
     "pity": 200,

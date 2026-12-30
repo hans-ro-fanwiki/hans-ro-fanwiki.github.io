@@ -80,15 +80,17 @@ test('V0.37.0 preserves Malaya base elements while adding 4-element hints and wi
 });
 
 test('V0.37.0 updates releases, source audit, raid rules, T11 panel, and site lookup', () => {
-  assert.equal(audit.mechanicsLatest.previous.version, '0.37.0');
-  assert.equal(audit.mechanicsLatest.previous.main.sha256, source.main.sha256);
-  assert.equal(audit.mechanicsLatest.previous.soul.sha256, source.soul.sha256);
-  assert.equal(audit.mechanicsLatest.previous.manifest.sha256, source.manifest.sha256);
-  assert.equal(balance.releases[1].version, '0.37.0');
-  assert.equal(balance.releases[1].date, '2026-12-26');
-  assert.equal(balance.releases[1].notes.length, readJson('docs/HANS_V0380_SOURCE.json').previousNotes);
-  assert.equal(balance.releases[1].notes.length-source.notes, 4);
-  assert.match(balance.releases[1].notes.slice(-5).join(''),/地獄套裝.*圖鑑.*跳過確認.*衣帽間/);
+  const v0370Audit = audit.mechanicsLatest.previous.previous;
+  assert.equal(v0370Audit.version, '0.37.0');
+  assert.equal(v0370Audit.main.sha256, source.main.sha256);
+  assert.equal(v0370Audit.soul.sha256, source.soul.sha256);
+  assert.equal(v0370Audit.manifest.sha256, source.manifest.sha256);
+  const rel = balance.releases.find((r) => r.version === '0.37.0');
+  assert.equal(rel.version, '0.37.0');
+  assert.equal(rel.date, '2026-12-26');
+  assert.equal(rel.notes.length, readJson('docs/HANS_V0380_SOURCE.json').previousNotes);
+  assert.equal(rel.notes.length-source.notes, 4);
+  assert.match(rel.notes.slice(-5).join(''),/地獄套裝.*圖鑑.*跳過確認.*衣帽間/);
   assert.ok(raids.difficultyRules.hell5.includes('×1.65') && raids.difficultyRules.hell5.includes('×1.94'));
   const gacha = readText('src/GachaT11Panel.tsx');
   assert.ok(gacha.includes('轉蛋可取得的兩種 T11') && gacha.includes('gachaT11.after') && gacha.includes('t11Hell5.after'));

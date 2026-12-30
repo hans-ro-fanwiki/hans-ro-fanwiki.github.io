@@ -67,9 +67,9 @@ test('十七組套裝保留替代、配對、必要卡片與戰場限制，名�
  assert.deepEqual(origSets[0].alias,{4352:4346,4675:4351,4676:4349});
  assert.deepEqual(origSets[3].pairs.flat(),origSets[3].members);
  assert.deepEqual(origSets[4].need,{7:4146});
- assert.equal(chapterSets.length,17);
+ assert.equal(chapterSets.length,19);
  for(const set of chapterSets){
-  assert.match(set.text,/主戰場、世界王、PVP/);
+  if(set.id!=='S18'&&set.id!=='S19')assert.match(set.text,/主戰場、世界王、PVP/);
   assert.deepEqual(catalog.cards.filter(c=>entryMatches(c,set.name,'all')).map(c=>c.id),[...set.members].sort((a,b)=>a-b));
  }
 });

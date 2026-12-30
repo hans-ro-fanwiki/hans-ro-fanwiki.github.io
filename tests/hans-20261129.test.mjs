@@ -51,7 +51,7 @@ test('new balance records cover the official releases with no fake skill diffs',
 });
 test('audited 70 MVP/special cards retain all 1540 Chinese descriptions',()=>{
  assert.equal(officialMvp.version,'0.36.0');
- assert.equal(officialMvp.soulSha256,sourceAudit.mechanicsLatest.previous.previous.soul.sha256);
+ assert.equal(officialMvp.soulSha256,sourceAudit.mechanicsLatest.previous.previous.previous.soul.sha256);
  // 70 張既有王卡／特殊卡＋無際篇章 39 張機制卡（小王機制卡與屬性特殊卡沒有尋寶率）。
  assert.equal(Object.keys(officialMvp.descriptions).length,109);
  const boundless=new Set(bd1Source.cardIds.map(String));
@@ -67,7 +67,7 @@ test('audited 70 MVP/special cards retain all 1540 Chinese descriptions',()=>{
 });
 test('170 card ability variants plus Poring openingSkill remain complete',()=>{
  // 101 張既有特殊能力卡＋波利開場技能＋無際篇章 39 張＋V0.35.0 的 30 張。
- assert.equal(Object.keys(cardAbilityDetails).length,141+30);
+ assert.equal(Object.keys(cardAbilityDetails).length,141+30+2);
  for(const id of Object.keys(cardAbilityDetails))for(let level=1;level<=22;level++)
   assert.doesNotMatch(cardAbilityText(Number(id),level),/undefined|NaN/);
 });

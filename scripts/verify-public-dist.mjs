@@ -22,7 +22,7 @@ assert.equal(deployed.official.baseUrl,audited.hans.baseUrl);
 for(const source of ['main','soul','manifest'])
  assert.equal(deployed.official[source].sha256,latest[source].sha256,'HANS source hash drift: '+source);
 assert.ok(deployed.items.length===878,'Unexpectedly incomplete HANS equipment');
-assert.ok(deployed.cards.length===482,'Unexpectedly incomplete HANS cards');
+assert.ok(deployed.cards.length===492,'Unexpectedly incomplete HANS cards');
 assert.ok(deployed.stages.length===46,'Unexpectedly incomplete HANS stage list');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter4[source].sha256,chapter4[source].sha256,'Chapter 4 source hash drift');
 for(const source of ['main','soul','manifest'])assert.equal(deployed.official.chapter5[source].sha256,chapter5[source].sha256,'Chapter 5 source hash drift');
@@ -58,18 +58,20 @@ const v0350=JSON.parse(readFileSync('docs/HANS_V0350_SOURCE.json','utf8'));
 const v0360=JSON.parse(readFileSync('docs/HANS_V0360_SOURCE.json','utf8'));
 const v0370=JSON.parse(readFileSync('docs/HANS_V0370_SOURCE.json','utf8'));
 const v0380=JSON.parse(readFileSync('docs/HANS_V0380_SOURCE.json','utf8'));
+const v0390=JSON.parse(readFileSync('docs/HANS_V0390_SOURCE.json','utf8'));
 let prior=audited.mechanicsLatest;
-for(const [index,entry] of [v0380,v0370,v0360,v0350].entries()){
+for(const [index,entry] of [v0390,v0380,v0370,v0360,v0350].entries()){
  assert.equal(prior.version,entry.version);
  assert.equal(prior.date,entry.date);
  assert.equal(balance.releases[index].version,entry.version);
  for(const key of ['main','soul','manifest'])assert.deepEqual(prior[key],entry[key],entry.version+' source hash drift');
  prior=prior.previous;
 }
-assert.equal(v0380.version,'0.38.0');
-assert.equal(balance.releases[0].notes.length,v0380.notes);
-assert.equal(balance.releases[1].notes.length,v0380.previousNotes); // 12/27 公告補充四項
-assert.equal(balance.releases[2].notes.length,v0360.notes);
+assert.equal(v0390.version,'0.39.0');
+assert.ok(balance.releases[0].notes.length>=v0390.notes);
+assert.equal(balance.releases[1].notes.length,v0390.previousNotes);
+assert.equal(balance.releases[2].notes.length,v0380.previousNotes); // 12/27 公告補充四項
+assert.equal(balance.releases[3].notes.length,v0360.notes);
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
 assert.equal(prior.version,'0.34.0');
 for(const source of ['main','soul'])assert.deepEqual(prior[source],v0340[source],'V0.34.0 source hash drift');
@@ -110,8 +112,8 @@ for(const [field,ids,count] of [['cards',skillSnap.cardIds,48],['items',skillSna
  assert.ok(entries.every(e=>e.sources.length&&e.sources.some(s=>s.evidence.hash===skillSnap.soul.sha256)&&e.sources.every(s=>(s.evidence.hash===skillSnap.soul.sha256||(s.evidence.hash===bd1.soul.sha256&&s.stageRefs.every(r=>r.stageId.startsWith('bd1_'))))&&s.stageRefs.length)));
 }
 const groups=JSON.parse(readFileSync('src/data/hans-card-sets.json','utf8')).sets;
-assert.deepEqual(groups.map(g=>g.id),['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11','S12','S13','S14','S15','S16','S17']);
-for(const group of groups)assert.ok(group.members.every(id=>deployed.cards.some(c=>c.id===id))&&group.text.includes('主戰場、世界王、PVP'));
+assert.deepEqual(groups.map(g=>g.id),['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11','S12','S13','S14','S15','S16','S17','S18','S19']);
+for(const group of groups)assert.ok(group.members.every(id=>deployed.cards.some(c=>c.id===id))&&(group.id==='S18'||group.id==='S19'?group.text.includes('遠征副本'):group.text.includes('主戰場、世界王、PVP')));
 const stages=new Map(deployed.stages.map(stage=>[stage.id,stage]));
 for(const entry of [...deployed.items,...deployed.cards]){
  assert.ok(entry.name&&entry.originalName,'HANS source names missing');
@@ -140,7 +142,9 @@ for(const entry of [...deployed.items,...deployed.cards]){
   const hellSet=deployed.items.includes(entry)&&v0340.itemIds.includes(entry.id)&&source.hell5?[v0340.main]:[];
   // 2026-12-24 V0.35.0：異●卡片引用該版 soul。
   const aberrant=deployed.cards.includes(entry)&&v0350.aberrantCards[entry.id]?[v0350.soul]:[];
-  const registered=[...aberrant,...hellSet,...bd1Src,...added,...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
+  // 2026-12-30 V0.39.0：新副本卡引用該版 main，王域新卡引用該版 soul。
+  const v0390Card=deployed.cards.includes(entry)?(v0390.raidCardIds.includes(entry.id)?[v0390.main]:v0390.bossDomainCardIds.includes(entry.id)?[v0390.soul]:[]):[];
+  const registered=[...v0390Card,...aberrant,...hellSet,...bd1Src,...added,...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
   assert.ok(registered&&registered.sha256===source.evidence?.hash,'Unreviewed source evidence present');
   for(const ref of source.stageRefs||[])assert.ok(stages.has(ref.stageId),'Non-HANS stage referenced: '+ref.stageId);
  }

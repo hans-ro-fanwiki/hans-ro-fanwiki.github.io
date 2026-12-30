@@ -39,7 +39,7 @@ export function catalogCardVariants(cards:readonly Card[],rules:LapRules):Card[]
    const alias=card.name.replace(/卡片$/,'');
    return {...card,id:raidCardId(card.id,rules,id),raidVariant:true,raidDifficulty:id,raid:{suffix,mult:cardMultiplier},
     nameAliases:[name,card.name+' '+label,alias+label,label+alias,...(id===6?[alias+' Hell V']:[])],
-    sources:id?sources.map(source=>({...source,detail:label+'難度掉落。通關對應副本及難度後，可用遠征勳章兌換。'})):sources};
+    sources:id?sources.map(source=>({...source,detail:source.verificationState==='candidate'?`${label}難度預覽（${source.detail}）`:label+'難度掉落。通關對應副本及難度後，可用遠征勳章兌換。'})):sources};
   });
   if(isRaidOnlyCard(card))return variants;
   return [{...card,raid:undefined,nameAliases:card.nameAliases?.filter(alias=>alias!==card.name+card.raid?.suffix),

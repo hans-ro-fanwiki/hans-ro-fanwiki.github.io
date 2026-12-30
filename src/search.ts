@@ -1,5 +1,6 @@
 import {cardAbilities} from './card-combat-score.ts';
 import {abilityTags,abilityTriggers,cardAbilityDetails,cardAbilityText,cardSetsOf} from './card-abilities.ts';
+import {cardAbilityLevel} from './raid-difficulties.ts';
 import type {Card,Equipment} from './types';
 import {equipmentSearchEffects} from './equipment-stats.ts';
 import statLabels from './data/hans-stat-labels.json' with {type:'json'};
@@ -51,17 +52,18 @@ function statLine(entry:SearchEntry,id:string):string|undefined{
  }
  return lines.find(line=>lineStat(line)===id);
 }
-function specialLines(entry:SearchEntry):string[]{
+function specialLines(entry:SearchEntry,plus=0):string[]{
  if('slot' in entry)return [];
  const id=entry.id%1000000;
  const details=cardAbilityDetails[id];
  if(!details)return [];
- return [...(cardAbilities[id]?.discovery?['發現率（尋寶率）']:[]),abilityTriggers[details.trigger],...(details.tags||[]).map(tag=>abilityTags[tag]),cardAbilityText(id,1)||''];
+ const level=entry.raidVariant?cardAbilityLevel(7,entry.raidDifficulty,plus,true):(plus>0?7+plus:1);
+ return [...(cardAbilities[id]?.discovery?['發現率（尋寶率）']:[]),abilityTriggers[details.trigger],...(details.tags||[]).map(tag=>abilityTags[tag]),cardAbilityText(id,level)||''];
 }
-function attributeLine(entry:SearchEntry,attr:string):string|undefined{
- if(attr==='special')return specialLines(entry).at(-1);
- if(attr.startsWith('trigger:')&&!('slot' in entry))return cardAbilityDetails[entry.id%1000000]?.trigger===attr.slice(8)?specialLines(entry).at(-1):undefined;
- const special=specialLines(entry);
+function attributeLine(entry:SearchEntry,attr:string,plus=0):string|undefined{
+ if(attr==='special')return specialLines(entry,plus).at(-1);
+ if(attr.startsWith('trigger:')&&!('slot' in entry))return cardAbilityDetails[entry.id%1000000]?.trigger===attr.slice(8)?specialLines(entry,plus).at(-1):undefined;
+ const special=specialLines(entry,plus);
  if(special.includes(attr))return special.at(-1);
  const key=norm(attr);
  const direct=legacyStat[key];
@@ -97,13 +99,13 @@ function queryTerms(query:string):string[]{
  }
  return result;
 }
-function queryEffect(entry:SearchEntry,term:string):string|undefined{
+function queryEffect(entry:SearchEntry,term:string,plus=0):string|undefined{
  const id=aliases.get(term);
  if(id)return statLine(entry,id);
  const attr=generalAliases[term]??(generalPatterns[term]?term:undefined);
- if(attr)return attributeLine(entry,attr);
- const sets='slot' in entry?[]:cardSetsOf(entry.id%1000000).map(set=>'套裝【'+set.name+'】');
- return [...effectLines(entry),...specialLines(entry),...sets].find(line=>norm(line).includes(term));
+ if(attr)return attributeLine(entry,attr,plus);
+ const sets='slot' in entry?[]:cardSetsOf(entry.id%1000000,Boolean(entry.raidVariant||entry.raid)).map(set=>'套裝【'+set.name+'】');
+ return [...effectLines(entry),...specialLines(entry,plus),...sets].find(line=>norm(line).includes(term));
 }
 export function queryMatches(entry:SearchEntry,query:string):boolean{
  const names=[entry.name,entry.originalName,'#'+entry.id,...(entry.nameAliases||[])].join(' ');
@@ -113,13 +115,13 @@ export function queryMatches(entry:SearchEntry,query:string):boolean{
 export function entryMatches(entry:SearchEntry,query:string,attr:string):boolean{
  return queryMatches(entry,query)&&attributeMatches(entry,attr);
 }
-export function matchedEffect(entry:SearchEntry,query:string,attr:string):string|null{
+export function matchedEffect(entry:SearchEntry,query:string,attr:string,plus=0):string|null{
  if(attr&&attr!=='all'){
-  const match=attributeLine(entry,attr);
+  const match=attributeLine(entry,attr,plus);
   if(match)return match;
  }
  for(const term of queryTerms(query)){
-  const line=queryEffect(entry,term);
+  const line=queryEffect(entry,term,plus);
   if(line)return line;
  }
  return null;

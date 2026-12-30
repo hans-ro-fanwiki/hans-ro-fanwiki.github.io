@@ -1,5 +1,5 @@
 import type {Card} from './types';
-import {chapterSets,abilityTriggers,cardAbilityDetails,cardAbilityText,cardAbilityCapNote} from './card-abilities';
+import {chapterSets,abilityTriggers,cardAbilityDetails,cardAbilityText,cardAbilityCapNote,isRaidCardSet,resolveSetMemberCard} from './card-abilities';
 import {cardAbilities} from './card-combat-score';
 import {RAID_DIFFICULTIES,cardAbilityLevel} from './raid-difficulties';
 import {OPENING_SKILL,PORING_ABILITY_TEXT,OPENING_SKILL_LIMIT_TEXT} from './v0220';
@@ -42,8 +42,13 @@ export function CardAbilityPanel({card,lap,baseId,plus=0,embedded=false}:{card:C
 }
 
 export function ChapterSet({set,cards,open,current}:{set:typeof chapterSets[number];cards:Map<number,Card>;open:(id:number)=>void;current?:number}){
- const member=(id:number)=>id===current?<strong key={id}>{cards.get(id)?.name}</strong>:
-  <button type="button" key={id} className="search-more" onClick={()=>open(id)}>{cards.get(id)?.name||'#'+id}</button>;
+ const preferRaid=isRaidCardSet(set.id);
+ const member=(id:number)=>{
+  const resolved=resolveSetMemberCard(cards,id,preferRaid);
+  const label=resolved?.name||'#'+id;
+  return id===current?<strong key={id}>{label}</strong>:
+   <button type="button" key={id} className="search-more" onClick={()=>open(resolved?.id??id)}>{label}</button>;
+ };
  return <>
   <p>{set.text}</p>
   <p className="combat-note">相同卡片只計一次。{set.alias&&'變異版與同職業原卡合計一件。'}</p>

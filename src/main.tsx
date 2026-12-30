@@ -268,7 +268,7 @@ function matchesSource(s:Source,filter:string,stages:Map<string,Stage>,stageId?:
 }
 const CARD_DESKTOP='(min-width: 1024px)';
 const isCardDetail=(detail:string|null)=>!!detail?.match(/^card(?:-base)?:/);
-const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0380','#card-stack','#hero-gear','#v0370','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
+const EVENT_ANCHORS=['#chapter-5','#hero-mode','#hero-mode-c5','#hero-pressure','#hero-cards','#festival-c5','#gacha','#advanced-third','#signature-pick','#chapter-4','#battlefield','#v0390','#v0380','#card-stack','#hero-gear','#v0370','#v0360','#v0350','#v0340','#v0332','#v02831','#v02827','#v02824','#v0282','#v0280','#world-boss-lost-dragon','#xmas-city','#world-boss','#endless-tower','#intruder','#festival-npc'];
 const STAGE_ANCHORS=['#boundless-summary','#element-lookup','#element-forge'];
 const pageHash=(page:Page,stageChapter?:StageChapter)=>{
  const hash=location.hash;
@@ -958,14 +958,15 @@ function RaidBrowser({selected,items,cards,page,view,data,onChange,onSelect,open
   rulesRef.current.open=true;
   rulesRef.current.scrollIntoView({behavior:'smooth',block:'start'});
  };
+ const hasCandidateRaidCards=lootCards.some(card=>card.sources.some(source=>source.verificationState==='candidate'));
  const cardsSection=lootCards.length>0&&<section className="raid-loot-section" aria-label="副本卡片">
   <div className="raid-section-head">
    <h3>副本卡片（{lootCards.length} 張）</h3>
    <GsClassPicker rules={data.lapRules} gsJob={view.gsJob} onChange={gsJob=>onChange({gsJob})}/>
   </div>
   <div className="raid-pool raid-pool-cards">{lootCards.map(card=><LootResult key={card.id} entry={card} rules={data.lapRules} lap={view.lap}
-   source={raid.name} score={cardGsContribution(card,data.lapRules,view.lap,view.gsJob)} onOpen={openDetail}/>)}</div>
-  <p className="raid-detail-meta">難度決定掉落的卡片版本。惡夢以上精英／中王卡於通關後擲骰；通關對應難度後也可用遠征勳章兌換。</p>
+   source={card.sources.some(source=>source.verificationState==='candidate')?raid.name+'（未確認開放）':raid.name} score={cardGsContribution(card,data.lapRules,view.lap,view.gsJob)} onOpen={openDetail}/>)}</div>
+  <p className="raid-detail-meta">難度決定掉落的卡片版本。惡夢以上精英／中王卡於通關後擲骰；通關對應難度後也可用遠征勳章兌換。{hasCandidateRaidCards&&'標示「未確認開放」的卡片僅登錄於遊戲資料，實際開放、掉落與兌換以遊戲內為準。'}</p>
  </section>;
  const gearSection=kind!=='card'&&raid.gear.length>0&&<section className={'raid-gear-disclosure'+(gearOpen?' is-open':'')} aria-label="副本裝備">
   <button type="button" className="raid-gear-summary" aria-expanded={gearOpen} aria-controls={gearOpen?'raid-gear-'+raid.id:undefined} onClick={()=>setGearOpenManual(!gearOpen)}>

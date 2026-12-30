@@ -1,0 +1,36 @@
+{
+  "version": "0.39.0",
+  "date": "2026-12-30",
+  "releaseDate": "2026-12-28",
+  "directory": "hans-20261231",
+  "main": {
+    "file": "main-BNOcv2PN.hz5a6ead16.js",
+    "sha256": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4"
+  },
+  "soul": {
+    "file": "soul_linker-DllBVIRO.hzd47c62b0.js",
+    "sha256": "be46591e6176c60ac4b3b7d2d68e306b14285a0688b569f9f8fdf7f8de676bf5"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "sha256": "055b6ec4d89b06ec194561f4e01314f71dd6d50fd0b52515e0f8ecf34ee0e050"
+  },
+  "news": {
+    "file": "hans-news.json",
+    "sha256": "a817c8070db8a235064b847ec82e50ee041f2404fe798597ee5e7685bec12450"
+  },
+  "notes": 20,
+  "previousNotes": 16,
+  "raidCardIds": [4604, 4605, 4608],
+  "bossDomainCardIds": [4425, 4451, 4507, 4574, 4575, 4576, 4580],
+  "raidCardAbilityIds": [4604, 4605],
+  "raidCardRaids": {
+    "4608": "r1",
+    "4604": "r6",
+    "4605": "r8"
+  },
+  "backCostumeTotal": 39,
+  "weaponCostumeCount": 41,
+  "hatCostumeCount": 56,
+  "tokenWeeklyCap": 15000
+}

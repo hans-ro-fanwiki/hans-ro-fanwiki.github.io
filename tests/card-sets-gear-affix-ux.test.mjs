@@ -13,13 +13,14 @@ const variants=catalogCardVariants(catalog.cards,catalog.lapRules);
 const stages=new Map(catalog.stages.map(s=>[s.id,s]));
 const item=id=>catalog.items.find(i=>i.id===id);
 
-test('27 組卡片套裝：17 組多卡（含無際 9 組）＋10 組王卡，每組名稱都搜得到全部成員與其週目、副本變體',()=>{
- assert.equal(chapterSets.length,17);
+test('29 組卡片套裝：19 組多卡（含無際 9 組與副本 2 組）＋10 組王卡，每組名稱都搜得到全部成員與其週目、副本變體',()=>{
+ assert.equal(chapterSets.length,19);
  assert.equal(cardSets.length,10);
- const groups=[...chapterSets.map(set=>({name:set.name,members:set.members})),...cardSets.map(set=>({name:set.name,members:[set.sealed,set.partner]}))];
- assert.equal(new Set(groups.map(g=>g.name)).size,27);
- for(const {name,members} of groups){
-  const listed=variants.filter(card=>members.includes(card.id%1000000));
+ const groups=[...chapterSets.map(set=>({id:set.id,name:set.name,members:set.members})),...cardSets.map(set=>({id:'K'+set.sealed,name:set.name,members:[set.sealed,set.partner]}))];
+ assert.equal(new Set(groups.map(g=>g.name)).size,29);
+ for(const {id,name,members} of groups){
+  const raidOnly=id==='S18'||id==='S19';
+  const listed=variants.filter(card=>members.includes(card.id%1000000)&&(!raidOnly||card.raidVariant));
   assert.ok(listed.length>=members.length,name+' 成員卡不在目錄中');
   // 改造週目的卡片 ID 為原卡＋N×cardStep（列表與詳情沿用），副本版本由 catalogCardVariants 產生。
   const laps=listed.filter(card=>card.id<1000000).flatMap(card=>[1,2,3,4,5].map(n=>({...card,id:card.id+n*catalog.lapRules.cardStep})));
@@ -53,7 +54,8 @@ test('多卡套裝效果與主戰場、世界王、PVP 限制分開顯示，王�
  for(const set of chapterSets){
   const {effect,limit}=splitSetText(set.text);
   assert.ok(effect.length>10&&!effect.includes('主戰場、世界王、PVP'),set.id);
-  assert.match(limit??'',/套裝傷害減半.*控場不生效/,set.id);
+  if(set.id==='S18'||set.id==='S19')assert.equal(limit,null,set.id);
+  else assert.match(limit??'',/套裝傷害減半.*控場不生效/,set.id);
   assert.ok(!effect.startsWith('套裝【'),set.id);
  }
  assert.deepEqual(splitSetText('效果'),{effect:'效果',limit:null});

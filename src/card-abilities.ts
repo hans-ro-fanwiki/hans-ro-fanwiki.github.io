@@ -95,6 +95,8 @@ const triggers:Record<number,AbilityTrigger>={
  4702:'passive',4703:'dodge',4704:'interval',4705:'hurt',4706:'cast',4707:'basic',4708:'passive',
  4019:'kill',4023:'interval',4072:'hurt',4074:'hit',4089:'hit',4106:'interval',4113:'basic',4122:'health',
  4124:'hit',4136:'hit',4229:'kill',4230:'interval',4299:'interval',4316:'hurt',4438:'health',
+ // V0.39.0：新副本卡特技（闇答萊屍之靴、別西卜之翼）。
+ 4604:'dodge',4605:'hurt',
 };
 const tags:Record<number,AbilityTag[]>={
  4072:['shield'],4673:['shield'],4697:['shield'],4122:['conditional'],4136:['conditional'],4438:['conditional'],4700:['conditional'],4705:['conditional'],
@@ -159,9 +161,9 @@ export function cardSetEffect(sealed:number,level:number){
 }
 /** 一張卡（傳原卡 ID，即 id % 1000000）屬於哪些卡片套裝：多卡套裝 S1～S17 與王卡雙卡套裝。英雄卡依資料列出的成員判斷，不自行換算原卡。 */
 export type CardSetRef={kind:'group';id:string;name:string}|{kind:'pair';id:string;name:string};
-export function cardSetsOf(baseId:number):CardSetRef[]{
+export function cardSetsOf(baseId:number,includeRaidSets=true):CardSetRef[]{
  return [
-  ...chapterSets.filter(set=>set.members.includes(baseId)).map(set=>({kind:'group' as const,id:set.id,name:set.name})),
+  ...chapterSets.filter(set=>(!isRaidCardSet(set.id)||includeRaidSets)&&set.members.includes(baseId)).map(set=>({kind:'group' as const,id:set.id,name:set.name})),
   ...cardSets.filter(set=>set.sealed===baseId||set.partner===baseId).map(set=>({kind:'pair' as const,id:'K'+set.sealed,name:set.name})),
  ];
 }
@@ -178,4 +180,8 @@ export function chapterSetNotes(set:typeof chapterSets[number],nameOf:(id:number
  const unit=set.pairs?'對':'件';
  const need='need' in set&&set.need?Object.entries(set.need as Record<string,number>):[];
  return [...need.map(([count,id])=>`${count} ${unit}效果需包含「${nameOf(id)}」。`),...('alias' in set&&set.alias?['變異版與同職業原卡合計一件。']:[])];
+}
+export const isRaidCardSet=(setId:string)=>setId==='S18'||setId==='S19';
+export function resolveSetMemberCard<T extends {id:number}>(cards:Map<number,T>,baseId:number,preferRaid=false):T|undefined{
+ return preferRaid?(cards.get(6000000+baseId)??cards.get(baseId)):(cards.get(baseId)??cards.get(6000000+baseId));
 }

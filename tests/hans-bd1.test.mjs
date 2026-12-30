@@ -123,7 +123,7 @@ test('BD1 stageElements covers all 13 stages and replaces eleChart', () => {
 });
 
 test('BD1 card sets, gear sets, abilities, and GS calculations stay consistent', () => {
-  const newCardSets = cardSets.sets.filter((s) => Number(s.id.slice(1)) >= 9);
+  const newCardSets = cardSets.sets.filter((s) => { const n = Number(s.id.slice(1)); return n >= 9 && n <= 17; });
   assert.equal(newCardSets.length, 9);
   for (const set of newCardSets) {
     assert.ok(set.members.every((id) => catalog.cards.some((c) => c.id === id)), set.id);
@@ -147,7 +147,7 @@ test('BD1 card sets, gear sets, abilities, and GS calculations stay consistent',
     if (typeof gs === 'number' && gs > 0) positiveGsCount++;
   }
   assert.ok(positiveGsCount >= 70, 'expected >= 70 BD1 cards with positive GS, got ' + positiveGsCount);
-  assert.equal(Object.keys(cardAbilities).length, 140 + 30);
+  assert.equal(Object.keys(cardAbilities).length, 140 + 30 + 2);
 
   // Verify full gear-set special effects & decimal percentage summary merging.
   const phantom = gearSets.sets.find((s) => s.id === 'b1_phantom');

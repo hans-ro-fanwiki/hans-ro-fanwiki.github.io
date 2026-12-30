@@ -26,12 +26,12 @@ const jobs=new Map(boosted.families.flatMap(f=>f.jobs).map(j=>[j.id,j]));
 const rowOf=(job,skill)=>jobs.get(job).boost.rows.find(r=>r.skills.some(s=>s.id===skill));
 
 test('V0.35.0 來源鏈與公告',()=>{
- const cur=audit.mechanicsLatest.previous.previous.previous;
+ const cur=audit.mechanicsLatest.previous.previous.previous.previous;
  assert.deepEqual([cur.version,cur.directory,cur.previous.version],['0.35.0','hans-20261224b','0.34.0']);
  for(const key of ['main','soul','manifest'])assert.deepEqual(cur[key],source[key]);
- for(const doc of [balance,docs])assert.deepEqual(doc.releases.slice(3,6).map(r=>[r.version,r.title,r.notes.length]),source.releases.map(r=>[r.version,r.title,r.notes]));
- assert.deepEqual(balance.releases.slice(3,6),docs.releases.slice(3,6));
- assert.ok(balance.releases.slice(3,6).every(r=>r.notes.every(n=>!n.startsWith('#'))));
+ for(const doc of [balance,docs])assert.deepEqual(doc.releases.slice(4,7).map(r=>[r.version,r.title,r.notes.length]),source.releases.map(r=>[r.version,r.title,r.notes]));
+ assert.deepEqual(balance.releases.slice(4,7),docs.releases.slice(4,7));
+ assert.ok(balance.releases.slice(4,7).every(r=>r.notes.every(n=>!n.startsWith('#'))));
 });
 
 test('15 張異●卡片：對應一般怪、部位、合成分級與未公開機率',()=>{

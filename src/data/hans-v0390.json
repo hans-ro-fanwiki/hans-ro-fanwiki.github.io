@@ -1,0 +1,90 @@
+{
+  "version": "0.39.0",
+  "date": "2026-12-28",
+  "checkedAt": "2026-12-30",
+  "gacha": {
+    "tokenWeeklyCap": 15000,
+    "tokenWeeklyCapBefore": 1500,
+    "pools": [
+      "裝備與道具",
+      "武器時裝",
+      "帽子時裝",
+      "背飾"
+    ],
+    "weaponCostumeCount": 41,
+    "hatCostumeCount": 56,
+    "backCostumeTotal": 39,
+    "backNormalCount": 35,
+    "backGrandRate": 0.001,
+    "backGrandPrizes": [
+      {
+        "id": 2480484,
+        "name": "台灣藍鵲的翅膀"
+      },
+      {
+        "id": 2480407,
+        "name": "雷蒂西亞的翅膀"
+      },
+      {
+        "id": 2480473,
+        "name": "墮落大神官的哀怨"
+      },
+      {
+        "id": 2480488,
+        "name": "仿真蓉可兒翅膀"
+      }
+    ],
+    "backAbilityUntradableNote": "這件背飾有附加能力，不能交易。"
+  },
+  "extremeChallenge": {
+    "tiers": [
+      1,
+      10,
+      30,
+      100
+    ],
+    "t11Boost": {
+      "10": 2.3,
+      "30": 3,
+      "100": 3
+    },
+    "bd1SetDropBoost": {
+      "10": 1.25,
+      "30": 1.5,
+      "100": 2
+    },
+    "deny": [
+      "raid",
+      "solo",
+      "dboss",
+      "c4f_",
+      "c5f_",
+      "xmas",
+      "louyang",
+      "prt_castle",
+      "sunken_story",
+      "tower"
+    ]
+  },
+  "heroNonStackNote": "跟原卡不疊加：同時裝備時只算比較強的那一張（一樣強算英雄卡）",
+  "raidSetsPaused": [
+    "遠征王印",
+    "遠征精英"
+  ],
+  "newCards": {
+    "raid": [
+      4604,
+      4605,
+      4608
+    ],
+    "bossDomain": [
+      4425,
+      4451,
+      4507,
+      4574,
+      4575,
+      4576,
+      4580
+    ]
+  }
+}

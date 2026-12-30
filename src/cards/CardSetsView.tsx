@@ -1,25 +1,27 @@
 import type {Card} from '../types';
-import {cardSets,cardSetEffect,chapterSets,chapterSetNotes,setTierLines,splitSetText} from '../card-abilities';
+import {cardSets,cardSetEffect,chapterSets,chapterSetNotes,isRaidCardSet,resolveSetMemberCard,setTierLines,splitSetText} from '../card-abilities';
 import {levelLabel} from '../CardAbilityPanel';
 import {cardSlot} from './controls';
 
 const norm=(value:string)=>value.normalize('NFKC').trim().toLowerCase();
 
-function Member({id,cards,open,active,role}:{id:number;cards:Map<number,Card>;open:(id:number,keyboard:boolean)=>void;active?:number;role?:string}){
- const card=cards.get(id);
- return <button type="button" className={'card-set-member'+(active===id?' on':'')} aria-current={active===id||undefined} onClick={event=>open(id,event.detail===0)}>
+function Member({id,cards,open,active,role,preferRaid}:{id:number;cards:Map<number,Card>;open:(id:number,keyboard:boolean)=>void;active?:number;role?:string;preferRaid?:boolean}){
+ const card=resolveSetMemberCard(cards,id,preferRaid);
+ const targetId=card?.id??id;
+ const isCurrent=active===targetId;
+ return <button type="button" className={'card-set-member'+(isCurrent?' on':'')} aria-current={isCurrent||undefined} onClick={event=>open(targetId,event.detail===0)}>
   {role&&<small className="card-set-role">{role}</small>}
   <span className="card-set-member-name">{card?.name??'卡片 #'+id}</span>
   {card&&<small className="card-set-member-slot">{cardSlot(card)}</small>}
  </button>;
 }
 
-/** 卡片套裝總覽：多卡套裝 S1～S17（S9 起為無際篇章）與王卡雙卡套裝，每組列出成員、件數門檻、效果與限制。 */
+/** 卡片套裝總覽：多卡套裝 S1～S19（S9～S17 為無際篇章，S18～S19 為副本套卡）與王卡雙卡套裝，每組列出成員、件數門檻、效果與限制。 */
 export function CardSetsView({cards,lap,query,open,active}:{cards:Map<number,Card>;lap:number;query:string;open:(id:number,keyboard:boolean)=>void;active?:number}){
  const terms=norm(query).split(/\s+/).filter(Boolean);
  const hit=(texts:string[])=>{const all=norm(texts.join(' '));return terms.every(term=>all.includes(term));};
- const names=(ids:readonly number[])=>ids.map(id=>cards.get(id)?.name??'');
- const groups=chapterSets.filter(set=>hit([set.id,set.name,set.text,'套裝',...names(set.members)]));
+ const names=(ids:readonly number[],preferRaid=false)=>ids.map(id=>resolveSetMemberCard(cards,id,preferRaid)?.name??'');
+ const groups=chapterSets.filter(set=>hit([set.id,set.name,set.text,'套裝',...names(set.members,isRaidCardSet(set.id))]));
  const pairs=cardSets.filter(set=>hit([set.name,'王卡套裝','套裝',cardSetEffect(set.sealed,lap)??'',...names([set.sealed,set.partner])]));
  return <div className="card-sets-view" id="card-sets">
   <p className="card-sets-intro">共 {chapterSets.length+cardSets.length} 組：多卡套裝 {chapterSets.length} 組、王卡套裝 {cardSets.length} 組。點卡名看卡片詳情；相同卡片只計一次。</p>
@@ -28,14 +30,15 @@ export function CardSetsView({cards,lap,query,open,active}:{cards:Map<number,Car
    <div className="card-sets-grid">{groups.map(set=>{
     const {effect,limit}=splitSetText(set.text);
     const unit=set.pairs?'對':'件';
+    const preferRaid=isRaidCardSet(set.id);
     return <article key={set.id} className="card-set-entry" aria-labelledby={'card-set-'+set.id}>
      <header><h3 id={'card-set-'+set.id}><span className="card-set-code">{set.id}</span>{set.name}</h3>
       <span className="card-set-tiers">{set.tiers.map(n=>n+' '+unit).join('／')}</span></header>
      <ul className="card-set-effects">{setTierLines(effect).map(line=><li key={line}>{line}</li>)}</ul>
-     {chapterSetNotes(set,id=>cards.get(id)?.name??'卡片 #'+id).map(note=><p key={note} className="card-set-note">{note}</p>)}
+     {chapterSetNotes(set,id=>resolveSetMemberCard(cards,id,preferRaid)?.name??'卡片 #'+id).map(note=><p key={note} className="card-set-note">{note}</p>)}
      <div className="card-set-members" role="group" aria-label={set.name+' 成員卡'}>
-      {set.pairs?set.pairs.map(pair=><div key={pair[0]} className="card-set-pair">{pair.map(id=><Member key={id} id={id} cards={cards} open={open} active={active}/>)}</div>)
-       :set.members.map(id=><Member key={id} id={id} cards={cards} open={open} active={active}/>)}
+      {set.pairs?set.pairs.map(pair=><div key={pair[0]} className="card-set-pair">{pair.map(id=><Member key={id} id={id} cards={cards} open={open} active={active} preferRaid={preferRaid}/>)}</div>)
+       :set.members.map(id=><Member key={id} id={id} cards={cards} open={open} active={active} preferRaid={preferRaid}/>)}
      </div>
      {limit&&<p className="card-set-limit"><strong>主戰場、世界王、PVP</strong>：{limit}</p>}
     </article>;
