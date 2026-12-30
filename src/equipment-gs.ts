@@ -22,7 +22,7 @@ const PRIMARY=new Set(['str','agi','vit','int','dex','luk']);
 const LABEL_STAT:Record<string,string>={'傷害':'damageMult','爆擊率':'critChance','暴擊率':'critChance','護甲':'armor','HP':'maxHp','急速':'haste','範圍':'areaMult',
  '對頭目與不死系傷害':'bossUndeadMult','移動速度':'speedMult','投射物飛行速度':'projSpeedMult','Flee（迴避）':'flee','閃避':'flee','HP 回復':'regen','傷害減免':'damageReduction',
  'EXP 獲得':'expMult','Zeny 獲得':'zenyMult','雙倍投擲':'doubleChance','暈眩機率':'stunChance','額外投射物':'extraProjectiles','低 HP 時傷害':'lowHpDamage',
- '肉類回復量':'potionMult','詠唱速度':'castHaste','施法急速':'castHaste','持續傷害':'dotDmg','最大 HP':'maxHpPct','拾取範圍':'pickupRadius','暴擊傷害':'critMult','對頭目與菁英怪傷害':'bossEliteMult','近戰距離':'reachMult','穿透率':'pierceChance','STR':'str','AGI':'agi','VIT':'vit','INT':'int','DEX':'dex','LUK':'luk'};
+ '肉類回復量':'potionMult','詠唱速度':'castHaste','施法急速':'castHaste','持續傷害':'dotDmg','中毒、燃燒與出血傷害':'dotDmg','最大 HP':'maxHpPct','拾取範圍':'pickupRadius','暴擊傷害':'critMult','對頭目與菁英怪傷害':'bossEliteMult','近戰距離':'reachMult','穿透率':'pierceChance','STR':'str','AGI':'agi','VIT':'vit','INT':'int','DEX':'dex','LUK':'luk'};
 const POINT_STATS=new Set(['haste','castHaste']);
 const weight=(cls:GsClass,stat:string)=>({...BASE,...CLASS[cls]})[stat]??0;
 

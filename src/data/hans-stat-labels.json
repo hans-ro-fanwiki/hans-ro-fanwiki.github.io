@@ -218,8 +218,9 @@
     ]
   },
   "dotDmg": {
-    "label": "持續傷害",
+    "label": "中毒、燃燒與出血傷害",
     "aliases": [
+      "持續傷害",
       "DOT",
       "damage over time"
     ]
