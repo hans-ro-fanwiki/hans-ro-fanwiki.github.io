@@ -6,6 +6,7 @@ import {V0221} from './v0220';
 import {gameSite} from './game-notes';
 import {PendingBadge} from './PendingBadge';
 import v0282 from './data/hans-v0282.json';
+import v0400 from './data/hans-v0400.json';
 import './raid-rules.css';
 
 const R = rulesData.difficultyRules;
@@ -19,6 +20,7 @@ export function RaidRulesDrawer({detailsRef}: {detailsRef?: RefObject<HTMLDetail
   <div className="raid-rules-body">
    <p>到廣場找「遠征副本管理員」。每團 {rulesData.v0270.minPlayers.normal}～{rulesData.v0270.minPlayers.max} 人（人數下限依難度：普通 {rulesData.v0270.minPlayers.normal}、惡夢 {rulesData.v0270.minPlayers.nightmare}、地獄 {rulesData.v0270.minPlayers.hell} 人；V0.27.0 前一律 6 人。配對池湊滿 {rulesData.v0270.matchmakingAutoStart} 人才自動開團，{rulesData.v0270.minPlayers.normal}～{rulesData.v0270.matchmakingAutoStart-1} 人要手動開團），須 Base Lv 50 且達到該關個人 GS。普通每天可挑戰次數：第 1～3 個副本各 3 次、第 4～5 個各 2 次、第 6～8 個各 1 次，失敗也計次。</p>
    <p><strong>每日次數</strong>　{R.dailyNote}</p>
+   <p><strong>個人死亡上限（V0.40.0）</strong>　隊長開團可設定單場個人死亡上限（{v0400.raidDeathLimit.options.join('／')}）。{v0400.raidDeathLimit.relaxOnlyRule}{v0400.raidDeathLimit.penaltyRule}</p>
    <p><strong>邀請公會</strong>　團長每 {R.roll.inviteCooldown} 秒可邀請一次，最多 {R.roll.inviteLimit} 位在線且符合副本資格的公會成員。</p>
    <p><strong>擲骰結算</strong>　每件物品列出全員選擇與點數，包含放棄者，並標出得主。打倒首領且擲骰結束後，{R.roll.autoSeconds} 秒自動結算。<a href="?page=combat#reforge">地獄Ⅲ～Ⅴ洗鍊礦石</a></p>
    <p>補師（服事、祭司、大主教）有 ×1.3 加成。</p>

@@ -12,7 +12,8 @@ import {levelMultiplier,fusionTier} from '../src/card-fusion.ts';
 import {stackExtra,stack,stackCards,stackPartners} from '../src/card-stack.ts';
 
 test('V0.38.0 來源、公告與 47 張卡片各週目、合成及三系 GS',()=>{
- const cur=audit.mechanicsLatest.previous;
+ let cur = audit.mechanicsLatest;
+ while (cur && cur.version !== '0.38.0') cur = cur.previous;
  for(const key of ['version','main','soul','manifest'])assert.deepEqual(cur[key],source[key]);
  assert.equal(cur.previous.version,'0.37.0');
  const rel=releases.releases.find(r=>r.version===source.version);

@@ -246,7 +246,7 @@ export function SkillsEncyclopedia({jobId,rank,query,selectedId,onChange}:Props)
         <span className="sk-result-copy"><strong>{skill.name}</strong><Pills items={skillPills(skill)}/><small>{skill.description||skill.originalName}</small></span>
         <ChevronDown size={18} className={selectedId===skill.id?'sk-rotated':''}/>
        </button>
-       {selectedId===skill.id&&<SkillDetail skill={skill} jobs={data.jobs} reviewedAt={data.source.version ? data.reviewedAt+" · V"+data.source.version : data.reviewedAt}/>}
+       {selectedId===skill.id&&<SkillDetail skill={skill} jobs={data.jobs} reviewedAt={data.source.version==='0.40.0' ? (skill.id==='feint_bomb' ? '2027-01-01 · V0.40.0 僅更新說明，數值沿用 V0.28.31' : '2026-12-20 · V0.28.31') : data.source.version ? data.reviewedAt+" · V"+data.source.version : data.reviewedAt}/>}
       </div>)}
      </div>
     </section>)}

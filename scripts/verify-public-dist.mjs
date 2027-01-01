@@ -1,3 +1,4 @@
+import verifySnapshots from './verify-hans-snapshots.cjs';
 // Enforce strict HANS-only, no-art public release on every Linux CI build.
 import {createHash} from 'node:crypto';
 import {existsSync,readdirSync,readFileSync,realpathSync} from 'node:fs';
@@ -52,26 +53,26 @@ assert.equal(skills.jobs.length,40,'Incomplete HANS first-to-third job catalog')
 assert.equal(skills.skills.length,246,'Incomplete HANS skill registry');
 assert.equal(skills.jobs.reduce((n,j)=>n+j.skills.length,0),246);
 const balance=JSON.parse(readFileSync(path.join(root,'data/balance.json'),'utf8'));
-assert.equal(balance.checkedAt,audited.mechanicsLatest.date,'Balance and mechanics verification dates differ');
+const skillSnap=verifySnapshots(audited,skills,balance);
 const latestBalance=balance.releases.find(r=>r.families.some(f=>f.jobs.some(j=>j.boost)));
 const v0350=JSON.parse(readFileSync('docs/HANS_V0350_SOURCE.json','utf8'));
 const v0360=JSON.parse(readFileSync('docs/HANS_V0360_SOURCE.json','utf8'));
 const v0370=JSON.parse(readFileSync('docs/HANS_V0370_SOURCE.json','utf8'));
 const v0380=JSON.parse(readFileSync('docs/HANS_V0380_SOURCE.json','utf8'));
 const v0390=JSON.parse(readFileSync('docs/HANS_V0390_SOURCE.json','utf8'));
-let prior=audited.mechanicsLatest;
+let prior=audited.mechanicsLatest.previous;
 for(const [index,entry] of [v0390,v0380,v0370,v0360,v0350].entries()){
  assert.equal(prior.version,entry.version);
  assert.equal(prior.date,entry.date);
- assert.equal(balance.releases[index].version,entry.version);
+ assert.equal(balance.releases[index+1].version,entry.version);
  for(const key of ['main','soul','manifest'])assert.deepEqual(prior[key],entry[key],entry.version+' source hash drift');
  prior=prior.previous;
 }
 assert.equal(v0390.version,'0.39.0');
-assert.ok(balance.releases[0].notes.length>=v0390.notes);
-assert.equal(balance.releases[1].notes.length,v0390.previousNotes);
-assert.equal(balance.releases[2].notes.length,v0380.previousNotes); // 12/27 公告補充四項
-assert.equal(balance.releases[3].notes.length,v0360.notes);
+assert.ok(balance.releases[1].notes.length>=v0390.notes);
+assert.equal(balance.releases[2].notes.length,v0390.previousNotes);
+assert.equal(balance.releases[3].notes.length,v0380.previousNotes); // 12/27 公告補充四項
+assert.equal(balance.releases[4].notes.length,v0360.notes);
 const v0340=JSON.parse(readFileSync('docs/HANS_V0340_SOURCE.json','utf8'));
 assert.equal(prior.version,'0.34.0');
 for(const source of ['main','soul'])assert.deepEqual(prior[source],v0340[source],'V0.34.0 source hash drift');
@@ -89,11 +90,7 @@ assert.equal(expansion.previous.soul.sha256,'6662f3c2a23a646d54a97f271de166ba6d0
 const v0332=JSON.parse(readFileSync('docs/HANS_V0332_SOURCE.json','utf8'));
 for(const source of ['main','soul','manifest'])assert.deepEqual(v0332[source],bd1[source],'V0.33.2 source hash drift');
 assert.deepEqual(balance.releases.slice(0,8),JSON.parse(readFileSync('docs/HANS_BALANCE_RELEASES.json','utf8')).releases.slice(0,8));
-let skillSnap=expansion;while(skillSnap.version!=='0.28.31')skillSnap=skillSnap.previous;
-assert.equal(skills.source.version,skillSnap.version);
-assert.equal(skills.reviewedAt,skillSnap.date);
-assert.equal(skills.source.sha256,skillSnap.soul.sha256);
-assert.deepEqual(audited.skillHistory.at(-1),audited.skillsSoul);
+assert.equal(skillSnap.version,"0.28.31");
 const v02831At=balance.releases.findIndex(r=>r.version==='0.28.31');
 assert.deepEqual(balance.releases.slice(v02831At,v02831At+4).map(r=>[r.version,r.notes.length]),[['0.28.31',2],['0.28.30',19],['0.28.29',23],['0.28.28',14]]);
 assert.equal(deployed.monsters.length,487);
@@ -146,6 +143,10 @@ for(const entry of [...deployed.items,...deployed.cards]){
   const v0390Card=deployed.cards.includes(entry)?(v0390.raidCardIds.includes(entry.id)?[v0390.main]:v0390.bossDomainCardIds.includes(entry.id)?[v0390.soul]:[]):[];
   const registered=[...v0390Card,...aberrant,...hellSet,...bd1Src,...added,...v0280Drop,...newFest,latest.main,latest.soul,audited.hans.main,audited.hans.soul,...fixed,...c4,...c4f,...c5,...cardFix].find(file=>file.file===source.evidence?.file);
   assert.ok(registered&&registered.sha256===source.evidence?.hash,'Unreviewed source evidence present');
+  if(source.announcementEvidence){
+   assert.ok([4604,4605].includes(entry.id)&&source.sourceType==='raid'&&source.verificationState==='official');
+   assert.deepEqual(source.announcementEvidence,{file:audited.mechanicsLatest.news.file,hash:audited.mechanicsLatest.news.sha256,kind:'hans-official-news',key:'V0.40.0:raid-drop:'+entry.id});
+  }
   for(const ref of source.stageRefs||[])assert.ok(stages.has(ref.stageId),'Non-HANS stage referenced: '+ref.stageId);
  }
 }

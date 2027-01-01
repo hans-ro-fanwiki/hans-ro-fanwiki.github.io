@@ -110,7 +110,7 @@ function groupByFamily(changes,jobDamage={},bossSkills={},layers={},expeditionBa
   });
 }
 assert.equal(current.source.sha256,audit.skillsSoul.sha256);
-assert.equal(checkedAt,current.reviewedAt);
+require('./verify-hans-snapshots.cjs')(audit,current,{checkedAt,releases});
 const output = {
   checkedAt,
   releases:releases.map(({before,after,jobDamage,bossSkills,jobLayers:withLayers,extraChanges,expeditionBalance,advancedThirdJob,...release},index) => {

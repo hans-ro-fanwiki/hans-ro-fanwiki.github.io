@@ -113,7 +113,7 @@ test('HANS cards link to real monster and boss drops on non-story stages',()=>{
   // Hero cards and the festival NPC-draw cards have no confirmed monster drop.
   if(source.sourceType==='event'){assert.equal(source.monsterId,null);assert.deepEqual(source.stageRefs,[]);assert.ok(source.detail);continue;}
   if(source.sourceType==='raid'){
-   assert.equal(source.verificationState,'candidate');
+   assert.equal(source.verificationState,[4604,4605].includes(card.id)?'official':'candidate');
    assert.deepEqual(source.stageRefs,[]);
    continue;
   }

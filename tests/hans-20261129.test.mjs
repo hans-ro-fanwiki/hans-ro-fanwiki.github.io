@@ -51,7 +51,9 @@ test('new balance records cover the official releases with no fake skill diffs',
 });
 test('audited 70 MVP/special cards retain all 1540 Chinese descriptions',()=>{
  assert.equal(officialMvp.version,'0.36.0');
- assert.equal(officialMvp.soulSha256,sourceAudit.mechanicsLatest.previous.previous.previous.soul.sha256);
+ let mvp = sourceAudit.mechanicsLatest;
+ while (mvp && mvp.version !== officialMvp.version) mvp = mvp.previous;
+ assert.equal(officialMvp.soulSha256,mvp.soul.sha256);
  // 70 張既有王卡／特殊卡＋無際篇章 39 張機制卡（小王機制卡與屬性特殊卡沒有尋寶率）。
  assert.equal(Object.keys(officialMvp.descriptions).length,109);
  const boundless=new Set(bd1Source.cardIds.map(String));

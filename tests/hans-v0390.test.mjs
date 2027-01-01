@@ -21,13 +21,17 @@ import { findLookupResults } from '../src/site-lookup.ts';
 const readText = (rel) => readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 
 test('V0.39.0 來源鏈、公告與轉蛋／極限挑戰資料完整', () => {
-  const cur = audit.mechanicsLatest;
+  const at = releases.releases.findIndex(r => r.version === '0.39.0');
+ assert.ok(at >= 0);
+ let cur = audit.mechanicsLatest;
+ while (cur && cur.version !== '0.39.0') cur = cur.previous;
   for (const key of ['version', 'main', 'soul', 'manifest']) assert.deepEqual(cur[key], source[key]);
   assert.equal(cur.previous.version, '0.38.0');
-  assert.equal(releases.releases[0].version, '0.39.0');
-  assert.equal(releases.releases[1].version, '0.38.0');
-  assert.equal(releases.releases[1].notes.length, source.previousNotes);
-  assert.match(releases.releases[0].notes.join(''), /轉蛋分池.*背飾大獎.*極限挑戰.*15,000/);
+  const rel0390 = releases.releases[at];
+  const rel0380 = releases.releases[at+1];
+  assert.equal(rel0380.version, '0.38.0');
+  assert.equal(rel0380.notes.length, source.previousNotes);
+  assert.match(rel0390.notes.join(''), /轉蛋分池.*背飾大獎.*極限挑戰.*15,000/);
 
   assert.equal(v0260.gacha.tokenWeeklyCap, 15000);
   assert.equal(v0390.gacha.tokenWeeklyCap, 15000);
@@ -53,16 +57,16 @@ test('V0.39.0 3 張新副本卡（4604/4605/4608）資料、特技、套卡、�
 
     // High-01 回歸：addRaidSources 與高難度變體不得將候選來源覆寫為 official 或舊版證據
     const baseSrc = base.sources.find((s) => s.sourceType === 'raid');
-    assert.equal(baseSrc.verificationState, 'candidate', id + ' must stay candidate');
+    assert.equal(baseSrc.verificationState, id===4608?'candidate':'official', id + ' source status');
     assert.equal(baseSrc.raidId, raidId);
     assert.equal(baseSrc.evidence.hash, source.main.sha256);
 
     const raidVariants = expanded.filter((c) => c.raidVariant && c.id % rules.cardStep === id);
     assert.equal(raidVariants.length, 7);
     for (const v of raidVariants) {
-      assert.equal(v.sources[0].verificationState, 'candidate', v.id + ' variant must stay candidate');
+      assert.equal(v.sources[0].verificationState, id===4608||v.raidDifficulty?'candidate':'official', v.id + ' source status');
       assert.equal(v.sources[0].evidence.hash, source.main.sha256);
-      if (v.raidDifficulty) assert.match(v.sources[0].detail, /預覽.*以遊戲內為準/);
+      if (v.raidDifficulty) assert.match(v.sources[0].detail, id===4608?/預覽.*以遊戲內為準/:/公告確認.*個別難度、機率與兌換條件尚未確認/);
     }
 
     const raidCard = expanded.find((c) => c.id === 6000000 + id);
@@ -78,10 +82,10 @@ test('V0.39.0 3 張新副本卡（4604/4605/4608）資料、特技、套卡、�
   assert.match(cardAbilityText(4605, 7) || '', /【蠅翼護幕】.*-48%/);
   assert.match(cardAbilityText(4605, 22) || '', /【蠅翼護幕】.*-50%/);
 
-  // High-01 複審回歸：既有 15 張副本卡（105 個變體）維持 official，僅 V0.39.0 3 張新卡（21 個變體）維持 candidate
+  // High-01 複審回歸：既有 15 張維持 official；V0.40.0 公告確認兩張，#4608 仍 candidate
   const allRaidVariants = expanded.filter((c) => c.raidVariant);
-  assert.equal(allRaidVariants.filter((c) => c.sources[0].verificationState === 'official').length, 15 * 7);
-  assert.equal(allRaidVariants.filter((c) => c.sources[0].verificationState === 'candidate').length, 3 * 7);
+  assert.equal(allRaidVariants.filter((c) => c.sources[0].verificationState === 'official').length, 15 * 7 + 2);
+  assert.equal(allRaidVariants.filter((c) => c.sources[0].verificationState === 'candidate').length, 3 * 7 - 2);
 
   // Medium-02 複審回歸：普通 4143 不算 S18 遠征王印，只有副本變體 6004143 才算
   const c4143Normal = expanded.find((c) => c.id === 4143);

@@ -110366,13 +110366,19 @@
           "sourceType": "raid",
           "monsterId": "mg_amdarais",
           "stageRefs": [],
-          "detail": "已登錄於 V0.39.0 副本卡片清單，實際開放、掉落與兌換以遊戲內為準。",
-          "verificationState": "candidate",
+          "detail": "V0.40.0 官方公告確認新增可交易王卡掉落；個別難度、機率與兌換條件尚未確認。",
+          "verificationState": "official",
           "evidence": {
             "file": "main-BNOcv2PN.hz5a6ead16.js",
             "hash": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4",
             "kind": "hans-static-registration",
             "key": "raidUi.cards2:r6:4604"
+          },
+          "announcementEvidence": {
+            "file": "hans-news.json",
+            "hash": "5cb1cf59e71fdec528e3ef27b9f0988c193343c83e52ebe92c1fa4c6ead18e93",
+            "kind": "hans-official-news",
+            "key": "V0.40.0:raid-drop:4604"
           }
         }
       ],
@@ -110428,13 +110434,19 @@
           "sourceType": "raid",
           "monsterId": "beelzebub",
           "stageRefs": [],
-          "detail": "已登錄於 V0.39.0 副本卡片清單，實際開放、掉落與兌換以遊戲內為準。",
-          "verificationState": "candidate",
+          "detail": "V0.40.0 官方公告確認新增可交易王卡掉落；個別難度、機率與兌換條件尚未確認。",
+          "verificationState": "official",
           "evidence": {
             "file": "main-BNOcv2PN.hz5a6ead16.js",
             "hash": "c3095cee14760c5e4d25e368c6648b2b13df1d317f21dbc974745b63c0180db4",
             "kind": "hans-static-registration",
             "key": "raidUi.cards2:r8:4605"
+          },
+          "announcementEvidence": {
+            "file": "hans-news.json",
+            "hash": "5cb1cf59e71fdec528e3ef27b9f0988c193343c83e52ebe92c1fa4c6ead18e93",
+            "kind": "hans-official-news",
+            "key": "V0.40.0:raid-drop:4605"
           }
         }
       ],

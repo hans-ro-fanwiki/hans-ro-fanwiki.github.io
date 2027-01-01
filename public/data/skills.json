@@ -1,12 +1,12 @@
 {
   "server": "hans",
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-20",
+  "reviewedAt": "2027-01-01",
   "source": {
-    "sha256": "111e988304356175eb7f1e45e7903b2ff90e9162b23f264e687796612e77178c",
-    "relativeFile": "soul_linker-DllBVIRO.hz85ee6d4c.js",
-    "file": "soul_linker-DllBVIRO.hz85ee6d4c.js",
-    "version": "0.28.31"
+    "file": "soul_linker-DllBVIRO.hzcd5f0114.js",
+    "sha256": "359c7e848f13eede8342ded879631609ac14098b9b4aeeb6f713b88800522dd4",
+    "relativeFile": "soul_linker-DllBVIRO.hzcd5f0114.js",
+    "version": "0.40.0"
   },
   "policy": "HANS audited skill registry and reviewed Traditional Chinese summaries. Base values exclude character and talent modifiers.",
   "jobs": [
@@ -2416,7 +2416,7 @@
       "name": "假爆彈",
       "originalName": "Feint Bomb",
       "icon": "sc_feintbomb",
-      "description": "在原地留下魅影分身、自己隱身 1.2 秒；之後分身爆炸，炸到周圍所有敵人。",
+      "description": "在原地留下魅影分身、自己隱身 1.2 秒，之後分身爆炸。範圍內傷害都一樣、外圍不減；多個分身同時爆炸，重疊處會被炸 2～3 次。",
       "upgradeDescription": "+20% 傷害與 +8% 範圍。",
       "descriptionSource": "hans-registered",
       "translationState": "official-zh",

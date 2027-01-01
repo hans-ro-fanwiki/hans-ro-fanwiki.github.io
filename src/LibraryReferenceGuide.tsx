@@ -1,3 +1,4 @@
+import v0400 from './data/hans-v0400.json';
 import {useMemo,useState} from 'react';
 import cosmeticsData from './data/hans-cosmetics.json';
 import update20261210 from './data/hans-20261210.json';
@@ -516,7 +517,7 @@ export function LibraryTablesGuide() {
         <summary>轉生公式、坐騎、新帳號交易上限與公會倉庫</summary>
         <ul className="combat-key-points">
           <li><strong>轉生（Base Lv 70 起）</strong>：最多 10 次，每次 +75 可分配素質點（上限 +750）；每局開場額外獲得 <code>放逐 +ceil(r÷2)</code>、<code>重抽 +floor((r+1)÷3)</code>、<code>專注 +floor(r÷4)</code>（10 轉再 +1，10 轉總計放逐 +5、重抽 +3、專注 +3，並多 1 次開場技能選擇）。</li>
-          <li><strong>租用坐騎（坐騎管理員）</strong>：3,000 卡普拉點數租 48 小時（最多累積 14 天），有效期間六圍各 +5；遠征按 R 上坐騎移速 +15%（不可攻擊／放技，切換冷卻 2 秒）。PvP 不帶坐騎加成。</li>
+          <li><strong>租用與永久坐騎（坐騎管理員）</strong>：{v0400.permanentMount.note}{v0400.permanentMount.scope}有效期間六圍各 +5；遠征按 R 上坐騎移速 +15%（不可攻擊／放技，切換冷卻 2 秒）。PvP 不帶坐騎加成。</li>
           <li><strong>新帳號交易上限</strong>：角色等級 20 以下或帳號建立未滿 3 天，透過交易累計最多收 499,999 卡普拉點數（與拍賣所、擺攤上架總額合計不得達 500,000）。</li>
           <li><strong>公會倉庫</strong>：共 100 格，可存裝備與卡片（同卡堆疊 1 格）；入會滿 24 小時方可取出，每帳號每日最多取出 5 件（會長不限）、存入 30 件（自己存入的裝備可隨時拿回）。</li>
           <li>V0.28.24 起<a href="?page=combat&guild=1#newsys">公會倉庫</a>顯示今日剩餘領取次數。會長、副會長可批量清理物品，每日有上限，刪除後無法復原。</li>

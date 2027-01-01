@@ -9,6 +9,7 @@ import twoHanded from './data/hans-two-handed.json';
 import shieldRules from './data/hans-shield-onehand.json';
 import systems from './data/hans-v02824.json';
 import v0282 from './data/hans-v0282.json';
+import v0400 from './data/hans-v0400.json';
 import {mergeThresholds} from './monster-merge';
 
 // 卡片合成師：數字取自遊戲內公告 V0.18.2／V0.18.3／V0.18.7／V0.18.8 與伺服器合成設定 V0.18.8（2026-12-01）；打孔、個人副本取自客戶端與更新說明（V0.18.1）。公告沒寫的標待驗證。
@@ -57,6 +58,7 @@ export function NewSystemsGuide() {
    <p><strong>傭兵戰力的 {merc.gsSharePercent}% 計入角色戰力。</strong>{merc.rules[0]}</p>
    <p>裝備共 {merc.slots.length} 格（{merc.slots.join('、')}）。{merc.rules[1]}</p>
    <p><strong>傭兵插卡</strong>　{merc.cardPath}。</p>
+   <p><strong>出戰加成（V0.40.0）</strong>　{v0400.mercenaryBuffs.scope}各職效果：{v0400.mercenaryBuffs.classes.map(c=>c.name+" "+c.referenceEffect+" "+c.officialPercent+"%").join("、")}。</p>
    <ul>{latest.mercenary.map(line=><li key={line}>{line}</li>)}</ul>
   </details>
   <details className="combat-details" {...linked('idle')}><summary>掛網場：挖礦場與釣魚場（V0.28.13～V0.28.20）</summary>
@@ -82,6 +84,22 @@ export function NewSystemsGuide() {
    <p>成員列表顯示累計與本週捐獻，只有本人能看本週剩餘額度。好友上限 {community.friends} 人。</p>
    <p><strong>公會倉庫</strong>　{guild.storage}。{guild.cleanup}</p>
    <p>{guild.lastOnline}。</p>
+   <p><strong>V0.40.0 公會新功能</strong></p>
+   <ul className="combat-key-points">
+    <li><strong>公會改名</strong>　{v0400.guildUpdates.rename}</li>
+    <li><strong>入會條件</strong>　{v0400.guildUpdates.joinConditions}</li>
+    <li><strong>倉庫篩選與紀錄</strong>　{v0400.guildUpdates.storage}</li>
+    <li><strong>會長彈劾與保護期</strong>　{v0400.guildUpdates.impeachment}</li>
+   </ul>
+  </details>
+  <details className="combat-details"><summary>裝備組合、永久坐騎、角色轉性與地獄升階（V0.40.0）</summary>
+   <ul className="combat-key-points">
+    <li><strong>裝備組合</strong>　{v0400.gearLoadouts.summary}</li>
+    <li><strong>永久坐騎與租用調整</strong>　{v0400.permanentMount.note}{v0400.permanentMount.scope}</li>
+    <li><strong>角色轉性</strong>　費用 {ratio.format(v0400.genderChange.priceKafra)} 卡普拉點數（上限每小時 {v0400.genderChange.rateLimitPerHour} 次）；{v0400.genderChange.rules}</li>
+    <li><strong>精簡掉落與自動保存寶箱</strong>　{v0400.compactDrops.requires}{v0400.compactDrops.chestRule}{v0400.compactDrops.rareDisplayRule}</li>
+    <li><strong>地獄精華升階（#{v0400.hellEssence.itemId}）</strong>　於「{v0400.hellEssence.path}」執行：{v0400.hellEssence.rules}來源：{v0400.hellEssence.sources.join('、')}。</li>
+   </ul>
   </details>
   <h2>背包、上鎖與卡片合成</h2>
   <dl className="combat-defenses combat-facts">

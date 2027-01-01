@@ -11,6 +11,7 @@ import v0260 from './data/hans-v0260.json';
 import v0270 from './data/hans-v0270.json';
 import v0370 from './data/hans-v0370.json';
 import v0390 from './data/hans-v0390.json';
+import v0400 from './data/hans-v0400.json';
 import twoHanded from './data/hans-two-handed.json';
 import shieldRules from './data/hans-shield-onehand.json';
 import fusionRules from './data/hans-card-fusion.json';
@@ -57,8 +58,9 @@ const taipeiToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).
 
 function TimedTopics(){
  const [today,setToday]=useState(taipeiToday);
+ const [newYearEnded,setNewYearEnded]=useState(()=>Date.now()>=Date.parse(v0400.newYear.end));
  useEffect(()=>{
-  const sync=()=>setToday(prev=>{const next=taipeiToday();return next===prev?prev:next;});
+  const sync=()=>{setToday(prev=>{const next=taipeiToday();return next===prev?prev:next;});setNewYearEnded(Date.now()>=Date.parse(v0400.newYear.end));};
   const onVis=()=>{if(document.visibilityState==='visible')sync();};
   const timer=window.setInterval(sync,60_000);
   document.addEventListener('visibilitychange',onVis);
@@ -77,8 +79,9 @@ function TimedTopics(){
   </Points>
   <p><a href="?page=stages&ch=5">查看節慶關卡、怪物與掉落</a> · <a href="?page=sets">查看套裝</a></p>
  </Topic>;
- const activeTimed=[!xmasEnded&&xmasNode,!festivalC5Ended&&festivalC5Node].filter(Boolean);
- const endedTimed=[xmasEnded&&xmasNode,festivalC5Ended&&festivalC5Node].filter(Boolean);
+ const newYearNode=<Topic key="newyear-bonus" id="newyear-bonus" icon={Gift} title="元旦獎勵加倍" pills={[newYearEnded?["warn","已結束（2027/1/1）"]:["time","2027/1/1 23:00 截止"],"獎勵與上限 ×2"]} open={!newYearEnded}><p>{v0400.newYear.summary}</p><p className="combat-note">{v0400.newYear.excluded}</p></Topic>;
+ const activeTimed=[!newYearEnded&&newYearNode,!xmasEnded&&xmasNode,!festivalC5Ended&&festivalC5Node].filter(Boolean);
+ const endedTimed=[newYearEnded&&newYearNode,xmasEnded&&xmasNode,festivalC5Ended&&festivalC5Node].filter(Boolean);
  return <TopicGroup id="events-now" title="限時與每日">
   {activeTimed}
   <Topic id="battlefield" icon={Swords} title="主戰場" pills={[['time','每日 21:00～22:00'],['need','參戰滿 5 分鐘'],['good','禮包']]}>
@@ -100,8 +103,9 @@ function TimedTopics(){
    <Points>
     <Point title="抽獎" pills={['單抽 '+v0260.gacha.single,'十連 '+n(v0260.gacha.ten),'機率相同']}>在廣場的轉蛋機，用「轉蛋代幣」抽。</Point>
     <Point title="代幣來源" pills={['關卡','副本','世界王','主戰場','無限之塔']}>{v0260.gacha.tokenSources.join('、')}；2026/12/29 起全部合計每週最多 {n(v0260.gacha.tokenWeeklyCap)} 枚（原 1,500 枚），交易買到的代幣不計入上限。</Point>
-    <Point title="分池與獎池" pills={['裝備與道具','武器時裝 '+v0390.gacha.weaponCostumeCount,'帽子時裝 '+v0390.gacha.hatCostumeCount,'背飾 '+v0390.gacha.backCostumeTotal]}>V0.39.0 起分為「{v0390.gacha.pools.join('」「')}」四池，各自有保底與機率表。背飾池含 {v0390.gacha.backGrandPrizes.length} 件最高階能力大獎（頭獎合計 {(v0390.gacha.backGrandRate*100).toFixed(1)}%）與 {v0390.gacha.backNormalCount} 件背飾時裝；部分背飾附帶能力（戴上即生效），{v0390.gacha.backAbilityUntradableNote}</Point>
-    <Point title="保底" pills={[['good',v0260.gacha.pity+' 點自選獎品']]}>抽到 {v0260.gacha.announceFrom} 或背飾大獎會全服公告。</Point>
+    <Point title="分池與獎池" pills={['裝備與道具','武器時裝 '+v0390.gacha.weaponCostumeCount,'帽子時裝 '+v0390.gacha.hatCostumeCount,'背飾 '+v0390.gacha.backCostumeTotal]}>V0.39.0 起分為「{v0390.gacha.pools.join('」「')}」四池，各自有保底與機率表。背飾池含 {v0390.gacha.backGrandPrizes.length} 件最高階能力大獎（頭獎合計 {(v0390.gacha.backGrandRate*100).toFixed(1)}%）與 {v0390.gacha.backNormalCount} 件背飾時裝；{v0400.costumeTrading.rolloutNote}{v0400.costumeTrading.restrictions.slice(-2).join("")}</Point>
+    <Point title="保底與大獎保底" pills={[['good',v0260.gacha.pity+' 點自選獎品'],'分池大獎保底']}>抽到 {v0260.gacha.announceFrom} 或背飾大獎會全服公告。V0.40.0 新增分池大獎保底介面：{v0400.gachaPity.rule}{v0400.gachaPity.thresholdNote}</Point>
+    <Point title="背飾王卡加成規則" pills={['額外張數上限依設定','進關前穿戴']}>{v0400.gachaPity.backMvpCardNote}</Point>
     <Point title="代幣交易" pills={['可交易','可拍賣','可擺攤']}>V0.26.0 原本規定只能用 {v0260.gacha.tokenTradeHours} 小時前入帳的代幣；V0.27.0 起遊戲內已拿掉 24 小時說明（錯誤訊息改為「暫時不能上架或轉出」），詳細規則以遊戲內為準。</Point>
    </Points>
    <p className="combat-note"><PendingBadge reason="announcement"/> 各獎品機率、保底點數怎麼累積、各來源給幾枚代幣，公告沒寫，以轉蛋機內顯示為準。</p>
@@ -140,8 +144,12 @@ function ChapterTopics(){
 
 function PlayTopics(){
  return <TopicGroup id="events-play" title="常駐玩法">
-  <Topic id="endless-tower" icon={TowerControl} title="無限之塔" pills={['帳號共用進度',['good','樓層頭飾'],['good','塔代幣']]}>
-   <p>樓層隨第二章延伸。V0.27.0 起改成帳號共用進度，節慶關卡不列入。</p>
+  <Topic id="endless-tower" icon={TowerControl} title="無限之塔" pills={['帳號共用進度',['good','每週／一次性獎勵'],['good','塔幣跨週保存']]}>
+   <p>樓層隨第二章延伸。V0.27.0 起改成帳號共用進度，節慶關卡不列入。V0.40.0 起分為「{v0400.endlessTower.tabs.join('」「')}」三個分頁。</p>
+   <Points>
+    <Point title="每週與一次性獎勵" pills={[['time','每週一 00:00 重置'],['good','每週最多 200 勳章']]}>{v0400.endlessTower.weeklyReset}{v0400.endlessTower.medalRule}塔幣跨週保留不會重置。</Point>
+    <Point title="塔幣商店" pills={v0400.endlessTower.shopItems.map(item=>item.name)}>可兌換{v0400.endlessTower.shopItems.map(item=>item.name+(item.itemId ? `（#${item.itemId}）` : `（${item.delivery}）`)).join("、")}。{v0400.endlessTower.mailNote}實際售價與每週限購量以遊戲內商店為準。</Point>
+   </Points>
    <table className="wiki-mini-table" aria-label="無限之塔樓層頭飾獎勵"><thead><tr><th scope="col">樓層</th><th scope="col">頭飾</th></tr></thead>
     <tbody>{TOWER_REWARDS.map(([floor,name])=><tr key={floor}><th scope="row">{floor}</th><td>{name}</td></tr>)}</tbody></table>
    <p className="combat-note">頭飾依 V0.19.1 遊戲資料整理，領取條件與道具效果以遊戲內為準。</p>
@@ -161,9 +169,34 @@ function VersionTopics(){
  const wardrobePairs=Array.from({length:Math.ceil(v0370.wardrobe.byType.length/2)},(_,i)=>[v0370.wardrobe.byType[i*2],v0370.wardrobe.byType[i*2+1]] as const);
  const h5=v0370.hell5Multipliers;
  return <TopicGroup id="events-versions" title="版本更新">
-  <Topic id="v0390" icon={Sparkles} title="V0.39.0（2026/12/28～12/30）" pills={['轉蛋分池','背飾能力','極限挑戰',['good','代幣上限 '+n(v0390.gacha.tokenWeeklyCap)]]} open>
+  <Topic id="v0400" icon={Sparkles} title="V0.40.0（2027/1/1）" pills={['遠征王印加強','莫洛克憤怒卡','傭兵加成','無限之塔獎勵']} open>
    <Points>
-    <Point title="轉蛋分池與背飾能力" pills={['四池各自保底','背飾頭獎 0.1%',['warn','有能力不可交易']]} link={<a href="#gacha">看轉蛋機說明</a>}>時裝轉蛋拆分為「武器時裝（{v0390.gacha.weaponCostumeCount}）」「帽子時裝（{v0390.gacha.hatCostumeCount}）」「背飾（{v0390.gacha.backCostumeTotal}）」三池加上「裝備與道具」池。背飾大獎 4 件：{v0390.gacha.backGrandPrizes.map(b=>b.name).join('、')}（附最高階能力，頭獎合計 0.1%），另有 {v0390.gacha.backNormalCount} 件背飾時裝。12/29 起轉蛋代幣每週上限由 {n(v0390.gacha.tokenWeeklyCapBefore)} 枚提升為 {n(v0390.gacha.tokenWeeklyCap)} 枚（交易買入不計入）。</Point>
+    <Point title="資料來源">依 2027/1/1 官方公告與同版公開客戶端資料整理。<a href="?page=notes">查看官方公告</a>。</Point>
+    <Point title="遠征王印（S18）與莫洛克憤怒卡（#4690）" pills={['6 件再 −7%','額外王裝 6%～7.5%','王卡 +10%',['warn','開放待確認']]} link={<><a href="?page=cards&mode=sets">查看卡片套裝</a><a href="?page=cards&detail=card:4690">查 4690 卡片</a></>}>【遠征王印（S18）】6 件效果強化：受到所有傷害 −6% 後再乘算 −7%；擊殺遠征王時，新增額外 {v0400.raidSets.s18.extraGearChanceRange} 機率多得一件王裝備、王卡機率 {v0400.raidSets.s18.extraCardChance}（僅遠征副本）。{v0400.raidSets.s18.statusNote}{v0400.raidSets.s19.statusNote}{v0400.raidSets.cardNote}{card(4690,'莫洛克化身・憤怒卡片')}補齊受擊判定：{v0400.card4690.countRule}</Point>
+    <Point title="魅影分身（假爆彈）說明更新" pills={['範圍傷害不遞減','多分身重疊 2～3 次']} link={<a href="?page=skills&q=假爆彈">查看假爆彈技能</a>}>客戶端更新假爆彈描述：{v0400.feintBomb.description}對應天賦「Second Decoy」同步補註：{v0400.feintBomb.secondDecoyNote}</Point>
+    <Point title="傭兵出戰加成與副本個人死亡上限" pills={['單人遠征／個人副本','死亡上限 不限／3／5／10']} link={<><a href="?page=combat&merc=1#newsys">看傭兵加成</a><a href="?page=stages&raid=all&rules=1">看副本規則</a></>}>傭兵出戰加成：{v0400.mercenaryBuffs.scope}{v0400.mercenaryBuffs.classes.map(c=>c.name+c.referenceEffect+" "+c.officialPercent+"%").join("、")}。團隊副本可設定個人死亡上限（{v0400.raidDeathLimit.options.join('／')}）：{v0400.raidDeathLimit.relaxOnlyRule}{v0400.raidDeathLimit.penaltyRule}</Point>
+    <Point title="無限之塔每週／一次性獎勵與塔幣商店" pills={['本週／一次性／塔幣商店',['good','每週最多 200 勳章']]} link={<a href="#endless-tower">看無限之塔說明</a>}>{v0400.endlessTower.weeklyReset}{v0400.endlessTower.medalRule}塔幣跨週不重置，可兌換{v0400.endlessTower.shopItems.map(item=>item.name).join("、")}。</Point>
+    <Point title="轉蛋分池大獎保底與背飾王卡加成" pills={['各池獨立保底',['warn','抽數依伺服器設定']]} link={<a href="#gacha">看轉蛋機說明</a>}>{v0400.gachaPity.rule}{v0400.gachaPity.thresholdNote}{v0400.gachaPity.backMvpCardNote}</Point>
+    <Point title="精簡掉落／自動存箱、地獄精華升階與 8 件新武器時裝" pills={['按 B 開箱','地獄精華 #7543',`衣帽間武器外觀 ${v0400.weaponCostumes.totalBefore}→${v0400.weaponCostumes.totalAfter}`]}>
+     <p>{v0400.compactDrops.requires}{v0400.compactDrops.chestRule}{v0400.compactDrops.rareDisplayRule}</p>
+     <p>新增「{v0400.hellEssence.name}」（#{v0400.hellEssence.itemId}），於「{v0400.hellEssence.path}」升階副本裝備難度詞綴：{v0400.hellEssence.rules}來源：{v0400.hellEssence.sources.join('、')}。</p>
+     <details className="combat-details">
+      <summary>查看本次新增的 {v0400.weaponCostumes.added.length} 件武器時裝（依客戶端靜態清單，衣帽間總數 {v0400.weaponCostumes.totalBefore}→{v0400.weaponCostumes.totalAfter}）</summary>
+      <table className="wiki-mini-table" aria-label="V0.40.0 新增武器時裝清單">
+       <thead><tr><th scope="col">ID</th><th scope="col">武器類型</th><th scope="col">外觀名稱</th></tr></thead>
+       <tbody>{v0400.weaponCostumes.added.map(w=><tr key={w.id}><th scope="row">#{w.id}</th><td>{w.weaponType}</td><td>{w.name}</td></tr>)}</tbody>
+      </table>
+     </details>
+    </Point>
+    <Point title="時裝交易、永久坐騎、裝備組合、公會與轉性" pills={['永久坐騎 150,000 點','裝備組合','公會改名／彈劾']} link={<><a href="?page=combat#newsys">看新系統總覽</a><a href="?page=combat#trading">看交易規則</a></>}>{v0400.costumeTrading.rolloutNote}{v0400.costumeTrading.restrictions.slice(-2).join("")}{v0400.permanentMount.note}{v0400.permanentMount.scope}另新增裝備組合一鍵切換、公會改名（300,000 點）／入會條件／倉庫篩選與紀錄／會長彈劾與保護期、角色轉性（{n(v0400.genderChange.priceKafra)} 點，開關與限制依伺服器設定）。</Point>
+    <Point title="裝備降階修正與其他改善">{v0400.otherNotes.gearTierFix}{v0400.otherNotes.fixes}</Point>
+    <Point title="元旦獎勵加倍" pills={["2027/1/1 23:00 截止"]} link={<a href="#newyear-bonus">查看活動與不加倍項目</a>}/>
+    <Point title="其他調整" pills={['烈陽神盔','特效關閉規則']}>英雄時裝 #5353「{v0400.otherNotes.heroHelmetRename.before}」改名為「{v0400.otherNotes.heroHelmetRename.after}」。{v0400.otherNotes.effectsOffRule}</Point>
+   </Points>
+  </Topic>
+  <Topic id="v0390" icon={Sparkles} title="V0.39.0（2026/12/28～12/30）" pills={['轉蛋分池','背飾能力','極限挑戰',['good','代幣上限 '+n(v0390.gacha.tokenWeeklyCap)]]}>
+   <Points>
+    <Point title="轉蛋分池與背飾能力" pills={['四池各自保底','背飾頭獎 0.1%',['warn','當時附能力不可交易']]} link={<a href="#gacha">看轉蛋機說明</a>}>時裝轉蛋拆分為「武器時裝（{v0390.gacha.weaponCostumeCount}）」「帽子時裝（{v0390.gacha.hatCostumeCount}）」「背飾（{v0390.gacha.backCostumeTotal}）」三池加上「裝備與道具」池。背飾大獎 4 件：{v0390.gacha.backGrandPrizes.map(b=>b.name).join('、')}（附最高階能力，頭獎合計 0.1%），另有 {v0390.gacha.backNormalCount} 件背飾時裝。12/29 起轉蛋代幣每週上限由 {n(v0390.gacha.tokenWeeklyCapBefore)} 枚提升為 {n(v0390.gacha.tokenWeeklyCap)} 枚（交易買入不計入）。</Point>
     <Point title="極限挑戰（難度階）" pills={v0390.extremeChallenge.tiers.map(t=>'×'+t)}>更高的難度階，怪物更強，材料與卡片更多。12/29 起難度階 ×10／×30／×100 時，第四章（第 5、6 週目）、第五章與無際篇章的 T10 升 T11 機率提高到約 ×{v0390.extremeChallenge.t11Boost['10']}／×{v0390.extremeChallenge.t11Boost['30']}／×{v0390.extremeChallenge.t11Boost['100']}（第五章與無際仍有每場與每日上限）；英雄關卡每日保底裝備的英雄詞綴更強；無際套裝部件品質更好且掉落機率 ×{v0390.extremeChallenge.bd1SetDropBoost['10']}／×{v0390.extremeChallenge.bd1SetDropBoost['30']}／×{v0390.extremeChallenge.bd1SetDropBoost['100']}。不適用於副本、個人／每日王、節慶／活動、劇情與無限之塔。</Point>
     <Point title="新副本卡與副本套卡" pills={['3 張新副本卡',['warn','副本套卡暫時關閉']]} link={<><a href="?page=cards&mode=sets">查看卡片套裝</a><a href="?page=stages&raid=all">查看團隊副本</a></>}>已收錄 3 張新副本卡：{card(6004608,'獸人酋長卡片')}（獸人的記憶）、{card(6004604,'闇答萊屍之靴卡片')}（舊格拉斯特海姆，特技【闇影步】）、{card(6004605,'別西卜之翼卡片')}（封印神殿，特技【蠅翼護幕】），實際開放與兌換以遊戲內為準。公告註明副本套卡「{v0390.raidSetsPaused.join('」「')}」的套裝效果暫時關閉，修正後另行開放。</Point>
     <Point title="王域新卡與後續預告" pills={[['warn','王域尚未開放'],'四轉／時裝預告']} link={<a href="?page=cards&q=王域">查看 7 張王域卡</a>}>已登錄 7 張王域卡片資料（{card(4425,'阿特羅斯')}、{card(4451,'骷髏觸角魔')}、{card(4507,'聖甲蟲女王')}、{card(4574,'將軍大賢')}、{card(4575,'衛士小賢')}、{card(4576,'喬伊亞')}、{card(4580,'守護者卡德斯')}），王域玩法尚未開放，實際掉落以開放公告為準。12/30 另預告四轉職業與百件以上全新時裝即將分批推出。</Point>

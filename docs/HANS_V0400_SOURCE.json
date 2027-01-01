@@ -1,0 +1,41 @@
+{
+  "version": "0.40.0",
+  "date": "2027-01-01",
+  "evidenceDir": "evidence/hans-v0400-20270101",
+  "title": "元旦大更新：裝備降階修正、傭兵強化、永久坐騎、公會改名",
+  "main": {
+    "file": "main-BNOcv2PN.hz01c6681a.js",
+    "sha256": "6d224bc2bf2397a02d2f0a0d15328e5a67e449c8da35a63b53174dd19965fea4"
+  },
+  "soul": {
+    "file": "soul_linker-DllBVIRO.hzcd5f0114.js",
+    "sha256": "359c7e848f13eede8342ded879631609ac14098b9b4aeeb6f713b88800522dd4"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "sha256": "055b6ec4d89b06ec194561f4e01314f71dd6d50fd0b52515e0f8ecf34ee0e050"
+  },
+  "diffReport": "20270101-130936-762e7b60.json",
+  "previousVersion": "0.39.0",
+  "previousNotes": 28,
+  "weaponCostumeTotalBefore": 61,
+  "weaponCostumeTotalAfter": 69,
+  "newWeaponCostumeIds": [
+    7000001,
+    7000002,
+    7000003,
+    7000004,
+    7000005,
+    7000006,
+    7000007,
+    7400001
+  ],
+  "directory": "hans-v0400-20270101",
+  "diffReportStatus": "unverified",
+  "newsStatus": "snapshot-verified",
+  "news": {
+    "file": "hans-news.json",
+    "sha256": "5cb1cf59e71fdec528e3ef27b9f0988c193343c83e52ebe92c1fa4c6ead18e93"
+  },
+  "notes": 21
+}

@@ -1,5 +1,51 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "V0.40.0 卡片、技能與玩法更新",
+    "items": [
+      {
+        "text": "同步元旦官方公告、獎勵加倍及裝備降階修正",
+        "href": "?page=notes"
+      },
+      {
+        "text": "更新遠征王印六件效果",
+        "href": "?page=cards&mode=sets"
+      },
+      {
+        "text": "補充莫洛克化身・憤怒卡片的受擊判定",
+        "href": "?page=cards&detail=card:4690"
+      },
+      {
+        "text": "補充假爆彈與 Second Decoy 的重疊傷害說明",
+        "href": "?page=skills&q=假爆彈"
+      },
+      {
+        "text": "新增衣帽間八件武器時裝清單",
+        "href": "?page=events#v0400"
+      },
+      {
+        "text": "補充傭兵加成、公會、坐騎、轉性、裝備組合、精簡掉落與地獄升階",
+        "href": "?page=combat#newsys"
+      },
+      {
+        "text": "新增無限之塔獎勵與塔幣商店說明",
+        "href": "?page=events#endless-tower"
+      },
+      {
+        "text": "補充分池保底與背飾加成規則",
+        "href": "?page=events#gacha"
+      },
+      {
+        "text": "新增副本個人死亡上限說明",
+        "href": "?page=stages&raid=all&rules=1"
+      },
+      {
+        "text": "補充時裝交易限制",
+        "href": "?page=combat#trading"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "title": "同步 V0.39.0：10 張新卡、轉蛋分池與背飾能力、極限挑戰及轉蛋代幣上限 15,000",
     "items": [

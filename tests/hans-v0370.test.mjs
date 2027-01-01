@@ -80,7 +80,8 @@ test('V0.37.0 preserves Malaya base elements while adding 4-element hints and wi
 });
 
 test('V0.37.0 updates releases, source audit, raid rules, T11 panel, and site lookup', () => {
-  const v0370Audit = audit.mechanicsLatest.previous.previous;
+  let v0370Audit = audit.mechanicsLatest;
+ while (v0370Audit && v0370Audit.version !== '0.37.0') v0370Audit = v0370Audit.previous;
   assert.equal(v0370Audit.version, '0.37.0');
   assert.equal(v0370Audit.main.sha256, source.main.sha256);
   assert.equal(v0370Audit.soul.sha256, source.soul.sha256);
